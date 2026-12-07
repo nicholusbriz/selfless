@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import Footer from "@/app/components/Footer";
+import ChristmasHero from "@/app/components/ChristmasHero";
 import LoadingScreen from "@/app/components/LoadingScreen";
 import AuthModal from "@/components/auth/AuthModal";
 import { useAuth } from "@/lib/hooks/useAuth";
@@ -299,6 +300,12 @@ export default function HomePage() {
       <div className="min-h-screen flex flex-col bg-[#F7F6F2]">
 
         <main className="flex-1">
+
+          {/* =====================================================
+              CHRISTMAS HERO
+          ====================================================== */}
+
+          <ChristmasHero />
 
           {/* =====================================================
               HERO
