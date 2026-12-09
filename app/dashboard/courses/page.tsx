@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import Link from 'next/link';
 import {
   Plus,
   X,
@@ -11,7 +10,10 @@ import {
   BookOpen,
   AlertCircle,
   Loader2,
-  Trash2,
+  GraduationCap,
+  Layers,
+  Wallet,
+  Church,
 } from 'lucide-react';
 import {
   useCourses,
@@ -57,6 +59,19 @@ const TOKENS = `
     --bad:        #8B3A24;
     --bad-soft:   #FBEDE8;
 
+    --a1:         #0E7C86;
+    --a1-soft:    #E0F2F4;
+    --a2:         #6D4FC2;
+    --a2-soft:    #EEE9FA;
+    --a3:         #B4447C;
+    --a3-soft:    #FBE9F1;
+    --a4:         #2B6CB0;
+    --a4-soft:    #E3F0FA;
+    --a5:         #B7791F;
+    --a5-soft:    #FBF0DC;
+    --a6:         #3E7C4F;
+    --a6-soft:    #E4F3EA;
+
     font-variant-numeric: tabular-nums;
     font-feature-settings: 'tnum' 1, 'cv05' 1;
   }
@@ -73,6 +88,15 @@ const btnBase = `inline-flex items-center justify-center gap-1.5 rounded-md px-3
 const btnPrimary = `${btnBase} bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)]`;
 
 const btnQuiet = `${btnBase} border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-2)] hover:border-[var(--brass)] hover:text-[var(--ink)]`;
+
+const COURSE_ACCENTS = [
+  { fg: 'var(--a1)', bg: 'var(--a1-soft)' },
+  { fg: 'var(--a2)', bg: 'var(--a2-soft)' },
+  { fg: 'var(--a3)', bg: 'var(--a3-soft)' },
+  { fg: 'var(--a4)', bg: 'var(--a4-soft)' },
+  { fg: 'var(--a5)', bg: 'var(--a5-soft)' },
+  { fg: 'var(--a6)', bg: 'var(--a6-soft)' },
+] as const;
 
 interface Course {
   id?: string;
@@ -100,7 +124,7 @@ function isSubmittedCourse(value: unknown): value is SubmittedCourse {
 
 export default function MyCoursesPage() {
   const router = useRouter();
-  const { user, updateUser } = useAuth();
+  const { user, refreshUser } = useAuth();
 
   const [showForm, setShowForm] = useState(false);
   const [showEditForm, setShowEditForm] = useState(false);
@@ -108,8 +132,8 @@ export default function MyCoursesPage() {
   const [courseCode, setCourseCode] = useState('');
   const [courseUnit, setCourseUnit] = useState('');
   const [credits, setCredits] = useState(3);
-  const [coursesList, setCoursesList] = useState<Course[]>([]);
   const [editingCourse, setEditingCourse] = useState<Course | null>(null);
+  const [courseAdded, setCourseAdded] = useState(false);
 
   const [showReligionEdit, setShowReligionEdit] = useState(false);
   const [showTuitionEdit, setShowTuitionEdit] = useState(false);
@@ -201,7 +225,7 @@ export default function MyCoursesPage() {
         setUserTakesReligion(optimisticReligion);
         setUserTuitionAmount(optimisticTuition);
         setShowReligionEdit(true);
-        setShowTuitionEdit(optimisticTuition !== '');
+        setShowTuitionEdit(true);
       }
     } catch (error) {
       console.error('Error updating academic settings:', error);
@@ -216,9 +240,13 @@ export default function MyCoursesPage() {
     const trimmedCourse = userGeneralCourse.trim();
     if (!trimmedCourse) return;
 
+    const previousCourse = getCurrentGeneralCourse();
     setIsUpdatingGeneralCourse(true);
     setSaveSuccess(false);
     setShowGeneralCourseEdit(false);
+
+    // Optimistic UI — show the new value immediately
+    setUserGeneralCourse(trimmedCourse);
 
     try {
       const response = await fetch('/api/user/update', {
@@ -228,20 +256,19 @@ export default function MyCoursesPage() {
       });
 
       if (response.ok) {
-        if (user && updateUser) {
-          await updateUser({ generalCourse: trimmedCourse });
-        }
-
-        setUserGeneralCourse(trimmedCourse);
+        // Refresh the session so the new value persists everywhere — no second POST
+        await refreshUser();
         setSaveSuccess(true);
         setTimeout(() => setSaveSuccess(false), 1500);
       } else {
+        setUserGeneralCourse(previousCourse);
         const errorData: unknown = await response.json().catch(() => null);
         setShowGeneralCourseEdit(true);
         alert(getApiErrorMessage(errorData, 'Failed to update general course'));
       }
     } catch (error) {
       console.error('Error updating general course:', error);
+      setUserGeneralCourse(previousCourse);
       setShowGeneralCourseEdit(true);
       alert('Failed to update general course');
     } finally {
@@ -260,59 +287,36 @@ export default function MyCoursesPage() {
       ? data.totalCredits
       : 0;
 
-  const addCourseToList = () => {
-    if (!courseCode || !courseUnit || !credits) {
+  const resetCourseFields = () => {
+    setCourseCode('');
+    setCourseUnit('');
+    setCredits(3);
+    setCourseAdded(false);
+  };
+
+  const handleAddCourse = async () => {
+    if (!courseCode.trim() || !courseUnit.trim() || !credits) {
       alert('Please fill in all fields (course code, course unit name, and credits)');
       return;
     }
 
-    const newCourse: Course = {
-      code: courseCode.toUpperCase().trim(),
-      courseUnit: courseUnit.trim(),
-      credits,
-    };
-
-    setCoursesList((prev) => [...prev, newCourse]);
-    setCourseCode('');
-    setCourseUnit('');
-    setCredits(3);
-  };
-
-  const removeCourseFromList = (index: number) => {
-    setCoursesList((prev) => prev.filter((_, i) => i !== index));
-  };
-
-  const clearCourseList = () => {
-    setCoursesList([]);
-    setCourseCode('');
-    setCourseUnit('');
-    setCredits(3);
-  };
-
-  const handleSubmit = async () => {
-    if (coursesList.length === 0) {
-      alert('Please add at least one course before submitting course units you are doing this block');
-      return;
-    }
-
-    for (const course of coursesList) {
-      if (!course.code || !course.courseUnit || !course.credits) {
-        alert('All fields (course code, course unit name, and credits) are required for each course');
-        return;
-      }
-    }
-
-    setShowForm(false);
-    clearCourseList();
-
     try {
       await submitMutation.mutateAsync({
-        courses: coursesList,
+        courses: [
+          {
+            code: courseCode.toUpperCase().trim(),
+            courseUnit: courseUnit.trim(),
+            credits,
+          },
+        ],
         tuitionAmount: userTuitionAmount,
         takesReligion: userTakesReligion,
       });
+
+      resetCourseFields();
+      setCourseAdded(true);
     } catch (error) {
-      console.error('Failed to submit courses:', error);
+      console.error('Failed to submit course:', error);
     }
   };
 
@@ -363,14 +367,8 @@ export default function MyCoursesPage() {
     }
   };
 
-  const calculateTotalCredits = () => {
-    return coursesList.reduce((sum, course) => sum + (course.credits || 0), 0);
-  };
-
   const toggleGeneralCourseEdit = () => {
-    if (!showGeneralCourseEdit) {
-      setUserGeneralCourse(getCurrentGeneralCourse());
-    }
+    setUserGeneralCourse(getCurrentGeneralCourse());
     setShowGeneralCourseEdit((prev) => !prev);
   };
 
@@ -439,54 +437,19 @@ export default function MyCoursesPage() {
       <header className="border-b border-[var(--line)] bg-[var(--surface)]">
         <div className="mx-auto max-w-6xl px-3 sm:px-5">
           <div className="flex min-h-[64px] flex-col justify-center py-3 sm:min-h-[80px]">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => router.back()}
-                className={`${btnQuiet} rounded-md px-2.5 py-1 text-[11px]`}
-              >
-                Back
-              </button>
-              <span aria-hidden="true" className="text-[var(--ink-4)]">/</span>
-              <Link
-                href="/dashboard/students"
-                className="hidden text-[11px] font-medium text-[var(--ink-3)] transition-colors hover:text-[var(--ink)] sm:block"
-              >
-                Students
-              </Link>
-              <span aria-hidden="true" className="hidden text-[var(--ink-4)] sm:block">/</span>
-              <Link
-                href="/dashboard/cleaning"
-                className="hidden text-[11px] font-medium text-[var(--ink-3)] transition-colors hover:text-[var(--ink)] sm:block"
-              >
-                Cleaning
-              </Link>
-            </nav>
-
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--brand-soft)] text-[var(--brand)]">
-                  <BookOpen className="h-4.5 w-4.5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--brass)]">
-                    Academic record
-                  </p>
-                  <h1 className="text-[18px] font-bold tracking-tight text-[var(--ink)] sm:text-[20px]">
-                    My Courses
-                  </h1>
-                  <p className="mt-0.5 truncate text-[12px] text-[var(--ink-3)]">
-                    Manage your course units and academic information.
-                  </p>
-                </div>
+            <div className="mt-1 flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--a1-soft)] text-[var(--a1)]">
+                <GraduationCap className="h-5 w-5" />
               </div>
-
-              <div className="shrink-0 rounded-md bg-[var(--brand)] px-3 py-1.5 text-right text-white">
-                <p className="text-[9px] font-semibold uppercase tracking-[0.08em] text-white/70">
-                  Credits
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--brass)]">
+                  Academic dashboard
                 </p>
-                <p className="mt-0.5 text-[18px] font-bold tabular-nums">
-                  {totalCredits}
+                <h1 className="text-[18px] font-bold tracking-tight text-[var(--ink)] sm:text-[20px]">
+                  My Courses
+                </h1>
+                <p className="mt-0.5 truncate text-[12px] text-[var(--ink-3)]">
+                  Manage your course units and academic information.
                 </p>
               </div>
             </div>
@@ -496,6 +459,58 @@ export default function MyCoursesPage() {
 
       {/* Main */}
       <main className="mx-auto max-w-6xl space-y-5 px-3 py-4 sm:px-5 sm:py-5">
+        {/* KPI cards */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {(
+            [
+              {
+                label: 'Total Credits',
+                value: String(totalCredits),
+                icon: GraduationCap,
+                accent: COURSE_ACCENTS[0],
+              },
+              {
+                label: 'Course Units',
+                value: String(submittedCourses.length),
+                icon: Layers,
+                accent: COURSE_ACCENTS[1],
+              },
+              {
+                label: 'Tuition',
+                value:
+                  userTuitionAmount !== ''
+                    ? `$${parseFloat(userTuitionAmount).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`
+                    : 'Not set',
+                icon: Wallet,
+                accent: COURSE_ACCENTS[4],
+              },
+              {
+                label: 'Religion',
+                value: userTakesReligion ? 'Yes' : 'No',
+                icon: Church,
+                accent: COURSE_ACCENTS[5],
+              },
+            ] as const
+          ).map(({ label, value, icon: Icon, accent }) => (
+            <div key={label} className={`${panel} flex items-center gap-3 p-3.5`}>
+              <span
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
+                style={{ backgroundColor: accent.bg, color: accent.fg }}
+              >
+                <Icon className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
+                  {label}
+                </p>
+                <p className="truncate text-[15px] font-bold tabular-nums text-[var(--ink)]">
+                  {value}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* Profile Completion */}
         {(!user?.profileImageUrl ||
           !user?.generalCourse ||
@@ -503,11 +518,11 @@ export default function MyCoursesPage() {
           <motion.div
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-lg border border-[var(--line)] bg-[var(--brand-soft)] px-3.5 py-3"
+            className="rounded-lg border border-[var(--line)] bg-[var(--a2-soft)] px-3.5 py-3"
           >
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-[11.5px] font-semibold text-[var(--brand)]">
+                <p className="text-[11.5px] font-semibold text-[var(--a2)]">
                   Complete your profile
                 </p>
                 <p className="mt-0.5 text-[12px] leading-5 text-[var(--ink-2)]">
@@ -529,7 +544,8 @@ export default function MyCoursesPage() {
         {/* Academic Information */}
         <section>
           <div className="mb-3">
-            <h2 className="text-[14px] font-semibold tracking-tight text-[var(--ink)]">
+            <h2 className="flex items-center gap-1.5 text-[14px] font-semibold tracking-tight text-[var(--ink)]">
+              <span className="h-2 w-2 rounded-sm bg-[var(--a2)]" />
               Academic Information
             </h2>
             <p className="mt-0.5 text-[12px] text-[var(--ink-3)]">
@@ -540,9 +556,10 @@ export default function MyCoursesPage() {
           <div className="divide-y divide-[var(--line)] rounded-lg border border-[var(--line)] bg-[var(--surface)] shadow-[0_1px_2px_rgba(26,43,76,0.04)]">
             {/* General Degree Course */}
             <div className="p-3.5 sm:p-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex flex-row items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
+                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
+                    <span className="h-1.5 w-1.5 rounded-sm bg-[var(--a2)]" />
                     General Degree Programme
                   </p>
 
@@ -551,7 +568,7 @@ export default function MyCoursesPage() {
                       {hasGeneralCourse ? (
                         <div className="mt-1">
                           <p className="text-[13.5px] font-semibold text-[var(--ink)]">
-                            {user?.generalCourse || userGeneralCourse}
+                            {userGeneralCourse || user?.generalCourse}
                           </p>
                           <p className="mt-0.5 text-[11.5px] text-[var(--ink-4)]">
                             Your main academic degree programme
@@ -566,20 +583,19 @@ export default function MyCoursesPage() {
                   )}
                 </div>
 
-                <button
-                  onClick={toggleGeneralCourseEdit}
-                  disabled={isUpdatingGeneralCourse}
-                  className={btnQuiet}
-                >
-                  {showGeneralCourseEdit ? 'Cancel' : 'Edit'}
-                </button>
+                {!showGeneralCourseEdit && (
+                  <button
+                    onClick={toggleGeneralCourseEdit}
+                    disabled={isUpdatingGeneralCourse}
+                    className={btnQuiet}
+                  >
+                    Edit
+                  </button>
+                )}
               </div>
 
               {showGeneralCourseEdit && (
                 <div className="mt-3.5 border-t border-[var(--line)] pt-3.5">
-                  <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-2)]">
-                    Degree Course
-                  </label>
                   <input
                     type="text"
                     value={userGeneralCourse}
@@ -588,11 +604,11 @@ export default function MyCoursesPage() {
                     disabled={isUpdatingGeneralCourse}
                     className={`w-full rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[13px] text-[var(--ink)] outline-none placeholder:text-[var(--ink-4)] focus:border-[var(--brass)] disabled:cursor-not-allowed disabled:bg-[var(--surface-2)] ${focusRing}`}
                   />
-                  <div className="mt-2.5 flex flex-col gap-2 sm:flex-row">
+                  <div className="mt-2.5 flex flex-col gap-2">
                     <button
                       onClick={updateGeneralCourse}
                       disabled={isUpdatingGeneralCourse || !userGeneralCourse.trim()}
-                      className={btnPrimary}
+                      className={`${btnPrimary} w-full sm:w-auto`}
                     >
                       {isUpdatingGeneralCourse ? (
                         <>
@@ -606,7 +622,7 @@ export default function MyCoursesPage() {
                     <button
                       onClick={() => setShowGeneralCourseEdit(false)}
                       disabled={isUpdatingGeneralCourse}
-                      className={btnQuiet}
+                      className={`${btnQuiet} w-full sm:w-auto`}
                     >
                       Cancel
                     </button>
@@ -623,9 +639,10 @@ export default function MyCoursesPage() {
 
             {/* Religion */}
             <div className="p-3.5 sm:p-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex flex-row items-start justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
+                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
+                    <span className="h-1.5 w-1.5 rounded-sm bg-[var(--a6)]" />
                     Religion Status
                   </p>
                   {!showReligionEdit && (
@@ -644,13 +661,15 @@ export default function MyCoursesPage() {
                   )}
                 </div>
 
-                <button
-                  onClick={() => setShowReligionEdit((prev) => !prev)}
-                  disabled={isUpdatingAcademicSettings}
-                  className={btnQuiet}
-                >
-                  {showReligionEdit ? 'Cancel' : 'Edit'}
-                </button>
+                {!showReligionEdit && (
+                  <button
+                    onClick={() => setShowReligionEdit(true)}
+                    disabled={isUpdatingAcademicSettings}
+                    className={btnQuiet}
+                  >
+                    Edit
+                  </button>
+                )}
               </div>
 
               {showReligionEdit && (
@@ -680,29 +699,39 @@ export default function MyCoursesPage() {
                       No
                     </button>
                   </div>
-                  <button
-                    onClick={updateAcademicSettings}
-                    disabled={isUpdatingAcademicSettings}
-                    className={`${btnPrimary} mt-2.5 w-full sm:w-auto`}
-                  >
-                    {isUpdatingAcademicSettings ? (
-                      <>
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        Saving...
-                      </>
-                    ) : (
-                      'Save Changes'
-                    )}
-                  </button>
+                  <div className="mt-2.5 flex flex-col gap-2">
+                    <button
+                      onClick={updateAcademicSettings}
+                      disabled={isUpdatingAcademicSettings}
+                      className={`${btnPrimary} w-full sm:w-auto`}
+                    >
+                      {isUpdatingAcademicSettings ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          Saving...
+                        </>
+                      ) : (
+                        'Save Changes'
+                      )}
+                    </button>
+                    <button
+                      onClick={() => setShowReligionEdit(false)}
+                      disabled={isUpdatingAcademicSettings}
+                      className={`${btnQuiet} w-full sm:w-auto`}
+                    >
+                      Cancel
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
 
             {/* Tuition */}
             <div className="p-3.5 sm:p-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex flex-row items-start justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
+                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
+                    <span className="h-1.5 w-1.5 rounded-sm bg-[var(--a5)]" />
                     Tuition Amount
                   </p>
                   {!showTuitionEdit && (
@@ -725,20 +754,19 @@ export default function MyCoursesPage() {
                   )}
                 </div>
 
-                <button
-                  onClick={() => setShowTuitionEdit((prev) => !prev)}
-                  disabled={isUpdatingAcademicSettings}
-                  className={btnQuiet}
-                >
-                  {showTuitionEdit ? 'Cancel' : 'Edit'}
-                </button>
+                {!showTuitionEdit && (
+                  <button
+                    onClick={() => setShowTuitionEdit(true)}
+                    disabled={isUpdatingAcademicSettings}
+                    className={btnQuiet}
+                  >
+                    Edit
+                  </button>
+                )}
               </div>
 
               {showTuitionEdit && (
                 <div className="mt-3.5 border-t border-[var(--line)] pt-3.5">
-                  <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-2)]">
-                    Tuition Amount (USD)
-                  </label>
                   <input
                     type="number"
                     value={userTuitionAmount}
@@ -748,20 +776,29 @@ export default function MyCoursesPage() {
                     step="0.01"
                     className={`w-full rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[13px] text-[var(--ink)] outline-none placeholder:text-[var(--ink-4)] focus:border-[var(--brass)] ${focusRing}`}
                   />
-                  <button
-                    onClick={updateAcademicSettings}
-                    disabled={isUpdatingAcademicSettings}
-                    className={`${btnPrimary} mt-2.5 w-full sm:w-auto`}
-                  >
-                    {isUpdatingAcademicSettings ? (
-                      <>
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        Saving...
-                      </>
-                    ) : (
-                      'Save Changes'
-                    )}
-                  </button>
+                  <div className="mt-2.5 flex flex-col gap-2">
+                    <button
+                      onClick={updateAcademicSettings}
+                      disabled={isUpdatingAcademicSettings}
+                      className={`${btnPrimary} w-full sm:w-auto`}
+                    >
+                      {isUpdatingAcademicSettings ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          Saving...
+                        </>
+                      ) : (
+                        'Save Changes'
+                      )}
+                    </button>
+                    <button
+                      onClick={() => setShowTuitionEdit(false)}
+                      disabled={isUpdatingAcademicSettings}
+                      className={`${btnQuiet} w-full sm:w-auto`}
+                    >
+                      Cancel
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -772,7 +809,8 @@ export default function MyCoursesPage() {
         <section>
           <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-[14px] font-semibold tracking-tight text-[var(--ink)]">
+              <h2 className="flex items-center gap-1.5 text-[14px] font-semibold tracking-tight text-[var(--ink)]">
+                <span className="h-2 w-2 rounded-sm bg-[var(--a1)]" />
                 Course Units
               </h2>
               <p className="mt-0.5 text-[12px] text-[var(--ink-3)]">
@@ -813,13 +851,13 @@ export default function MyCoursesPage() {
                         Add Course Units
                       </h3>
                       <p className="mt-0.5 text-[11.5px] text-[var(--ink-4)]">
-                        Enter each course unit and add it to your submission list.
+                        Enter a course unit and add it to your record, one at a time.
                       </p>
                     </div>
                     <button
                       onClick={() => {
                         setShowForm(false);
-                        clearCourseList();
+                        resetCourseFields();
                       }}
                       className={`rounded-md border border-[var(--line)] bg-[var(--surface)] p-1.5 text-[var(--ink-3)] transition-colors hover:border-[var(--brass)] hover:text-[var(--ink)] ${focusRing}`}
                       aria-label="Close course form"
@@ -834,8 +872,8 @@ export default function MyCoursesPage() {
                   <div className="mb-4 rounded-md border-l-2 border-[var(--warn)] bg-[var(--warn-soft)] px-3 py-2">
                     <p className="text-[11.5px] leading-5 text-[var(--warn)]">
                       <strong>Important:</strong> This form is specifically for core course units.
-                      Add one course unit at a time, then submit when you have entered all the course
-                      units you are taking. Religion status is managed separately.
+                      Add one course unit at a time — each one is registered immediately when you
+                      click Add Course. Religion status is managed separately.
                     </p>
                   </div>
 
@@ -899,98 +937,54 @@ export default function MyCoursesPage() {
                       </div>
                     </div>
 
-                    <button onClick={addCourseToList} className={`${btnQuiet} mt-3 w-full`}>
-                      <Plus className="h-3.5 w-3.5" />
-                      Add to List
-                    </button>
-                  </div>
-
-                  {/* Courses Waiting to Submit */}
-                  {coursesList.length > 0 && (
-                    <div className="mt-4 border-t border-[var(--line)] pt-4">
-                      <div className="mb-2 flex items-center justify-between gap-3">
-                        <h4 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink)]">
-                          Course Units to Submit
-                        </h4>
-                        <span className="text-[11.5px] text-[var(--ink-4)]">
-                          {coursesList.length} {coursesList.length === 1 ? 'course' : 'courses'}
-                        </span>
-                      </div>
-
-                      <div className="divide-y divide-[var(--line)] overflow-hidden rounded-md border border-[var(--line)]">
-                        {coursesList.map((course, index) => (
-                          <div
-                            key={`${course.code}-${index}`}
-                            className="flex items-center justify-between gap-3 bg-[var(--surface)] px-3 py-2"
+                    {courseAdded ? (
+                      <div className="mt-3 rounded-md border border-[var(--ok)] bg-[var(--ok-soft)] px-3 py-3 text-center">
+                        <p className="text-[12.5px] font-semibold text-[var(--ok)]">
+                          Course added successfully!
+                        </p>
+                        <p className="mt-0.5 text-[11.5px] text-[var(--ink-3)]">
+                          Your course unit has been registered.
+                        </p>
+                        <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:justify-center">
+                          <button
+                            onClick={() => setCourseAdded(false)}
+                            className={btnPrimary}
                           >
-                            <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-[12.5px] font-semibold text-[var(--brand)]">
-                                  {course.code}
-                                </span>
-                                <span className="text-[12.5px] text-[var(--ink)]">
-                                  {course.courseUnit}
-                                </span>
-                              </div>
-                              <p className="mt-0.5 text-[11px] text-[var(--ink-4)]">
-                                {course.credits} {course.credits === 1 ? 'credit' : 'credits'}
-                              </p>
-                            </div>
-                            <button
-                              onClick={() => removeCourseFromList(index)}
-                              className={`rounded-md border border-[var(--line)] bg-[var(--surface)] p-1.5 text-[var(--ink-3)] transition-colors hover:border-[var(--bad)] hover:bg-[var(--bad-soft)] hover:text-[var(--bad)] ${focusRing}`}
-                              aria-label={`Remove ${course.code}`}
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        ))}
+                            <Plus className="h-3.5 w-3.5" />
+                            Add Another Course
+                          </button>
+                          <button
+                            onClick={() => {
+                              setShowForm(false);
+                              resetCourseFields();
+                            }}
+                            className={btnQuiet}
+                          >
+                            Done
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  )}
-
-                  {/* Submission Total */}
-                  <div className="mt-4 flex items-center justify-between rounded-md border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2">
-                    <span className="text-[11.5px] font-medium text-[var(--ink-2)]">
-                      Total Credits for This Submission
-                    </span>
-                    <span className="text-[15px] font-bold text-[var(--brand)] tabular-nums">
-                      {calculateTotalCredits()}
-                    </span>
+                    ) : (
+                      <button
+                        onClick={handleAddCourse}
+                        disabled={submitMutation.isPending}
+                        className={`${btnPrimary} mt-3 w-full`}
+                      >
+                        {submitMutation.isPending ? (
+                          <>
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            Adding...
+                          </>
+                        ) : (
+                          <>
+                            <Check className="h-3.5 w-3.5" />
+                            Add Course
+                          </>
+                        )}
+                      </button>
+                    )}
                   </div>
 
-                  {/* Actions */}
-                  <div className="mt-3.5 flex flex-col gap-2 sm:flex-row">
-                    <button
-                      onClick={handleSubmit}
-                      disabled={submitMutation.isPending || coursesList.length === 0}
-                      className={`${btnPrimary} flex-1`}
-                    >
-                      {submitMutation.isPending ? (
-                        <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          Submitting...
-                        </>
-                      ) : (
-                        <>
-                          <Check className="h-3.5 w-3.5" />
-                          Submit All Courses
-                        </>
-                      )}
-                    </button>
-                    <button onClick={clearCourseList} className={btnQuiet}>
-                      Clear
-                    </button>
-                    <button
-                      onClick={() => {
-                        setShowForm(false);
-                        clearCourseList();
-                      }}
-                      className={btnQuiet}
-                    >
-                      Cancel
-                    </button>
-                  </div>
                 </div>
               </motion.div>
             )}
@@ -1158,7 +1152,9 @@ export default function MyCoursesPage() {
               </div>
 
               <div className="grid gap-2.5 sm:grid-cols-2">
-                {submittedCourses.map((course) => (
+                {submittedCourses.map((course, index) => {
+                  const accent = COURSE_ACCENTS[index % COURSE_ACCENTS.length];
+                  return (
                   <motion.div
                     key={course.id}
                     initial={{ opacity: 0, y: 4 }}
@@ -1167,18 +1163,27 @@ export default function MyCoursesPage() {
                   >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex min-w-0 items-start gap-2.5">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[var(--brand-soft)] text-[var(--brand)]">
+                        <div
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md"
+                          style={{ backgroundColor: accent.bg, color: accent.fg }}
+                        >
                           <BookOpen className="h-3.5 w-3.5" />
                         </div>
                         <div className="min-w-0">
-                          <span className="inline-flex rounded bg-[var(--brand-soft)] px-1.5 py-0.5 text-[10.5px] font-bold tracking-wide text-[var(--brand)]">
+                          <span
+                            className="inline-flex rounded px-1.5 py-0.5 text-[10.5px] font-bold tracking-wide"
+                            style={{ backgroundColor: accent.bg, color: accent.fg }}
+                          >
                             {course.code}
                           </span>
                           <h4 className="mt-1 break-words text-[13px] font-semibold leading-5 text-[var(--ink)]">
                             {course.courseUnit}
                           </h4>
                           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-                            <span className="rounded-full bg-[var(--surface-2)] px-2 py-0.5 font-medium text-[var(--ink-2)]">
+                            <span
+                              className="rounded-full px-2 py-0.5 font-medium"
+                              style={{ backgroundColor: accent.bg, color: accent.fg }}
+                            >
                               {course.credits} {course.credits === 1 ? 'credit' : 'credits'}
                             </span>
                             <span className="inline-flex items-center gap-1 rounded-full bg-[var(--ok-soft)] px-2 py-0.5 font-semibold text-[var(--ok)]">
@@ -1213,7 +1218,8 @@ export default function MyCoursesPage() {
                       </div>
                     </div>
                   </motion.div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}

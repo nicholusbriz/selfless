@@ -384,6 +384,7 @@ const devNavigation: NavSection = {
   label: 'Developers',
   items: [
     { id: 'dev-dashboard', label: 'Dev Dashboard', path: '/dashboard/dev', icon: <Code className={iconClass} />, roles: ['dev'] },
+    { id: 'settings', label: 'Settings', path: '/dashboard/settings', icon: <Settings className={iconClass} />, roles: ['dev'] },
     { id: 'dev-cleaning', label: 'Cleaning Management', path: '/dashboard/dev/cleaning', icon: <Settings className={iconClass} />, roles: ['dev', 'super_admin'] },
     { id: 'super-admin-overview', label: 'Join Requests', path: '/dashboard/super-admin', icon: <Shield className={iconClass} />, roles: ['dev'] },
     { id: 'trivia-tracking', label: 'Trivia Tracking', path: '/dashboard/admin/trivia', icon: <Trophy className={iconClass} />, roles: ['dev', 'super_admin'] },
@@ -750,12 +751,13 @@ export default function Sidebar({
             : SIDEBAR_WIDTH_EXPANDED,
         }}
         className={cn(
-          'h-screen bg-white',
+          'bg-white',
           'flex flex-col overflow-hidden',
           'border-r border-[#E5E7EB]',
           'shadow-[0_2px_12px_rgba(26,43,76,0.06)]',
           'transition-[width,transform] duration-300 ease-out',
-          'fixed left-0 top-0 z-[100]',
+          'fixed bottom-0 left-0 z-[100]',
+          isMobile ? 'top-14 h-[calc(100dvh-3.5rem)]' : 'top-0 h-screen',
           mounted
             ? isMobile
               ? sidebarOpen
@@ -769,10 +771,9 @@ export default function Sidebar({
         <div
           style={{ height: TOPBAR_HEIGHT }}
           className={cn(
-            'flex-shrink-0',
-            'flex items-center',
+            'hidden flex-shrink-0 lg:flex',
+            'items-center',
             'relative overflow-hidden',
-            'border-b border-[#F3F4F6]',
             sidebarOpen ? 'px-3' : 'justify-center',
           )}
         >

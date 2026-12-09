@@ -12,12 +12,12 @@ export function useActivityTracker(enabled = true) {
       }
     };
 
-    // Heartbeat every 60s while the tab is visible
+    // Heartbeat every 120s while the tab is visible
     const interval = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
         void sendHeartbeat();
       }
-    }, 60000);
+    }, 120000);
 
     // Heartbeat on visibility change (user returns to tab), throttled
     let lastVisibilityBeat = 0;

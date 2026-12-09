@@ -1,7 +1,27 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+
+// Tracks ids whose interactions are being fetched by the batch endpoint.
+// MediaPostInteractions reads this to skip its own fetch while the batch
+// is in-flight, and falls back to fetching individually once the batch
+// settles without covering the id.
+const pendingIds = new Set<string>();
+const listeners = new Set<() => void>();
+
+function notifyPendingListeners() {
+  listeners.forEach((listener) => listener());
+}
+
+export function subscribeMediaInteractionsPending(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function isMediaInteractionsPending(id: string) {
+  return pendingIds.has(id);
+}
 
 interface BatchCommentAuthor {
   id: string;
@@ -33,17 +53,28 @@ export function useMediaInteractionsPrefetch(mediaIds: string[]) {
   const queryClient = useQueryClient();
   const idsKey = mediaIds.slice(0, 50).join(',');
 
-  useEffect(() => {
-    if (!idsKey) return;
-    const ids = idsKey.split(',');
+  // Mark ids as batch-pending during render (before child components
+  // subscribe) so MediaPostInteractions doesn't fire duplicate fetches.
+  const missingIds = useMemo(() => {
+    if (!idsKey) return [] as string[];
+    const missing = idsKey
+      .split(',')
+      .filter((id) => !queryClient.getQueryData(['media-interactions', id]));
+    for (const id of missing) pendingIds.add(id);
+    return missing;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idsKey]);
 
-    // Only fetch ids not already cached
-    const missing = ids.filter(
-      (id) => !queryClient.getQueryData(['media-interactions', id]),
-    );
+  useEffect(() => {
+    const missing = missingIds;
     if (missing.length === 0) return;
 
     let cancelled = false;
+    const settle = () => {
+      for (const id of missing) pendingIds.delete(id);
+      notifyPendingListeners();
+    };
+
     fetch(`/api/media/interactions?ids=${missing.join(',')}`)
       .then((res) => res.json())
       .then((data: unknown) => {
@@ -51,7 +82,11 @@ export function useMediaInteractionsPrefetch(mediaIds: string[]) {
           success?: boolean;
           items?: Record<string, BatchInteractionsItem>;
         };
-        if (cancelled || !payload?.success || !payload.items) return;
+        if (cancelled) return;
+        if (!payload?.success || !payload.items) {
+          settle();
+          return;
+        }
         for (const [id, value] of Object.entries(payload.items)) {
           const { comments, ...interactions } = value;
           queryClient.setQueryData(['media-interactions', id], interactions);
@@ -65,12 +100,16 @@ export function useMediaInteractionsPrefetch(mediaIds: string[]) {
             queryClient.setQueryData(['media-comments', id], comments);
           }
         }
+        settle();
       })
-      .catch(() => {});
+      .catch(() => {
+        settle();
+      });
 
     return () => {
       cancelled = true;
+      settle();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [idsKey, queryClient]);
+  }, [missingIds, queryClient]);
 }

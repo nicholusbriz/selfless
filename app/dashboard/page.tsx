@@ -558,11 +558,8 @@ function RecentPostsSection() {
 
   return (
     <section>
-      <div className="mb-3 flex items-end justify-between gap-3 border-b border-[#E5E7EB] pb-2">
+      <div className="mb-3 flex items-end justify-between gap-3">
         <div>
-          <h2 className="text-[15px] font-semibold tracking-tight text-[#1A2B4C]">
-            Recent posts
-          </h2>
           <p className="mt-0.5 text-[11.5px] text-[#6B7280]">
             Discover community stories, videos, and updates
           </p>
@@ -604,14 +601,18 @@ function RecentPostsSection() {
           aria-label="Recent posts"
           className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 scroll-smooth"
         >
-          {posts.map((post) => {
+          {posts.map((post, index) => {
             const isVideo = post.contentType.startsWith('video/');
             const isAudio = post.contentType.startsWith('audio/');
 
             return (
               <article
                 key={post.id}
-                className="w-[240px] shrink-0 snap-start overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm transition-colors hover:border-[#C59B4C]/50 sm:w-[260px]"
+                className="w-[240px] shrink-0 snap-start overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C59B4C]/50 hover:shadow-md animate-slide-up sm:w-[260px]"
+                style={{
+                  animationDelay: `${Math.min(index, 8) * 70}ms`,
+                  animationFillMode: 'both',
+                }}
               >
                 {isVideo ? (
                   <div
@@ -1070,13 +1071,15 @@ function SectionHeader({
   label,
   count,
   action,
+  bordered = false,
 }: {
   label: string;
   count?: number;
   action?: React.ReactNode;
+  bordered?: boolean;
 }) {
   return (
-    <div className="mb-3 flex items-end justify-between gap-3 border-b border-[#E5E7EB] pb-2">
+    <div className={`mb-3 flex items-end justify-between gap-3 ${bordered ? 'border-b border-[#E5E7EB] pb-2' : ''}`}>
       <div className="flex items-baseline gap-2">
         <h2 className="text-[14px] font-semibold tracking-tight text-[#1A2B4C]">
           {label}
@@ -1943,6 +1946,19 @@ export default function DashboardPage() {
     return 'Good evening';
   };
 
+  const festiveMessage = (() => {
+    const now = new Date();
+    const month = now.getMonth();
+    const day = now.getDate();
+    // Christmas: Dec 1–25. New Year: Dec 26–31 and Jan 1–15.
+    const isChristmas = month === 11 && day >= 1 && day <= 25;
+    const isNewYear =
+      (month === 11 && day >= 26) || (month === 0 && day <= 15);
+    if (isNewYear) return '🎉 Happy New Year Season! 🎉';
+    if (isChristmas) return '🎄 Happy Christmas Season! 🎄';
+    return null;
+  })();
+
   const getRoleLabel = (role?: string | null) => {
     if (!role) return '';
     const roleLabels: Record<string, string> = {
@@ -2149,7 +2165,7 @@ export default function DashboardPage() {
               <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.7fr)] md:items-start md:gap-6">
                 <div className="min-w-0">
                   <div className="flex items-start gap-3">
-                    <div className="relative shrink-0">
+                    <div className="relative shrink-0 animate-scale-in">
                       <div className="relative h-12 w-12 overflow-hidden rounded-lg sm:h-14 sm:w-14">
                         {user?.profileImageUrl ? (
                           <Image
@@ -2167,14 +2183,14 @@ export default function DashboardPage() {
                           </div>
                         )}
                       </div>
-                      <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#1A2B4C] bg-[#55705B]" />
+                      <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 animate-pulse rounded-full border-2 border-[#1A2B4C] bg-[#55705B]" />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D4A84B]">
+                      <p className="animate-fade-in text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D4A84B] [animation-delay:100ms] [animation-fill-mode:both]">
                         {greeting}
                       </p>
-                      <h1 className="mt-0.5 flex items-center gap-1.5 text-[22px] font-bold leading-tight tracking-tight text-white sm:text-[26px]">
+                      <h1 className="mt-0.5 flex animate-slide-up items-center gap-1.5 text-[22px] font-bold leading-tight tracking-tight text-white sm:text-[26px] [animation-delay:180ms] [animation-fill-mode:both]">
                         <span>
                           {userName}
                           <span className="text-[#E6C779]">.</span>
@@ -2183,10 +2199,12 @@ export default function DashboardPage() {
                           <VerifiedBadge className="h-5 w-5 shrink-0" />
                         )}
                       </h1>
-                      <p className="mt-2 text-[13px] font-semibold tracking-wide text-[#E6C779]">
-                        🎄 Happy Christmas Season! 🎄
-                      </p>
-                      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                      {festiveMessage && (
+                        <p className="mt-2 animate-fade-in text-[13px] font-semibold tracking-wide text-[#E6C779] [animation-delay:280ms] [animation-fill-mode:both] [text-shadow:0_0_14px_rgba(230,199,121,0.4)]">
+                          {festiveMessage}
+                        </p>
+                      )}
+                      <div className="mt-2.5 flex animate-fade-in flex-wrap items-center gap-x-3 gap-y-1 text-[11px] [animation-delay:380ms] [animation-fill-mode:both]">
                         <span className="inline-flex items-center gap-1 text-[#D4A84B]">
                           <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C59B4C]" />
                           <span className="uppercase tracking-wide">Active</span>
@@ -2213,8 +2231,15 @@ export default function DashboardPage() {
                       { icon: <UserPlus className="h-3 w-3" />, label: 'Following', value: meStats?.followingCount ?? 0 },
                       { icon: <Eye className="h-3 w-3" />, label: 'Views', value: meStats?.profileViewsCount ?? 0 },
                       { icon: <Heart className="h-3 w-3" />, label: 'Likes', value: meStats?.likesReceivedCount ?? 0 },
-                    ].map(({ icon, label, value }) => (
-                      <div key={label} className="flex flex-col gap-0.5">
+                    ].map(({ icon, label, value }, i) => (
+                      <div
+                        key={label}
+                        className="flex animate-slide-up flex-col gap-0.5"
+                        style={{
+                          animationDelay: `${450 + i * 90}ms`,
+                          animationFillMode: 'both',
+                        }}
+                      >
                         <div className="flex items-center gap-1 text-[#D4A84B]">
                           {icon}
                           <span className="text-[9px] font-semibold uppercase tracking-[0.06em] text-white/65">
@@ -2243,7 +2268,7 @@ export default function DashboardPage() {
 
           {(!socialSummary || directorProfiles.length > 0) && (
             <section>
-              <SectionHeader label="Organization Directors" />
+              <SectionHeader label="Organization Directors" bordered={false} />
               <DirectorsDisplay
                 trending={directorProfiles}
                 isLoading={!socialSummary}
