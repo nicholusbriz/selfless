@@ -51,7 +51,6 @@ import {
 
 import { useAuth } from "@/lib/hooks/useAuth";
 import { siteTheme } from "@/lib/site-theme";
-import { useActivityTracker } from "@/lib/hooks/useActivityTracker";
 import AuthModal from "@/components/auth/AuthModal";
 
 import {
@@ -756,7 +755,6 @@ export default function Header2({ onlineUsers = [], isLoadingOnlineUsers = false
   const { data: unreadCount } = useUnreadNotificationCount(!!user);
   const { data: announcementCount } = useAnnouncementCount(!!user);
   const { data: unreadMessageCount } = useUnreadMessageCount();
-  useActivityTracker(Boolean(user?.id));
 
   const handleScroll = useCallback(() => {
     setScrolled(window.scrollY > 18);

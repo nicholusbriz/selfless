@@ -107,6 +107,11 @@ export async function DELETE(
       return NextResponse.json({ error: 'You can only delete your own courses' }, { status: 403 });
     }
 
+    // Grades block deletion (FK is onDelete: NoAction) — remove them first.
+    await prisma.grade.deleteMany({
+      where: { studentCourseId: courseId }
+    });
+
     // Delete course
     await prisma.studentCourse.delete({
       where: { id: courseId }

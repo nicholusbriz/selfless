@@ -17,6 +17,13 @@ import {
   Volume2,
   VolumeX,
   MoreVertical,
+  Home,
+  Sparkles,
+  Scissors,
+  Type,
+  Music,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import {
   useInfiniteQuery,
@@ -28,7 +35,7 @@ import { isRecord } from '@/app/dashboard/response-guards';
 import { getApiErrorMessage, readJsonObject } from '@/lib/api-response';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef, Fragment } from 'react';
 import { useAuth } from '@/lib/hooks/useAuth';
 import AzureMediaUpload from '@/components/AzureMediaUpload';
 import MediaPostInteractions from './components/MediaPostInteractions';
@@ -58,7 +65,21 @@ interface MediaItem {
     profileImageUrl: string | null;
     hasVerifiedBadge?: boolean;
     techCenter?: { id: string; name: string } | null;
+    isFollowing?: boolean;
   } | null;
+}
+
+interface SuggestedUser {
+  id: string;
+  firstName: string;
+  lastName: string;
+  profileImageUrl: string | null;
+  bio: string | null;
+  followersCount: number;
+  hasVerifiedBadge?: boolean;
+  techCenter?: { id: string; name: string } | null;
+  isFollowing: boolean;
+  isSelf?: boolean;
 }
 
 interface VideoControlsState {
@@ -110,25 +131,15 @@ function isMediaItem(value: unknown): value is MediaItem {
           value.user.techCenter === null ||
           (isRecord(value.user.techCenter) &&
             typeof value.user.techCenter.id === 'string' &&
-            typeof value.user.techCenter.name === 'string'))))
+            typeof value.user.techCenter.name === 'string') &&
+        (value.user.isFollowing === undefined ||
+          typeof value.user.isFollowing === 'boolean'))))
   );
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Skeletons
    ───────────────────────────────────────────────────────────────────────────── */
-
-function FeaturedPlayerSkeleton() {
-  return (
-    <div className="overflow-hidden rounded-xl border border-[#e2e8f0] bg-white">
-      <div className="aspect-video w-full animate-pulse bg-[#f1f5f9]" />
-      <div className="space-y-2 border-t border-[#e2e8f0] p-3">
-        <div className="h-3 w-3/4 animate-pulse rounded bg-[#f1f5f9]" />
-        <div className="h-2.5 w-1/3 animate-pulse rounded bg-[#f1f5f9]" />
-      </div>
-    </div>
-  );
-}
 
 function PostCardSkeleton() {
   return (
@@ -139,6 +150,235 @@ function PostCardSkeleton() {
         <div className="h-3 w-3/4 animate-pulse rounded bg-[#f1f5f9]" />
       </div>
     </div>
+  );
+}
+
+function StoriesSkeleton() {
+  return (
+    <div className="mb-1 -mx-3 sm:-mx-6">
+      <div className="flex gap-4 overflow-hidden px-3 pb-3 pt-1 sm:px-6">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div key={i} className="flex shrink-0 flex-col items-center gap-2">
+            <div className="h-[88px] w-[88px] animate-pulse rounded-full bg-[#e8edf4] p-[3px]">
+              <div className="h-full w-full animate-pulse rounded-full bg-[#f1f5f9]" />
+            </div>
+            <div className="h-2.5 w-12 animate-pulse rounded bg-[#f1f5f9]" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FullscreenVideo({
+  src,
+  title,
+}: {
+  src: string;
+  title: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
+
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      void v.play();
+      setIsPlaying(true);
+    } else {
+      v.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setIsMuted(v.muted);
+  };
+
+  return (
+    <div className="relative h-full w-full">
+      <video
+        ref={videoRef}
+        src={src}
+        autoPlay
+        playsInline
+        preload="auto"
+        onClick={togglePlay}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        className="h-full w-full cursor-pointer object-contain"
+      />
+      <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-gradient-to-t from-black/80 to-transparent px-4 pb-4 pt-10">
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={isPlaying ? 'Pause' : 'Play'}
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25"
+        >
+          {isPlaying ? (
+            <Pause className="h-4 w-4" />
+          ) : (
+            <Play className="ml-0.5 h-4 w-4 fill-current" />
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={toggleMute}
+          aria-label={isMuted ? 'Unmute' : 'Mute'}
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25"
+        >
+          {isMuted ? (
+            <VolumeX className="h-4 w-4" />
+          ) : (
+            <Volume2 className="h-4 w-4" />
+          )}
+        </button>
+      </div>
+      <span className="sr-only">{title}</span>
+    </div>
+  );
+}
+
+function SponsoredCreators({ users }: { users: SuggestedUser[] }) {
+  const railRef = useRef<HTMLDivElement>(null);
+  if (users.length === 0) return null;
+  return (
+    <div>
+      <div className="mb-2.5 flex items-center gap-2">
+        <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#C59B4C]">
+          Sponsored
+        </p>
+        <span className="rounded-full bg-[#f1f5f9] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#64748b]">
+          Creators to follow
+        </span>
+      </div>
+      <div className="relative">
+        <div
+          ref={railRef}
+          className="flex gap-3 overflow-x-auto pb-1 scrollbar-none"
+        >
+        {users.map((u) => (
+          <div
+            key={u.id}
+            className="flex h-[218px] w-[140px] shrink-0 flex-col items-center rounded-xl px-2 py-3"
+          >
+            <div className="mb-2.5 flex justify-center">
+              {u.profileImageUrl ? (
+                <Image
+                  src={u.profileImageUrl}
+                  alt={`${u.firstName} ${u.lastName}`}
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 rounded-full border-2 border-white object-cover shadow-sm"
+                />
+              ) : (
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-[#eef2f8] text-base font-bold text-[#1a365d] shadow-sm">
+                  {u.firstName[0]}
+                  {u.lastName[0]}
+                </div>
+              )}
+            </div>
+            <p className="truncate text-center text-[11px] font-bold text-[#0f172a]" title={`${u.firstName} ${u.lastName}`}>
+              {u.firstName} {u.lastName}
+              {u.hasVerifiedBadge && (
+                <VerifiedBadge className="ml-1 inline h-3 w-3 shrink-0" />
+              )}
+            </p>
+            {u.techCenter?.name && (
+              <p className="mt-0.5 truncate text-center text-[9px] font-medium text-[#94A3B8]">
+                {u.techCenter.name}
+              </p>
+            )}
+            {u.bio && (
+              <p className="mt-1 line-clamp-2 min-h-[22px] flex-1 text-center text-[9.5px] leading-3.5 text-[#64748b]">
+                {u.bio}
+              </p>
+            )}
+            {!u.bio && <div className="flex-1" />}
+            <p className="mt-0.5 text-center text-[9px] font-semibold tabular-nums text-[#94A3B8]">
+              {u.followersCount} {u.followersCount === 1 ? 'follower' : 'followers'}
+            </p>
+            <div className="mt-auto flex w-full justify-center pt-1.5">
+              {u.isSelf ? (
+                <span className="rounded-full bg-[#eef2f8] px-3 py-1 text-[10px] font-semibold text-[#1a365d]">
+                  You
+                </span>
+              ) : (
+                <PostFollowButton
+                  userId={u.id}
+                  initialFollowing={u.isFollowing}
+                />
+              )}
+            </div>
+          </div>
+        ))}
+        </div>
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent" />
+        <button
+          type="button"
+          onClick={() =>
+            railRef.current?.scrollBy({ left: 220, behavior: 'smooth' })
+          }
+          aria-label="Scroll to discover more creators"
+          title="Scroll to discover more"
+          className="absolute -right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#1a365d] shadow-sm transition hover:bg-[#f1f5f9]"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function PostFollowButton({
+  userId,
+  initialFollowing,
+}: {
+  userId: string;
+  initialFollowing: boolean;
+}) {
+  const [following, setFollowing] = useState(initialFollowing);
+  const [pending, setPending] = useState(false);
+
+  const toggle = async () => {
+    if (pending) return;
+    setPending(true);
+    const next = !following;
+    try {
+      const response = await fetch(`/api/social/follow/${userId}`, {
+        method: next ? 'POST' : 'DELETE',
+      });
+      if (response.ok) {
+        setFollowing(next);
+      } else if (response.status === 400) {
+        // Already following / cannot follow — sync to server truth
+        setFollowing(next ? true : following);
+      }
+    } catch {
+      // keep previous state on network failure
+    } finally {
+      setPending(false);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      disabled={pending}
+      className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition active:scale-95 disabled:opacity-60 ${
+        following
+          ? 'border border-[#e2e8f0] bg-white text-[#64748b] hover:bg-[#f1f5f9]'
+          : 'bg-[#1a365d] text-white hover:bg-[#14294a]'
+      }`}
+    >
+      {pending ? '…' : following ? 'Following' : 'Follow'}
+    </button>
   );
 }
 
@@ -153,6 +393,10 @@ export default function GalleryPage() {
   const [activeFilter, setActiveFilter] = useState<
     'all' | 'photos' | 'videos' | 'mine' | 'saved'
   >('all');
+  const [userPostsFilter, setUserPostsFilter] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
   const [deletingPostId, setDeletingPostId] = useState<string | null>(null);
   const [deletePostError, setDeletePostError] = useState<{
     id: string;
@@ -169,13 +413,7 @@ export default function GalleryPage() {
   >({});
   const [isCreatePostModalOpen, setIsCreatePostModalOpen] = useState(false);
   const [postUploadNotice, setPostUploadNotice] = useState<string | null>(null);
-  const [featuredVideoSelection, setFeaturedVideoSelection] = useState<{
-    filter: 'all' | 'photos' | 'videos' | 'mine' | 'saved';
-    id: string;
-  } | null>(null);
 
-  const featuredVideoRef = useRef<HTMLVideoElement | null>(null);
-  const featuredSoundEnabledRef = useRef(false);
   const videoRefs = useRef<{ [key: string]: HTMLVideoElement | null }>({});
 
   /* ────────────── Queries ────────────── */
@@ -225,14 +463,14 @@ export default function GalleryPage() {
       }
       const statusCounts =
         isRecord(data.statusCounts) &&
-        typeof data.statusCounts.APPROVED === 'number' &&
-        typeof data.statusCounts.PENDING === 'number' &&
-        typeof data.statusCounts.REJECTED === 'number'
+          typeof data.statusCounts.APPROVED === 'number' &&
+          typeof data.statusCounts.PENDING === 'number' &&
+          typeof data.statusCounts.REJECTED === 'number'
           ? {
-              APPROVED: data.statusCounts.APPROVED,
-              PENDING: data.statusCounts.PENDING,
-              REJECTED: data.statusCounts.REJECTED,
-            }
+            APPROVED: data.statusCounts.APPROVED,
+            PENDING: data.statusCounts.PENDING,
+            REJECTED: data.statusCounts.REJECTED,
+          }
           : undefined;
       return {
         items: data.items.filter(isMediaItem),
@@ -292,29 +530,6 @@ export default function GalleryPage() {
             ? videos
             : items;
 
-  const sourceVideos = useMemo(
-    () => sourceItems.filter((i) => i.contentType.startsWith('video/')),
-    [sourceItems],
-  );
-
-  const playlistVideos = useMemo(
-    () =>
-      [...sourceVideos].sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-      ),
-    [sourceVideos],
-  );
-
-  const featuredVideo =
-    playlistVideos.find(
-      (v) =>
-        featuredVideoSelection?.filter === activeFilter &&
-        v.id === featuredVideoSelection.id,
-    ) ??
-    playlistVideos[0] ??
-    null;
-
   const visibleItems = useMemo(() => {
     const base =
       activeFilter === 'mine'
@@ -326,9 +541,26 @@ export default function GalleryPage() {
             : activeFilter === 'videos'
               ? videos
               : items;
-    if (!featuredVideo) return base;
-    return base.filter((i) => i.id !== featuredVideo.id);
-  }, [activeFilter, myPosts, savedPosts, photos, videos, items, featuredVideo]);
+    return userPostsFilter
+      ? base.filter((i) => i.user?.id === userPostsFilter.id)
+      : base;
+  }, [activeFilter, myPosts, savedPosts, photos, videos, items, userPostsFilter]);
+
+  const suggestedUsersQuery = useQuery<SuggestedUser[]>({
+    queryKey: ['social', 'suggested'],
+    queryFn: async () => {
+      const response = await fetch('/api/social/suggested');
+      const result: unknown = await response.json();
+      if (!response.ok || !isRecord(result) || !Array.isArray(result.users)) {
+        return [];
+      }
+      return result.users.filter(
+        (u): u is SuggestedUser => isRecord(u) && typeof u.id === 'string',
+      );
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+  const suggestedUsers = suggestedUsersQuery.data ?? [];
 
   useMediaInteractionsPrefetch(
     useMemo(() => visibleItems.map((i) => i.id), [visibleItems]),
@@ -374,10 +606,25 @@ export default function GalleryPage() {
     };
   }, [openPostMenuId]);
 
+  const fullscreenIndex = fullscreenMedia
+    ? visibleItems.findIndex((i) => i.id === fullscreenMedia.id)
+    : -1;
+
+  const navigateFullscreen = useCallback(
+    (direction: 1 | -1) => {
+      if (fullscreenIndex < 0) return;
+      const next = visibleItems[fullscreenIndex + direction];
+      if (next) setFullscreenMedia(next);
+    },
+    [fullscreenIndex, visibleItems],
+  );
+
   useEffect(() => {
     if (!fullscreenMedia) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setFullscreenMedia(null);
+      if (e.key === 'ArrowLeft') navigateFullscreen(-1);
+      if (e.key === 'ArrowRight') navigateFullscreen(1);
     };
     window.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
@@ -386,23 +633,13 @@ export default function GalleryPage() {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
     };
-  }, [fullscreenMedia]);
+  }, [fullscreenMedia, navigateFullscreen]);
 
   useEffect(() => {
     return () => {
       videoRefs.current = {};
     };
   }, []);
-
-  useEffect(() => {
-    const video = featuredVideoRef.current;
-    if (!video) return;
-    video.muted = !featuredSoundEnabledRef.current;
-    void video.play().catch(() => {
-      video.muted = true;
-      void video.play().catch(() => {});
-    });
-  }, [featuredVideo?.id]);
 
   /* ────────────── Handlers ────────────── */
 
@@ -427,13 +664,13 @@ export default function GalleryPage() {
         (prev) =>
           prev
             ? {
-                ...prev,
-                pages: prev.pages.map((p) => ({
-                  ...p,
-                  items: p.items.filter((i) => i.id !== mediaId),
-                  totalCount: Math.max(0, p.totalCount - 1),
-                })),
-              }
+              ...prev,
+              pages: prev.pages.map((p) => ({
+                ...p,
+                items: p.items.filter((i) => i.id !== mediaId),
+                totalCount: Math.max(0, p.totalCount - 1),
+              })),
+            }
             : prev,
       );
       queryClient.setQueryData<MediaItem[]>(
@@ -518,14 +755,6 @@ export default function GalleryPage() {
     }
   };
 
-  const selectFeaturedVideo = useCallback(
-    (video: MediaItem) => {
-      featuredSoundEnabledRef.current = true;
-      setFeaturedVideoSelection({ filter: activeFilter, id: video.id });
-    },
-    [activeFilter],
-  );
-
   /* ────────────── Flags ────────────── */
 
   const isRefreshing =
@@ -602,32 +831,93 @@ export default function GalleryPage() {
 
   return (
     <main className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
-      <div className="mx-auto w-full max-w-[1500px] px-3 pt-12 pb-3 sm:px-4 lg:px-6">
-        {/* Title */}
-        <div className="mb-5 flex flex-col gap-1">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1a365d] text-white">
-              <ImageIcon className="h-4 w-4" />
+
+      {/* ── Full-width header: stories + filters + actions ── */}
+      <div className="w-full px-3 pt-4 pb-0 sm:px-6">
+
+        {/* ── Stories bar ── */}
+        {isLoading && <StoriesSkeleton />}
+        {!isLoading && items.length > 0 && (() => {
+          const seen = new Set<string>();
+          const posters = items
+            .filter((i) => i.approvalStatus === 'APPROVED' && i.user?.id)
+            .reduce<MediaItem[]>((acc, item) => {
+              if (!seen.has(item.user!.id)) {
+                seen.add(item.user!.id);
+                acc.push(item);
+              }
+              return acc;
+            }, []);
+
+          if (posters.length === 0) return null;
+
+          return (
+            <div className="mb-1 -mx-3 sm:-mx-6">
+              <div className="flex gap-4 overflow-x-auto px-3 pb-3 pt-1 sm:px-6 scrollbar-none">
+                {posters.map((item) => {
+                  const u = item.user!;
+                  const initials = `${u.firstName[0]}${u.lastName[0]}`;
+                  return (
+                    <button
+                      key={u.id}
+                      type="button"
+                      title={`View all posts by ${u.firstName} ${u.lastName}`}
+                      onClick={() => {
+                        setUserPostsFilter({
+                          id: u.id,
+                          name: `${u.firstName} ${u.lastName}`,
+                        });
+                        setActiveFilter('all');
+                      }}
+                      className="flex shrink-0 flex-col items-center gap-2 focus:outline-none group"
+                    >
+                      {/* gradient ring */}
+                      <div className="rounded-full p-[3px] bg-gradient-to-tr from-[#1a365d] via-[#3182ce] to-[#90cdf4] shadow-md group-hover:shadow-lg transition-shadow">
+                        <div className="rounded-full p-[2.5px] bg-[#f8fafc]">
+                          {u.profileImageUrl ? (
+                            <Image
+                              src={u.profileImageUrl}
+                              alt={`${u.firstName} ${u.lastName}`}
+                              width={82}
+                              height={82}
+                              className="rounded-full object-cover"
+                              style={{ width: 82, height: 82 }}
+                            />
+                          ) : (
+                            <div
+                              className="flex items-center justify-center rounded-full bg-gradient-to-br from-[#1a365d] to-[#2b6cb0] text-lg font-bold text-white tracking-wide"
+                              style={{ width: 82, height: 82 }}
+                            >
+                              {initials}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <span className="max-w-[72px] truncate text-[11px] font-semibold text-[#334155] group-hover:text-[#1a365d] transition-colors">
+                        {u.firstName}
+                      </span>
+                      <span className="text-[9px] font-medium leading-none text-[#94A3B8]">
+                        View posts
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight">Posts</h1>
-          </div>
-          <p className="text-sm text-[#64748b]">
-            Photos, videos, and updates from your community.
-          </p>
-        </div>
+          );
+        })()}
 
         {/* Header row */}
-        <header className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <header className="mb-4 flex flex-col gap-2">
+          {/* Single tab row with actions on the right */}
           <div
             role="group"
             aria-label="Filter posts"
-            className="flex gap-1.5 overflow-x-auto rounded-full border border-[#e2e8f0] bg-white p-1.5 shadow-sm"
+            className="flex items-center gap-1.5 overflow-x-auto rounded-full border border-[#e2e8f0] bg-white p-1.5 shadow-sm"
           >
             {(
               [
-                ['all', 'All'],
-                ['photos', 'Photos'],
-                ['videos', 'Videos'],
+                ['all', 'Feed'],
                 ['mine', 'My posts'],
                 ['saved', 'Saved'],
               ] as const
@@ -637,38 +927,45 @@ export default function GalleryPage() {
                 type="button"
                 aria-pressed={activeFilter === f}
                 onClick={() => setActiveFilter(f)}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 ${
-                  activeFilter === f
-                    ? 'bg-[#1a365d] text-white shadow-sm'
-                    : 'text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]'
-                }`}
+                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 ${activeFilter === f
+                  ? 'bg-[#1a365d] text-white shadow-sm'
+                  : 'text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]'
+                  }`}
               >
                 {label}
               </button>
             ))}
-          </div>
 
-          <div className="flex items-center gap-2">
+            {/* Spacer */}
+            <div className="flex-1" />
+
+            {/* Refresh */}
             <button
               type="button"
               onClick={handleRefresh}
               disabled={isRefreshing}
               aria-busy={isRefreshing}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white text-[#334155] transition hover:bg-[#f8fafc] disabled:opacity-60"
+              className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#f1f5f9] disabled:opacity-60"
               aria-label="Refresh posts"
             >
               <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
             </button>
+
+            {/* Create post */}
             <button
               type="button"
               onClick={() => setIsCreatePostModalOpen(true)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#1a365d] px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-[#14294a] active:scale-95"
+              className="shrink-0 inline-flex h-8 items-center gap-1 rounded-full bg-[#1a365d] px-3 text-xs font-semibold text-white transition hover:bg-[#14294a] active:scale-95"
             >
               <Plus className="h-3.5 w-3.5" />
-              Create post
+              Post
             </button>
           </div>
         </header>
+      </div>
+
+      {/* ── Centred posts feed ── */}
+      <div className="mx-auto w-full max-w-xl px-3 pb-3 sm:px-4">
 
         {postUploadNotice && (
           <div
@@ -692,100 +989,47 @@ export default function GalleryPage() {
           <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {myPostsQuery.isLoading
               ? Array.from({ length: 4 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="h-[68px] animate-pulse rounded-xl border border-[#e2e8f0] bg-[#f1f5f9]"
-                  />
-                ))
+                <div
+                  key={i}
+                  className="h-[68px] animate-pulse rounded-xl border border-[#e2e8f0] bg-[#f1f5f9]"
+                />
+              ))
               : statCards.map(({ label, value, icon: Icon, tone, accent }) => (
-                  <div
-                    key={label}
-                    className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 ${tone}`}
-                  >
-                    <Icon className="h-4 w-4 shrink-0 opacity-70" />
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-medium opacity-70">{label}</p>
-                      <p className={`text-lg font-bold tabular-nums leading-tight ${accent}`}>
-                        {value}
-                      </p>
-                    </div>
+                <div
+                  key={label}
+                  className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 ${tone}`}
+                >
+                  <Icon className="h-4 w-4 shrink-0 opacity-70" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-medium opacity-70">{label}</p>
+                    <p className={`text-lg font-bold tabular-nums leading-tight ${accent}`}>
+                      {value}
+                    </p>
                   </div>
-                ))}
+                </div>
+              ))}
           </div>
         )}
 
         {/* Main layout */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]">
-          {/* Keep the player, playlist, and feed in one responsive grid. */}
-          <div className="contents lg:block">
-            <div className="order-1 min-w-0 lg:order-none">
-            {isInitialLoading ? (
-              <FeaturedPlayerSkeleton />
-            ) : featuredVideo ? (
-              <div className="overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm">
-                <div className="relative aspect-video w-full bg-black">
-                  <video
-                    key={featuredVideo.id}
-                    ref={featuredVideoRef}
-                    src={featuredVideo.publicUrl}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster={featuredVideo.publicUrl}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <div className="border-t border-[#e2e8f0] px-3 py-2.5">
-                  <div className="mb-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[#1a365d]">
-                    <Play className="h-3 w-3" />
-                    {activeFilter === 'mine' ? 'Your video' : 'Featured video'}
-                  </div>
-                  <h2 className="line-clamp-1 text-sm font-semibold leading-5">
-                    {featuredVideo.title || 'Untitled video'}
-                  </h2>
-                  {featuredVideo.user && (
-                    <p className="mt-0.5 truncate text-[11px] text-[#64748b]">
-                      {featuredVideo.user.firstName} {featuredVideo.user.lastName}
-                      {featuredVideo.user.techCenter?.name &&
-                        ` · ${featuredVideo.user.techCenter.name}`}
-                    </p>
-                  )}
-                </div>
-                {currentUser && featuredVideo.approvalStatus === 'APPROVED' && (
-                  <MediaPostInteractions
-                    mediaId={featuredVideo.id}
-                    currentUser={{
-                      id: currentUser.id,
-                      firstName: currentUser.firstName,
-                      lastName: currentUser.lastName,
-                      profileImageUrl: currentUser.profileImageUrl,
-                    }}
-                  />
-                )}
+        <div className="grid grid-cols-1 gap-4">
+          <div>
+            {/* User posts filter chip */}
+            {userPostsFilter && (
+              <div className="mb-3 flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1a365d]/20 bg-[#eef2f8] px-3 py-1 text-xs font-semibold text-[#1a365d]">
+                  Posts by {userPostsFilter.name}
+                  <button
+                    type="button"
+                    onClick={() => setUserPostsFilter(null)}
+                    aria-label="Clear user filter"
+                    className="rounded-full p-0.5 hover:bg-[#1a365d]/10"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
               </div>
-            ) : null}
-            </div>
-
-            <div className="order-3 min-w-0 lg:order-none">
-            {/* Feed header */}
-            <div className="mt-4 mb-3 flex items-end justify-between gap-3">
-              <div>
-                <h2 className="text-base font-semibold text-[#0f172a]">
-                  {activeFilter === 'mine'
-                    ? 'My posts'
-                    : activeFilter === 'saved'
-                      ? 'Saved posts'
-                      : activeFilter === 'photos'
-                        ? 'Photos'
-                        : activeFilter === 'videos'
-                          ? 'Videos'
-                          : 'Community feed'}
-                </h2>
-                <p className="mt-0.5 text-xs text-[#64748b]">
-                  {visibleCount} {visibleCount === 1 ? 'post' : 'posts'}
-                </p>
-              </div>
-            </div>
+            )}
 
             {/* Feed */}
             {isInitialLoading ? (
@@ -854,16 +1098,16 @@ export default function GalleryPage() {
               </div>
             ) : (
               <>
-                <div className="space-y-4">
-                  {visibleItems.map((item) => {
+                <div className="grid gap-4 grid-cols-1">
+                  {visibleItems.map((item, itemIndex) => {
                     const isVideo = item.contentType.startsWith('video/');
                     const authorId = item.user?.id;
                     const isOwnPost =
                       Boolean(currentUser) && authorId === currentUser?.id;
                     const displayDate =
                       activeFilter === 'mine' &&
-                      item.approvalStatus === 'APPROVED' &&
-                      item.approvedAt
+                        item.approvalStatus === 'APPROVED' &&
+                        item.approvedAt
                         ? item.approvedAt
                         : item.createdAt;
                     const state = videoControls[item.id] ?? {
@@ -874,243 +1118,275 @@ export default function GalleryPage() {
                     };
 
                     return (
+                      <Fragment key={item.id}>
                       <article
-                        key={item.id}
-                        className="overflow-hidden rounded-xl border border-[#e2e8f0] bg-white"
+                        className="group overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
                       >
-                        <div className="relative aspect-video w-full overflow-hidden bg-[#0f172a]">
-                          {isVideo ? (
-                            <div className="relative h-full w-full">
-                              <video
-                                ref={(el) => {
-                                  if (el) videoRefs.current[item.id] = el;
-                                }}
-                                src={item.publicUrl}
-                                playsInline
-                                preload="metadata"
-                                onClick={() => toggleVideoPlayback(item.id)}
-                                className="h-full w-full cursor-pointer object-contain"
-                                onLoadedMetadata={(e) =>
-                                  updateVideoControls(item.id, {
-                                    duration: e.currentTarget.duration,
-                                    isMuted: e.currentTarget.muted,
-                                  })
-                                }
-                                onTimeUpdate={(e) =>
-                                  updateVideoControls(item.id, {
-                                    currentTime: e.currentTarget.currentTime,
-                                  })
-                                }
-                                onVolumeChange={(e) =>
-                                  updateVideoControls(item.id, {
-                                    isMuted: e.currentTarget.muted,
-                                  })
-                                }
-                                onPlay={() => {
-                                  handleVideoPlay(item.id);
-                                  updateVideoControls(item.id, { isPlaying: true });
-                                }}
-                                onPause={() =>
-                                  updateVideoControls(item.id, { isPlaying: false })
-                                }
-                              />
-                              {!state.isPlaying && (
-                                <button
-                                  type="button"
-                                  onClick={() => toggleVideoPlayback(item.id)}
-                                  aria-label={`Play ${item.title || 'video'}`}
-                                  className="absolute inset-0 flex items-center justify-center"
-                                >
-                                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-black/45 text-white shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-black/60">
-                                    <Play className="ml-1 h-6 w-6 fill-current" />
-                                  </span>
-                                </button>
-                              )}
-
-                              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2 pb-2 pt-8">
-                                <div className="flex items-center gap-2 text-white">
-                                  <button
-                                    type="button"
-                                    onClick={() => toggleVideoPlayback(item.id)}
-                                    aria-label={state.isPlaying ? 'Pause' : 'Play'}
-                                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"
-                                  >
-                                    {state.isPlaying ? (
-                                      <Pause className="h-3 w-3" />
-                                    ) : (
-                                      <Play className="h-3 w-3 fill-current" />
-                                    )}
-                                  </button>
-                                  <span className="min-w-0 flex-1 whitespace-nowrap text-[10px] font-medium tabular-nums text-white/90">
-                                    {formatVideoTime(state.currentTime)} /{' '}
-                                    {formatVideoTime(state.duration)}
-                                  </span>
-                                  <button
-                                    type="button"
-                                    onClick={() => toggleVideoMute(item.id)}
-                                    aria-label={state.isMuted ? 'Unmute' : 'Mute'}
-                                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"
-                                  >
-                                    {state.isMuted ? (
-                                      <VolumeX className="h-3 w-3" />
-                                    ) : (
-                                      <Volume2 className="h-3 w-3" />
-                                    )}
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
-                          ) : (
-                            <div className="relative h-full w-full">
-                              <Image
-                                src={item.publicUrl}
-                                alt={item.title}
-                                fill
-                                sizes="(max-width: 1024px) 100vw, 60vw"
-                                className="object-contain"
-                              />
-
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="flex items-center gap-2 px-3 py-2.5">
-                          {item.user?.id ? (
-                            item.user.profileImageUrl ? (
-                              <Image
-                                src={item.user.profileImageUrl}
-                                alt={`${item.user.firstName} ${item.user.lastName}`}
-                                width={32}
-                                height={32}
-                                className="h-8 w-8 rounded-full object-cover ring-1 ring-[#e2e8f0]"
-                              />
-                            ) : (
-                              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eef2f8] text-xs font-bold text-[#1a365d] ring-1 ring-[#e2e8f0]">
-                                {item.user.firstName[0]}
-                                {item.user.lastName[0]}
-                              </div>
-                            )
-                          ) : (
-                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eef2f8] text-xs font-bold text-[#1a365d]">
-                              U
-                            </div>
-                          )}
-                          <div className="min-w-0 flex-1">
-                            <h3 className="flex items-center gap-1 truncate text-sm font-semibold">
-                              {item.user?.id ? (
-                                <Link
-                                  href={`/dashboard/students/${item.user.id}`}
-                                  className="truncate hover:underline"
-                                >
-                                  {item.user.firstName} {item.user.lastName}
-                                </Link>
-                              ) : (
-                                <span className="truncate">Community</span>
-                              )}
-                              {item.user?.hasVerifiedBadge && (
-                                <VerifiedBadge className="h-3.5 w-3.5 shrink-0" />
-                              )}
-                            </h3>
-                            <p className="truncate text-[11px] text-[#64748b]">
-                              {item.user?.techCenter?.name} ·{' '}
-                              {new Date(displayDate).toLocaleDateString('en-US', {
-                                month: 'short',
-                                day: 'numeric',
-                              })}
-                            </p>
-                          </div>
-                          {isOwnPost && item.approvalStatus !== 'APPROVED' && (
-                            <span
-                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                                item.approvalStatus === 'REJECTED'
-                                  ? 'bg-red-50 text-red-700'
-                                  : 'bg-amber-50 text-amber-700'
-                              }`}
-                            >
-                              {item.approvalStatus === 'REJECTED' ? 'Rejected' : 'Pending'}
-                            </span>
-                          )}
-                          {activeFilter === 'mine' && isOwnPost && (
-                            <div className="relative shrink-0" data-post-menu>
+                        <div className="flex flex-col flex-1 overflow-hidden">
+                          <div className="flex items-center gap-2 px-3 py-2.5">
+                            {item.user?.id ? (
                               <button
                                 type="button"
                                 onClick={() =>
-                                  setOpenPostMenuId((o) =>
-                                    o === item.id ? null : item.id,
-                                  )
+                                  setUserPostsFilter({
+                                    id: item.user!.id,
+                                    name: `${item.user!.firstName} ${item.user!.lastName}`,
+                                  })
                                 }
-                                aria-label="Post options"
-                                aria-haspopup="menu"
-                                aria-expanded={openPostMenuId === item.id}
-                                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
+                                className="shrink-0 rounded-full transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]"
+                                aria-label={`Show posts by ${item.user.firstName} ${item.user.lastName}`}
                               >
-                                <MoreVertical className="h-4 w-4" />
+                                {item.user.profileImageUrl ? (
+                                  <Image
+                                    src={item.user.profileImageUrl}
+                                    alt={`${item.user.firstName} ${item.user.lastName}`}
+                                    width={32}
+                                    height={32}
+                                    className="h-8 w-8 rounded-full object-cover ring-1 ring-[#e2e8f0]"
+                                  />
+                                ) : (
+                                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eef2f8] text-xs font-bold text-[#1a365d] ring-1 ring-[#e2e8f0]">
+                                    {item.user.firstName[0]}
+                                    {item.user.lastName[0]}
+                                  </div>
+                                )}
                               </button>
-                              {openPostMenuId === item.id && (
-                                <div
-                                  role="menu"
-                                  className="absolute right-0 top-full z-20 mt-1 min-w-32 rounded-lg border border-[#e2e8f0] bg-white p-1 shadow-lg"
+                            ) : (
+                              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eef2f8] text-xs font-bold text-[#1a365d]">
+                                U
+                              </div>
+                            )}
+                            <div className="min-w-0 flex-1">
+                              <h3 className="flex items-center gap-1 truncate text-sm font-semibold">
+                                {item.user?.id ? (
+                                  <Link
+                                    href={`/dashboard/students/${item.user.id}`}
+                                    className="truncate hover:underline"
+                                  >
+                                    {item.user.firstName} {item.user.lastName}
+                                  </Link>
+                                ) : (
+                                  <span className="truncate">Community</span>
+                                )}
+                                {item.user?.hasVerifiedBadge && (
+                                  <VerifiedBadge className="h-3.5 w-3.5 shrink-0" />
+                                )}
+                              </h3>
+                              <p className="truncate text-[11px] text-[#64748b]">
+                                {item.user?.techCenter?.name} ·{' '}
+                                {new Date(displayDate).toLocaleDateString('en-US', {
+                                  month: 'short',
+                                  day: 'numeric',
+                                })}
+                              </p>
+                            </div>
+                            {item.user?.id && !isOwnPost && (
+                              <PostFollowButton
+                                userId={item.user.id}
+                                initialFollowing={item.user.isFollowing === true}
+                              />
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => openFullscreenMedia(item)}
+                              aria-label={`View ${item.title || 'post'} fullscreen`}
+                              title="View fullscreen"
+                              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#f1f5f9] hover:text-[#0f172a]"
+                            >
+                              <Maximize2 className="h-3.5 w-3.5" />
+                            </button>
+                            {isOwnPost && item.approvalStatus !== 'APPROVED' && (
+                              <span
+                                className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${item.approvalStatus === 'REJECTED'
+                                  ? 'bg-red-50 text-red-700'
+                                  : 'bg-amber-50 text-amber-700'
+                                  }`}
+                              >
+                                {item.approvalStatus === 'REJECTED' ? 'Rejected' : 'Pending'}
+                              </span>
+                            )}
+                            {activeFilter === 'mine' && isOwnPost && (
+                              <div className="relative shrink-0" data-post-menu>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setOpenPostMenuId((o) =>
+                                      o === item.id ? null : item.id,
+                                    )
+                                  }
+                                  aria-label="Post options"
+                                  aria-haspopup="menu"
+                                  aria-expanded={openPostMenuId === item.id}
+                                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
                                 >
+                                  <MoreVertical className="h-4 w-4" />
+                                </button>
+                                {openPostMenuId === item.id && (
+                                  <div
+                                    role="menu"
+                                    className="absolute right-0 top-full z-20 mt-1 min-w-32 rounded-lg border border-[#e2e8f0] bg-white p-1 shadow-lg"
+                                  >
+                                    <button
+                                      type="button"
+                                      role="menuitem"
+                                      onClick={() => {
+                                        setOpenPostMenuId(null);
+                                        setConfirmDelete({
+                                          id: item.id,
+                                          title: item.title,
+                                        });
+                                      }}
+                                      disabled={deletingPostId === item.id}
+                                      className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-medium text-red-600 hover:bg-red-50 disabled:opacity-60"
+                                    >
+                                      {deletingPostId === item.id ? (
+                                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                      ) : (
+                                        <Trash2 className="h-3.5 w-3.5" />
+                                      )}
+                                      Delete
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="relative aspect-video w-full overflow-hidden bg-[#0f172a]">
+                            {isVideo ? (
+                              <div className="relative h-full w-full">
+                                <video
+                                  ref={(el) => {
+                                    if (el) videoRefs.current[item.id] = el;
+                                  }}
+                                  src={item.publicUrl}
+                                  playsInline
+                                  preload="metadata"
+                                  onClick={() => toggleVideoPlayback(item.id)}
+                                  className="h-full w-full cursor-pointer object-contain"
+                                  onLoadedMetadata={(e) =>
+                                    updateVideoControls(item.id, {
+                                      duration: e.currentTarget.duration,
+                                      isMuted: e.currentTarget.muted,
+                                    })
+                                  }
+                                  onTimeUpdate={(e) =>
+                                    updateVideoControls(item.id, {
+                                      currentTime: e.currentTarget.currentTime,
+                                    })
+                                  }
+                                  onVolumeChange={(e) =>
+                                    updateVideoControls(item.id, {
+                                      isMuted: e.currentTarget.muted,
+                                    })
+                                  }
+                                  onPlay={() => {
+                                    handleVideoPlay(item.id);
+                                    updateVideoControls(item.id, { isPlaying: true });
+                                  }}
+                                  onPause={() =>
+                                    updateVideoControls(item.id, { isPlaying: false })
+                                  }
+                                />
+                                {!state.isPlaying && (
                                   <button
                                     type="button"
-                                    role="menuitem"
-                                    onClick={() => {
-                                      setOpenPostMenuId(null);
-                                      setConfirmDelete({
-                                        id: item.id,
-                                        title: item.title,
-                                      });
-                                    }}
-                                    disabled={deletingPostId === item.id}
-                                    className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-medium text-red-600 hover:bg-red-50 disabled:opacity-60"
+                                    onClick={() => toggleVideoPlayback(item.id)}
+                                    aria-label={`Play ${item.title || 'video'}`}
+                                    className="absolute inset-0 flex items-center justify-center"
                                   >
-                                    {deletingPostId === item.id ? (
-                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                    ) : (
-                                      <Trash2 className="h-3.5 w-3.5" />
-                                    )}
-                                    Delete
+                                    <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-black/45 text-white shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-black/60">
+                                      <Play className="ml-1 h-6 w-6 fill-current" />
+                                    </span>
                                   </button>
+                                )}
+
+                                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2 pb-2 pt-8">
+                                  <div className="flex items-center gap-2 text-white">
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleVideoPlayback(item.id)}
+                                      aria-label={state.isPlaying ? 'Pause' : 'Play'}
+                                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"
+                                    >
+                                      {state.isPlaying ? (
+                                        <Pause className="h-3 w-3" />
+                                      ) : (
+                                        <Play className="h-3 w-3 fill-current" />
+                                      )}
+                                    </button>
+                                    <span className="min-w-0 flex-1 whitespace-nowrap text-[10px] font-medium tabular-nums text-white/90">
+                                      {formatVideoTime(state.currentTime)} /{' '}
+                                      {formatVideoTime(state.duration)}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleVideoMute(item.id)}
+                                      aria-label={state.isMuted ? 'Unmute' : 'Mute'}
+                                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"
+                                    >
+                                      {state.isMuted ? (
+                                        <VolumeX className="h-3 w-3" />
+                                      ) : (
+                                        <Volume2 className="h-3 w-3" />
+                                      )}
+                                    </button>
+                                  </div>
                                 </div>
-                              )}
+                              </div>
+                            ) : (
+                              <div className="relative h-full w-full">
+                                <Image
+                                  src={item.publicUrl}
+                                  alt={item.title}
+                                  fill
+                                  sizes="(max-width: 1024px) 100vw, 60vw"
+                                  className="object-contain"
+                                />
+
+                              </div>
+                            )}
+                          </div>
+
+                          {deletePostError?.id === item.id && (
+                            <p role="alert" className="px-3 pb-2 text-[11px] text-red-600">
+                              {deletePostError.message}
+                            </p>
+                          )}
+
+                          {item.title && (
+                            <div className="px-3 pt-2 pb-0.5">
+                              <h4 className="line-clamp-1 text-xs font-semibold leading-snug">
+                                {item.title}
+                              </h4>
                             </div>
                           )}
+
+                          {item.description && (
+                            <div className="px-3 pb-2 flex-1 overflow-hidden">
+                              <p className="line-clamp-2 text-[11px] leading-4 text-[#64748b]">
+                                {item.description}
+                              </p>
+                            </div>
+                          )}
+
+                          {currentUser && item.approvalStatus === 'APPROVED' && (
+                            <MediaPostInteractions
+                              mediaId={item.id}
+                              currentUser={{
+                                id: currentUser.id,
+                                firstName: currentUser.firstName,
+                                lastName: currentUser.lastName,
+                                profileImageUrl: currentUser.profileImageUrl,
+                              }}
+                            />
+                          )}
                         </div>
-
-                        {deletePostError?.id === item.id && (
-                          <p role="alert" className="px-3 pb-2 text-[11px] text-red-600">
-                            {deletePostError.message}
-                          </p>
-                        )}
-
-                        {item.title && (
-                          <div className="px-3 pb-1">
-                            <h4 className="line-clamp-2 text-sm font-semibold leading-snug">
-                              {item.title}
-                            </h4>
-                          </div>
-                        )}
-
-                        {item.description && (
-                          <div className="px-3 pb-2">
-                            <p className="line-clamp-3 text-xs leading-5 text-[#64748b]">
-                              {item.description}
-                            </p>
-                          </div>
-                        )}
-
-                        {currentUser && item.approvalStatus === 'APPROVED' && (
-                          <MediaPostInteractions
-                            mediaId={item.id}
-                            currentUser={{
-                              id: currentUser.id,
-                              firstName: currentUser.firstName,
-                              lastName: currentUser.lastName,
-                              profileImageUrl: currentUser.profileImageUrl,
-                            }}
-                          />
-                        )}
                       </article>
+                      {itemIndex === 0 && activeFilter === 'all' && !userPostsFilter && (
+                        <SponsoredCreators users={suggestedUsers} />
+                      )}
+                      </Fragment>
                     );
                   })}
                 </div>
@@ -1141,216 +1417,214 @@ export default function GalleryPage() {
                 )}
               </>
             )}
+          </div>
+        </div>
+
+        {/* Delete confirmation */}
+        {confirmDelete && (
+          <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 p-4">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="confirm-delete-title"
+              className="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600">
+                <Trash2 className="h-5 w-5" />
+              </div>
+              <h3 id="confirm-delete-title" className="mt-3 text-base font-semibold">
+                Delete this post?
+              </h3>
+              <p className="mt-1 text-xs leading-5 text-[#64748b]">
+                &ldquo;{confirmDelete.title || 'Untitled post'}&rdquo; and all its
+                comments will be permanently deleted. This cannot be undone.
+              </p>
+              <div className="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(null)}
+                  className="flex-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-2 text-xs font-semibold text-[#1a365d] hover:bg-[#f8fafc]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const id = confirmDelete.id;
+                    setConfirmDelete(null);
+                    void handleDeletePost(id);
+                  }}
+                  className="flex-1 rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700"
+                >
+                  Delete
+                </button>
+              </div>
             </div>
           </div>
+        )}
 
-          {/* Playlist follows the featured video on mobile and sits beside it on desktop. */}
-          <aside className="order-2 min-w-0 lg:order-none">
-            <div className="overflow-hidden rounded-xl border border-[#e2e8f0] bg-white lg:sticky lg:top-16">
-              <div className="flex items-center justify-between border-b border-[#e2e8f0] px-3 py-2.5">
-                <h2 className="text-sm font-semibold">
-                  {activeFilter === 'mine' ? 'Your videos' : 'Up next'}
-                </h2>
-                <span className="text-[11px] text-[#64748b]">
-                  {playlistVideos.length} videos
-                </span>
-              </div>
-
-              <div
-                className="max-h-72 space-y-1 overflow-y-auto p-2 lg:max-h-[calc(100vh-120px)]"
+        {/* Fullscreen */}
+        {fullscreenMedia && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={fullscreenMedia.title || 'Fullscreen media'}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-3"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setFullscreenMedia(null);
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setFullscreenMedia(null)}
+              className="absolute right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-black/65 text-white hover:bg-white/20"
+              aria-label="Close"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            {fullscreenIndex > 0 && (
+              <button
+                type="button"
+                onClick={() => navigateFullscreen(-1)}
+                aria-label="Previous post"
+                className="absolute left-3 top-1/2 z-50 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white hover:bg-white/20"
               >
-                {isInitialLoading ? (
-                  Array.from({ length: 6 }).map((_, i) => (
-                    <div
-                      key={i}
-                      className="flex gap-2.5 rounded-lg p-1.5"
-                    >
-                      <div className="aspect-video w-28 shrink-0 animate-pulse rounded-md bg-[#f1f5f9]" />
-                      <div className="min-w-0 flex-1 space-y-1.5 py-1">
-                        <div className="h-3 w-full animate-pulse rounded bg-[#f1f5f9]" />
-                        <div className="h-3 w-2/3 animate-pulse rounded bg-[#f1f5f9]" />
-                      </div>
-                    </div>
-                  ))
-                ) : playlistVideos.length > 0 ? (
-                  playlistVideos.map((video) => {
-                    const isSelected = featuredVideo?.id === video.id;
-                    return (
-                      <button
-                        key={video.id}
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={() => selectFeaturedVideo(video)}
-                        className={`group flex w-full gap-2 rounded-lg p-1 text-left transition ${
-                          isSelected
-                            ? 'bg-[#eef2f8] ring-1 ring-[#1a365d]/20'
-                            : 'hover:bg-[#f8fafc]'
-                        }`}
-                      >
-                        <div className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-md bg-black">
-                          <video
-                            src={video.publicUrl}
-                            muted
-                            playsInline
-                            preload="metadata"
-                            className="h-full w-full object-cover"
-                          />
-                          <span className="absolute inset-0 flex items-center justify-center bg-black/20">
-                            <Play className="h-4 w-4 fill-white text-white" />
-                          </span>
-                        </div>
-                        <div className="min-w-0 flex-1 py-0.5">
-                          <h3 className="line-clamp-2 text-[12px] font-medium leading-[1.35] lg:text-[13px]">
-                            {video.title || 'Untitled video'}
-                          </h3>
-                          {video.user && (
-                            <p className="mt-0.5 truncate text-[9px] leading-tight text-[#64748b] lg:text-[10px]">
-                              {video.user.firstName} {video.user.lastName}
-                              {video.user.techCenter?.name && (
-                                <span className="text-[#94A3B8]"> · {video.user.techCenter.name}</span>
-                              )}
-                            </p>
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })
-                ) : (
-                  <div className="w-full px-3 py-8 text-center text-xs text-[#64748b]">
-                    No videos yet.
-                  </div>
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+            )}
+            {fullscreenIndex >= 0 && fullscreenIndex < visibleItems.length - 1 && (
+              <button
+                type="button"
+                onClick={() => navigateFullscreen(1)}
+                aria-label="Next post"
+                className="absolute right-3 top-1/2 z-50 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white hover:bg-white/20"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            )}
+            {(fullscreenMedia.title || fullscreenMedia.description || fullscreenMedia.user) && (
+              <div className="absolute inset-x-0 top-0 z-40 bg-gradient-to-b from-black/80 to-transparent px-5 pb-8 pt-14 pr-16 text-white">
+                {fullscreenMedia.user && (
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-white/70">
+                    {fullscreenMedia.user.firstName} {fullscreenMedia.user.lastName}
+                    {fullscreenMedia.user.techCenter?.name
+                      ? ` · ${fullscreenMedia.user.techCenter.name}`
+                      : ''}
+                  </p>
+                )}
+                {fullscreenMedia.title && (
+                  <h3 className="mt-0.5 text-sm font-bold leading-snug">
+                    {fullscreenMedia.title}
+                  </h3>
+                )}
+                {fullscreenMedia.description && (
+                  <p className="mt-0.5 line-clamp-2 text-xs leading-5 text-white/80">
+                    {fullscreenMedia.description}
+                  </p>
                 )}
               </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-
-      {/* Delete confirmation */}
-      {confirmDelete && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 p-4">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="confirm-delete-title"
-            className="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl"
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600">
-              <Trash2 className="h-5 w-5" />
-            </div>
-            <h3 id="confirm-delete-title" className="mt-3 text-base font-semibold">
-              Delete this post?
-            </h3>
-            <p className="mt-1 text-xs leading-5 text-[#64748b]">
-              &ldquo;{confirmDelete.title || 'Untitled post'}&rdquo; and all its
-              comments will be permanently deleted. This cannot be undone.
-            </p>
-            <div className="mt-4 flex gap-2">
-              <button
-                type="button"
-                onClick={() => setConfirmDelete(null)}
-                className="flex-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-2 text-xs font-semibold text-[#1a365d] hover:bg-[#f8fafc]"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const id = confirmDelete.id;
-                  setConfirmDelete(null);
-                  void handleDeletePost(id);
-                }}
-                className="flex-1 rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700"
-              >
-                Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Fullscreen */}
-      {fullscreenMedia && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={fullscreenMedia.title || 'Fullscreen media'}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-3"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setFullscreenMedia(null);
-          }}
-        >
-          <button
-            type="button"
-            onClick={() => setFullscreenMedia(null)}
-            className="absolute right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-black/65 text-white hover:bg-white/20"
-            aria-label="Close"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          {fullscreenMedia.contentType.startsWith('video/') ? (
-            <video
-              key={fullscreenMedia.id}
-              src={fullscreenMedia.publicUrl}
-              autoPlay
-              controls
-              playsInline
-              preload="auto"
-              className="h-full w-full object-contain"
-            />
-          ) : (
-            <div className="relative h-full w-full">
-              <Image
+            )}
+            {fullscreenMedia.contentType.startsWith('video/') ? (
+              <FullscreenVideo
+                key={fullscreenMedia.id}
                 src={fullscreenMedia.publicUrl}
-                alt={fullscreenMedia.title || 'Photo'}
-                fill
-                sizes="100vw"
-                className="object-contain"
-                priority
+                title={fullscreenMedia.title || 'Video'}
               />
-            </div>
-          )}
-        </div>
-      )}
+            ) : (
+              <div className="relative h-full w-full">
+                <Image
+                  src={fullscreenMedia.publicUrl}
+                  alt={fullscreenMedia.title || 'Photo'}
+                  fill
+                  sizes="100vw"
+                  className="object-contain"
+                  priority
+                />
+              </div>
+            )}
+          </div>
+        )}
 
-      {/* Create post modal */}
-      {isCreatePostModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="create-post-title"
-            className="w-full max-w-2xl overflow-y-auto rounded-xl bg-white shadow-xl"
-            style={{ maxHeight: '90vh' }}
-          >
-            <div className="flex items-center justify-between border-b border-[#e2e8f0] p-3">
-              <h3 id="create-post-title" className="text-base font-semibold">
-                Create post
-              </h3>
-              <button
-                type="button"
-                onClick={() => setIsCreatePostModalOpen(false)}
-                aria-label="Close"
-                className="rounded p-1 text-[#64748b] hover:bg-[#f1f5f9]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="p-3">
-              <AzureMediaUpload
-                label="Drop files here, or click to browse"
-                accept="image/*,video/*"
-                defaultCategory="gallery"
-                showFormWhenEmpty
-                submitLabel="Share post"
-                allowAudio={false}
-                allowMultiple={currentUser?.role === 'dev'}
-                onAllUploadsComplete={handleUploadsComplete}
-              />
+        {/* Create post modal */}
+        {isCreatePostModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="create-post-title"
+              className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+              style={{ maxHeight: '90vh' }}
+            >
+              <div className="flex items-center justify-between border-b border-[#eef1f5] bg-[#f8fafc] px-5 py-3.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1a365d] text-white">
+                    <ImageIcon className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <h3 id="create-post-title" className="text-[15px] font-bold leading-tight text-[#0f172a]">
+                      Create post
+                    </h3>
+                    <p className="text-[11px] text-[#64748b]">
+                      Share a photo or video with the community
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsCreatePostModalOpen(false)}
+                  aria-label="Close"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#e2e8f0] hover:text-[#0f172a]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="overflow-y-auto p-4" style={{ maxHeight: 'calc(90vh - 64px)' }}>
+                <AzureMediaUpload
+                  label="Drop files here, or click to browse"
+                  accept="image/*,video/*"
+                  defaultCategory="gallery"
+                  showFormWhenEmpty
+                  submitLabel="Share post"
+                  allowAudio={false}
+                  allowMultiple={currentUser?.role === 'dev'}
+                  onAllUploadsComplete={handleUploadsComplete}
+                />
+
+                {/* Coming soon tools */}
+                <div className="mt-4 border-t border-[#eef1f5] pt-4">
+                  <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#94A3B8]">
+                    More options
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {[
+                      { icon: Sparkles, label: 'Create with Atbriz AI' },
+                      { icon: Scissors, label: 'Edit with CapCut' },
+                      { icon: Type, label: 'Add text' },
+                      { icon: Music, label: 'Add music' },
+                    ].map(({ icon: Icon, label }) => (
+                      <button
+                        key={label}
+                        type="button"
+                        disabled
+                        title="Coming soon"
+                        className="flex cursor-not-allowed flex-col items-center gap-1.5 rounded-xl border border-dashed border-[#e2e8f0] bg-[#f8fafc] px-2 py-3 text-center opacity-70"
+                      >
+                        <Icon className="h-[18px] w-[18px] text-[#94A3B8]" />
+                        <span className="text-[10.5px] font-semibold leading-tight text-[#64748b]">
+                          {label}
+                        </span>
+                        <span className="rounded-full bg-[#eef1f5] px-1.5 py-px text-[8px] font-bold uppercase tracking-wide text-[#94A3B8]">
+                          Soon
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </main>
   );
 }

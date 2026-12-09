@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma/client';
 
-const MIN_INTERVAL_MS = 20_000;
+const MIN_INTERVAL_MS = 60_000;
 const MAX_RETRIES = 3;
 
 const lastSuccessfulWriteByUser = new Map<string, number>();

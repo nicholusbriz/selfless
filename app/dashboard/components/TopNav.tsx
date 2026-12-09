@@ -108,6 +108,7 @@ function getPageInfo(pathname: string) {
     '/dashboard/super-admin': { title: 'System Overview', section: 'System' },
     '/dashboard/super-admin/centers': { title: 'Tech Centers', section: 'System' },
     '/dashboard/super-admin/users': { title: 'Users', section: 'System' },
+    '/dashboard/settings': { title: 'Settings', section: 'System' },
   };
 
   if (pages[pathname]) return pages[pathname];
@@ -244,8 +245,8 @@ export default function TopNav({
             whileTap={{ scale: 0.96 }}
             onClick={onMenuToggle}
             className={cn(
-              'flex shrink-0 items-center justify-center overflow-hidden lg:hidden',
-              'h-9 w-9 rounded-lg',
+              'flex shrink-0 flex-col items-center justify-center gap-0.5 overflow-hidden lg:hidden',
+              'h-11 w-11 rounded-lg',
               'ring-1 ring-[#E5E7EB]',
               'transition-colors duration-150',
               'hover:bg-[#F8F9FA] hover:ring-[#C59B4C]',
@@ -258,8 +259,11 @@ export default function TopNav({
               alt="Selfless"
               width={36}
               height={36}
-              className="h-full w-full object-cover"
+              className="h-7 w-7 rounded object-cover"
             />
+            <span className="text-[8px] font-semibold uppercase leading-none tracking-wide text-[#6B7280]">
+              Menu
+            </span>
           </motion.button>
 
           {/* Desktop: sidebar toggle */}

@@ -259,14 +259,14 @@ export default function DashboardLayout({
   return (
     <>
       <PageTracker />
-      {!(isMobile && sidebarOpen) && <GlobalOnlineUsersPopup />}
+      <GlobalOnlineUsersPopup />
 
       <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-white">
         {/* MOBILE OVERLAY */}
         {isMobile && sidebarOpen && (
           <div
             onClick={() => setSidebarOpen(false)}
-            className="fixed inset-0 z-[90] bg-black/50 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-14 z-[90] bg-black/50 lg:hidden"
           />
         )}
 
@@ -375,15 +375,10 @@ export default function DashboardLayout({
             </footer>
           </div>
 
-          {/* GIFT ICON — top right */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.2 }}
-            className="fixed right-3 top-[68px] z-40 lg:right-4"
-          >
+          {/* GiftIcon hidden — provides trivia modal portal, opened via bottom nav event */}
+          <div className="hidden">
             <GiftIcon />
-          </motion.div>
+          </div>
 
           {/* ================================================== */}
           {/* BOTTOM NAVIGATION — available at every screen size */}

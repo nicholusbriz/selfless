@@ -146,6 +146,32 @@ export async function GET(request: Request) {
       },
     });
 
+    const attachFollowState = async <
+      T extends { user?: { id: string } | null },
+    >(
+      list: T[],
+    ): Promise<(T & { user: (T['user'] & { isFollowing?: boolean }) | null })[]> => {
+      const authorIds = [
+        ...new Set(
+          list.map((item) => item.user?.id).filter((id): id is string => !!id),
+        ),
+      ];
+      if (authorIds.length === 0) return list as never;
+      const follows = await prisma.follow.findMany({
+        where: { followerId: user.id, followingId: { in: authorIds } },
+        select: { followingId: true },
+      });
+      const followingSet = new Set(follows.map((f) => f.followingId));
+      return list.map((item) =>
+        item.user
+          ? {
+              ...item,
+              user: { ...item.user, isFollowing: followingSet.has(item.user.id) },
+            }
+          : item,
+      ) as never;
+    };
+
     if (paginationRequested) {
       const [pagedItems, totalCount] = await Promise.all([
         itemsQuery,
@@ -166,9 +192,10 @@ export async function GET(request: Request) {
               }),
             ])
           : undefined;
+      const visibleItems = hasMore ? pagedItems.slice(0, requestedLimit) : pagedItems;
       return NextResponse.json({
         success: true,
-        items: hasMore ? pagedItems.slice(0, requestedLimit) : pagedItems,
+        items: await attachFollowState(visibleItems),
         hasMore,
         totalCount,
         ...(statusCounts
@@ -184,7 +211,7 @@ export async function GET(request: Request) {
     }
 
     const items = await itemsQuery;
-    return NextResponse.json({ success: true, items });
+    return NextResponse.json({ success: true, items: await attachFollowState(items) });
   } catch (error) {
     console.error('List media failed:', error);
     return NextResponse.json(

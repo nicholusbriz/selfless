@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import Image from 'next/image';
 import {
   AlertCircle,
@@ -17,6 +17,10 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getApiErrorMessage, isJsonObject } from '@/lib/api-response';
 import { MAX_MEDIA_COMMENT_LENGTH } from '@/lib/media-comments';
+import {
+  isMediaInteractionsPending,
+  subscribeMediaInteractionsPending,
+} from '@/lib/hooks/useMediaInteractionsPrefetch';
 
 interface MediaInteractions {
   likeCount: number;
@@ -103,8 +107,14 @@ export default function MediaPostInteractions({
     return () => document.removeEventListener('mousedown', handlePointerDown);
   }, [openCommentMenuId]);
 
+  const batchPending = useSyncExternalStore(
+    subscribeMediaInteractionsPending,
+    () => isMediaInteractionsPending(mediaId),
+  );
+
   const interactionsQuery = useQuery<MediaInteractions>({
     queryKey: ['media-interactions', mediaId],
+    enabled: !batchPending,
     queryFn: async () => {
       const response = await fetch(`/api/media/${mediaId}/interactions`);
       const result: unknown = await response.json();
