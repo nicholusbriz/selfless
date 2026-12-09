@@ -695,36 +695,6 @@ export default function MessagesPage() {
             )}
           </div>
 
-          {/* Footer */}
-          <div className="flex shrink-0 items-center justify-between border-t border-[#e2e8f0] bg-white px-3 py-2">
-            <span className="text-[10px] font-medium text-[#94a3b8]">
-              {activeTab === 'chats'
-                ? `${filteredConversations.length} ${
-                    filteredConversations.length === 1
-                      ? 'conversation'
-                      : 'conversations'
-                  }`
-                : `${filteredUsers.length} ${
-                    filteredUsers.length === 1 ? 'person' : 'people'
-                  }`}
-            </span>
-            {activeTab === 'chats' &&
-              filteredConversations.length === 0 &&
-              !searchQuery && (
-                <button
-                  onClick={handleStartNewChat}
-                  className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#1a365d] transition hover:text-[#b98a3e]"
-                >
-                  <Plus className="h-3 w-3" />
-                  New chat
-                </button>
-              )}
-            {activeTab === 'users' && searchQuery && (
-              <span className="text-[10px] font-medium text-[#94a3b8]">
-                {filteredUsers.length} of {users.length}
-              </span>
-            )}
-          </div>
         </aside>
 
         {/* ── Chat pane ── */}
