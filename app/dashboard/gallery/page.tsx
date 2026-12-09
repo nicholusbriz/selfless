@@ -265,7 +265,7 @@ function SponsoredCreators({ users }: { users: SuggestedUser[] }) {
         {users.map((u) => (
           <div
             key={u.id}
-            className="flex h-[218px] w-[140px] shrink-0 flex-col items-center rounded-xl px-2 py-3"
+            className="flex h-[230px] w-[170px] shrink-0 flex-col items-center rounded-xl border border-[#e2e8f0] bg-white px-2.5 py-3 shadow-sm"
           >
             <div className="mb-2.5 flex justify-center">
               {u.profileImageUrl ? (
@@ -283,10 +283,15 @@ function SponsoredCreators({ users }: { users: SuggestedUser[] }) {
                 </div>
               )}
             </div>
-            <p className="truncate text-center text-[11px] font-bold text-[#0f172a]" title={`${u.firstName} ${u.lastName}`}>
-              {u.firstName} {u.lastName}
+            <p className="flex items-center justify-center gap-1 text-center">
+              <span
+                className="line-clamp-2 text-[11px] font-bold leading-tight text-[#0f172a]"
+                title={`${u.firstName} ${u.lastName}`}
+              >
+                {u.firstName} {u.lastName}
+              </span>
               {u.hasVerifiedBadge && (
-                <VerifiedBadge className="ml-1 inline h-3 w-3 shrink-0" />
+                <VerifiedBadge className="h-3 w-3 shrink-0" />
               )}
             </p>
             {u.techCenter?.name && (
@@ -295,7 +300,7 @@ function SponsoredCreators({ users }: { users: SuggestedUser[] }) {
               </p>
             )}
             {u.bio && (
-              <p className="mt-1 line-clamp-2 min-h-[22px] flex-1 text-center text-[9.5px] leading-3.5 text-[#64748b]">
+              <p className="mt-1 min-h-[44px] flex-1 overflow-y-auto text-center text-[9.5px] leading-3.5 text-[#64748b] [scrollbar-width:thin]">
                 {u.bio}
               </p>
             )}
@@ -913,7 +918,7 @@ export default function GalleryPage() {
           <div
             role="group"
             aria-label="Filter posts"
-            className="flex items-center gap-1.5 overflow-x-auto rounded-full border border-[#e2e8f0] bg-white p-1.5 shadow-sm"
+            className="flex items-center gap-1 overflow-x-auto rounded-full border border-[#e2e8f0] bg-white p-1 shadow-sm scrollbar-none"
           >
             {(
               [
@@ -927,7 +932,7 @@ export default function GalleryPage() {
                 type="button"
                 aria-pressed={activeFilter === f}
                 onClick={() => setActiveFilter(f)}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 ${activeFilter === f
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all duration-200 active:scale-95 sm:px-4 sm:text-xs ${activeFilter === f
                   ? 'bg-[#1a365d] text-white shadow-sm'
                   : 'text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]'
                   }`}
@@ -937,7 +942,7 @@ export default function GalleryPage() {
             ))}
 
             {/* Spacer */}
-            <div className="flex-1" />
+            <div className="min-w-1 flex-1" />
 
             {/* Refresh */}
             <button
@@ -945,17 +950,17 @@ export default function GalleryPage() {
               onClick={handleRefresh}
               disabled={isRefreshing}
               aria-busy={isRefreshing}
-              className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#f1f5f9] disabled:opacity-60"
+              className="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#f1f5f9] disabled:opacity-60 sm:h-8 sm:w-8"
               aria-label="Refresh posts"
             >
-              <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
             </button>
 
             {/* Create post */}
             <button
               type="button"
               onClick={() => setIsCreatePostModalOpen(true)}
-              className="shrink-0 inline-flex h-8 items-center gap-1 rounded-full bg-[#1a365d] px-3 text-xs font-semibold text-white transition hover:bg-[#14294a] active:scale-95"
+              className="shrink-0 inline-flex h-7 items-center gap-1 rounded-full bg-[#1a365d] px-2.5 text-[11px] font-semibold text-white transition hover:bg-[#14294a] active:scale-95 sm:h-8 sm:px-3 sm:text-xs"
             >
               <Plus className="h-3.5 w-3.5" />
               Post
