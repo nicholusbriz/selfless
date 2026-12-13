@@ -814,6 +814,7 @@ export default function TriviaModal({
               isLoading={isLoading}
               loadingMessage={loadingMessage}
               questionLoadError={questionLoadError}
+              startLocked
               returning={gameState.currentQuestionIndex > 0 || gameState.answers.length > 0}
               heartsLocked={Boolean(dailyLockedUntil) || gameState.dailyHeartsRemaining === 0}
               onRequestHearts={() => selectSection('hearts')}
