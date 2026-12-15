@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Pause, Play, Maximize2, Volume2, VolumeX, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const DISMISS_KEY = 'featured-video-dismissed-session';
+const REEL_AUDIO_FADE_DURATION_MS = 1800;
 
 interface FeaturedVideo {
   id: string;
@@ -17,6 +18,10 @@ export function FeaturedVideoCard() {
   const pathname = usePathname();
   const videoRef = useRef<HTMLVideoElement>(null);
   const fsVideoRef = useRef<HTMLVideoElement>(null);
+  const activePostVideosRef = useRef(new Set<HTMLVideoElement>());
+  const originalReelVolumeRef = useRef<number | null>(null);
+  const volumeFadeFrameRef = useRef<number | null>(null);
+  const isReelDuckedRef = useRef(false);
   const [videos, setVideos] = useState<FeaturedVideo[]>([]);
   const [index, setIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -25,11 +30,15 @@ export function FeaturedVideoCard() {
   const [dismissed, setDismissed] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
-  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [postVideoPlaying, setPostVideoPlaying] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   const current = videos[index % Math.max(videos.length, 1)];
   const currentId = current?.id;
+  const setVideoRef = useCallback((video: HTMLVideoElement | null) => {
+    videoRef.current = video;
+    if (video && isReelDuckedRef.current) video.volume = 0;
+  }, []);
 
   // Load featured videos (dashboard + gallery categories)
   useEffect(() => {
@@ -79,7 +88,6 @@ export function FeaturedVideoCard() {
   // Modal watcher
   useEffect(() => {
     sessionStorage.removeItem(DISMISS_KEY);
-    setDismissed(pathname !== '/dashboard');
 
     const checkModal = window.setInterval(() => {
       setModalOpen(document.body.dataset.triviaModal === 'open');
@@ -90,36 +98,158 @@ export function FeaturedVideoCard() {
     };
   }, [pathname]);
 
-  // Start playback after the video element mounts on dashboard navigation.
+  // Keep the reel playing with sound through route changes.
   useEffect(() => {
-    if (pathname !== '/dashboard' || !currentId || dismissed) return;
+    if (!currentId || dismissed || modalOpen) return;
 
     const video = videoRef.current;
     if (!video) return;
 
     let active = true;
     const startPlayback = async () => {
+      video.muted = false;
+      setIsMuted(false);
+
       try {
         await video.play();
       } catch {
-        if (active) {
-          setIsPlaying(false);
-          setAutoplayBlocked(true);
-        }
+        if (active) setIsPlaying(false);
         return;
       }
 
-      if (active) {
-        setIsPlaying(true);
-        setAutoplayBlocked(false);
-      }
+      if (active) setIsPlaying(true);
     };
 
     void startPlayback();
     return () => {
       active = false;
     };
-  }, [pathname, currentId, dismissed]);
+  }, [pathname, currentId, dismissed, modalOpen]);
+
+  useEffect(() => {
+    const syncPostVideos = () => {
+      const activeVideos = activePostVideosRef.current;
+      for (const activeVideo of activeVideos) {
+        if (!activeVideo.isConnected || activeVideo.paused) {
+          activeVideos.delete(activeVideo);
+        }
+      }
+      document.querySelectorAll<HTMLVideoElement>('video[data-post-video="true"]').forEach((video) => {
+        if (!video.paused) activeVideos.add(video);
+      });
+      setPostVideoPlaying(activeVideos.size > 0);
+    };
+
+    const handlePostVideoPlayback = (event: Event) => {
+      const postVideo = event.target;
+      if (
+        !(postVideo instanceof HTMLVideoElement) ||
+        postVideo.dataset.postVideo !== 'true'
+      ) {
+        return;
+      }
+
+      if (event.type === 'play') {
+        activePostVideosRef.current.add(postVideo);
+      } else {
+        activePostVideosRef.current.delete(postVideo);
+      }
+      setPostVideoPlaying(activePostVideosRef.current.size > 0);
+    };
+
+    syncPostVideos();
+    document.addEventListener('play', handlePostVideoPlayback, true);
+    document.addEventListener('pause', handlePostVideoPlayback, true);
+    document.addEventListener('ended', handlePostVideoPlayback, true);
+    return () => {
+      document.removeEventListener('play', handlePostVideoPlayback, true);
+      document.removeEventListener('pause', handlePostVideoPlayback, true);
+      document.removeEventListener('ended', handlePostVideoPlayback, true);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    const reel = videoRef.current;
+    if (!reel) return;
+
+    if (postVideoPlaying && !isReelDuckedRef.current) {
+      originalReelVolumeRef.current = reel.volume;
+      isReelDuckedRef.current = true;
+    } else if (!postVideoPlaying && !isReelDuckedRef.current) {
+      return;
+    }
+
+    const targetVolume = postVideoPlaying
+      ? 0
+      : originalReelVolumeRef.current ?? reel.volume;
+    if (volumeFadeFrameRef.current !== null) {
+      window.cancelAnimationFrame(volumeFadeFrameRef.current);
+    }
+
+    const startVolume = reel.volume;
+    const startTime = performance.now();
+    const fade = (time: number) => {
+      const progress = Math.min((time - startTime) / REEL_AUDIO_FADE_DURATION_MS, 1);
+      reel.volume = startVolume + (targetVolume - startVolume) * progress;
+
+      if (progress < 1) {
+        volumeFadeFrameRef.current = window.requestAnimationFrame(fade);
+      } else {
+        volumeFadeFrameRef.current = null;
+        if (!postVideoPlaying && activePostVideosRef.current.size === 0) {
+          isReelDuckedRef.current = false;
+          originalReelVolumeRef.current = null;
+        }
+      }
+    };
+
+    volumeFadeFrameRef.current = window.requestAnimationFrame(fade);
+    return () => {
+      if (volumeFadeFrameRef.current !== null) {
+        window.cancelAnimationFrame(volumeFadeFrameRef.current);
+        volumeFadeFrameRef.current = null;
+      }
+    };
+  }, [postVideoPlaying, currentId]);
+
+  useEffect(() => {
+    const startOnDashboardNavigation = (event: MouseEvent) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        !(event.target instanceof Element)
+      ) {
+        return;
+      }
+
+      const link = event.target.closest('a[href]');
+      if (
+        !(link instanceof HTMLAnchorElement) ||
+        link.origin !== window.location.origin ||
+        link.pathname !== '/dashboard'
+      ) {
+        return;
+      }
+
+      const video = videoRef.current;
+      if (!video) return;
+
+      video.muted = false;
+      setIsMuted(false);
+      void video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+    };
+
+    document.addEventListener('click', startOnDashboardNavigation, true);
+    return () => {
+      document.removeEventListener('click', startOnDashboardNavigation, true);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (modalOpen) videoRef.current?.pause();
+  }, [modalOpen]);
 
   // Show the card when returning to the dashboard.
   useEffect(() => {
@@ -152,10 +282,8 @@ export function FeaturedVideoCard() {
     if (video.paused) {
       video.play().then(() => {
         setIsPlaying(true);
-        setAutoplayBlocked(false);
       }).catch(() => {
         setIsPlaying(false);
-        setAutoplayBlocked(true);
       });
     } else {
       video.pause();
@@ -172,6 +300,8 @@ export function FeaturedVideoCard() {
 
   const dismiss = () => {
     sessionStorage.setItem(DISMISS_KEY, '1');
+    videoRef.current?.pause();
+    setIsPlaying(false);
     setDismissed(true);
   };
 
@@ -192,7 +322,8 @@ export function FeaturedVideoCard() {
     }
   };
 
-  if (dismissed || modalOpen || pathname !== '/dashboard' || (loaded && videos.length === 0)) return null;
+  if (loaded && videos.length === 0) return null;
+  const isVisible = pathname === '/dashboard' && !dismissed && !modalOpen;
 
   return (
     <>
@@ -200,7 +331,11 @@ export function FeaturedVideoCard() {
         initial={{ opacity: 0, y: 24, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-        className="fixed bottom-24 right-3 z-[90] w-[92vw] max-w-md touch-none select-none overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:bottom-28 sm:right-6 sm:w-[26rem] sm:max-w-none lg:w-[30rem]"
+        aria-hidden={!isVisible}
+        inert={!isVisible}
+        className={`fixed bottom-24 right-3 z-[90] w-[92vw] max-w-md touch-none select-none overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:bottom-28 sm:right-6 sm:w-[26rem] sm:max-w-none lg:w-[30rem] ${
+          isVisible ? '' : 'invisible pointer-events-none'
+        }`}
       >
         <div className="relative aspect-video w-full bg-black">
           {!current ? (
@@ -211,7 +346,7 @@ export function FeaturedVideoCard() {
           <>
           <video
             key={current.id}
-            ref={videoRef}
+            ref={setVideoRef}
             src={current.publicUrl}
             autoPlay
             muted={isMuted}
@@ -226,18 +361,6 @@ export function FeaturedVideoCard() {
             <div className="absolute inset-0 flex items-center justify-center bg-black">
               <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-white/80" />
             </div>
-          )}
-          {autoplayBlocked && videoReady && (
-            <button
-              type="button"
-              onClick={togglePlay}
-              className="absolute inset-0 flex items-center justify-center bg-black/35 text-sm font-semibold text-white"
-            >
-              <span className="flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 backdrop-blur">
-                <Play className="h-4 w-4 fill-current" />
-                Play with sound
-              </span>
-            </button>
           )}
           </>
           )}

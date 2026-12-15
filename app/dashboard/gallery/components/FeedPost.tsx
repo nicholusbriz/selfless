@@ -147,6 +147,7 @@ export function FeedPost({
         {isVideo ? (
           <div className="relative h-full w-full">
             <video
+              data-post-video="true"
               ref={videoRef}
               src={mediaUrl}
               className="h-full w-full cursor-pointer object-cover"

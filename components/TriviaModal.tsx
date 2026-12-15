@@ -17,7 +17,7 @@ import { MAX_DAILY_HEARTS } from '@/lib/trivia/heart-sharing';
 import { MIN_ACCURACY_TO_LEVEL_UP } from '@/lib/trivia/levels';
 import {
   X, Clock, Check, XCircle, Star, Trophy,
-  SkipForward, Heart, ArrowRight, Gamepad2, Crown, RefreshCw, Home,
+  SkipForward, Heart, ArrowRight, Gamepad2, Crown, RefreshCw, Home, Music2,
 } from 'lucide-react';
 
 export interface TriviaQuestion {
@@ -87,6 +87,31 @@ function RefreshQuestionsButton({ onRefresh }: { onRefresh: () => void }) {
       className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
     >
       <RefreshCw className={`h-4 w-4 ${spinning ? 'animate-spin' : ''}`} />
+    </button>
+  );
+}
+
+function TriviaMedleyButton({
+  isPlaying,
+  onToggle,
+}: {
+  isPlaying: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={isPlaying ? 'Pause soul medley' : 'Play soul medley'}
+      aria-pressed={isPlaying}
+      title={isPlaying ? 'Pause soul medley' : 'Play soul medley'}
+      className={`flex h-8 w-8 items-center justify-center rounded-full border shadow-sm transition ${
+        isPlaying
+          ? 'border-violet-200 bg-violet-50 text-violet-700'
+          : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'
+      }`}
+    >
+      <Music2 className="h-4 w-4" />
     </button>
   );
 }
@@ -223,6 +248,7 @@ export default function TriviaModal({
   const [completionResult, setCompletionResult] =
     useState<TriviaCompletionResult | null>(null);
   const [savingMessageIndex, setSavingMessageIndex] = useState(0);
+  const [isMedleyPlaying, setIsMedleyPlaying] = useState(false);
   const { user: currentUser } = useAuth();
   const router = useRouter();
   const isDirector = currentUser?.role?.toLowerCase() === 'super_admin' ||
@@ -230,7 +256,31 @@ export default function TriviaModal({
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const isOpenRef = useRef(isOpen);
+  const medleyRef = useRef<HTMLAudioElement>(null);
   const queryClient = useQueryClient();
+
+  useEffect(() => {
+    const medley = medleyRef.current;
+    if (!isOpen || !medley) return;
+
+    medley.volume = 0.22;
+    void medley.play().catch(() => setIsMedleyPlaying(false));
+    return () => {
+      medley.pause();
+      medley.currentTime = 0;
+    };
+  }, [isOpen]);
+
+  const toggleMedley = () => {
+    const medley = medleyRef.current;
+    if (!medley) return;
+
+    if (medley.paused) {
+      void medley.play().catch(() => setIsMedleyPlaying(false));
+    } else {
+      medley.pause();
+    }
+  };
 
   // Prefetch party-game users as soon as the modal opens
   useEffect(() => {
@@ -705,6 +755,14 @@ export default function TriviaModal({
   if (activeSection !== 'trivia' && isSpecialTriviaScreen) {
     return (
       <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-md">
+        <audio
+          ref={medleyRef}
+          src="/trivia-medley-trimmed.mp3"
+          loop
+          preload="none"
+          onPlay={() => setIsMedleyPlaying(true)}
+          onPause={() => setIsMedleyPlaying(false)}
+        />
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -730,6 +788,7 @@ export default function TriviaModal({
               </div>
               <TriviaUserBadge user={currentUser} />
                 <RefreshQuestionsButton onRefresh={onRetryQuestions} />
+                <TriviaMedleyButton isPlaying={isMedleyPlaying} onToggle={toggleMedley} />
 <button
                 onClick={onClose}
                 aria-label="Close trivia"
@@ -771,6 +830,14 @@ export default function TriviaModal({
   if (isPreGameScreen) {
     return (
       <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-md">
+        <audio
+          ref={medleyRef}
+          src="/trivia-medley-trimmed.mp3"
+          loop
+          preload="none"
+          onPlay={() => setIsMedleyPlaying(true)}
+          onPause={() => setIsMedleyPlaying(false)}
+        />
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -796,6 +863,7 @@ export default function TriviaModal({
                 </div>
                 <TriviaUserBadge user={currentUser} />
                                   <RefreshQuestionsButton onRefresh={onRetryQuestions} />
+                                  <TriviaMedleyButton isPlaying={isMedleyPlaying} onToggle={toggleMedley} />
 <button
                   onClick={onClose}
                   aria-label="Close trivia"
@@ -861,6 +929,14 @@ export default function TriviaModal({
 
     return (
       <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 backdrop-blur-md p-4">
+        <audio
+          ref={medleyRef}
+          src="/trivia-medley-trimmed.mp3"
+          loop
+          preload="none"
+          onPlay={() => setIsMedleyPlaying(true)}
+          onPause={() => setIsMedleyPlaying(false)}
+        />
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -886,6 +962,7 @@ export default function TriviaModal({
                   <span>{gameState.timeLeft}s</span>
                 </div>
               <TriviaUserBadge user={currentUser} />
+                <TriviaMedleyButton isPlaying={isMedleyPlaying} onToggle={toggleMedley} />
 <button
                   onClick={onClose}
                   aria-label="Close trivia results"
@@ -1072,6 +1149,14 @@ export default function TriviaModal({
   // ─── GAMEPLAY SCREEN ──────────────────────────────────────────
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-md">
+      <audio
+        ref={medleyRef}
+        src="/trivia-medley-trimmed.mp3"
+        loop
+        preload="none"
+        onPlay={() => setIsMedleyPlaying(true)}
+        onPause={() => setIsMedleyPlaying(false)}
+      />
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -1127,6 +1212,7 @@ export default function TriviaModal({
             </div>
               <TriviaUserBadge user={currentUser} />
               <RefreshQuestionsButton onRefresh={onRetryQuestions} />
+              <TriviaMedleyButton isPlaying={isMedleyPlaying} onToggle={toggleMedley} />
 <button
               onClick={onClose}
               aria-label="Close trivia"
