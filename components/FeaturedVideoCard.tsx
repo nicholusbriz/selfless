@@ -17,7 +17,6 @@ export function FeaturedVideoCard() {
   const pathname = usePathname();
   const videoRef = useRef<HTMLVideoElement>(null);
   const fsVideoRef = useRef<HTMLVideoElement>(null);
-  const isInitialMount = useRef(true);
   const [videos, setVideos] = useState<FeaturedVideo[]>([]);
   const [index, setIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -26,9 +25,11 @@ export function FeaturedVideoCard() {
   const [dismissed, setDismissed] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   const current = videos[index % Math.max(videos.length, 1)];
+  const currentId = current?.id;
 
   // Load featured videos (dashboard + gallery categories)
   useEffect(() => {
@@ -75,54 +76,56 @@ export function FeaturedVideoCard() {
     };
   }, [pathname]);
 
-  // Mount: autoplay unmuted attempt, replay timer, modal watcher
+  // Modal watcher
   useEffect(() => {
     sessionStorage.removeItem(DISMISS_KEY);
     setDismissed(pathname !== '/dashboard');
-
-    const video = videoRef.current;
-    if (video && pathname === '/dashboard') {
-      video.muted = false;
-      video.play().catch(() => {
-        video.muted = true;
-        setIsMuted(true);
-        video.play().catch(() => {});
-      });
-    }
-
-    const replay = window.setInterval(() => {
-      if (pathname !== '/dashboard') return;
-      sessionStorage.removeItem(DISMISS_KEY);
-      setDismissed(false);
-      setIndex(0);
-      const v = videoRef.current;
-      if (v) {
-        v.currentTime = 0;
-        v.play().catch(() => {});
-      }
-    }, 120000);
 
     const checkModal = window.setInterval(() => {
       setModalOpen(document.body.dataset.triviaModal === 'open');
     }, 800);
 
-    isInitialMount.current = false;
     return () => {
-      window.clearInterval(replay);
       window.clearInterval(checkModal);
     };
   }, [pathname]);
 
-  // On client-side navigation to /dashboard: show card paused so user presses play
+  // Start playback after the video element mounts on dashboard navigation.
+  useEffect(() => {
+    if (pathname !== '/dashboard' || !currentId || dismissed) return;
+
+    const video = videoRef.current;
+    if (!video) return;
+
+    let active = true;
+    const startPlayback = async () => {
+      try {
+        await video.play();
+      } catch {
+        if (active) {
+          setIsPlaying(false);
+          setAutoplayBlocked(true);
+        }
+        return;
+      }
+
+      if (active) {
+        setIsPlaying(true);
+        setAutoplayBlocked(false);
+      }
+    };
+
+    void startPlayback();
+    return () => {
+      active = false;
+    };
+  }, [pathname, currentId, dismissed]);
+
+  // Show the card when returning to the dashboard.
   useEffect(() => {
     if (pathname === '/dashboard') {
       sessionStorage.removeItem(DISMISS_KEY);
       setDismissed(false);
-      const v = videoRef.current;
-      if (v && !isInitialMount.current) {
-        v.pause();
-        setIsPlaying(false);
-      }
     }
   }, [pathname]);
 
@@ -147,8 +150,13 @@ export function FeaturedVideoCard() {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
-      video.play();
-      setIsPlaying(true);
+      video.play().then(() => {
+        setIsPlaying(true);
+        setAutoplayBlocked(false);
+      }).catch(() => {
+        setIsPlaying(false);
+        setAutoplayBlocked(true);
+      });
     } else {
       video.pause();
       setIsPlaying(false);
@@ -191,7 +199,7 @@ export function FeaturedVideoCard() {
       <motion.div
         initial={{ opacity: 0, y: 24, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 24, delay: 0.6 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 24 }}
         className="fixed bottom-24 right-3 z-[90] w-[92vw] max-w-md touch-none select-none overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:bottom-28 sm:right-6 sm:w-[26rem] sm:max-w-none lg:w-[30rem]"
       >
         <div className="relative aspect-video w-full bg-black">
@@ -218,6 +226,18 @@ export function FeaturedVideoCard() {
             <div className="absolute inset-0 flex items-center justify-center bg-black">
               <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-white/80" />
             </div>
+          )}
+          {autoplayBlocked && videoReady && (
+            <button
+              type="button"
+              onClick={togglePlay}
+              className="absolute inset-0 flex items-center justify-center bg-black/35 text-sm font-semibold text-white"
+            >
+              <span className="flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 backdrop-blur">
+                <Play className="h-4 w-4 fill-current" />
+                Play with sound
+              </span>
+            </button>
           )}
           </>
           )}
