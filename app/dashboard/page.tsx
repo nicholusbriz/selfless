@@ -620,6 +620,7 @@ function RecentPostsSection() {
                     className="group relative aspect-[3/4] overflow-hidden bg-black"
                   >
                     <video
+                      data-post-video="true"
                       src={post.publicUrl}
                       playsInline
                       preload="metadata"
@@ -1036,6 +1037,7 @@ function RecentPostsSection() {
           </button>
           {selectedMedia.contentType.startsWith('video/') ? (
             <video
+              data-post-video="true"
               key={selectedMedia.id}
               src={selectedMedia.publicUrl}
               autoPlay

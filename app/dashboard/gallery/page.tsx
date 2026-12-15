@@ -203,6 +203,7 @@ function FullscreenVideo({
   return (
     <div className="relative h-full w-full">
       <video
+        data-post-video="true"
         ref={videoRef}
         src={src}
         autoPlay
@@ -1261,6 +1262,7 @@ export default function GalleryPage() {
                             {isVideo ? (
                               <div className="relative h-full w-full">
                                 <video
+                                  data-post-video="true"
                                   ref={(el) => {
                                     if (el) videoRefs.current[item.id] = el;
                                   }}
