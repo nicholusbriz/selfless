@@ -135,27 +135,27 @@ export default function EditTechCenterPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F7F8FA] px-4 py-6 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-muted px-4 py-6 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mb-7 flex items-center gap-3">
-            <div className="h-10 w-10 animate-pulse rounded-lg bg-[#E8EBEF]" />
+            <div className="h-10 w-10 animate-pulse rounded-lg bg-muted" />
 
             <div className="space-y-2">
-              <div className="h-5 w-48 animate-pulse rounded bg-[#E8EBEF]" />
-              <div className="h-3 w-32 animate-pulse rounded bg-[#E8EBEF]" />
+              <div className="h-5 w-48 animate-pulse rounded bg-muted" />
+              <div className="h-3 w-32 animate-pulse rounded bg-muted" />
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-[#E1E5EA] bg-white shadow-sm">
-            <div className="space-y-3 border-b border-[#E8EBEF] p-5 sm:p-6">
-              <div className="h-6 w-56 animate-pulse rounded bg-[#E8EBEF]" />
-              <div className="h-4 w-72 animate-pulse rounded bg-[#E8EBEF]" />
+          <div className="overflow-hidden rounded-xl border border-[#E1E5EA] bg-card shadow-sm">
+            <div className="space-y-3 border-b border-border p-5 sm:p-6">
+              <div className="h-6 w-56 animate-pulse rounded bg-muted" />
+              <div className="h-4 w-72 animate-pulse rounded bg-muted" />
             </div>
 
             <div className="space-y-8 p-5 sm:p-6">
               {[1, 2, 3, 4].map((section) => (
                 <div key={section} className="space-y-4">
-                  <div className="h-4 w-32 animate-pulse rounded bg-[#E8EBEF]" />
+                  <div className="h-4 w-32 animate-pulse rounded bg-muted" />
 
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div className="h-11 animate-pulse rounded-lg bg-[#F2F4F6]" />
@@ -165,9 +165,9 @@ export default function EditTechCenterPage() {
               ))}
             </div>
 
-            <div className="flex justify-end gap-3 border-t border-[#E8EBEF] p-4 sm:px-6">
-              <div className="h-10 w-20 animate-pulse rounded-lg bg-[#E8EBEF]" />
-              <div className="h-10 w-32 animate-pulse rounded-lg bg-[#E8EBEF]" />
+            <div className="flex justify-end gap-3 border-t border-border p-4 sm:px-6">
+              <div className="h-10 w-20 animate-pulse rounded-lg bg-muted" />
+              <div className="h-10 w-32 animate-pulse rounded-lg bg-muted" />
             </div>
           </div>
         </div>
@@ -181,25 +181,25 @@ export default function EditTechCenterPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#F7F8FA] px-4 py-10 sm:px-6">
+      <div className="min-h-screen bg-muted px-4 py-10 sm:px-6">
         <div className="flex min-h-[70vh] items-center justify-center">
-          <div className="w-full max-w-md rounded-xl border border-[#E1E5EA] bg-white p-7 text-center shadow-sm">
+          <div className="w-full max-w-md rounded-xl border border-[#E1E5EA] bg-card p-7 text-center shadow-sm">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#FEF1EF]">
               <span className="text-xl">⚠️</span>
             </div>
 
-            <h3 className="mb-2 text-lg font-semibold text-[#172033]">
+            <h3 className="mb-2 text-lg font-semibold text-foreground">
               Failed to Load
             </h3>
 
-            <p className="text-sm leading-6 text-[#667085]">
+            <p className="text-sm leading-6 text-muted-foreground">
               {(error as Error)?.message ||
                 'An error occurred while loading the tech center.'}
             </p>
 
             <button
               onClick={() => router.back()}
-              className="mt-5 rounded-lg bg-[#12203B] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1C2E4E] focus:outline-none focus:ring-2 focus:ring-[#12203B]/20"
+              className="mt-5 rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1C2E4E] focus:outline-none focus:ring-2 focus:ring-navy/20"
             >
               Go Back
             </button>
@@ -268,20 +268,20 @@ export default function EditTechCenterPage() {
   // --------------------------------------------------------------------------
 
   const inputBase =
-    'w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#344054] outline-none transition-colors placeholder:text-[#98A2B3] focus:ring-2 focus:ring-[#12203B]/10';
+    'w-full rounded-lg border bg-card px-3.5 py-2.5 text-sm text-muted-foreground outline-none transition-colors placeholder:text-[#98A2B3] focus:ring-2 focus:ring-navy/10';
 
   const normalInput =
-    `${inputBase} border-[#DCE1E7] focus:border-[#12203B]`;
+    `${inputBase} border-[#DCE1E7] focus:border-navy`;
 
   const errorInput =
-    `${inputBase} border-[#D16B55] focus:border-[#B54732] focus:ring-[#B54732]/10`;
+    `${inputBase} border-[#D16B55] focus:border-destructive focus:ring-destructive/10`;
 
   // --------------------------------------------------------------------------
   // Main
   // --------------------------------------------------------------------------
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] px-4 py-5 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-muted px-4 py-5 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
 
         {/* ------------------------------------------------------------------ */}
@@ -294,7 +294,7 @@ export default function EditTechCenterPage() {
             <button
               onClick={() => router.back()}
               aria-label="Go back"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE1E7] bg-white text-[#667085] shadow-sm transition-colors hover:bg-[#F8FAFC] hover:text-[#12203B] focus:outline-none focus:ring-2 focus:ring-[#12203B]/10"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE1E7] bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -306,7 +306,7 @@ export default function EditTechCenterPage() {
                 )
               }
               aria-label="View tech center"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE1E7] bg-white text-[#667085] shadow-sm transition-colors hover:bg-[#F8FAFC] hover:text-[#12203B] focus:outline-none focus:ring-2 focus:ring-[#12203B]/10"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE1E7] bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
             >
               <Building2 className="h-4 w-4" />
             </button>
@@ -314,13 +314,13 @@ export default function EditTechCenterPage() {
             <div className="mx-1 hidden h-7 w-px bg-[#DCE1E7] sm:block" />
 
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D9DEE5] bg-white">
-                <Building2 className="h-5 w-5 text-[#12203B]" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D9DEE5] bg-card">
+                <Building2 className="h-5 w-5 text-foreground" />
               </div>
 
               <div className="min-w-0">
                 <h1
-                  className="text-xl font-semibold text-[#172033] sm:text-2xl"
+                  className="text-xl font-semibold text-foreground sm:text-2xl"
                   style={{
                     fontFamily: 'var(--font-display)',
                   }}
@@ -328,7 +328,7 @@ export default function EditTechCenterPage() {
                   Edit Tech Center
                 </h1>
 
-                <p className="truncate text-sm text-[#667085]">
+                <p className="truncate text-sm text-muted-foreground">
                   {techCenter?.name || 'Loading...'}
                 </p>
               </div>
@@ -344,7 +344,7 @@ export default function EditTechCenterPage() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="overflow-hidden rounded-xl border border-[#E1E5EA] bg-white shadow-sm"
+          className="overflow-hidden rounded-xl border border-[#E1E5EA] bg-card shadow-sm"
         >
           <form onSubmit={handleSubmit}>
 
@@ -358,11 +358,11 @@ export default function EditTechCenterPage() {
 
               <section className="space-y-4">
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7A8494]">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                     Basic Information
                   </h3>
 
-                  <p className="mt-1 text-sm text-[#667085]">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     Update the main information for this tech center.
                   </p>
                 </div>
@@ -374,9 +374,9 @@ export default function EditTechCenterPage() {
                   <div>
                     <label
                       htmlFor="name"
-                      className="mb-1.5 block text-sm font-medium text-[#344054]"
+                      className="mb-1.5 block text-sm font-medium text-muted-foreground"
                     >
-                      Name <span className="text-[#B54732]">*</span>
+                      Name <span className="text-destructive">*</span>
                     </label>
 
                     <input
@@ -390,7 +390,7 @@ export default function EditTechCenterPage() {
                     />
 
                     {errors.name && (
-                      <p className="mt-1.5 text-xs text-[#B54732]">
+                      <p className="mt-1.5 text-xs text-destructive">
                         {errors.name}
                       </p>
                     )}
@@ -401,9 +401,9 @@ export default function EditTechCenterPage() {
                   <div>
                     <label
                       htmlFor="code"
-                      className="mb-1.5 block text-sm font-medium text-[#344054]"
+                      className="mb-1.5 block text-sm font-medium text-muted-foreground"
                     >
-                      Code <span className="text-[#B54732]">*</span>
+                      Code <span className="text-destructive">*</span>
                     </label>
 
                     <input
@@ -417,7 +417,7 @@ export default function EditTechCenterPage() {
                     />
 
                     {errors.code && (
-                      <p className="mt-1.5 text-xs text-[#B54732]">
+                      <p className="mt-1.5 text-xs text-destructive">
                         {errors.code}
                       </p>
                     )}
@@ -429,7 +429,7 @@ export default function EditTechCenterPage() {
                 <div>
                   <label
                     htmlFor="description"
-                    className="mb-1.5 block text-sm font-medium text-[#344054]"
+                    className="mb-1.5 block text-sm font-medium text-muted-foreground"
                   >
                     Description
                   </label>
@@ -448,18 +448,18 @@ export default function EditTechCenterPage() {
 
               {/* Location */}
 
-              <section className="mt-8 space-y-4 border-t border-[#E8EBEF] pt-7">
+              <section className="mt-8 space-y-4 border-t border-border pt-7">
                 <div className="flex items-start gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F4F6F8]">
-                    <MapPin className="h-4 w-4 text-[#12203B]" />
+                    <MapPin className="h-4 w-4 text-foreground" />
                   </div>
 
                   <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7A8494]">
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                       Location
                     </h3>
 
-                    <p className="mt-1 text-sm text-[#667085]">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       Set the location details for this center.
                     </p>
                   </div>
@@ -472,7 +472,7 @@ export default function EditTechCenterPage() {
                   <div>
                     <label
                       htmlFor="countryId"
-                      className="mb-1.5 block text-sm font-medium text-[#344054]"
+                      className="mb-1.5 block text-sm font-medium text-muted-foreground"
                     >
                       Country
                     </label>
@@ -506,7 +506,7 @@ export default function EditTechCenterPage() {
                   <div>
                     <label
                       htmlFor="city"
-                      className="mb-1.5 block text-sm font-medium text-[#344054]"
+                      className="mb-1.5 block text-sm font-medium text-muted-foreground"
                     >
                       City
                     </label>
@@ -528,7 +528,7 @@ export default function EditTechCenterPage() {
                 <div>
                   <label
                     htmlFor="address"
-                    className="mb-1.5 block text-sm font-medium text-[#344054]"
+                    className="mb-1.5 block text-sm font-medium text-muted-foreground"
                   >
                     Address
                   </label>
@@ -547,18 +547,18 @@ export default function EditTechCenterPage() {
 
               {/* Contact Information */}
 
-              <section className="mt-8 space-y-4 border-t border-[#E8EBEF] pt-7">
+              <section className="mt-8 space-y-4 border-t border-border pt-7">
                 <div className="flex items-start gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F4F6F8]">
-                    <Phone className="h-4 w-4 text-[#12203B]" />
+                    <Phone className="h-4 w-4 text-foreground" />
                   </div>
 
                   <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7A8494]">
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                       Contact Information
                     </h3>
 
-                    <p className="mt-1 text-sm text-[#667085]">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       Add contact details for the tech center.
                     </p>
                   </div>
@@ -571,7 +571,7 @@ export default function EditTechCenterPage() {
                   <div>
                     <label
                       htmlFor="phone"
-                      className="mb-1.5 block text-sm font-medium text-[#344054]"
+                      className="mb-1.5 block text-sm font-medium text-muted-foreground"
                     >
                       Phone
                     </label>
@@ -596,7 +596,7 @@ export default function EditTechCenterPage() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="mb-1.5 block text-sm font-medium text-[#344054]"
+                      className="mb-1.5 block text-sm font-medium text-muted-foreground"
                     >
                       Email
                     </label>
@@ -620,20 +620,20 @@ export default function EditTechCenterPage() {
 
               {/* Status */}
 
-              <section className="mt-8 border-t border-[#E8EBEF] pt-7">
+              <section className="mt-8 border-t border-border pt-7">
                 <div className="mb-4">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7A8494]">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                     Status
                   </h3>
 
-                  <p className="mt-1 text-sm text-[#667085]">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     Control whether this tech center is currently active.
                   </p>
                 </div>
 
                 <label
                   htmlFor="isActive"
-                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-[#E1E5EA] bg-[#FAFBFC] px-4 py-3 transition-colors hover:bg-[#F7F8FA]"
+                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-[#E1E5EA] bg-[#FAFBFC] px-4 py-3 transition-colors hover:bg-muted"
                 >
                   <input
                     id="isActive"
@@ -641,15 +641,15 @@ export default function EditTechCenterPage() {
                     name="isActive"
                     checked={formData.isActive}
                     onChange={handleChange}
-                    className="h-4 w-4 rounded border-[#C8CFD8] text-[#12203B] focus:ring-2 focus:ring-[#12203B]/20"
+                    className="h-4 w-4 rounded border-[#C8CFD8] text-foreground focus:ring-2 focus:ring-navy/20"
                   />
 
                   <span>
-                    <span className="block text-sm font-medium text-[#344054]">
+                    <span className="block text-sm font-medium text-muted-foreground">
                       Active tech center
                     </span>
 
-                    <span className="mt-0.5 block text-xs text-[#667085]">
+                    <span className="mt-0.5 block text-xs text-muted-foreground">
                       This center is available for normal system use.
                     </span>
                   </span>
@@ -660,7 +660,7 @@ export default function EditTechCenterPage() {
 
               {errors.submit && (
                 <div className="mt-6 rounded-lg border border-[#F0D7D2] bg-[#FEF4F2] px-4 py-3">
-                  <p className="text-sm text-[#A4462F]">
+                  <p className="text-sm text-chart-5">
                     {errors.submit}
                   </p>
                 </div>
@@ -671,13 +671,13 @@ export default function EditTechCenterPage() {
             {/* Footer                                                           */}
             {/* ---------------------------------------------------------------- */}
 
-            <div className="flex flex-col-reverse gap-2.5 border-t border-[#E8EBEF] bg-[#FAFBFC] px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+            <div className="flex flex-col-reverse gap-2.5 border-t border-border bg-[#FAFBFC] px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
 
               <button
                 type="button"
                 onClick={() => router.back()}
                 disabled={updateMutation.isPending}
-                className="rounded-lg border border-[#DCE1E7] bg-white px-4 py-2.5 text-sm font-medium text-[#475467] transition-colors hover:bg-[#F8FAFC] hover:text-[#172033] focus:outline-none focus:ring-2 focus:ring-[#12203B]/10 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg border border-[#DCE1E7] bg-card px-4 py-2.5 text-sm font-medium text-[#475467] transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -685,7 +685,7 @@ export default function EditTechCenterPage() {
               <button
                 type="submit"
                 disabled={updateMutation.isPending}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#12203B] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1C2E4E] focus:outline-none focus:ring-2 focus:ring-[#12203B]/20 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1C2E4E] focus:outline-none focus:ring-2 focus:ring-navy/20 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {updateMutation.isPending ? (
                   <>

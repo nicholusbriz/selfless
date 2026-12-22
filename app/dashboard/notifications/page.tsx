@@ -171,28 +171,28 @@ export default function NotificationsPage() {
   const unreadCount = data?.unreadCount ?? 0;
 
   return (
-    <div className="min-h-screen bg-[#f8fafc]">
+    <div className="min-h-screen bg-muted">
       <div className="mx-auto w-full max-w-3xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
         {/* ── Header ── */}
         <header className="mb-4 flex items-center gap-3">
           <button
             onClick={() => router.back()}
             aria-label="Go back"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white text-[#64748b] transition hover:bg-[#f8fafc] hover:text-[#0f172a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/30"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
 
           <div className="min-w-0 flex-1">
-            <h1 className="flex items-center gap-2 text-lg font-bold tracking-tight text-[#0f172a]">
+            <h1 className="flex items-center gap-2 text-lg font-bold tracking-tight text-foreground">
               Notifications
               {unreadCount > 0 && (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1a365d] px-1.5 text-[10px] font-bold tabular-nums text-white">
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-navy px-1.5 text-[10px] font-bold tabular-nums text-white">
                   {unreadCount}
                 </span>
               )}
             </h1>
-            <p className="text-[11px] text-[#64748b]">
+            <p className="text-[11px] text-muted-foreground">
               {unreadCount > 0
                 ? `${unreadCount} unread`
                 : 'You\u2019re all caught up'}
@@ -204,7 +204,7 @@ export default function NotificationsPage() {
               onClick={handleMarkAllAsRead}
               disabled={markAllAsReadMutation.isPending}
               aria-busy={markAllAsReadMutation.isPending}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#1a365d] transition hover:bg-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-semibold text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/30"
             >
               {markAllAsReadMutation.isPending ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -228,13 +228,13 @@ export default function NotificationsPage() {
               {[1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-3 rounded-xl border border-[#e2e8f0] bg-white p-3"
+                  className="flex items-start gap-3 rounded-xl border border-border bg-card p-3"
                 >
-                  <div className="h-8 w-8 shrink-0 animate-pulse rounded-full bg-[#f1f5f9]" />
+                  <div className="h-8 w-8 shrink-0 animate-pulse rounded-full bg-muted" />
                   <div className="flex-1 space-y-2 pt-0.5">
-                    <div className="h-3 w-2/3 animate-pulse rounded bg-[#f1f5f9]" />
-                    <div className="h-3 w-full animate-pulse rounded bg-[#f1f5f9]" />
-                    <div className="h-2.5 w-16 animate-pulse rounded bg-[#f1f5f9]" />
+                    <div className="h-3 w-2/3 animate-pulse rounded bg-muted" />
+                    <div className="h-3 w-full animate-pulse rounded bg-muted" />
+                    <div className="h-2.5 w-16 animate-pulse rounded bg-muted" />
                   </div>
                 </div>
               ))}
@@ -243,15 +243,15 @@ export default function NotificationsPage() {
             <motion.div
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-xl border border-red-100 bg-white p-8 text-center"
+              className="rounded-xl border border-red-100 bg-card p-8 text-center"
             >
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600">
                 <AlertCircle className="h-5 w-5" />
               </div>
-              <h2 className="mt-3 text-sm font-semibold text-[#0f172a]">
+              <h2 className="mt-3 text-sm font-semibold text-foreground">
                 Unable to load notifications
               </h2>
-              <p className="mt-1 text-xs leading-5 text-[#64748b]">
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 Something went wrong. Please try again.
               </p>
             </motion.div>
@@ -259,15 +259,15 @@ export default function NotificationsPage() {
             <motion.div
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-xl border border-dashed border-[#cbd5e1] bg-white p-12 text-center"
+              className="rounded-xl border border-dashed border-border bg-card p-12 text-center"
             >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f1f5f9] text-[#94a3b8]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
                 <Bell className="h-5 w-5" />
               </div>
-              <h2 className="mt-3 text-sm font-semibold text-[#0f172a]">
+              <h2 className="mt-3 text-sm font-semibold text-foreground">
                 No notifications yet
               </h2>
-              <p className="mx-auto mt-1 max-w-xs text-xs leading-5 text-[#64748b]">
+              <p className="mx-auto mt-1 max-w-xs text-xs leading-5 text-muted-foreground">
                 Updates about matches, courses and dashboard activity will
                 appear here.
               </p>
@@ -280,11 +280,11 @@ export default function NotificationsPage() {
 
                 return (
                   <div key={bucket}>
-                    <h2 className="mb-2 px-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#94a3b8]">
+                    <h2 className="mb-2 px-1 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
                       {bucket}
                     </h2>
 
-                    <div className="overflow-hidden rounded-xl border border-[#e2e8f0] bg-white">
+                    <div className="overflow-hidden rounded-xl border border-border bg-card">
                       {list.map((n, i) => {
                         const { Icon, ring } = typeMeta(n.type);
                         const isUnread = !n.isRead;
@@ -297,14 +297,14 @@ export default function NotificationsPage() {
                             transition={{ duration: 0.2, delay: i * 0.02 }}
                             className={cn(
                               'group relative flex items-start gap-3 px-3 py-3 transition sm:px-4 sm:py-3.5',
-                              i !== list.length - 1 && 'border-b border-[#f1f5f9]',
-                              isUnread ? 'bg-[#f8fbff]' : 'bg-white',
-                              'hover:bg-[#f8fafc]',
+                              i !== list.length - 1 && 'border-b border-border',
+                              isUnread ? 'bg-[#f8fbff]' : 'bg-card',
+                              'hover:bg-muted',
                             )}
                           >
                             {/* Unread indicator bar */}
                             {isUnread && (
-                              <span className="absolute left-0 top-0 h-full w-[2px] bg-[#1a365d]" />
+                              <span className="absolute left-0 top-0 h-full w-[2px] bg-navy" />
                             )}
 
                             {/* Type icon */}
@@ -328,13 +328,13 @@ export default function NotificationsPage() {
                                   className={cn(
                                     'text-sm leading-snug',
                                     isUnread
-                                      ? 'font-semibold text-[#0f172a]'
-                                      : 'font-medium text-[#334155]',
+                                      ? 'font-semibold text-foreground'
+                                      : 'font-medium text-muted-foreground',
                                   )}
                                 >
                                   {n.title}
                                 </h3>
-                                <span className="shrink-0 text-[10px] font-medium tabular-nums text-[#94a3b8]">
+                                <span className="shrink-0 text-[10px] font-medium tabular-nums text-muted-foreground">
                                   {relativeTime(n.createdAt)}
                                 </span>
                               </div>
@@ -342,14 +342,14 @@ export default function NotificationsPage() {
                               <p
                                 className={cn(
                                   'mt-0.5 line-clamp-2 text-xs leading-5',
-                                  isUnread ? 'text-[#475569]' : 'text-[#64748b]',
+                                  isUnread ? 'text-muted-foreground' : 'text-muted-foreground',
                                 )}
                               >
                                 {n.message}
                               </p>
 
                               {isUnread && (
-                                <span className="mt-1.5 inline-flex items-center rounded bg-[#1a365d]/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#1a365d]">
+                                <span className="mt-1.5 inline-flex items-center rounded bg-navy/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-foreground">
                                   New
                                 </span>
                               )}
@@ -362,7 +362,7 @@ export default function NotificationsPage() {
                                 onClick={() => handleMarkAsRead(n.id)}
                                 aria-label="Mark as read"
                                 title="Mark as read"
-                                className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#94a3b8] opacity-0 transition hover:bg-white hover:text-[#1a365d] focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30 group-hover:opacity-100"
+                                className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-0 transition hover:bg-card hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/30 group-hover:opacity-100"
                               >
                                 <Check className="h-3.5 w-3.5" />
                               </button>

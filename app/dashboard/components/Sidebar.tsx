@@ -22,8 +22,6 @@ import {
   Briefcase,
   Award,
   Trophy,
-  Building2,
-  HeartHandshake,
   Database,
   Key,
   DollarSign,
@@ -94,6 +92,7 @@ interface NavItem {
   path: string;
   icon: ReactNode;
   roles: string[];
+  isNew?: boolean;
 }
 
 interface NavSection {
@@ -135,6 +134,14 @@ const sharedNavigation: NavSection[] = [
         path: '/dashboard/students',
         icon: <Users className={iconClass} />,
         roles: ALL_ROLES,
+      },
+      {
+        id: 'course-units',
+        label: 'Course Units',
+        path: '/dashboard/course-units',
+        icon: <BookMarked className={iconClass} />,
+        roles: ALL_ROLES,
+        isNew: true,
       },
       {
         id: 'connections',
@@ -180,13 +187,6 @@ const sharedNavigation: NavSection[] = [
         roles: NON_SUPER_ADMIN_ROLES,
       },
       {
-        id: 'course-units',
-        label: 'Course Units',
-        path: '/dashboard/course-units',
-        icon: <BookMarked className={iconClass} />,
-        roles: ['student', 'teacher', 'dev'],
-      },
-      {
         id: 'grades',
         label: 'My Grades',
         path: '/dashboard/grades',
@@ -199,20 +199,6 @@ const sharedNavigation: NavSection[] = [
         path: '/dashboard/admin/teachers',
         icon: <GraduationCap className={iconClass} />,
         roles: ['student'],
-      },
-    ],
-  },
-
-  {
-    id: 'opportunities',
-    label: 'Opportunities',
-    items: [
-      {
-        id: 'browse-internships',
-        label: 'Internships',
-        path: '/dashboard/internships',
-        icon: <Briefcase className={iconClass} />,
-        roles: ALL_ROLES,
       },
     ],
   },
@@ -249,20 +235,6 @@ const sharedNavigation: NavSection[] = [
     id: 'community',
     label: 'Community',
     items: [
-      {
-        id: 'support-groups',
-        label: 'Support Groups',
-        path: '/dashboard/support-groups',
-        icon: <HeartHandshake className={iconClass} />,
-        roles: ALL_ROLES,
-      },
-      {
-        id: 'temple-trips',
-        label: 'Temple Trips',
-        path: '/dashboard/temple-trips',
-        icon: <Building2 className={iconClass} />,
-        roles: ALL_ROLES,
-      },
       {
         id: 'football-team',
         label: 'Sports',
@@ -347,7 +319,6 @@ const adminNavigation: NavSection = {
     { id: 'assign-grades', label: 'Assign Grades', path: '/dashboard/teacher/grades', icon: <Award className={iconClass} />, roles: ['admin'] },
     { id: 'manage-tuition', label: 'Tuition', path: '/dashboard/admin/tuition', icon: <DollarSign className={iconClass} />, roles: ['admin'] },
     { id: 'manage-tech-centers', label: 'Tech Center', path: '/dashboard/admin/tech-centers', icon: <School className={iconClass} />, roles: ['admin'] },
-    { id: 'course-units', label: 'Course Units', path: '/dashboard/course-units', icon: <BookMarked className={iconClass} />, roles: ['admin'] },
     { id: 'manage-cleaning', label: 'Cleaning Management', path: '/dashboard/admin/cleaning', icon: <Calendar className={iconClass} />, roles: ['admin'] },
   ],
 };
@@ -368,7 +339,6 @@ const superAdminNavigation: NavSection = {
   label: 'System',
   items: [
     { id: 'manage-grades', label: 'Manage Grades', path: '/dashboard/manage-grades', icon: <Award className={iconClass} />, roles: ['dev', 'super_admin'] },
-    { id: 'course-units', label: 'Course Units', path: '/dashboard/course-units', icon: <BookMarked className={iconClass} />, roles: ['super_admin'] },
     { id: 'super-admin-dashboard', label: 'Join Requests', path: '/dashboard/super-admin', icon: <Shield className={iconClass} />, roles: ['super_admin'] },
     { id: 'trivia-tracking', label: 'Trivia Tracking', path: '/dashboard/admin/trivia', icon: <Trophy className={iconClass} />, roles: ['dev', 'super_admin'] },
     { id: 'english-class', label: 'English Class', path: '/dashboard/dev/english-hub', icon: <BookOpen className={iconClass} />, roles: ['dev', 'super_admin'] },
@@ -542,14 +512,14 @@ function NavigationItem({
             'w-full h-11 rounded-md',
             'transition-colors duration-150',
             active
-              ? 'bg-[#FBF7EE] text-[#C59B4C]'
-              : 'text-[#1A2B4C] hover:text-[#C59B4C] hover:bg-[#F8F9FA]',
+              ? 'bg-accent text-gold'
+              : 'text-foreground hover:text-gold hover:bg-muted',
           )}
         >
           {active && (
             <motion.span
               layoutId="sidebar-active-indicator"
-              className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r bg-[#C59B4C]"
+              className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r bg-gold"
               transition={{ type: 'spring', stiffness: 450, damping: 32 }}
             />
           )}
@@ -566,17 +536,21 @@ function NavigationItem({
             <motion.span
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              className="absolute right-1 top-1 flex h-3.5 min-w-[14px] items-center justify-center rounded-full border border-white bg-[#C59B4C] px-1 text-[8px] font-semibold leading-none text-white"
+              className="absolute right-1 top-1 flex h-3.5 min-w-[14px] items-center justify-center rounded-full border border-card bg-gold px-1 text-[8px] font-semibold leading-none text-gold-foreground"
             >
               {badge > 9 ? '9+' : badge}
             </motion.span>
           ) : null}
 
+          {item.isNew && !badge && (
+            <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-gold" />
+          )}
+
           <span
             className={cn(
               'absolute left-full top-1/2 ml-2 -translate-y-1/2',
               'whitespace-nowrap rounded-md',
-              'bg-[#1A2B4C] px-2.5 py-1.5 text-[11.5px] font-medium text-white',
+              'bg-navy px-2.5 py-1.5 text-[11.5px] font-medium text-white',
               'shadow-lg',
               'pointer-events-none opacity-0 invisible',
               'translate-x-0 group-hover:translate-x-0.5 group-hover:opacity-100 group-hover:visible',
@@ -602,14 +576,14 @@ function NavigationItem({
           'text-[13px]',
           'transition-colors duration-150',
           active
-            ? 'bg-[#FBF7EE] text-[#1A2B4C] font-semibold'
-            : 'text-[#4B5646] font-medium hover:text-[#1A2B4C] hover:bg-[#F8F9FA]',
+            ? 'bg-accent text-foreground font-semibold'
+            : 'text-muted-foreground font-medium hover:text-foreground hover:bg-muted',
         )}
       >
         {active && (
           <motion.span
             layoutId="sidebar-active-indicator"
-            className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r bg-[#C59B4C]"
+            className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r bg-gold"
             transition={{ type: 'spring', stiffness: 450, damping: 32 }}
           />
         )}
@@ -619,7 +593,7 @@ function NavigationItem({
           whileTap={{ scale: 0.94 }}
           className={cn(
             'flex items-center justify-center transition-colors duration-150',
-            active ? 'text-[#C59B4C]' : 'text-[#4B5646] group-hover:text-[#1A2B4C]',
+            active ? 'text-gold' : 'text-muted-foreground group-hover:text-foreground',
           )}
         >
           {item.icon}
@@ -629,14 +603,20 @@ function NavigationItem({
           {item.label}
         </span>
 
+        {item.isNew && (
+          <span className="shrink-0 rounded-full bg-gold px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide text-gold-foreground">
+            New
+          </span>
+        )}
+
         {badge && badge > 0 ? (
           <motion.span
             initial={{ scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             className={cn(
               'ml-auto flex h-4.5 min-w-[18px] items-center justify-center rounded-full px-1.5',
-              'text-[9.5px] font-semibold leading-none text-white',
-              'bg-[#C59B4C]',
+              'text-[9.5px] font-semibold leading-none text-gold-foreground',
+              'bg-gold',
             )}
           >
             {badge > 99 ? '99+' : badge}
@@ -646,7 +626,7 @@ function NavigationItem({
         <ArrowUpRight
           className={cn(
             'ml-auto h-3 w-3 shrink-0',
-            'text-[#C59B4C]',
+            'text-gold',
             'opacity-0 -translate-x-0.5',
             'group-hover:opacity-100 group-hover:translate-x-0',
             'transition-all duration-150',
@@ -751,9 +731,9 @@ export default function Sidebar({
             : SIDEBAR_WIDTH_EXPANDED,
         }}
         className={cn(
-          'bg-white',
+          'bg-sidebar',
           'flex flex-col overflow-hidden',
-          'border-r border-[#E5E7EB]',
+          'border-r border-sidebar-border',
           'shadow-[0_2px_12px_rgba(26,43,76,0.06)]',
           'transition-[width,transform] duration-300 ease-out',
           'fixed bottom-0 left-0 z-[100]',
@@ -786,7 +766,7 @@ export default function Sidebar({
             <motion.div
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              className="relative flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#C59B4C] shadow-sm"
+              className="relative flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-md bg-gold shadow-sm"
             >
               <Image
                 src="/freedom.png"
@@ -803,10 +783,10 @@ export default function Sidebar({
                 animate={{ opacity: 1, x: 0 }}
                 className="min-w-0 flex-1"
               >
-                <p className="text-[12.5px] font-semibold leading-tight text-[#1A2B4C]">
+                <p className="text-[12.5px] font-semibold leading-tight text-foreground">
                   Selfless
                 </p>
-                <p className="text-[10px] leading-tight text-[#9CA3AF]">
+                <p className="text-[10px] leading-tight text-muted-foreground">
                   Nurturing Resilient Minds
                 </p>
               </motion.div>
@@ -818,7 +798,7 @@ export default function Sidebar({
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               onClick={toggleSidebar}
-              className="ml-auto rounded p-1 text-[#9CA3AF] transition-colors hover:bg-[#F8F9FA] hover:text-[#1A2B4C]"
+              className="ml-auto rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               aria-label="Collapse sidebar"
             >
               <ChevronDown className="h-3.5 w-3.5 rotate-90" />
@@ -841,7 +821,7 @@ export default function Sidebar({
               className="px-2 pt-1 pb-1.5"
             >
               <div className="relative">
-                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
 
                 <input
                   ref={searchInputRef}
@@ -852,17 +832,17 @@ export default function Sidebar({
                   aria-label="Search navigation"
                   className={cn(
                     'h-8 w-full rounded-md border border-transparent pl-8 pr-14',
-                    'bg-[#F8F9FA]',
-                    'text-[12px] text-[#1A2B4C]',
-                    'placeholder:text-[#9CA3AF]',
+                    'bg-muted',
+                    'text-[12px] text-foreground',
+                    'placeholder:text-muted-foreground',
                     'outline-none transition-colors',
-                    'focus:border-[#C59B4C] focus:bg-white',
-                    'focus:ring-2 focus:ring-[#C59B4C]/15',
+                    'focus:border-gold focus:bg-card',
+                    'focus:ring-2 focus:ring-gold/15',
                   )}
                 />
 
                 {!searchQuery && (
-                  <span className="absolute right-2 top-1/2 hidden -translate-y-1/2 items-center gap-0.5 rounded border border-[#E5E7EB] bg-white px-1 py-0.5 text-[9px] font-semibold text-[#9CA3AF] md:flex">
+                  <span className="absolute right-2 top-1/2 hidden -translate-y-1/2 items-center gap-0.5 rounded border border-border bg-card px-1 py-0.5 text-[9px] font-semibold text-muted-foreground md:flex">
                     ⌘K
                   </span>
                 )}
@@ -873,7 +853,7 @@ export default function Sidebar({
                     animate={{ scale: 1 }}
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#9CA3AF] transition-colors hover:text-[#1A2B4C]"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground transition-colors hover:text-foreground"
                     aria-label="Clear navigation search"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -931,8 +911,8 @@ export default function Sidebar({
                         className={cn(
                           'mb-0.5 flex w-full items-center gap-1.5 rounded-md px-2 py-1',
                           'text-[10px] font-semibold uppercase tracking-[0.1em]',
-                          'text-[#9CA3AF]',
-                          'transition-colors duration-150 hover:text-[#4B5646]',
+                          'text-muted-foreground',
+                          'transition-colors duration-150 hover:text-foreground',
                         )}
                         aria-expanded={expanded}
                       >
@@ -983,23 +963,23 @@ export default function Sidebar({
                     animate={{ opacity: 1, y: 0 }}
                     className="px-3 py-8 text-center"
                   >
-                    <Search className="mx-auto mb-2 h-5 w-5 text-[#D1D5DB]" />
-                    <p className="text-[12px] text-[#6B7280]">No pages found</p>
+                    <Search className="mx-auto mb-2 h-5 w-5 text-muted-foreground" />
+                    <p className="text-[12px] text-muted-foreground">No pages found</p>
                   </motion.div>
                 )}
               </div>
             )}
 
             {/* BACK TO HOME */}
-            <div className="mt-2 border-t border-[#F3F4F6] pt-2">
+            <div className="mt-2 border-t border-border pt-2">
               <Link
                 href="/"
                 aria-label="Back to Home"
                 onClick={closeSidebarOnMobile}
                 className={cn(
                   'group relative flex h-10 w-full items-center gap-2.5 rounded-md px-2.5',
-                  'text-[12.5px] font-medium text-[#6B7280]',
-                  'transition-colors duration-150 hover:bg-[#F8F9FA] hover:text-[#1A2B4C]',
+                  'text-[12.5px] font-medium text-muted-foreground',
+                  'transition-colors duration-150 hover:bg-muted hover:text-foreground',
                   !sidebarOpen && 'justify-center px-0',
                 )}
               >
@@ -1008,7 +988,7 @@ export default function Sidebar({
                 {sidebarOpen && <span>Back to Home</span>}
 
                 {!sidebarOpen && (
-                  <span className="pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 whitespace-nowrap rounded-md bg-[#1A2B4C] px-2.5 py-1.5 text-[11.5px] font-medium text-white opacity-0 shadow-lg transition-all duration-150 group-hover:opacity-100 group-hover:visible invisible z-[300]">
+                  <span className="pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 whitespace-nowrap rounded-md bg-navy px-2.5 py-1.5 text-[11.5px] font-medium text-white opacity-0 shadow-lg transition-all duration-150 group-hover:opacity-100 group-hover:visible invisible z-[300]">
                     Back to Home
                   </span>
                 )}
@@ -1020,8 +1000,8 @@ export default function Sidebar({
                 onClick={handleLogout}
                 className={cn(
                   'group relative mt-0.5 flex h-10 w-full items-center gap-2.5 rounded-md px-2.5',
-                  'text-[12.5px] font-medium text-[#6B7280]',
-                  'transition-colors duration-150 hover:bg-[#FBEDE8] hover:text-[#A4462F]',
+                  'text-[12.5px] font-medium text-muted-foreground',
+                  'transition-colors duration-150 hover:bg-destructive/10 hover:text-destructive',
                   !sidebarOpen && 'justify-center px-0',
                 )}
               >
@@ -1030,7 +1010,7 @@ export default function Sidebar({
                 {sidebarOpen && <span>Logout</span>}
 
                 {!sidebarOpen && (
-                  <span className="pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 whitespace-nowrap rounded-md bg-[#1A2B4C] px-2.5 py-1.5 text-[11.5px] font-medium text-white opacity-0 shadow-lg transition-all duration-150 group-hover:opacity-100 group-hover:visible invisible z-[300]">
+                  <span className="pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 whitespace-nowrap rounded-md bg-navy px-2.5 py-1.5 text-[11.5px] font-medium text-white opacity-0 shadow-lg transition-all duration-150 group-hover:opacity-100 group-hover:visible invisible z-[300]">
                     Logout
                   </span>
                 )}
@@ -1047,12 +1027,12 @@ export default function Sidebar({
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
-            className="flex-shrink-0 border-t border-[#F3F4F6] px-1.5 py-1.5"
+            className="flex-shrink-0 border-t border-border px-1.5 py-1.5"
           >
             <Link
               href="/dashboard/profile"
               onClick={closeSidebarOnMobile}
-              className="group flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-[#F8F9FA]"
+              className="group flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-muted"
             >
               {user?.profileImageUrl ? (
                 <Image
@@ -1061,28 +1041,28 @@ export default function Sidebar({
                   width={28}
                   height={28}
                   unoptimized
-                  className="h-7 w-7 rounded-full border border-[#C59B4C] object-cover"
+                  className="h-7 w-7 rounded-full border border-gold object-cover"
                 />
               ) : (
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#C59B4C] text-[10.5px] font-semibold text-white">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-[10.5px] font-semibold text-gold-foreground">
                   {getInitials(user)}
                 </div>
               )}
 
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11.5px] font-semibold text-[#1A2B4C]">
+                <p className="truncate text-[11.5px] font-semibold text-foreground">
                   {user?.firstName} {user?.lastName}
                 </p>
 
                 <div className="mt-0.5 flex items-center gap-1">
-                  <span className="h-1 w-1 rounded-full bg-[#55705B]" />
-                  <p className="truncate text-[9.5px] font-medium uppercase tracking-[0.06em] text-[#9CA3AF]">
+                  <span className="h-1 w-1 rounded-full bg-chart-3" />
+                  <p className="truncate text-[9.5px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
                     {formatRole(userRole)}
                   </p>
                 </div>
               </div>
 
-              <ChevronRight className="h-3 w-3 shrink-0 text-[#D1D5DB] transition-colors group-hover:text-[#C59B4C]" />
+              <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground transition-colors group-hover:text-gold" />
             </Link>
           </motion.div>
         )}
@@ -1091,7 +1071,7 @@ export default function Sidebar({
       <style jsx>{`
         .sidebar-scroll {
           scrollbar-width: thin;
-          scrollbar-color: #e5e7eb transparent;
+          scrollbar-color: var(--border) transparent;
           overscroll-behavior: contain;
           scroll-behavior: smooth;
           -webkit-overflow-scrolling: touch;
@@ -1106,19 +1086,20 @@ export default function Sidebar({
         }
 
         .sidebar-scroll::-webkit-scrollbar-thumb {
-          background-color: #e5e7eb;
+          background-color: var(--border);
           border-radius: 999px;
           border: 1px solid transparent;
           background-clip: padding-box;
         }
 
         .sidebar-scroll:hover::-webkit-scrollbar-thumb {
-          background-color: #d1d5db;
+          background-color: var(--muted-foreground);
           background-clip: padding-box;
         }
 
         .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-          background-color: #9ca3af;
+          background-color: var(--muted-foreground);
+          opacity: 0.7;
           background-clip: padding-box;
         }
       `}</style>

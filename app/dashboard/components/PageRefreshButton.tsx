@@ -46,7 +46,7 @@ export function PageRefreshButton({
       <button
         onClick={handleRefresh}
         disabled={isRefreshing}
-        className={`flex items-center justify-center w-9 h-9 rounded-lg text-[#1A2B4C] hover:text-[#B98A3E] hover:bg-[#F7F6F2] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#B98A3E]/30 disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
+        className={`flex items-center justify-center w-9 h-9 rounded-lg text-foreground hover:text-gold hover:bg-muted transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gold/30 disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
         title="Refresh page"
       >
         <RefreshCw

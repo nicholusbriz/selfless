@@ -73,7 +73,7 @@ export default function TriviaLeaderboardPage() {
         Back to dashboard
       </Link>
 
-      <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm">
         <div className="bg-slate-950 px-6 py-7 text-white sm:px-8">
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300 sm:h-11 sm:w-11">

@@ -94,7 +94,7 @@ const UserAvatar = ({ user, size = 40 }: { user: any; size?: number }) => {
   
   return (
     <div 
-      className="rounded-full bg-gradient-to-br from-[#E8A33D] to-[#C97F1F] flex items-center justify-center text-[#0B0912] font-semibold flex-shrink-0"
+      className="rounded-full bg-gradient-to-br from-gold to-[#C97F1F] flex items-center justify-center text-[#0B0912] font-semibold flex-shrink-0"
       style={{ width: size, height: size, fontSize: size * 0.4 }}
     >
       {initials}
@@ -110,12 +110,12 @@ const StatsCard = ({ title, value, icon, color }: any) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
-    className="bg-[#150F20] border border-[#2A2438] rounded-xl p-6 hover:border-[#E8A33D]/30 transition-all duration-300"
+    className="bg-[#150F20] border border-navy rounded-xl p-6 hover:border-gold/30 transition-all duration-300"
   >
     <div className="flex items-center justify-between">
       <div className="flex-1 min-w-0">
-        <p className="text-sm text-[#6B6358] truncate">{title}</p>
-        <p className="text-2xl font-bold text-[#F5F0E8] mt-1">{value}</p>
+        <p className="text-sm text-muted-foreground truncate">{title}</p>
+        <p className="text-2xl font-bold text-accent-foreground mt-1">{value}</p>
       </div>
       <div className={`w-12 h-12 rounded-xl bg-[#${color}]/10 flex items-center justify-center flex-shrink-0 ml-3`}>
         <div className={`text-[#${color}] w-6 h-6`}>{icon}</div>
@@ -130,7 +130,7 @@ const StatsCard = ({ title, value, icon, color }: any) => (
 
 const AvatarSkeleton = ({ size = 40 }: { size?: number }) => (
   <div 
-    className="rounded-full bg-[#2A2438] animate-pulse flex-shrink-0"
+    className="rounded-full bg-navy animate-pulse flex-shrink-0"
     style={{ width: size, height: size }}
   />
 );
@@ -138,13 +138,13 @@ const AvatarSkeleton = ({ size = 40 }: { size?: number }) => (
 const StatsSkeleton = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
     {Array.from({ length: 4 }).map((_, index) => (
-      <div key={index} className="bg-[#150F20] border border-[#2A2438] rounded-xl p-6">
+      <div key={index} className="bg-[#150F20] border border-navy rounded-xl p-6">
         <div className="flex items-center justify-between">
           <div className="flex-1 min-w-0">
-            <div className="h-4 w-20 bg-[#2A2438] rounded animate-pulse" />
-            <div className="h-8 w-12 bg-[#2A2438] rounded animate-pulse mt-2" />
+            <div className="h-4 w-20 bg-navy rounded animate-pulse" />
+            <div className="h-8 w-12 bg-navy rounded animate-pulse mt-2" />
           </div>
-          <div className="w-12 h-12 rounded-xl bg-[#2A2438] animate-pulse flex-shrink-0" />
+          <div className="w-12 h-12 rounded-xl bg-navy animate-pulse flex-shrink-0" />
         </div>
       </div>
     ))}
@@ -152,26 +152,26 @@ const StatsSkeleton = () => (
 );
 
 const TableSkeleton = () => (
-  <div className="bg-[#150F20] border border-[#2A2438] rounded-2xl overflow-hidden">
+  <div className="bg-[#150F20] border border-navy rounded-2xl overflow-hidden">
     {Array.from({ length: 5 }).map((_, index) => (
-      <div key={index} className="p-4 border-b border-[#2A2438] last:border-b-0">
+      <div key={index} className="p-4 border-b border-navy last:border-b-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4 flex-1">
             <AvatarSkeleton size={40} />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-3 flex-wrap">
-                <div className="h-4 w-32 bg-[#2A2438] rounded animate-pulse" />
-                <div className="h-5 w-24 bg-[#2A2438] rounded-full animate-pulse" />
+                <div className="h-4 w-32 bg-navy rounded animate-pulse" />
+                <div className="h-5 w-24 bg-navy rounded-full animate-pulse" />
               </div>
               <div className="flex items-center gap-4 mt-1">
-                <div className="h-3 w-48 bg-[#2A2438] rounded animate-pulse" />
-                <div className="h-3 w-32 bg-[#2A2438] rounded animate-pulse" />
+                <div className="h-3 w-48 bg-navy rounded animate-pulse" />
+                <div className="h-3 w-32 bg-navy rounded animate-pulse" />
               </div>
             </div>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0 ml-4">
-            <div className="w-8 h-8 bg-[#2A2438] rounded-lg animate-pulse" />
-            <div className="w-8 h-8 bg-[#2A2438] rounded-lg animate-pulse" />
+            <div className="w-8 h-8 bg-navy rounded-lg animate-pulse" />
+            <div className="w-8 h-8 bg-navy rounded-lg animate-pulse" />
           </div>
         </div>
       </div>
@@ -321,13 +321,13 @@ export default function PasswordResetsPage() {
       <div className="min-h-screen">
         {/* Header Skeleton */}
         <div className="flex items-center gap-4 mb-8">
-          <div className="w-10 h-10 bg-[#2A2438] rounded-lg animate-pulse" />
-          <div className="w-10 h-10 bg-[#2A2438] rounded-lg animate-pulse" />
-          <div className="h-8 w-px bg-[#2A2438]" />
-          <div className="w-10 h-10 bg-[#2A2438] rounded-lg animate-pulse" />
-          <div className="h-8 w-px bg-[#2A2438]" />
-          <div className="h-8 w-48 bg-[#2A2438] rounded animate-pulse" />
-          <div className="h-4 w-64 bg-[#2A2438] rounded animate-pulse mt-1" />
+          <div className="w-10 h-10 bg-navy rounded-lg animate-pulse" />
+          <div className="w-10 h-10 bg-navy rounded-lg animate-pulse" />
+          <div className="h-8 w-px bg-navy" />
+          <div className="w-10 h-10 bg-navy rounded-lg animate-pulse" />
+          <div className="h-8 w-px bg-navy" />
+          <div className="h-8 w-48 bg-navy rounded animate-pulse" />
+          <div className="h-4 w-64 bg-navy rounded animate-pulse mt-1" />
         </div>
         
         <StatsSkeleton />
@@ -340,14 +340,14 @@ export default function PasswordResetsPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 rounded-full bg-[#F87171]/10 flex items-center justify-center mx-auto mb-4">
-            <AlertTriangle className="w-8 h-8 text-[#F87171]" />
+          <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-4">
+            <AlertTriangle className="w-8 h-8 text-destructive" />
           </div>
-          <h3 className="text-xl font-semibold text-[#F5F0E8] mb-2">Access Denied</h3>
-          <p className="text-[#A79C8C]">{error}</p>
+          <h3 className="text-xl font-semibold text-accent-foreground mb-2">Access Denied</h3>
+          <p className="text-muted-foreground">{error}</p>
           <button
             onClick={() => router.push('/dashboard/dev')}
-            className="mt-4 px-6 py-2 bg-[#E8A33D] text-[#0B0912] rounded-lg hover:bg-[#C97F1F] transition-colors"
+            className="mt-4 px-6 py-2 bg-gold text-[#0B0912] rounded-lg hover:bg-[#C97F1F] transition-colors"
           >
             Return to Dashboard
           </button>
@@ -362,31 +362,31 @@ export default function PasswordResetsPage() {
       <div className="flex items-center gap-4 mb-8">
         <button
           onClick={() => router.back()}
-          className="p-2 rounded-lg bg-[#2A2438]/50 hover:bg-[#2A2438] text-[#A79C8C] hover:text-[#F5F0E8] transition-all duration-200"
+          className="p-2 rounded-lg bg-navy/50 hover:bg-navy text-muted-foreground hover:text-accent-foreground transition-all duration-200"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
         
         <button
           onClick={() => router.push('/')}
-          className="p-2 rounded-lg bg-[#2A2438]/50 hover:bg-[#2A2438] text-[#A79C8C] hover:text-[#F5F0E8] transition-all duration-200"
+          className="p-2 rounded-lg bg-navy/50 hover:bg-navy text-muted-foreground hover:text-accent-foreground transition-all duration-200"
         >
           <Home className="w-5 h-5" />
         </button>
         
-        <div className="h-8 w-px bg-[#2A2438]" />
+        <div className="h-8 w-px bg-navy" />
         
-        <div className="p-2.5 rounded-xl bg-gradient-to-br from-[#E8A33D]/20 to-[#C97F1F]/10 border border-[#E8A33D]/20">
-          <Key className="w-6 h-6 text-[#E8A33D]" />
+        <div className="p-2.5 rounded-xl bg-gradient-to-br from-gold/20 to-[#C97F1F]/10 border border-gold/20">
+          <Key className="w-6 h-6 text-gold" />
         </div>
         
-        <div className="h-8 w-px bg-[#2A2438]" />
+        <div className="h-8 w-px bg-navy" />
         
         <div>
-          <h1 className="text-2xl font-bold text-[#F5F0E8]" style={{ fontFamily: 'var(--font-display)' }}>
+          <h1 className="text-2xl font-bold text-accent-foreground" style={{ fontFamily: 'var(--font-display)' }}>
             Password Reset Requests
           </h1>
-          <p className="text-sm text-[#A79C8C]">Manage user password reset tokens</p>
+          <p className="text-sm text-muted-foreground">Manage user password reset tokens</p>
         </div>
       </div>
 
@@ -420,14 +420,14 @@ export default function PasswordResetsPage() {
 
       {/* Actions */}
       <div className="flex items-center justify-between mb-6">
-        <p className="text-[#A79C8C] text-sm">
+        <p className="text-muted-foreground text-sm">
           {users.length === 0 
             ? 'No active password reset requests' 
             : `${users.length} user${users.length > 1 ? 's' : ''} waiting for password reset`}
         </p>
         <button
           onClick={fetchPasswordResets}
-          className="px-4 py-2 bg-[#2A2438] text-[#A79C8C] rounded-lg hover:bg-[#3A3448] hover:text-[#F5F0E8] transition-colors duration-200 flex items-center gap-2"
+          className="px-4 py-2 bg-navy text-muted-foreground rounded-lg hover:bg-[#3A3448] hover:text-accent-foreground transition-colors duration-200 flex items-center gap-2"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -436,50 +436,50 @@ export default function PasswordResetsPage() {
 
       {/* Users Table */}
       {users.length === 0 ? (
-        <div className="bg-[#150F20] border border-[#2A2438] rounded-2xl p-12 text-center">
-          <div className="w-16 h-16 rounded-full bg-[#2A2438] flex items-center justify-center mx-auto mb-4">
-            <Key className="w-8 h-8 text-[#6B6358]" />
+        <div className="bg-[#150F20] border border-navy rounded-2xl p-12 text-center">
+          <div className="w-16 h-16 rounded-full bg-navy flex items-center justify-center mx-auto mb-4">
+            <Key className="w-8 h-8 text-muted-foreground" />
           </div>
-          <h3 className="text-xl font-semibold text-[#F5F0E8] mb-2">No Active Requests</h3>
-          <p className="text-[#A79C8C]">There are currently no users waiting for password reset codes.</p>
+          <h3 className="text-xl font-semibold text-accent-foreground mb-2">No Active Requests</h3>
+          <p className="text-muted-foreground">There are currently no users waiting for password reset codes.</p>
         </div>
       ) : (
-        <div className="bg-[#150F20] border border-[#2A2438] rounded-2xl overflow-hidden">
+        <div className="bg-[#150F20] border border-navy rounded-2xl overflow-hidden">
           <div className="hidden lg:block">
             {/* Desktop Table */}
             <table className="w-full">
               <thead className="bg-[#0B0912]/50">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-[#A79C8C] uppercase tracking-wider">User</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-[#A79C8C] uppercase tracking-wider">Reset Token</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-[#A79C8C] uppercase tracking-wider">Tech Center</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-[#A79C8C] uppercase tracking-wider">Location</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-[#A79C8C] uppercase tracking-wider">Expires</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-[#A79C8C] uppercase tracking-wider">Actions</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">User</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Reset Token</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Tech Center</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Location</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Expires</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#2A2438]">
+              <tbody className="divide-y divide-navy">
                 {users.map((user) => (
-                  <tr key={user.id} className="hover:bg-[#2A2438]/20 transition-colors">
+                  <tr key={user.id} className="hover:bg-navy/20 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <UserAvatar user={user} size={40} />
                         <div>
-                          <p className="font-medium text-[#F5F0E8]">
+                          <p className="font-medium text-accent-foreground">
                             {user.firstName} {user.lastName}
                           </p>
-                          <p className="text-sm text-[#A79C8C]">{user.email}</p>
+                          <p className="text-sm text-muted-foreground">{user.email}</p>
                         </div>
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
-                        <code className="px-3 py-1 bg-[#0B0912] rounded-lg text-[#E8A33D] font-mono text-sm">
+                        <code className="px-3 py-1 bg-[#0B0912] rounded-lg text-gold font-mono text-sm">
                           {user.resetToken}
                         </code>
                         <button
                           onClick={() => copyToken(user.resetToken)}
-                          className="p-1.5 rounded-lg bg-[#2A2438] hover:bg-[#3A3448] text-[#A79C8C] hover:text-[#F5F0E8] transition-colors"
+                          className="p-1.5 rounded-lg bg-navy hover:bg-[#3A3448] text-muted-foreground hover:text-accent-foreground transition-colors"
                         >
                           {copiedToken === user.resetToken ? (
                             <Check className="w-4 h-4 text-[#34D399]" />
@@ -491,14 +491,14 @@ export default function PasswordResetsPage() {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
-                        <Building2 className="w-4 h-4 text-[#6B6358]" />
-                        <span className="text-[#F5F0E8]">{user.techCenter?.name || 'N/A'}</span>
+                        <Building2 className="w-4 h-4 text-muted-foreground" />
+                        <span className="text-accent-foreground">{user.techCenter?.name || 'N/A'}</span>
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4 text-[#6B6358]" />
-                        <span className="text-[#F5F0E8]">
+                        <MapPin className="w-4 h-4 text-muted-foreground" />
+                        <span className="text-accent-foreground">
                           {user.techCenter?.country?.name || 'N/A'}
                           {user.techCenter?.city && `, ${user.techCenter.city}`}
                         </span>
@@ -506,19 +506,19 @@ export default function PasswordResetsPage() {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-[#6B6358]" />
-                        <span className="text-[#F5F0E8] text-sm">
+                        <Clock className="w-4 h-4 text-muted-foreground" />
+                        <span className="text-accent-foreground text-sm">
                           {getTimeRemaining(user.resetTokenExpiry)}
                         </span>
                       </div>
-                      <p className="text-xs text-[#6B6358] mt-1">
+                      <p className="text-xs text-muted-foreground mt-1">
                         {formatDate(user.resetTokenExpiry)}
                       </p>
                     </td>
                     <td className="px-6 py-4">
                       <button
                         onClick={() => revokeToken(user.id)}
-                        className="p-2 rounded-lg bg-[#F87171]/10 hover:bg-[#F87171]/20 text-[#F87171] hover:text-[#F87171] transition-colors"
+                        className="p-2 rounded-lg bg-destructive/10 hover:bg-destructive/20 text-destructive hover:text-destructive transition-colors"
                         title="Revoke token"
                       >
                         <X className="w-4 h-4" />
@@ -533,20 +533,20 @@ export default function PasswordResetsPage() {
           {/* Mobile Cards */}
           <div className="lg:hidden space-y-4 p-4">
             {users.map((user) => (
-              <div key={user.id} className="bg-[#0B0912]/50 rounded-xl p-4 border border-[#2A2438]">
+              <div key={user.id} className="bg-[#0B0912]/50 rounded-xl p-4 border border-navy">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-3">
                     <UserAvatar user={user} size={48} />
                     <div>
-                      <p className="font-medium text-[#F5F0E8]">
+                      <p className="font-medium text-accent-foreground">
                         {user.firstName} {user.lastName}
                       </p>
-                      <p className="text-sm text-[#A79C8C]">{user.email}</p>
+                      <p className="text-sm text-muted-foreground">{user.email}</p>
                     </div>
                   </div>
                   <button
                     onClick={() => revokeToken(user.id)}
-                    className="p-2 rounded-lg bg-[#F87171]/10 hover:bg-[#F87171]/20 text-[#F87171] transition-colors"
+                    className="p-2 rounded-lg bg-destructive/10 hover:bg-destructive/20 text-destructive transition-colors"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -554,14 +554,14 @@ export default function PasswordResetsPage() {
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-[#A79C8C]">Reset Token</span>
+                    <span className="text-sm text-muted-foreground">Reset Token</span>
                     <div className="flex items-center gap-2">
-                      <code className="px-2 py-1 bg-[#150F20] rounded text-[#E8A33D] font-mono text-sm">
+                      <code className="px-2 py-1 bg-[#150F20] rounded text-gold font-mono text-sm">
                         {user.resetToken}
                       </code>
                       <button
                         onClick={() => copyToken(user.resetToken)}
-                        className="p-1 rounded bg-[#2A2438] hover:bg-[#3A3448] text-[#A79C8C] transition-colors"
+                        className="p-1 rounded bg-navy hover:bg-[#3A3448] text-muted-foreground transition-colors"
                       >
                         {copiedToken === user.resetToken ? (
                           <Check className="w-3 h-3 text-[#34D399]" />
@@ -573,25 +573,25 @@ export default function PasswordResetsPage() {
                   </div>
 
                   <div className="flex items-center gap-2 text-sm">
-                    <Building2 className="w-4 h-4 text-[#6B6358]" />
-                    <span className="text-[#F5F0E8]">{user.techCenter?.name || 'N/A'}</span>
+                    <Building2 className="w-4 h-4 text-muted-foreground" />
+                    <span className="text-accent-foreground">{user.techCenter?.name || 'N/A'}</span>
                   </div>
 
                   <div className="flex items-center gap-2 text-sm">
-                    <MapPin className="w-4 h-4 text-[#6B6358]" />
-                    <span className="text-[#F5F0E8]">
+                    <MapPin className="w-4 h-4 text-muted-foreground" />
+                    <span className="text-accent-foreground">
                       {user.techCenter?.country?.name || 'N/A'}
                       {user.techCenter?.city && `, ${user.techCenter.city}`}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-2 text-sm">
-                    <Clock className="w-4 h-4 text-[#6B6358]" />
-                    <span className="text-[#F5F0E8]">
+                    <Clock className="w-4 h-4 text-muted-foreground" />
+                    <span className="text-accent-foreground">
                       {getTimeRemaining(user.resetTokenExpiry)}
                     </span>
                   </div>
-                  <p className="text-xs text-[#6B6358]">
+                  <p className="text-xs text-muted-foreground">
                     {formatDate(user.resetTokenExpiry)}
                   </p>
                 </div>

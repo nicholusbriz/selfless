@@ -50,7 +50,7 @@ const TOKENS = {
 };
 
 const focusRing =
-  'focus:outline-none focus:ring-2 focus:ring-[#1a365d]/20 focus:ring-offset-2';
+  'focus:outline-none focus:ring-2 focus:ring-navy/20 focus:ring-offset-2';
 
 export default function DevDashboardPage() {
   const router = useRouter();
@@ -131,7 +131,7 @@ export default function DevDashboardPage() {
 
   return (
     <main
-      className="min-h-screen bg-[#f4f6f9] text-[#172033]"
+      className="min-h-screen bg-[#f4f6f9] text-foreground"
       style={
         {
           '--brand': TOKENS.brand,
@@ -146,16 +146,16 @@ export default function DevDashboardPage() {
           <button
             type="button"
             onClick={() => router.back()}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#dfe5ec] bg-white text-[#64748b] shadow-sm transition-colors hover:border-[#cbd5e1] hover:bg-[#f8fafc] hover:text-[#1a365d] ${focusRing}`}
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:border-border hover:bg-muted hover:text-foreground ${focusRing}`}
             aria-label="Go back"
           >
             <ArrowLeft className="h-4.5 w-4.5" />
           </button>
 
-          <div className="mx-1 hidden h-6 w-px bg-[#dfe5ec] sm:block" />
+          <div className="mx-1 hidden h-6 w-px bg-muted sm:block" />
 
           <div className="min-w-0">
-            <h1 className="truncate text-xl font-bold tracking-tight text-[#172033] sm:text-2xl">
+            <h1 className="truncate text-xl font-bold tracking-tight text-foreground sm:text-2xl">
               Developer Dashboard
             </h1>
           </div>
@@ -164,18 +164,18 @@ export default function DevDashboardPage() {
         {/* ==========================================================
             Session Invalidation
         ========================================================== */}
-        <section className="overflow-hidden rounded-xl border border-[#dfe5ec] bg-white shadow-sm">
-          <div className="border-b border-[#dfe5ec] px-5 py-5 sm:px-7">
+        <section className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <div className="border-b border-border px-5 py-5 sm:px-7">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#fdf0f0] text-[#a52121]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
                 <ShieldAlert className="h-5 w-5" />
               </div>
 
               <div className="min-w-0">
-                <h2 className="text-lg font-bold text-[#172033] sm:text-xl">
+                <h2 className="text-lg font-bold text-foreground sm:text-xl">
                   Session Invalidation
                 </h2>
-                <p className="mt-1 text-sm leading-6 text-[#64748b]">
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
                   Invalidate user sessions by tech center. This will force all
                   affected users to re-authenticate.
                 </p>
@@ -188,7 +188,7 @@ export default function DevDashboardPage() {
               <div>
                 <label
                   htmlFor="tech-center-select"
-                  className="block text-sm font-medium text-[#172033]"
+                  className="block text-sm font-medium text-foreground"
                 >
                   Select Tech Center
                 </label>
@@ -197,7 +197,7 @@ export default function DevDashboardPage() {
                     id="tech-center-select"
                     value={selectedTechCenter}
                     onChange={(e) => setSelectedTechCenter(e.target.value)}
-                    className={`w-full appearance-none rounded-lg border border-[#dfe5ec] bg-white px-4 py-2.5 pr-10 text-sm text-[#172033] shadow-sm focus:border-[#1a365d] focus:outline-none focus:ring-2 focus:ring-[#1a365d]/20 ${focusRing}`}
+                    className={`w-full appearance-none rounded-lg border border-border bg-card px-4 py-2.5 pr-10 text-sm text-foreground shadow-sm focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20 ${focusRing}`}
                   >
                     <option value="">All Tech Centers</option>
                     {techCenters.map((tc) => (
@@ -207,10 +207,10 @@ export default function DevDashboardPage() {
                     ))}
                   </select>
                   <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-                    <ChevronDown className="h-4 w-4 text-[#64748b]" />
+                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
                   </div>
                 </div>
-                <p className="mt-1.5 text-xs text-[#64748b]">
+                <p className="mt-1.5 text-xs text-muted-foreground">
                   {selectedTechCenter
                     ? 'Will invalidate sessions for users in selected tech center only'
                     : 'Will invalidate sessions for all users across all tech centers'}
@@ -221,7 +221,7 @@ export default function DevDashboardPage() {
                 type="button"
                 onClick={handleInvalidateSessions}
                 disabled={isInvalidating}
-                className={`inline-flex items-center gap-2 rounded-lg bg-[#a52121] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#8a1a1a] disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
+                className={`inline-flex items-center gap-2 rounded-lg bg-destructive px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#8a1a1a] disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
               >
                 <ShieldAlert className="h-4 w-4" />
                 {isInvalidating
@@ -235,8 +235,8 @@ export default function DevDashboardPage() {
                 <p
                   className={`text-sm ${
                     sessionMessage.includes('Invalidated')
-                      ? 'text-[#17734b]'
-                      : 'text-[#a52121]'
+                      ? 'text-chart-3'
+                      : 'text-destructive'
                   }`}
                 >
                   {sessionMessage}
@@ -249,18 +249,18 @@ export default function DevDashboardPage() {
         {/* ==========================================================
             Azure Media Upload — drag & drop, preview, Azure-hosted
         ========================================================== */}
-        <section className="mt-6 overflow-hidden rounded-xl border border-[#dfe5ec] bg-white shadow-sm">
-          <div className="border-b border-[#dfe5ec] px-5 py-5 sm:px-7">
+        <section className="mt-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <div className="border-b border-border px-5 py-5 sm:px-7">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#eef2f8] text-[#1a365d]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">
                 <CloudUpload className="h-5 w-5" />
               </div>
 
               <div className="min-w-0">
-                <h2 className="text-lg font-bold text-[#172033] sm:text-xl">
+                <h2 className="text-lg font-bold text-foreground sm:text-xl">
                   Azure Media Upload
                 </h2>
-                <p className="mt-1 text-sm leading-6 text-[#64748b]">
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
                   Drag a file onto the area below, or click to browse. Files
                   upload directly to Azure Blob Storage and preview instantly.
                 </p>
@@ -279,38 +279,38 @@ export default function DevDashboardPage() {
             />
 
             {azureMessage && (
-              <p className="mt-4 text-sm font-medium text-[#17734b]">
+              <p className="mt-4 text-sm font-medium text-chart-3">
                 {azureMessage}
               </p>
             )}
 
             {lastAzureUpload && (
-              <div className="mt-4 rounded-lg border border-[#dfe5ec] bg-[#f8fafc] p-4">
-                <p className="text-xs font-medium uppercase tracking-wide text-[#94a3b8]">
+              <div className="mt-4 rounded-lg border border-border bg-muted p-4">
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   Last uploaded file
                 </p>
 
                 <dl className="mt-2 space-y-1 text-sm">
                   <div className="flex gap-2">
-                    <dt className="font-medium text-[#172033]">Name:</dt>
-                    <dd className="text-[#64748b]">
+                    <dt className="font-medium text-foreground">Name:</dt>
+                    <dd className="text-muted-foreground">
                       {lastAzureUpload.fileName}
                     </dd>
                   </div>
                   <div className="flex gap-2">
-                    <dt className="font-medium text-[#172033]">Type:</dt>
-                    <dd className="text-[#64748b]">
+                    <dt className="font-medium text-foreground">Type:</dt>
+                    <dd className="text-muted-foreground">
                       {lastAzureUpload.contentType}
                     </dd>
                   </div>
                   <div className="flex gap-2">
-                    <dt className="font-medium text-[#172033]">Size:</dt>
-                    <dd className="text-[#64748b]">
+                    <dt className="font-medium text-foreground">Size:</dt>
+                    <dd className="text-muted-foreground">
                       {(lastAzureUpload.size / 1024 / 1024).toFixed(2)} MB
                     </dd>
                   </div>
                   <div className="flex min-w-0 gap-2">
-                    <dt className="shrink-0 font-medium text-[#172033]">
+                    <dt className="shrink-0 font-medium text-foreground">
                       URL:
                     </dt>
                     <dd className="min-w-0">
@@ -318,7 +318,7 @@ export default function DevDashboardPage() {
                         href={lastAzureUpload.publicUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="break-all text-[#1a365d] underline"
+                        className="break-all text-foreground underline"
                       >
                         {lastAzureUpload.publicUrl}
                       </a>
@@ -333,16 +333,16 @@ export default function DevDashboardPage() {
         {/* ==========================================================
             Your Azure Videos — fetched from Azure and played inline
         ========================================================== */}
-        <section className="mt-6 overflow-hidden rounded-xl border border-[#dfe5ec] bg-white shadow-sm">
-          <div className="flex items-center gap-3 border-b border-[#dfe5ec] px-5 py-5 sm:px-7">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#eef2f8] text-[#1a365d]">
+        <section className="mt-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <div className="flex items-center gap-3 border-b border-border px-5 py-5 sm:px-7">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-muted text-foreground">
               <Video className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#172033]">
+              <h2 className="text-lg font-bold text-foreground">
                 Dashboard Videos
               </h2>
-              <p className="text-sm text-[#64748b]">
+              <p className="text-sm text-muted-foreground">
                 Videos categorized for the dashboard.
               </p>
             </div>
@@ -355,16 +355,16 @@ export default function DevDashboardPage() {
         {/* ==========================================================
             Approved gallery posts — includes community photos and videos
         ========================================================== */}
-        <section className="mt-6 overflow-hidden rounded-xl border border-[#dfe5ec] bg-white shadow-sm">
-          <div className="flex items-center gap-3 border-b border-[#dfe5ec] px-5 py-5 sm:px-7">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#edf7f2] text-[#17734b]">
+        <section className="mt-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <div className="flex items-center gap-3 border-b border-border px-5 py-5 sm:px-7">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#edf7f2] text-chart-3">
               <Video className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#172033]">
+              <h2 className="text-lg font-bold text-foreground">
                 Approved Gallery Posts
               </h2>
-              <p className="text-sm text-[#64748b]">
+              <p className="text-sm text-muted-foreground">
                 Approved photos and videos from gallery posts. Deleting a post also removes its comments and replies.
               </p>
             </div>
@@ -382,16 +382,16 @@ export default function DevDashboardPage() {
         {/* ==========================================================
             Rejected videos — includes gallery submissions
         ========================================================== */}
-        <section className="mt-6 overflow-hidden rounded-xl border border-[#f1d5d5] bg-white shadow-sm">
+        <section className="mt-6 overflow-hidden rounded-xl border border-[#f1d5d5] bg-card shadow-sm">
           <div className="flex items-center gap-3 border-b border-[#f1d5d5] px-5 py-5 sm:px-7">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#fdf0f0] text-[#a52121]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
               <Video className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#172033]">
+              <h2 className="text-lg font-bold text-foreground">
                 Rejected Videos
               </h2>
-              <p className="text-sm text-[#64748b]">
+              <p className="text-sm text-muted-foreground">
                 Videos rejected from Media Approvals, including community posts.
               </p>
             </div>

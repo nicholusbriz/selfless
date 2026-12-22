@@ -2,11 +2,13 @@
 
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import Link from 'next/link';
 import {
   AlertCircle,
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  Plus,
   Search,
 } from 'lucide-react';
 
@@ -16,6 +18,7 @@ interface StudentCourse {
   id: string;
   courseUnit: string;
   credits: number;
+  takesReligion: boolean;
 }
 
 interface Student {
@@ -62,34 +65,34 @@ const STUDENTS_PER_PAGE = 50;
 function CourseUnitsSkeleton() {
   return (
     <div className="mx-auto w-full max-w-5xl animate-pulse px-4 py-6 sm:px-6" aria-label="Loading course units" aria-busy="true">
-      <div className="mb-6 border-b border-[#D1D5DB] pb-4">
-        <div className="h-7 w-48 bg-[#E5E7EB]" />
-        <div className="mt-2 h-4 w-72 max-w-full bg-[#E5E7EB]" />
+      <div className="mb-6 border-b border-border pb-4">
+        <div className="h-7 w-48 bg-border" />
+        <div className="mt-2 h-4 w-72 max-w-full bg-border" />
       </div>
       <div className="mb-6 grid gap-4 sm:grid-cols-2">
         <div>
-          <div className="mb-2 h-4 w-24 bg-[#E5E7EB]" />
-          <div className="h-10 bg-[#E5E7EB]" />
+          <div className="mb-2 h-4 w-24 bg-border" />
+          <div className="h-10 bg-border" />
         </div>
         <div>
-          <div className="mb-2 h-4 w-24 bg-[#E5E7EB]" />
-          <div className="h-10 bg-[#E5E7EB]" />
+          <div className="mb-2 h-4 w-24 bg-border" />
+          <div className="h-10 bg-border" />
         </div>
       </div>
       <div className="mb-6 flex gap-2">
-        <div className="h-11 w-32 bg-[#E5E7EB]" />
-        <div className="h-11 w-32 bg-[#E5E7EB]" />
-        <div className="h-11 w-32 bg-[#E5E7EB]" />
+        <div className="h-11 w-32 bg-border" />
+        <div className="h-11 w-32 bg-border" />
+        <div className="h-11 w-32 bg-border" />
       </div>
       <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
         {[0, 1, 2, 3, 4, 5].map((item) => (
-          <div key={item} className="border-t border-[#D1D5DB] py-4">
-            <div className="h-5 w-2/3 bg-[#E5E7EB]" />
-            <div className="mt-2 h-3 w-1/2 bg-[#E5E7EB]" />
+          <div key={item} className="border-t border-border py-4">
+            <div className="h-5 w-2/3 bg-border" />
+            <div className="mt-2 h-3 w-1/2 bg-border" />
             <div className="mt-4 space-y-2">
-              <div className="h-4 w-full bg-[#E5E7EB]" />
-              <div className="h-4 w-4/5 bg-[#E5E7EB]" />
-              <div className="h-4 w-3/4 bg-[#E5E7EB]" />
+              <div className="h-4 w-full bg-border" />
+              <div className="h-4 w-4/5 bg-border" />
+              <div className="h-4 w-3/4 bg-border" />
             </div>
           </div>
         ))}
@@ -121,8 +124,6 @@ export default function CourseUnitsPage() {
     useState<CourseEnrollment>('with-courses');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const canViewAllCenters =
-    user?.role === 'super_admin' || user?.role === 'dev';
   const canViewCourseUnits = [
     'student',
     'teacher',
@@ -130,6 +131,9 @@ export default function CourseUnitsPage() {
     'dev',
     'super_admin',
   ].includes(user?.role ?? '');
+  // Every allowed role sees the org-wide roster — it is the source of truth
+  // for all students' course units across every tech center.
+  const canViewAllCenters = canViewCourseUnits;
 
   const {
     data,
@@ -263,26 +267,42 @@ export default function CourseUnitsPage() {
 
   if (!canViewCourseUnits) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-8 text-sm text-[#1A2B4C]">
+      <div className="mx-auto max-w-5xl px-4 py-8 text-sm text-foreground">
         You do not have permission to view the course units roster.
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#F7F6F2] text-[#1A2B4C]">
-      <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6">
-        <header className="mb-6 border-b border-[#D1D5DB] pb-4">
-          <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 shrink-0 text-[#B98A3E]" aria-hidden="true" />
-            <h1 className="break-words text-xl font-bold sm:text-2xl">
-              Course Units
-            </h1>
+    <main className="min-h-screen overflow-x-hidden bg-muted text-foreground">
+      <header className="w-full bg-navy px-4 py-3 sm:px-6">
+        <div className="mx-auto w-full max-w-5xl">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex min-w-0 items-center gap-2">
+              <BookOpen className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gold">
+                Academics
+              </p>
+              <span className="text-white/40" aria-hidden="true">/</span>
+              <h1 className="truncate text-[20px] font-bold tracking-tight text-white sm:text-[22px]">
+                All Course Units
+              </h1>
+            </div>
+            <Link
+              href="/dashboard/courses"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-gold px-3.5 py-2 text-sm font-semibold text-gold-foreground transition-colors hover:bg-gold/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              Add courses
+            </Link>
           </div>
-          <p className="mt-1 text-sm text-[#4B5646]">
-            View each student&apos;s courses and total credits by tech center.
+          <p className="mt-1 text-[12px] text-white/70">
+            View course units from all students across every tech center.
           </p>
-        </header>
+          <div className="mt-2 h-[2px] w-7 bg-gold" />
+        </div>
+      </header>
+      <div className="mx-auto w-full max-w-5xl px-4 pb-6 pt-5 sm:px-6">
 
         <section
           aria-label="Roster filters"
@@ -290,38 +310,10 @@ export default function CourseUnitsPage() {
         >
           <div className="min-w-0">
             <label
-              htmlFor="course-units-search"
-              className="mb-1 block text-sm font-semibold"
-            >
-              Search students, courses, or tech centers
-            </label>
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]"
-                aria-hidden="true"
-              />
-              <input
-                id="course-units-search"
-                type="search"
-                value={searchQuery}
-                onChange={(event) => {
-                  setSearchQuery(event.target.value);
-                  setCurrentPage(1);
-                }}
-                placeholder="Search by student name, course, or tech center"
-                className="h-10 w-full min-w-0 border border-[#D1D5DB] bg-white py-2 pl-9 pr-3 text-sm focus:border-[#1A2B4C] focus:outline-none focus:ring-2 focus:ring-[#B98A3E]"
-              />
-            </div>
-            <p className="mt-1 text-xs text-[#6B7280]">
-              Searches the roster already loaded in this page.
-            </p>
-          </div>
-          <div className="min-w-0">
-            <label
               htmlFor="tech-center-filter"
               className="mb-1 block text-sm font-semibold"
             >
-              Tech center
+              Filter by tech center
             </label>
             <select
               id="tech-center-filter"
@@ -330,7 +322,7 @@ export default function CourseUnitsPage() {
                 setSelectedTechCenter(event.target.value);
                 setCurrentPage(1);
               }}
-              className="h-10 w-full min-w-0 border border-[#D1D5DB] bg-white px-3 text-sm focus:border-[#1A2B4C] focus:outline-none focus:ring-2 focus:ring-[#B98A3E]"
+              className="h-10 w-full min-w-0 border border-border bg-card px-3 text-sm focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold"
             >
               <option value="all">
                 {canViewAllCenters ? 'All tech centers' : 'My tech center'}
@@ -343,20 +335,16 @@ export default function CourseUnitsPage() {
             </select>
           </div>
           <div className="min-w-0 sm:col-span-2">
-            <span className="mb-2 block text-sm font-semibold">Study load</span>
-            <p className="mb-2 text-xs text-[#6B7280]">
-              Full-time: 6 or more credits. Part-time: fewer than 6 credits.
-            </p>
             <nav
               aria-label="Filter students by study load"
-              className="flex flex-wrap gap-2"
+              className="flex flex-nowrap gap-2 overflow-x-auto"
             >
               {(
                 [
                   {
                     id: 'all',
-                    label: 'All students',
-                    count: visibleStudentCount,
+                    label: 'With courses',
+                    count: courseEnrollmentCounts.withCourses,
                   },
                   {
                     id: 'full-time',
@@ -378,74 +366,18 @@ export default function CourseUnitsPage() {
                     setStudyLoad(option.id);
                     setCurrentPage(1);
                   }}
-                  className={`inline-flex min-h-11 items-center justify-between gap-4 border px-4 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E] ${
+                  className={`inline-flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 whitespace-nowrap border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-4 ${
                     studyLoad === option.id
-                      ? 'border-[#1A2B4C] bg-[#1A2B4C] text-white'
-                      : 'border-[#D1D5DB] bg-white text-[#1A2B4C] hover:border-[#B98A3E]'
+                      ? 'border-navy bg-navy text-white'
+                      : 'border-border bg-card text-foreground hover:border-gold'
                   }`}
                 >
-                  <span className="text-sm font-semibold">{option.label}</span>
+                  <span className="min-w-0 truncate text-sm font-semibold">{option.label}</span>
                   <span
-                    className={`font-mono text-sm font-bold ${
+                    className={`shrink-0 font-mono text-sm font-bold ${
                       studyLoad === option.id
                         ? 'text-[#F3D9A8]'
-                        : 'text-[#55705B]'
-                    }`}
-                    aria-label={
-                      isLoading
-                        ? `Loading ${option.label.toLowerCase()} count`
-                        : `${option.count} students`
-                    }
-                  >
-                    <CountDisplay value={option.count} loading={isLoading} />
-                  </span>
-                </button>
-              ))}
-            </nav>
-          </div>
-          <div className="min-w-0 sm:col-span-2">
-            <nav
-              aria-label="Filter students by course enrollment"
-              className="flex flex-wrap gap-2"
-            >
-              {(
-                [
-                  {
-                    id: 'with-courses',
-                    label: 'With courses',
-                    count: courseEnrollmentCounts.withCourses,
-                  },
-                  {
-                    id: 'without-courses',
-                    label: 'Without courses',
-                    count: courseEnrollmentCounts.withoutCourses,
-                  },
-                ] as const
-              ).map((option) => (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-pressed={courseEnrollment === option.id}
-                  onClick={() =>
-                    {
-                      setCourseEnrollment((current) =>
-                        current === option.id ? 'all' : option.id,
-                      );
-                      setCurrentPage(1);
-                    }
-                  }
-                  className={`inline-flex min-h-11 items-center justify-between gap-4 border px-4 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E] ${
-                    courseEnrollment === option.id
-                      ? 'border-[#1A2B4C] bg-[#1A2B4C] text-white'
-                      : 'border-[#D1D5DB] bg-white text-[#1A2B4C] hover:border-[#B98A3E]'
-                  }`}
-                >
-                  <span className="text-sm font-semibold">{option.label}</span>
-                  <span
-                    className={`font-mono text-sm font-bold ${
-                      courseEnrollment === option.id
-                        ? 'text-[#F3D9A8]'
-                        : 'text-[#55705B]'
+                        : 'text-chart-3'
                     }`}
                     aria-label={
                       isLoading
@@ -467,51 +399,87 @@ export default function CourseUnitsPage() {
           </div>
         ) : error ? (
           <div className="py-6" role="alert">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#A4462F]">
+            <div className="flex items-center gap-2 text-sm font-semibold text-chart-5">
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               Could not load the course units roster.
             </div>
             <button
               type="button"
               onClick={() => void refetch()}
-              className="mt-3 text-sm font-semibold text-[#1A2B4C] underline underline-offset-2 hover:text-[#B98A3E]"
+              className="mt-3 text-sm font-semibold text-foreground underline underline-offset-2 hover:text-gold"
             >
               Try again
             </button>
           </div>
         ) : (
           <section aria-label="Students and course units">
-            <p className="mb-3 text-sm text-[#4B5646]" aria-live="polite">
-              {filteredStudents.length}{' '}
-              {filteredStudents.length === 1 ? 'student' : 'students'}
-            </p>
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <p className="text-sm text-muted-foreground" aria-live="polite">
+                {filteredStudents.length}{' '}
+                {filteredStudents.length === 1 ? 'student' : 'students'}
+              </p>
+              <div className="relative w-full max-w-xs sm:max-w-sm">
+                <Search
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <input
+                  id="course-units-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(event) => {
+                    setSearchQuery(event.target.value);
+                    setCurrentPage(1);
+                  }}
+                  placeholder="Search name or course unit…"
+                  aria-label="Search students by name or course unit"
+                  className="h-10 w-full min-w-0 border border-border bg-card py-2 pl-10 pr-3 text-[15px] focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold"
+                />
+              </div>
+            </div>
             {filteredStudents.length === 0 ? (
-              <p className="py-6 text-sm text-[#4B5646]">
+              <p className="py-6 text-sm text-muted-foreground">
                 No students match the selected filters.
               </p>
             ) : (
-              <ul className="grid min-w-0 grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+              <ul className="grid min-w-0 grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
                 {currentStudents.map((student) => {
                   const totalCredits = getTotalCredits(student);
                   const fullName =
                     `${student.firstName} ${student.lastName}`.trim();
+                  const takesReligion =
+                    student.studentCourses[0]?.takesReligion ?? false;
+                  const hasCourses = student.studentCourses.length > 0;
 
                   return (
                     <li
                       key={student.id}
-                      className="min-w-0 border-t border-[#D1D5DB] py-4"
+                      className="min-w-0 border-t border-border py-3"
                     >
                       <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <h2 className="min-w-0 break-words text-base font-bold text-[#1A2B4C]">
+                        <h2 className="min-w-0 break-words text-base font-bold text-foreground">
                           {fullName || 'Unnamed student'}
                         </h2>
-                        <p className="shrink-0 text-sm font-semibold text-[#55705B]">
+                        <p className="shrink-0 text-sm font-semibold text-chart-3">
                           Total: {totalCredits} {totalCredits === 1 ? 'credit' : 'credits'}
                         </p>
                       </div>
-                      <p className="mt-0.5 break-words text-xs text-[#6B7280]">
-                        {student.techCenter?.name ?? 'No tech center'}
-                      </p>
+                      <div className="mt-0.5 flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 text-xs text-muted-foreground">
+                        <span className="min-w-0 break-words">
+                          {student.techCenter?.name ?? 'No tech center'}
+                        </span>
+                        {hasCourses && (
+                          <span
+                            className={`shrink-0 font-semibold ${
+                              takesReligion
+                                ? 'text-chart-4'
+                                : 'text-muted-foreground'
+                            }`}
+                          >
+                            Religion: {takesReligion ? 'Yes' : 'No'}
+                          </span>
+                        )}
+                      </div>
                       {student.studentCourses.length > 0 ? (
                         <ul className="mt-2 min-w-0 space-y-1">
                           {student.studentCourses.map((course) => (
@@ -522,14 +490,14 @@ export default function CourseUnitsPage() {
                               <span className="min-w-0 break-words">
                                 {course.courseUnit}
                               </span>
-                              <span className="shrink-0 text-[#4B5646]">
+                              <span className="shrink-0 text-muted-foreground">
                                 {course.credits} {course.credits === 1 ? 'credit' : 'credits'}
                               </span>
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="mt-2 text-sm text-[#6B7280]">
+                        <p className="mt-2 text-sm text-muted-foreground">
                           No courses listed
                         </p>
                       )}
@@ -541,9 +509,9 @@ export default function CourseUnitsPage() {
               {filteredStudents.length > STUDENTS_PER_PAGE && (
                 <nav
                   aria-label="Student list pagination"
-                  className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#D1D5DB] pt-4"
+                  className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
                 >
-                  <p className="text-sm text-[#4B5646]">
+                  <p className="text-sm text-muted-foreground">
                     Showing {firstStudentIndex}–{lastStudentIndex} of{' '}
                     {filteredStudents.length}
                   </p>
@@ -552,19 +520,19 @@ export default function CourseUnitsPage() {
                       type="button"
                       onClick={() => goToPage(currentPage - 1)}
                       disabled={currentPage === 1}
-                      className="inline-flex min-h-10 items-center gap-1 border border-[#D1D5DB] bg-white px-3 text-sm font-semibold text-[#1A2B4C] hover:border-[#B98A3E] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex min-h-10 items-center gap-1 border border-border bg-card px-3 text-sm font-semibold text-foreground hover:border-gold disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       Previous
                     </button>
-                    <span className="px-1 text-sm text-[#4B5646]" aria-live="polite">
+                    <span className="px-1 text-sm text-muted-foreground" aria-live="polite">
                       Page {currentPage} of {totalPages}
                     </span>
                     <button
                       type="button"
                       onClick={() => goToPage(currentPage + 1)}
                       disabled={currentPage === totalPages}
-                      className="inline-flex min-h-10 items-center gap-1 border border-[#D1D5DB] bg-white px-3 text-sm font-semibold text-[#1A2B4C] hover:border-[#B98A3E] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex min-h-10 items-center gap-1 border border-border bg-card px-3 text-sm font-semibold text-foreground hover:border-gold disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Next
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />

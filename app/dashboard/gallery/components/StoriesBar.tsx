@@ -67,16 +67,16 @@ export function StoriesBar({
   };
 
   return (
-    <div className="mb-4 rounded-xl border border-[#e2e8f0] bg-white p-3 shadow-sm">
+    <div className="mb-4 rounded-xl border border-border bg-card p-3 shadow-sm">
       <div className="relative flex items-center gap-2">
         {/* Left scroll button */}
         {canScrollLeft && (
           <button
             onClick={() => scroll('left')}
-            className="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-1.5 shadow-md transition hover:bg-white"
+            className="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-1.5 shadow-md transition hover:bg-card"
             aria-label="Scroll left"
           >
-            <ChevronLeft className="h-4 w-4 text-[#0f172a]" />
+            <ChevronLeft className="h-4 w-4 text-foreground" />
           </button>
         )}
 
@@ -92,9 +92,9 @@ export function StoriesBar({
               className="flex-shrink-0"
               aria-label="Add story"
             >
-              <div className="flex h-20 w-20 flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#cbd5e1] bg-[#f8fafc] transition hover:border-[#1a365d] hover:bg-[#eef2f8]">
-                <Plus className="h-5 w-5 text-[#64748b]" />
-                <span className="text-[9px] font-semibold text-[#64748b]">
+              <div className="flex h-20 w-20 flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted transition hover:border-navy hover:bg-muted">
+                <Plus className="h-5 w-5 text-muted-foreground" />
+                <span className="text-[9px] font-semibold text-muted-foreground">
                   Story
                 </span>
               </div>
@@ -117,16 +117,16 @@ export function StoriesBar({
                     height={80}
                     className={`h-20 w-20 rounded-xl object-cover ring-2 ${
                       user.hasNewStory
-                        ? 'ring-[#1a365d]'
-                        : 'ring-[#e2e8f0]'
+                        ? 'ring-navy'
+                        : 'ring-border'
                     }`}
                   />
                 ) : (
                   <div
                     className={`flex h-20 w-20 items-center justify-center rounded-xl text-sm font-bold text-white ring-2 ${
                       user.hasNewStory
-                        ? 'bg-[#1a365d] ring-[#1a365d]'
-                        : 'bg-[#cbd5e1] ring-[#e2e8f0]'
+                        ? 'bg-navy ring-navy'
+                        : 'bg-muted ring-border'
                     }`}
                   >
                     {user.firstName[0]}
@@ -134,10 +134,10 @@ export function StoriesBar({
                   </div>
                 )}
                 {user.hasNewStory && (
-                  <div className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full bg-[#1a365d] ring-2 ring-white" />
+                  <div className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full bg-navy ring-2 ring-white" />
                 )}
               </div>
-              <p className="max-w-20 truncate text-[11px] font-medium text-[#0f172a]">
+              <p className="max-w-20 truncate text-[11px] font-medium text-foreground">
                 {user.firstName}
               </p>
             </button>
@@ -148,10 +148,10 @@ export function StoriesBar({
         {canScrollRight && (
           <button
             onClick={() => scroll('right')}
-            className="absolute right-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-1.5 shadow-md transition hover:bg-white"
+            className="absolute right-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-1.5 shadow-md transition hover:bg-card"
             aria-label="Scroll right"
           >
-            <ChevronRight className="h-4 w-4 text-[#0f172a]" />
+            <ChevronRight className="h-4 w-4 text-foreground" />
           </button>
         )}
       </div>

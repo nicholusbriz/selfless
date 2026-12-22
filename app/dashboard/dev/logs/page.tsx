@@ -8,7 +8,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Globe,
+  Moon,
   RefreshCw,
+  Sun,
   Search,
   Trash2,
   User,
@@ -140,10 +142,10 @@ const PAGE_SIZE = 10;
 
 const ACTION_BADGE_COLORS: Record<string, string> = {
   login:
-    'bg-[#55705B]/10 text-[#55705B] border-[#55705B]/20',
+    'bg-chart-3/10 text-chart-3 border-chart-3/20',
 
   logout:
-    'bg-[#B98A3E]/10 text-[#8A651F] border-[#B98A3E]/20',
+    'bg-gold/10 text-[#8A651F] border-gold/20',
 
   register:
     'bg-blue-50 text-blue-700 border-blue-200',
@@ -155,17 +157,17 @@ const ACTION_BADGE_COLORS: Record<string, string> = {
     'bg-amber-50 text-amber-700 border-amber-200',
 
   delete:
-    'bg-[#A4462F]/10 text-[#A4462F] border-[#A4462F]/20',
+    'bg-chart-5/10 text-chart-5 border-chart-5/20',
 
   page_visit:
     'bg-cyan-50 text-cyan-700 border-cyan-200',
 
   password_reset_requested:
-    'bg-[#E8A33D]/10 text-[#E8A33D] border-[#E8A33D]/20',
+    'bg-gold/10 text-gold border-gold/20',
 };
 
 const DEFAULT_BADGE_COLOR =
-  'bg-[#F7F6F2] text-[#6B7268] border-[#DADCD3]';
+  'bg-muted text-muted-foreground border-border';
 
 // ============================================================
 // HELPERS
@@ -222,16 +224,16 @@ function InlineStat({
 }) {
   return (
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tracking-tight text-[#12203B]">
+      <span className="text-2xl font-semibold tracking-tight text-foreground">
         {value.toLocaleString()}
       </span>
 
-      <span className="text-xs font-medium uppercase tracking-wide text-[#6B7268]">
+      <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
         {label}
       </span>
 
       {sublabel && (
-        <span className="text-[10px] text-[#8A9088]">
+        <span className="text-[10px] text-muted-foreground">
           {sublabel}
         </span>
       )}
@@ -315,18 +317,18 @@ function Pagination({
   }
 
   return (
-    <div className="flex flex-col gap-3 border-t border-[#DADCD3] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-xs text-[#6B7268]">
+    <div className="flex flex-col gap-3 border-t border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-xs text-muted-foreground">
         Showing{' '}
-        <span className="font-semibold text-[#12203B]">
+        <span className="font-semibold text-foreground">
           {startItem.toLocaleString()}
         </span>{' '}
         –{' '}
-        <span className="font-semibold text-[#12203B]">
+        <span className="font-semibold text-foreground">
           {endItem.toLocaleString()}
         </span>{' '}
         of{' '}
-        <span className="font-semibold text-[#12203B]">
+        <span className="font-semibold text-foreground">
           {totalItems.toLocaleString()}
         </span>{' '}
         logs
@@ -342,7 +344,7 @@ function Pagination({
             currentPage <= 1 || isLoading
           }
           aria-label="Previous page"
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#DADCD3] bg-white text-[#4B564C] transition-colors hover:border-[#B98A3E] hover:text-[#12203B] disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -351,7 +353,7 @@ function Pagination({
           page === 'ellipsis' ? (
             <span
               key={`ellipsis-${index}`}
-              className="flex h-8 w-8 items-center justify-center text-xs text-[#8A9088]"
+              className="flex h-8 w-8 items-center justify-center text-xs text-muted-foreground"
             >
               …
             </span>
@@ -370,8 +372,8 @@ function Pagination({
               }
               className={`flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors ${
                 page === currentPage
-                  ? 'border-[#12203B] bg-[#12203B] text-white'
-                  : 'border-[#DADCD3] bg-white text-[#4B564C] hover:border-[#B98A3E] hover:text-[#12203B]'
+                  ? 'border-navy bg-navy text-white'
+                  : 'border-border bg-card text-muted-foreground hover:border-gold hover:text-foreground'
               } disabled:cursor-not-allowed disabled:opacity-60`}
             >
               {page}
@@ -389,7 +391,7 @@ function Pagination({
             isLoading
           }
           aria-label="Next page"
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#DADCD3] bg-white text-[#4B564C] transition-colors hover:border-[#B98A3E] hover:text-[#12203B] disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -566,6 +568,55 @@ export default function ActivityLogsPage() {
     pageVisitStats?.users?.length ?? 0;
 
   // ============================================================
+  // THEME TOGGLE ANALYTICS
+  // ============================================================
+
+  const themeStats = useMemo(() => {
+    const pageVisits = pageVisitStats?.pageVisits ?? [];
+
+    const darkVisits =
+      pageVisits.find((p) => p.pagePath === 'theme:dark')
+        ?.count ?? 0;
+    const lightVisits =
+      pageVisits.find((p) => p.pagePath === 'theme:light')
+        ?.count ?? 0;
+
+    const users = (pageVisitStats?.users ?? [])
+      .map((visitUser) => {
+        const themePages = visitUser.pages.filter((p) =>
+          p.pagePath.startsWith('theme:'),
+        );
+        if (themePages.length === 0) return null;
+
+        const darkCount =
+          themePages.find((p) => p.pagePath === 'theme:dark')
+            ?.visits ?? 0;
+        const lightCount =
+          themePages.find((p) => p.pagePath === 'theme:light')
+            ?.visits ?? 0;
+        const lastThemeAt = themePages.reduce(
+          (latest, p) =>
+            p.lastVisitAt > latest ? p.lastVisitAt : latest,
+          '',
+        );
+
+        return {
+          ...visitUser,
+          darkCount,
+          lightCount,
+          themeTotal: darkCount + lightCount,
+          lastThemeAt,
+        };
+      })
+      .filter(
+        (u): u is NonNullable<typeof u> => u !== null,
+      )
+      .sort((a, b) => b.themeTotal - a.themeTotal);
+
+    return { darkVisits, lightVisits, users };
+  }, [pageVisitStats]);
+
+  // ============================================================
   // SEARCH
   // ============================================================
 
@@ -684,11 +735,11 @@ export default function ActivityLogsPage() {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F1F1EC]">
+      <div className="flex min-h-screen items-center justify-center bg-accent">
         <div className="flex flex-col items-center gap-3">
-          <RefreshCw className="h-6 w-6 animate-spin text-[#B98A3E]" />
+          <RefreshCw className="h-6 w-6 animate-spin text-gold" />
 
-          <p className="text-sm text-[#6B7268]">
+          <p className="text-sm text-muted-foreground">
             Loading activity logs...
           </p>
         </div>
@@ -705,11 +756,11 @@ export default function ActivityLogsPage() {
   // ============================================================
 
   return (
-    <main className="min-h-dvh bg-[#F1F1EC] text-[#12203B]">
+    <main className="min-h-dvh bg-accent text-foreground">
 
       {/* HEADER */}
 
-      <header className="border-b border-[#DADCD3] bg-[#F1F1EC]">
+      <header className="border-b border-border bg-accent">
 
         <div className="mx-auto w-full max-w-[1600px] px-4 pt-2 sm:px-6 lg:px-8">
 
@@ -723,7 +774,7 @@ export default function ActivityLogsPage() {
                 type="button"
                 onClick={() => router.back()}
                 aria-label="Go back"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DADCD3] bg-white text-[#4B564C] transition-colors hover:border-[#B98A3E] hover:text-[#12203B]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -735,7 +786,7 @@ export default function ActivityLogsPage() {
               onClick={() => refetch()}
               aria-label="Refresh activity logs"
               title="Refresh"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DADCD3] bg-white text-[#4B564C] transition-colors hover:border-[#B98A3E] hover:text-[#12203B]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
             >
               <RefreshCw
                 className={`h-4 w-4 ${
@@ -748,7 +799,7 @@ export default function ActivityLogsPage() {
 
           {/* INLINE STATISTICS */}
 
-          <section className="mt-2 flex flex-wrap items-baseline gap-x-10 gap-y-2 border-b border-[#DADCD3] pb-2">
+          <section className="mt-2 flex flex-wrap items-baseline gap-x-10 gap-y-2 border-b border-border pb-2">
 
             <InlineStat
               label="Total logs"
@@ -768,15 +819,15 @@ export default function ActivityLogsPage() {
             />
 
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-semibold tracking-tight text-[#12203B]">
+              <span className="text-2xl font-semibold tracking-tight text-foreground">
                 {page}
               </span>
 
-              <span className="text-xs font-medium uppercase tracking-wide text-[#6B7268]">
+              <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 Page
               </span>
 
-              <span className="text-[10px] text-[#8A9088]">
+              <span className="text-[10px] text-muted-foreground">
                 of {totalPages}
               </span>
             </div>
@@ -791,7 +842,7 @@ export default function ActivityLogsPage() {
 
               <div className="relative min-w-0 flex-1">
 
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9088]" />
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
                 <input
                   type="text"
@@ -805,7 +856,7 @@ export default function ActivityLogsPage() {
                     }
                   }}
                   placeholder="Search users, actions, pages, events, IP addresses, or tech centers"
-                  className="h-10 w-full rounded-lg border border-[#DADCD3] bg-white pl-10 pr-3 text-sm text-[#12203B] outline-none transition-colors placeholder:text-[#8A9088] focus:border-[#B98A3E] focus:ring-2 focus:ring-[#B98A3E]/10"
+                  className="h-10 w-full rounded-lg border border-border bg-card pl-10 pr-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold focus:ring-2 focus:ring-gold/10"
                 />
 
               </div>
@@ -815,7 +866,7 @@ export default function ActivityLogsPage() {
                 <button
                   type="button"
                   onClick={handleSearch}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#12203B] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#1B2E4F]"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-navy px-4 text-xs font-semibold text-white transition-colors hover:bg-[#1B2E4F]"
                 >
                   <Search className="h-3.5 w-3.5" />
                   Search
@@ -824,7 +875,7 @@ export default function ActivityLogsPage() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="h-10 rounded-lg border border-[#DADCD3] bg-white px-4 text-xs font-medium text-[#4B564C] transition-colors hover:bg-[#F7F6F2] hover:text-[#12203B]"
+                  className="h-10 rounded-lg border border-border bg-card px-4 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   Reset
                 </button>
@@ -837,7 +888,7 @@ export default function ActivityLogsPage() {
 
           {/* FILTER TABS */}
 
-          <section className="border-b border-[#DADCD3]">
+          <section className="border-b border-border">
 
             <div
               role="tablist"
@@ -856,12 +907,12 @@ export default function ActivityLogsPage() {
                 }}
                 className={`h-10 shrink-0 border-b-2 px-1 text-xs font-semibold transition-colors ${
                   activeFilterTab === 'all'
-                    ? 'border-[#B98A3E] text-[#12203B]'
-                    : 'border-transparent text-[#6B7268] hover:text-[#12203B]'
+                    ? 'border-gold text-foreground'
+                    : 'border-transparent text-muted-foreground hover:text-foreground'
                 }`}
               >
                 All
-                <span className="ml-1 font-mono text-[10px] text-[#8A9088]">
+                <span className="ml-1 font-mono text-[10px] text-muted-foreground">
                   {total}
                 </span>
               </button>
@@ -879,11 +930,30 @@ export default function ActivityLogsPage() {
                 }}
                 className={`h-10 shrink-0 border-b-2 px-1 text-xs font-semibold transition-colors ${
                   activeFilterTab === 'topPages'
-                    ? 'border-[#B98A3E] text-[#12203B]'
-                    : 'border-transparent text-[#6B7268] hover:text-[#12203B]'
+                    ? 'border-gold text-foreground'
+                    : 'border-transparent text-muted-foreground hover:text-foreground'
                 }`}
               >
                 Top Pages
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeFilterTab === 'theme'}
+                onClick={() => {
+                  setActiveFilterTab('theme');
+                  setAction('');
+                  setPage(1);
+                }}
+                className={`flex h-10 shrink-0 items-center gap-1.5 border-b-2 px-1 text-xs font-semibold transition-colors ${
+                  activeFilterTab === 'theme'
+                    ? 'border-gold text-foreground'
+                    : 'border-transparent text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                <Moon className="h-3.5 w-3.5" />
+                Theme
               </button>
 
               {actionStats.map((stat) => (
@@ -901,13 +971,13 @@ export default function ActivityLogsPage() {
                   }}
                   className={`h-10 shrink-0 border-b-2 px-1 text-xs font-semibold capitalize transition-colors ${
                     activeFilterTab === stat.action
-                      ? 'border-[#B98A3E] text-[#12203B]'
-                      : 'border-transparent text-[#6B7268] hover:text-[#12203B]'
+                      ? 'border-gold text-foreground'
+                      : 'border-transparent text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {formatAction(stat.action)}
 
-                  <span className="ml-1 font-mono text-[10px] text-[#8A9088]">
+                  <span className="ml-1 font-mono text-[10px] text-muted-foreground">
                     {stat.count}
                   </span>
                 </button>
@@ -926,7 +996,7 @@ export default function ActivityLogsPage() {
                 onClick={() =>
                   handleDeleteLogs('action')
                 }
-                className="inline-flex h-8 items-center gap-1.5 self-start rounded-lg border border-[#A4462F]/20 bg-[#A4462F]/5 px-3 text-xs font-semibold text-[#A4462F] transition-colors hover:bg-[#A4462F]/10 sm:self-auto"
+                className="inline-flex h-8 items-center gap-1.5 self-start rounded-lg border border-chart-5/20 bg-chart-5/5 px-3 text-xs font-semibold text-chart-5 transition-colors hover:bg-chart-5/10 sm:self-auto"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Delete {formatAction(action)}
@@ -947,21 +1017,21 @@ export default function ActivityLogsPage() {
           {/* TOP PAGES */}
 
           {activeFilterTab === 'topPages' && (
-            <section className="overflow-hidden border border-[#DADCD3] bg-white">
+            <section className="overflow-hidden border border-border bg-card">
 
-              <div className="border-b border-[#DADCD3] px-5 py-4">
+              <div className="border-b border-border px-5 py-4">
 
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
 
                   <div>
-                    <h2 className="text-sm font-semibold text-[#12203B]">
+                    <h2 className="text-sm font-semibold text-foreground">
                       Page Activity
                     </h2>
 
                   </div>
 
-                  <p className="text-xs text-[#6B7268]">
-                    <span className="font-semibold text-[#12203B]">
+                  <p className="text-xs text-muted-foreground">
+                    <span className="font-semibold text-foreground">
                       {totalPageVisits.toLocaleString()}
                     </span>{' '}
                     total visits
@@ -992,13 +1062,13 @@ export default function ActivityLogsPage() {
 
                 <div className="px-5 py-12 text-center">
 
-                  <Globe className="mx-auto h-6 w-6 text-[#8A9088]" />
+                  <Globe className="mx-auto h-6 w-6 text-muted-foreground" />
 
-                  <p className="mt-3 text-sm font-semibold text-[#12203B]">
+                  <p className="mt-3 text-sm font-semibold text-foreground">
                     No page activity
                   </p>
 
-                  <p className="mt-1 text-xs text-[#6B7268]">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     No signed-in user page
                     activity was recorded during
                     the last 24 hours.
@@ -1029,21 +1099,21 @@ export default function ActivityLogsPage() {
                                 : visitUser.userId,
                             )
                           }
-                          className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F7F6F2]/60"
+                          className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-muted/60"
                         >
 
                           <div className="min-w-0">
 
-                            <p className="truncate text-sm font-semibold text-[#12203B]">
+                            <p className="truncate text-sm font-semibold text-foreground">
                               {visitUser.firstName}{' '}
                               {visitUser.lastName}
                             </p>
 
-                            <p className="mt-0.5 truncate text-xs text-[#6B7268]">
+                            <p className="mt-0.5 truncate text-xs text-muted-foreground">
                               {visitUser.email}
                             </p>
 
-                            <p className="mt-1 text-[11px] text-[#8A9088]">
+                            <p className="mt-1 text-[11px] text-muted-foreground">
                               {visitUser.techCenterName ||
                                 'No tech center'}
                             </p>
@@ -1054,11 +1124,11 @@ export default function ActivityLogsPage() {
 
                             <div className="text-right">
 
-                              <p className="text-sm font-semibold tabular-nums text-[#12203B]">
+                              <p className="text-sm font-semibold tabular-nums text-foreground">
                                 {visitUser.totalVisits.toLocaleString()}
                               </p>
 
-                              <p className="text-[10px] text-[#6B7268]">
+                              <p className="text-[10px] text-muted-foreground">
                                 visits ·{' '}
                                 {visitUser.pagesVisited}{' '}
                                 pages
@@ -1067,7 +1137,7 @@ export default function ActivityLogsPage() {
                             </div>
 
                             <ChevronDown
-                              className={`h-4 w-4 text-[#6B7268] transition-transform ${
+                              className={`h-4 w-4 text-muted-foreground transition-transform ${
                                 expanded ? 'rotate-180' : ''
                               }`}
                             />
@@ -1077,7 +1147,7 @@ export default function ActivityLogsPage() {
                         </button>
 
                         {expanded && (
-                          <div className="border-t border-[#E8E9E4] bg-[#F7F6F2]/40 px-5 py-4">
+                          <div className="border-t border-[#E8E9E4] bg-muted/40 px-5 py-4">
 
                             <div className="space-y-3">
 
@@ -1088,11 +1158,11 @@ export default function ActivityLogsPage() {
                                     className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
                                   >
 
-                                    <code className="break-all font-mono text-xs text-[#12203B]">
+                                    <code className="break-all font-mono text-xs text-foreground">
                                       {visitedPage.pagePath}
                                     </code>
 
-                                    <span className="shrink-0 text-[10px] text-[#6B7268]">
+                                    <span className="shrink-0 text-[10px] text-muted-foreground">
                                       {visitedPage.visits}{' '}
                                       visit
                                       {visitedPage.visits === 1
@@ -1124,22 +1194,133 @@ export default function ActivityLogsPage() {
             </section>
           )}
 
+          {/* THEME TOGGLES */}
+
+          {activeFilterTab === 'theme' && (
+            <section className="overflow-hidden border border-border bg-card">
+
+              <div className="border-b border-border px-5 py-4">
+
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+
+                  <div>
+                    <h2 className="text-sm font-semibold text-foreground">
+                      Theme Usage
+                    </h2>
+
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      Dark/light toggles from the top nav · last 24 hours
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-4 text-xs">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
+                      <Moon className="h-3.5 w-3.5 text-muted-foreground" />
+                      {themeStats.darkVisits.toLocaleString()} dark
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
+                      <Sun className="h-3.5 w-3.5 text-muted-foreground" />
+                      {themeStats.lightVisits.toLocaleString()} light
+                    </span>
+                    <span className="font-semibold text-foreground">
+                      {themeStats.users.length} user
+                      {themeStats.users.length === 1 ? '' : 's'}
+                    </span>
+                  </div>
+
+                </div>
+
+              </div>
+
+              {isLoadingPageStats ? (
+                <div className="space-y-3 p-5">
+                  {[0, 1, 2].map((item) => (
+                    <div
+                      key={item}
+                      className="animate-pulse border-b border-border pb-4"
+                    >
+                      <div className="h-3 w-48 bg-muted" />
+                      <div className="mt-3 h-2.5 w-full bg-muted" />
+                    </div>
+                  ))}
+                </div>
+              ) : themeStats.users.length === 0 ? (
+                <div className="px-5 py-12 text-center">
+                  <Moon className="mx-auto h-6 w-6 text-muted-foreground" />
+                  <p className="mt-3 text-sm font-semibold text-foreground">
+                    No theme toggles yet
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Theme switches appear here once signed-in
+                    users tap the moon/sun icon.
+                  </p>
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[640px]">
+                    <thead>
+                      <tr className="border-b border-border text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                        <th className="px-5 py-2.5">User</th>
+                        <th className="px-3 py-2.5 text-right">Dark</th>
+                        <th className="px-3 py-2.5 text-right">Light</th>
+                        <th className="px-3 py-2.5 text-right">Total</th>
+                        <th className="px-5 py-2.5 text-right">Last toggle</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {themeStats.users.map((visitUser) => (
+                        <tr key={visitUser.userId} className="text-sm">
+                          <td className="px-5 py-3">
+                            <p className="font-semibold text-foreground">
+                              {visitUser.firstName} {visitUser.lastName}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {visitUser.email}
+                              {visitUser.techCenterName
+                                ? ` · ${visitUser.techCenterName}`
+                                : ''}
+                            </p>
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums text-foreground">
+                            {visitUser.darkCount}
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums text-foreground">
+                            {visitUser.lightCount}
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono text-xs font-bold tabular-nums text-foreground">
+                            {visitUser.themeTotal}
+                          </td>
+                          <td className="px-5 py-3 text-right text-xs text-muted-foreground">
+                            {visitUser.lastThemeAt
+                              ? formatDate(visitUser.lastThemeAt)
+                              : '—'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+            </section>
+          )}
+
           {/* LOGS */}
 
-          {activeFilterTab !== 'topPages' && (
-            <section className="overflow-hidden border border-[#DADCD3] bg-white">
+          {activeFilterTab !== 'topPages' && activeFilterTab !== 'theme' && (
+            <section className="overflow-hidden border border-border bg-card">
 
-              <div className="flex flex-col gap-2 border-b border-[#DADCD3] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-2 border-b border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
 
                 <div>
 
-                  <h2 className="text-sm font-semibold text-[#12203B]">
+                  <h2 className="text-sm font-semibold text-foreground">
                     System Activity
                   </h2>
 
                 </div>
 
-                <div className="text-xs text-[#8A9088]">
+                <div className="text-xs text-muted-foreground">
                   {total.toLocaleString()} total records
                   · {PAGE_SIZE} per page
                 </div>
@@ -1183,24 +1364,24 @@ export default function ActivityLogsPage() {
 
                 <div className="flex flex-col items-center justify-center px-5 py-14 text-center">
 
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#A4462F]/10">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-chart-5/10">
 
-                    <Activity className="h-5 w-5 text-[#A4462F]" />
+                    <Activity className="h-5 w-5 text-chart-5" />
 
                   </div>
 
-                  <p className="mt-3 text-sm font-semibold text-[#12203B]">
+                  <p className="mt-3 text-sm font-semibold text-foreground">
                     Failed to load activity logs
                   </p>
 
-                  <p className="mt-1 text-xs text-[#6B7268]">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     Refresh the page or try again.
                   </p>
 
                   <button
                     type="button"
                     onClick={() => refetch()}
-                    className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[#12203B] px-4 text-xs font-semibold text-white"
+                    className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-navy px-4 text-xs font-semibold text-white"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     Try again
@@ -1212,13 +1393,13 @@ export default function ActivityLogsPage() {
 
                 <div className="flex flex-col items-center justify-center px-5 py-14 text-center">
 
-                  <CalendarIcon className="h-6 w-6 text-[#8A9088]" />
+                  <CalendarIcon className="h-6 w-6 text-muted-foreground" />
 
-                  <p className="mt-3 text-sm font-semibold text-[#12203B]">
+                  <p className="mt-3 text-sm font-semibold text-foreground">
                     No activity found
                   </p>
 
-                  <p className="mt-1 text-xs text-[#6B7268]">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     Try another search or activity
                     filter.
                   </p>
@@ -1235,7 +1416,7 @@ export default function ActivityLogsPage() {
 
                       <thead>
 
-                        <tr className="border-b border-[#DADCD3] bg-[#F7F6F2]/70">
+                        <tr className="border-b border-border bg-muted/70">
 
                           {[
                             'User',
@@ -1246,7 +1427,7 @@ export default function ActivityLogsPage() {
                           ].map((label) => (
                             <th
                               key={label}
-                              className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wide text-[#6B7268]"
+                              className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wide text-muted-foreground"
                             >
                               {label}
                             </th>
@@ -1261,7 +1442,7 @@ export default function ActivityLogsPage() {
                         {logs.map((log) => (
                           <tr
                             key={log.id}
-                            className="group transition-colors hover:bg-[#F7F6F2]/60"
+                            className="group transition-colors hover:bg-muted/60"
                           >
 
                             {/* USER */}
@@ -1280,14 +1461,14 @@ export default function ActivityLogsPage() {
                                           .profileImageUrl
                                       }
                                       alt={`${log.user.firstName} ${log.user.lastName}`}
-                                      className="h-9 w-9 shrink-0 rounded-full border border-[#DADCD3] object-cover"
+                                      className="h-9 w-9 shrink-0 rounded-full border border-border object-cover"
                                     />
 
                                   ) : (
 
-                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DADCD3] bg-[#F7F6F2]">
+                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-muted">
 
-                                      <User className="h-4 w-4 text-[#6B7268]" />
+                                      <User className="h-4 w-4 text-muted-foreground" />
 
                                     </div>
 
@@ -1295,20 +1476,20 @@ export default function ActivityLogsPage() {
 
                                   <div className="min-w-0">
 
-                                    <p className="truncate text-sm font-semibold text-[#12203B]">
+                                    <p className="truncate text-sm font-semibold text-foreground">
 
                                       {log.user.firstName}{' '}
                                       {log.user.lastName}
 
                                     </p>
 
-                                    <p className="max-w-[210px] truncate text-xs text-[#6B7268]">
+                                    <p className="max-w-[210px] truncate text-xs text-muted-foreground">
                                       {log.user.email}
                                     </p>
 
                                     {isRoleChangeLog(log) &&
                                       log.details?.targetUser && (
-                                        <p className="max-w-[210px] truncate text-[11px] text-[#8A9088]">
+                                        <p className="max-w-[210px] truncate text-[11px] text-muted-foreground">
                                           Updated: {log.details.targetUser}
                                         </p>
                                       )}
@@ -1321,19 +1502,19 @@ export default function ActivityLogsPage() {
 
                                 <div className="flex items-center gap-3">
 
-                                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DADCD3] bg-[#F7F6F2]">
+                                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-muted">
 
-                                    <Globe className="h-4 w-4 text-[#8A9088]" />
+                                    <Globe className="h-4 w-4 text-muted-foreground" />
 
                                   </div>
 
                                   <div>
 
-                                    <p className="text-sm font-medium text-[#6B7268]">
+                                    <p className="text-sm font-medium text-muted-foreground">
                                       Anonymous visitor
                                     </p>
 
-                                    <p className="text-xs text-[#8A9088]">
+                                    <p className="text-xs text-muted-foreground">
                                       Not logged in
                                     </p>
 
@@ -1367,16 +1548,16 @@ export default function ActivityLogsPage() {
 
                                 <div>
 
-                                  <p className="max-w-[160px] truncate text-sm font-medium text-[#12203B]">
+                                  <p className="max-w-[160px] truncate text-sm font-medium text-foreground">
                                     {log.techCenter.name}
                                   </p>
 
-                                  <p className="mt-0.5 text-xs text-[#6B7268]">
+                                  <p className="mt-0.5 text-xs text-muted-foreground">
                                     {log.techCenter.code}
                                   </p>
 
                                   {isRoleChangeLog(log) && (
-                                    <p className="mt-0.5 text-[10px] text-[#8A9088]">
+                                    <p className="mt-0.5 text-[10px] text-muted-foreground">
                                       Updated user
                                     </p>
                                   )}
@@ -1385,7 +1566,7 @@ export default function ActivityLogsPage() {
 
                               ) : (
 
-                                <span className="text-sm text-[#8A9088]">
+                                <span className="text-sm text-muted-foreground">
                                   {isRoleChangeLog(log)
                                     ? 'No tech center'
                                     : '—'}
@@ -1399,7 +1580,7 @@ export default function ActivityLogsPage() {
 
                             <td className="px-5 py-4">
 
-                              <span className="whitespace-nowrap text-xs text-[#6B7268]">
+                              <span className="whitespace-nowrap text-xs text-muted-foreground">
                                 {formatDate(log.createdAt)}
                               </span>
 
@@ -1419,7 +1600,7 @@ export default function ActivityLogsPage() {
                                 }
                                 aria-label="Delete this log"
                                 title="Delete this log"
-                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#8A9088] transition-colors hover:bg-[#A4462F]/5 hover:text-[#A4462F]"
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-chart-5/5 hover:text-chart-5"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>

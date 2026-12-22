@@ -77,7 +77,7 @@ export function GlobalOnlineUsersPopup() {
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className={cn(
             'flex items-start gap-1.5',
-            onTriviaModal && 'rounded-xl bg-white/95 px-2 py-1.5 shadow-lg shadow-black/10 backdrop-blur'
+            onTriviaModal && 'rounded-xl bg-card/95 px-2 py-1.5 shadow-lg shadow-black/10 backdrop-blur'
           )}
         >
           {/* Avatar */}
@@ -91,41 +91,41 @@ export function GlobalOnlineUsersPopup() {
                 unoptimized
                 className={cn(
                   'h-6 w-6 rounded-full object-cover',
-                  'border-2 border-white shadow-sm',
-                  isCurrentUser && 'ring-1 ring-[#B98A3E]/60'
+                  'border-2 border-card shadow-sm',
+                  isCurrentUser && 'ring-1 ring-gold/60'
                 )}
               />
             ) : (
               <div
                 className={cn(
                   'flex h-6 w-6 items-center justify-center rounded-full',
-                  'border-2 border-white bg-[#E8E9E3]',
-                  'text-[8px] font-bold text-[#12203B] shadow-sm',
-                  isCurrentUser && 'ring-1 ring-[#B98A3E]/60'
+                  'border-2 border-card bg-muted',
+                  'text-[8px] font-bold text-foreground shadow-sm',
+                  isCurrentUser && 'ring-1 ring-gold/60'
                 )}
               >
                 {initials || '?'}
               </div>
             )}
             {/* Online dot */}
-            <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border-[1.5px] border-white bg-[#55705B]" />
+            <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border-[1.5px] border-card bg-gold" />
           </div>
 
           {/* Text Block - 3 rows max */}
           <div className="min-w-0 flex flex-col leading-tight">
             {/* Row 1: Full Name (no break, no truncate) */}
-            <p className={cn("text-[8px] font-bold whitespace-nowrap", "text-[#8B6914]")}>
+            <p className={cn("text-[8px] font-bold whitespace-nowrap", "text-gold")}>
               {displayName}{onlineUser.hasVerifiedBadge && (<VerifiedBadge className="ml-0.5 inline h-2.5 w-2.5 align-[-1px]" />)}
             </p>
 
             {/* Row 2: Online Status */}
-            <p className="text-[7px] font-medium text-[#55705B]">
+            <p className="text-[7px] font-medium text-gold">
               Online
             </p>
 
             {/* Row 3: Tech Center (only if exists) */}
             {hasTechCenter && (
-              <p className="text-[7px] text-black whitespace-nowrap">
+              <p className="text-[7px] text-foreground whitespace-nowrap">
                 {onlineUser.techCenter?.name}
               </p>
             )}

@@ -26,10 +26,10 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { techCentersApi, type TechCenter } from '@/lib/api/tech-centers';
 
 const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12203B]/20 focus-visible:ring-offset-2';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/20 focus-visible:ring-offset-2';
 
 const iconButton =
-  `inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DADCD3] bg-white text-[#3D4A61] transition-colors hover:border-[#C8CABF] hover:bg-[#F7F6F2] hover:text-[#12203B] ${focusRing}`;
+  `inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-[#3D4A61] transition-colors hover:border-[#C8CABF] hover:bg-muted hover:text-foreground ${focusRing}`;
 
 export default function TechCentersPage() {
   const router = useRouter();
@@ -90,9 +90,9 @@ export default function TechCentersPage() {
 
   if (loadingCenters) {
     return (
-      <div className="min-h-[70vh] bg-[#F7F6F2] flex items-center justify-center px-4">
-        <div className="rounded-xl border border-[#DADCD3] bg-white px-8 py-7 text-center shadow-sm">
-          <Loader2 className="mx-auto mb-3 h-7 w-7 animate-spin text-[#12203B]" />
+      <div className="min-h-[70vh] bg-muted flex items-center justify-center px-4">
+        <div className="rounded-xl border border-border bg-card px-8 py-7 text-center shadow-sm">
+          <Loader2 className="mx-auto mb-3 h-7 w-7 animate-spin text-foreground" />
           <p className="text-sm font-medium text-[#3D4A61]">Loading tech centers...</p>
         </div>
       </div>
@@ -101,20 +101,20 @@ export default function TechCentersPage() {
 
   if (centersError) {
     return (
-      <div className="min-h-[70vh] bg-[#F7F6F2] flex items-center justify-center px-4">
-        <div className="w-full max-w-md rounded-xl border border-[#E6D5CF] bg-white p-7 text-center shadow-sm">
+      <div className="min-h-[70vh] bg-muted flex items-center justify-center px-4">
+        <div className="w-full max-w-md rounded-xl border border-[#E6D5CF] bg-card p-7 text-center shadow-sm">
           <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#FBF0EC]">
-            <X className="h-5 w-5 text-[#A4462F]" />
+            <X className="h-5 w-5 text-chart-5" />
           </div>
 
-          <h3 className="text-lg font-semibold text-[#12203B]">Failed to load tech centers</h3>
-          <p className="mt-2 text-sm leading-6 text-[#6B7268]">
+          <h3 className="text-lg font-semibold text-foreground">Failed to load tech centers</h3>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {(centersError as Error)?.message || 'An error occurred while loading the tech centers.'}
           </p>
 
           <button
             onClick={() => queryClient.invalidateQueries({ queryKey: ['techCenters'] })}
-            className={`mt-5 inline-flex items-center justify-center rounded-lg bg-[#12203B] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1C2E4E] ${focusRing}`}
+            className={`mt-5 inline-flex items-center justify-center rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1C2E4E] ${focusRing}`}
           >
             Retry
           </button>
@@ -124,7 +124,7 @@ export default function TechCentersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2]">
+    <div className="min-h-screen bg-muted">
       <div className="mx-auto w-full max-w-[1500px] px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
         {/* Page heading */}
         <header className="mb-6">
@@ -141,21 +141,21 @@ export default function TechCentersPage() {
                 </button>
               </div>
 
-              <div className="hidden h-9 w-px bg-[#DADCD3] sm:block" />
+              <div className="hidden h-9 w-px bg-muted sm:block" />
 
               <div className="flex min-w-0 items-start gap-3">
-                <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#DADCD3] bg-white sm:flex">
-                  <School className="h-5 w-5 text-[#12203B]" />
+                <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card sm:flex">
+                  <School className="h-5 w-5 text-foreground" />
                 </div>
 
                 <div className="min-w-0">
-                  <p className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#8A9088]">
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                     Administration
                   </p>
-                  <h1 className="text-2xl font-semibold tracking-tight text-[#12203B] sm:text-[28px]">
+                  <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[28px]">
                     Tech Centers
                   </h1>
-                  <p className="mt-1 max-w-2xl text-sm leading-6 text-[#6B7268]">
+                  <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
                     Manage center information, availability, and student membership across the platform.
                   </p>
                 </div>
@@ -164,7 +164,7 @@ export default function TechCentersPage() {
 
             <button
               onClick={() => router.push('/dashboard/super-admin/centers/create')}
-              className={`inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#12203B] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1C2E4E] sm:w-auto ${focusRing}`}
+              className={`inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-navy px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1C2E4E] sm:w-auto ${focusRing}`}
             >
               <Plus className="h-4 w-4" />
               New Center
@@ -199,16 +199,16 @@ export default function TechCentersPage() {
         </section>
 
         {/* Search and filters */}
-        <section className="mb-4 rounded-xl border border-[#DADCD3] bg-white p-3 shadow-sm">
+        <section className="mb-4 rounded-xl border border-border bg-card p-3 shadow-sm">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <div className="relative min-w-0 flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9088]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="search"
                 placeholder="Search by center name, code, or city"
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
-                className={`h-10 w-full rounded-lg border border-[#DADCD3] bg-white pl-10 pr-4 text-sm text-[#12203B] placeholder:text-[#8A9088] transition-colors hover:border-[#C8CABF] focus:border-[#12203B]/40 ${focusRing}`}
+                className={`h-10 w-full rounded-lg border border-border bg-card pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors hover:border-[#C8CABF] focus:border-navy/40 ${focusRing}`}
               />
             </div>
 
@@ -217,7 +217,7 @@ export default function TechCentersPage() {
               onChange={(event) =>
                 setFilterActive(event.target.value as 'all' | 'active' | 'inactive')
               }
-              className={`h-10 w-full rounded-lg border border-[#DADCD3] bg-white px-3 text-sm font-medium text-[#3D4A61] transition-colors hover:border-[#C8CABF] focus:border-[#12203B]/40 md:w-[170px] ${focusRing}`}
+              className={`h-10 w-full rounded-lg border border-border bg-card px-3 text-sm font-medium text-[#3D4A61] transition-colors hover:border-[#C8CABF] focus:border-navy/40 md:w-[170px] ${focusRing}`}
               aria-label="Filter tech centers by status"
             >
               <option value="all">All Centers</option>
@@ -229,27 +229,27 @@ export default function TechCentersPage() {
 
         {/* Card instruction + result count */}
         <div className="mb-3 flex flex-col gap-2 px-0.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 text-sm text-[#6B7268]">
-            <MousePointerClick className="h-4 w-4 shrink-0 text-[#12203B]" />
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <MousePointerClick className="h-4 w-4 shrink-0 text-foreground" />
             <span>
               Click on a center card to view its full details.
             </span>
           </div>
 
-          <p className="text-xs font-medium text-[#8A9088]">
+          <p className="text-xs font-medium text-muted-foreground">
             {filteredCenters.length} {filteredCenters.length === 1 ? 'center' : 'centers'} shown
           </p>
         </div>
 
         {/* Tech center cards */}
         {filteredCenters.length === 0 ? (
-          <div className="rounded-xl border border-[#DADCD3] bg-white px-6 py-12 text-center shadow-sm">
+          <div className="rounded-xl border border-border bg-card px-6 py-12 text-center shadow-sm">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#F0F0EB]">
               <Building2 className="h-6 w-6 text-[#3D4A61]" />
             </div>
 
-            <h3 className="text-lg font-semibold text-[#12203B]">No tech centers found</h3>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#6B7268]">
+            <h3 className="text-lg font-semibold text-foreground">No tech centers found</h3>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">
               {searchTerm || filterActive !== 'all'
                 ? 'No centers match the current search and filter. Try changing your criteria.'
                 : 'There are no tech centers yet. Create the first center to get started.'}
@@ -258,7 +258,7 @@ export default function TechCentersPage() {
             {!searchTerm && filterActive === 'all' && (
               <button
                 onClick={() => router.push('/dashboard/super-admin/centers/create')}
-                className={`mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#12203B] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1C2E4E] ${focusRing}`}
+                className={`mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1C2E4E] ${focusRing}`}
               >
                 <Plus className="h-4 w-4" />
                 Create Tech Center
@@ -292,28 +292,28 @@ export default function TechCentersPage() {
                   tabIndex={0}
                   role="link"
                   aria-label={`View ${center.name} details`}
-                  className={`group cursor-pointer rounded-xl border border-[#DADCD3] bg-white shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#BFC3B8] hover:shadow-md ${focusRing}`}
+                  className={`group cursor-pointer rounded-xl border border-border bg-card shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#BFC3B8] hover:shadow-md ${focusRing}`}
                 >
                   <div className="p-4 sm:p-5">
                     <div className="mb-4 flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                          <h2 className="min-w-0 truncate text-base font-semibold text-[#12203B] sm:text-[17px]">
+                          <h2 className="min-w-0 truncate text-base font-semibold text-foreground sm:text-[17px]">
                             {center.name}
                           </h2>
 
                           <span
                             className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                               center.isActive
-                                ? 'bg-[#EEF3EE] text-[#55705B]'
-                                : 'bg-[#FBF0EC] text-[#A4462F]'
+                                ? 'bg-[#EEF3EE] text-chart-3'
+                                : 'bg-[#FBF0EC] text-chart-5'
                             }`}
                           >
                             {center.isActive ? 'Active' : 'Inactive'}
                           </span>
                         </div>
 
-                        <p className="font-mono text-xs font-medium tracking-wide text-[#8A9088]">
+                        <p className="font-mono text-xs font-medium tracking-wide text-muted-foreground">
                           {center.code}
                         </p>
                       </div>
@@ -326,7 +326,7 @@ export default function TechCentersPage() {
                         <button
                           onClick={() => handleToggleActive(center)}
                           disabled={updateStatusMutation.isPending}
-                          className={`inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-[#6B7268] transition-colors hover:border-[#DADCD3] hover:bg-[#F7F6F2] hover:text-[#12203B] disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
+                          className={`inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
                           title={center.isActive ? 'Deactivate center' : 'Activate center'}
                           aria-label={
                             center.isActive
@@ -337,16 +337,16 @@ export default function TechCentersPage() {
                           {updateStatusMutation.isPending ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
                           ) : center.isActive ? (
-                            <Check className="h-4 w-4 text-[#55705B]" />
+                            <Check className="h-4 w-4 text-chart-3" />
                           ) : (
-                            <X className="h-4 w-4 text-[#A4462F]" />
+                            <X className="h-4 w-4 text-chart-5" />
                           )}
                         </button>
                       </div>
                     </div>
 
                     {center.description && (
-                      <p className="mb-4 line-clamp-2 text-sm leading-6 text-[#6B7268]">
+                      <p className="mb-4 line-clamp-2 text-sm leading-6 text-muted-foreground">
                         {center.description}
                       </p>
                     )}
@@ -383,7 +383,7 @@ export default function TechCentersPage() {
                     </div>
 
                     <div className="mt-5 border-t border-[#EDECE6] pt-3">
-                      <div className="flex items-center justify-between gap-3 text-xs text-[#8A9088]">
+                      <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
                         <span className="truncate">
                           Created {new Date(center.createdAt).toLocaleDateString()}
                         </span>
@@ -395,10 +395,10 @@ export default function TechCentersPage() {
                       </div>
 
                       <div className="mt-3 flex items-center justify-between">
-                        <span className="text-xs font-medium text-[#6B7268]">
+                        <span className="text-xs font-medium text-muted-foreground">
                           View center details
                         </span>
-                        <ArrowRight className="h-4 w-4 text-[#8A9088] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#12203B]" />
+                        <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground" />
                       </div>
                     </div>
                   </div>
@@ -425,23 +425,23 @@ function StatCard({
 }) {
   const iconTone =
     tone === 'success'
-      ? 'bg-[#EEF3EE] text-[#55705B]'
+      ? 'bg-[#EEF3EE] text-chart-3'
       : tone === 'danger'
-        ? 'bg-[#FBF0EC] text-[#A4462F]'
-        : 'bg-[#F0F0EB] text-[#12203B]';
+        ? 'bg-[#FBF0EC] text-chart-5'
+        : 'bg-[#F0F0EB] text-foreground';
 
   const valueTone =
     tone === 'success'
-      ? 'text-[#55705B]'
+      ? 'text-chart-3'
       : tone === 'danger'
-        ? 'text-[#A4462F]'
-        : 'text-[#12203B]';
+        ? 'text-chart-5'
+        : 'text-foreground';
 
   return (
-    <div className="rounded-xl border border-[#DADCD3] bg-white p-4 shadow-sm sm:p-5">
+    <div className="rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-medium text-[#6B7268] sm:text-sm">{label}</p>
+          <p className="text-xs font-medium text-muted-foreground sm:text-sm">{label}</p>
           <p className={`mt-1 text-2xl font-semibold tracking-tight ${valueTone}`}>
             {value}
           </p>
@@ -466,7 +466,7 @@ function DetailRow({
 }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5 text-sm text-[#3D4A61]">
-      <span className="shrink-0 text-[#8A9088]">{icon}</span>
+      <span className="shrink-0 text-muted-foreground">{icon}</span>
       <span className={truncate ? 'min-w-0 truncate' : 'min-w-0'}>
         {value}
       </span>

@@ -55,14 +55,14 @@ const StatusLabel = ({ status }: { status: string }) => {
         : 'Unknown';
 
   return (
-    <span className="font-medium text-[#4B5646]">{statusText}</span>
+    <span className="font-medium text-muted-foreground">{statusText}</span>
   );
 };
 
 const RoleLabel = ({ role }: { role: string }) => {
   const normalizedRole = role?.toLowerCase();
 
-  return <span className="text-xs font-medium text-[#4B5646]">{roleDisplayName(normalizedRole)}</span>;
+  return <span className="text-xs font-medium text-muted-foreground">{roleDisplayName(normalizedRole)}</span>;
 };
 
 const UserAvatar = ({ user }: { user: AdminUser }) => {
@@ -71,7 +71,7 @@ const UserAvatar = ({ user }: { user: AdminUser }) => {
   const initials = `${user.firstName?.[0] ?? 'U'}${user.lastName?.[0] ?? ''}`;
 
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#F2EFEA] text-xs font-bold uppercase tracking-[0.08em] text-[#12203B]">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#F2EFEA] text-xs font-bold uppercase tracking-[0.08em] text-foreground">
       {imageUrl && !imageFailed ? (
         <Image
           src={imageUrl}
@@ -313,7 +313,7 @@ export default function AdminUsersPage() {
 
   if (isLoading && !usersData) {
     return (
-      <div className="min-h-screen bg-white p-6">
+      <div className="min-h-screen bg-card p-6">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 flex items-center gap-4">
             <div className="h-10 w-10 animate-pulse rounded-lg bg-gray-200" />
@@ -335,8 +335,8 @@ export default function AdminUsersPage() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white p-6">
-        <div className="w-full max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-lg">
+      <div className="flex min-h-screen items-center justify-center bg-card p-6">
+        <div className="w-full max-w-md rounded-2xl border border-red-100 bg-card p-8 text-center shadow-lg">
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-red-50">
             <UsersIcon className="h-7 w-7 text-red-600" />
           </div>
@@ -362,31 +362,31 @@ export default function AdminUsersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-card">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <div className="mb-6 rounded-2xl border border-[#E7E6E1] bg-[#F8F7F3] p-4 shadow-[0_1px_3px_rgba(18,32,59,0.04)] sm:p-5">
+        <div className="mb-6 rounded-2xl border border-border bg-[#F8F7F3] p-4 shadow-[0_1px_3px_rgba(18,32,59,0.04)] sm:p-5">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-4">
               <button
                 onClick={() => router.back()}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DADCD3] bg-white text-[#3D4A61] transition hover:border-[#B98A3E] hover:text-[#12203B]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-[#3D4A61] transition hover:border-gold hover:text-foreground"
                 aria-label="Go back"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
 
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B7280]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   People & access
                 </p>
-                <h1 className="text-xl font-bold text-[#12203B] sm:text-2xl">
+                <h1 className="text-xl font-bold text-foreground sm:text-2xl">
                   Manage all users in {usersData?.techCenter.name ?? 'your tech center'}
                 </h1>
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#DADCD3] bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#12203B] xl:self-center">
-              <UsersIcon className="h-3.5 w-3.5 text-[#B98A3E]" />
+            <div className="inline-flex items-center gap-2 self-start rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-foreground xl:self-center">
+              <UsersIcon className="h-3.5 w-3.5 text-gold" />
               {session?.user?.role === 'dev' ? 'Developer view' : session?.user?.role === 'super_admin' ? 'Executive access' : 'People access'}
             </div>
           </div>
@@ -394,17 +394,17 @@ export default function AdminUsersPage() {
 
         {stats && (
           <div className="mb-5 flex flex-wrap items-center gap-3 text-sm text-[#3D4A61]">
-            <span className="font-medium">Total: <span className="font-bold text-[#12203B]">{stats.total}</span></span>
-            <span className="text-[#DADCD3]">•</span>
-            <span className="font-medium">Active: <span className="font-bold text-[#2F6B45]">{stats.active}</span></span>
-            <span className="text-[#DADCD3]">•</span>
+            <span className="font-medium">Total: <span className="font-bold text-foreground">{stats.total}</span></span>
+            <span className="text-muted-foreground">•</span>
+            <span className="font-medium">Active: <span className="font-bold text-chart-3">{stats.active}</span></span>
+            <span className="text-muted-foreground">•</span>
             <span className="font-medium">Inactive: <span className="font-bold text-[#6E5520]">{stats.inactive}</span></span>
-            <span className="text-[#DADCD3]">•</span>
-            <span className="font-medium">Suspended: <span className="font-bold text-[#8B3A24]">{stats.suspended}</span></span>
+            <span className="text-muted-foreground">•</span>
+            <span className="font-medium">Suspended: <span className="font-bold text-destructive">{stats.suspended}</span></span>
           </div>
         )}
 
-        <div className="mb-5 rounded-2xl border border-[#E7E6E1] bg-white p-3 shadow-[0_1px_2px_rgba(18,32,59,0.03)] sm:p-4">
+        <div className="mb-5 rounded-2xl border border-border bg-card p-3 shadow-[0_1px_2px_rgba(18,32,59,0.03)] sm:p-4">
           <div className="flex flex-wrap items-center gap-3">
             <form
               role="search"
@@ -417,7 +417,7 @@ export default function AdminUsersPage() {
               }}
             >
               <div className="relative min-w-0 flex-1">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="text"
                   aria-label="Search users by name or email"
@@ -431,7 +431,7 @@ export default function AdminUsersPage() {
                       setPage(1);
                     }
                   }}
-                  className="w-full rounded-xl border border-[#DADCD3] bg-[#F9F9F7] py-2.5 pl-9 pr-3 text-sm text-[#12203B] outline-none transition placeholder:text-[#6B7280] focus:border-[#B98A3E] focus:ring-2 focus:ring-[#F3E5C3]"
+                  className="w-full rounded-xl border border-border bg-[#F9F9F7] py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-gold focus:ring-2 focus:ring-[#F3E5C3]"
                 />
 
                 {searchTerm && (
@@ -442,7 +442,7 @@ export default function AdminUsersPage() {
                       setSubmittedSearchTerm('');
                       setPage(1);
                     }}
-                    className="absolute right-2.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-[#6B7280] transition hover:bg-[#E7E6E1] hover:text-[#12203B]"
+                    className="absolute right-2.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
                     aria-label="Clear search"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -452,7 +452,7 @@ export default function AdminUsersPage() {
               <button
                 type="submit"
                 disabled={isFetching}
-                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#12203B] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#263653] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#B98A3E] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-75"
+                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#263653] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 disabled:cursor-wait disabled:opacity-75"
               >
                 {isFetching ? (
                   <>
@@ -468,7 +468,7 @@ export default function AdminUsersPage() {
             </form>
 
             {submittedSearchTerm && (
-              <p role="status" aria-live="polite" className="basis-full text-xs text-[#6B7280] xl:order-3">
+              <p role="status" aria-live="polite" className="basis-full text-xs text-muted-foreground xl:order-3">
                 {isFetching
                   ? `Searching for "${submittedSearchTerm}"...`
                   : `Showing results for "${submittedSearchTerm}"`}
@@ -483,7 +483,7 @@ export default function AdminUsersPage() {
                     setFilters((prev) => ({ ...prev, role: e.target.value }));
                     setPage(1);
                   }}
-                  className="w-full appearance-none rounded-xl border border-[#DADCD3] bg-[#F9F9F7] px-3 py-2.5 pr-9 text-sm text-[#12203B] outline-none transition focus:border-[#B98A3E] focus:ring-2 focus:ring-[#F3E5C3] xl:min-w-[170px]"
+                  className="w-full appearance-none rounded-xl border border-border bg-[#F9F9F7] px-3 py-2.5 pr-9 text-sm text-foreground outline-none transition focus:border-gold focus:ring-2 focus:ring-[#F3E5C3] xl:min-w-[170px]"
                 >
                   <option value="">All roles</option>
                   {manageableRoles.map((role) => (
@@ -492,7 +492,7 @@ export default function AdminUsersPage() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]" />
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               </div>
 
               <div className="relative">
@@ -502,7 +502,7 @@ export default function AdminUsersPage() {
                     setFilters((prev) => ({ ...prev, status: e.target.value }));
                     setPage(1);
                   }}
-                  className="w-full appearance-none rounded-xl border border-[#DADCD3] bg-[#F9F9F7] px-3 py-2.5 pr-9 text-sm text-[#12203B] outline-none transition focus:border-[#B98A3E] focus:ring-2 focus:ring-[#F3E5C3] xl:min-w-[170px]"
+                  className="w-full appearance-none rounded-xl border border-border bg-[#F9F9F7] px-3 py-2.5 pr-9 text-sm text-foreground outline-none transition focus:border-gold focus:ring-2 focus:ring-[#F3E5C3] xl:min-w-[170px]"
                 >
                   <option value="">All statuses</option>
                   {usersData?.filters.statuses.map((status) => (
@@ -511,7 +511,7 @@ export default function AdminUsersPage() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]" />
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               </div>
             </div>
 
@@ -521,7 +521,7 @@ export default function AdminUsersPage() {
                   setFilters({ role: '', status: '' });
                   setPage(1);
                 }}
-                className="inline-flex items-center justify-center rounded-xl border border-[#DADCD3] bg-white px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#12203B] transition hover:border-[#B98A3E] hover:text-[#B98A3E]"
+                className="inline-flex items-center justify-center rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-foreground transition hover:border-gold hover:text-gold"
               >
                 Clear
               </button>
@@ -555,7 +555,7 @@ export default function AdminUsersPage() {
                       setFilters({ role: '', status: '' });
                       setPage(1);
                     }}
-                    className="mt-5 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
+                    className="mt-5 rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
                   >
                     Clear Search and Filters
                   </button>
@@ -565,19 +565,19 @@ export default function AdminUsersPage() {
               <>
                 <div className="space-y-0">
                   {usersData.users.map((user) => (
-                    <div key={user.id} className="relative border-b border-[#E7E6E1] bg-white py-3.5 transition hover:bg-[#F9F9F7]">
+                    <div key={user.id} className="relative border-b border-border bg-card py-3.5 transition hover:bg-[#F9F9F7]">
                       <div className="flex items-center gap-3">
                         <UserAvatar user={user} />
 
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="text-sm font-semibold text-[#12203B] sm:text-[15px]">
+                            <p className="text-sm font-semibold text-foreground sm:text-[15px]">
                               {user.firstName} {user.lastName}
                             </p>
                             <RoleLabel role={user.role?.name ?? 'student'} />
                           </div>
 
-                          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#4B5646]">
+                          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                             <StatusLabel status={user.status ?? 'ACTIVE'} />
                           </div>
                         </div>
@@ -585,23 +585,23 @@ export default function AdminUsersPage() {
                         <div className="relative menu-container">
                           <button
                             onClick={() => setMenuOpen(menuOpen === user.id ? null : user.id)}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E7E6E1] bg-[#F9F9F7] text-[#3D4A61] transition hover:border-[#B98A3E] hover:text-[#12203B]"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-[#F9F9F7] text-[#3D4A61] transition hover:border-gold hover:text-foreground"
                             aria-label="More options"
                           >
                             <MoreVertical className="h-4 w-4" />
                           </button>
 
                           {menuOpen === user.id && (
-                            <div className="absolute right-0 top-full z-50 mt-1 w-48 rounded-lg border border-[#E7E6E1] bg-white p-1.5 shadow-[0_6px_16px_rgba(18,32,59,0.08)]">
+                            <div className="absolute right-0 top-full z-50 mt-1 w-48 rounded-lg border border-border bg-card p-1.5 shadow-[0_6px_16px_rgba(18,32,59,0.08)]">
                               <div className="space-y-1">
                                 <button
                                   onClick={() => {
                                     setMenuOpen(null);
                                     toggleExpand(user.id, 'edit');
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#3D4A61] transition hover:bg-[#F7F6F2]"
+                                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#3D4A61] transition hover:bg-muted"
                                 >
-                                  <Edit className="h-4 w-4 text-[#6B7280]" />
+                                  <Edit className="h-4 w-4 text-muted-foreground" />
                                   Edit
                                 </button>
                                 <button
@@ -609,9 +609,9 @@ export default function AdminUsersPage() {
                                     setMenuOpen(null);
                                     toggleExpand(user.id, 'role');
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#3D4A61] transition hover:bg-[#F7F6F2]"
+                                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#3D4A61] transition hover:bg-muted"
                                 >
-                                  <Shield className="h-4 w-4 text-[#6B7280]" />
+                                  <Shield className="h-4 w-4 text-muted-foreground" />
                                   Role
                                 </button>
                                 <button
@@ -619,20 +619,20 @@ export default function AdminUsersPage() {
                                     setMenuOpen(null);
                                     toggleExpand(user.id, 'status');
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#3D4A61] transition hover:bg-[#F7F6F2]"
+                                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#3D4A61] transition hover:bg-muted"
                                 >
-                                  <Power className="h-4 w-4 text-[#6B7280]" />
+                                  <Power className="h-4 w-4 text-muted-foreground" />
                                   Status
                                 </button>
-                                <div className="my-1 border-t border-[#E7E6E1]" />
+                                <div className="my-1 border-t border-border" />
                                 <button
                                   onClick={() => {
                                     setMenuOpen(null);
                                     router.push(`/dashboard/students/${user.id}`);
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#3D4A61] transition hover:bg-[#F7F6F2]"
+                                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#3D4A61] transition hover:bg-muted"
                                 >
-                                  <Eye className="h-4 w-4 text-[#6B7280]" />
+                                  <Eye className="h-4 w-4 text-muted-foreground" />
                                   View
                                 </button>
                                 <button
@@ -659,7 +659,7 @@ export default function AdminUsersPage() {
                             animate={{ opacity: 1, height: 'auto' }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.25 }}
-                            className="overflow-hidden border-t border-[#E7E6E1] bg-[#F9F9F7]"
+                            className="overflow-hidden border-t border-border bg-[#F9F9F7]"
                           >
                             <div className="p-5">
                               {/* Edit User */}
@@ -686,7 +686,7 @@ export default function AdminUsersPage() {
                                         name="firstName"
                                         value={editFormData.firstName}
                                         onChange={handleEditInputChange}
-                                        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                        className="w-full rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                       />
                                     </div>
                                     <div>
@@ -698,7 +698,7 @@ export default function AdminUsersPage() {
                                         name="lastName"
                                         value={editFormData.lastName}
                                         onChange={handleEditInputChange}
-                                        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                        className="w-full rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                       />
                                     </div>
                                     {selectedUser.email && (
@@ -711,7 +711,7 @@ export default function AdminUsersPage() {
                                           name="email"
                                           value={editFormData.email}
                                           onChange={handleEditInputChange}
-                                          className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                          className="w-full rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                         />
                                       </div>
                                     )}
@@ -721,7 +721,7 @@ export default function AdminUsersPage() {
                                     <button
                                       type="button"
                                       onClick={closeExpandedAction}
-                                      className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                                      className="rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
                                     >
                                       Cancel
                                     </button>
@@ -759,7 +759,7 @@ export default function AdminUsersPage() {
                                         className={`w-full rounded-lg border px-4 py-3 text-left text-sm font-semibold transition ${
                                           selectedUser.role?.id === role.id
                                             ? 'border-purple-300 bg-purple-50 text-purple-700'
-                                            : 'border-gray-300 bg-white text-gray-700 hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700'
+                                            : 'border-gray-300 bg-card text-gray-700 hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700'
                                         } disabled:cursor-not-allowed disabled:opacity-50`}
                                       >
                                         {roleDisplayName(role.name)}
@@ -769,7 +769,7 @@ export default function AdminUsersPage() {
 
                                   <button
                                     onClick={closeExpandedAction}
-                                    className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                                    className="rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
                                   >
                                     Cancel
                                   </button>
@@ -799,7 +799,7 @@ export default function AdminUsersPage() {
                                         className={`w-full rounded-lg border px-4 py-3 text-left text-sm font-semibold transition ${
                                           selectedUser.status === status
                                             ? 'border-amber-300 bg-amber-50 text-amber-700'
-                                            : 'border-gray-300 bg-white text-gray-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700'
+                                            : 'border-gray-300 bg-card text-gray-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700'
                                         } disabled:cursor-not-allowed disabled:opacity-50`}
                                       >
                                         {status === 'ACTIVE' ? 'Active' : status === 'INACTIVE' ? 'Inactive' : 'Suspended'}
@@ -809,7 +809,7 @@ export default function AdminUsersPage() {
 
                                   <button
                                     onClick={closeExpandedAction}
-                                    className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                                    className="rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
                                   >
                                     Cancel
                                   </button>
@@ -834,7 +834,7 @@ export default function AdminUsersPage() {
                       <button
                         onClick={() => handlePageChange(page - 1)}
                         disabled={page === 1}
-                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-600 transition hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-card text-gray-600 transition hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label="Previous page"
                       >
                         <ChevronLeft className="h-4 w-4" />
@@ -847,7 +847,7 @@ export default function AdminUsersPage() {
                       <button
                         onClick={() => handlePageChange(page + 1)}
                         disabled={page === totalPages}
-                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-600 transition hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-card text-gray-600 transition hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
                         aria-label="Next page"
                       >
                         <ChevronRight className="h-4 w-4" />
@@ -863,7 +863,7 @@ export default function AdminUsersPage() {
         {/* Delete Confirmation Dialog */}
         {showDeleteDialog && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-md rounded-xl border border-red-100 bg-white p-6 shadow-2xl">
+            <div className="w-full max-w-md rounded-xl border border-red-100 bg-card p-6 shadow-2xl">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50">
                 <Trash2 className="h-6 w-6 text-red-600" />
               </div>
@@ -879,7 +879,7 @@ export default function AdminUsersPage() {
               <div className="mt-6 flex justify-end gap-3">
                 <button
                   onClick={cancelDeleteUser}
-                  className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                  className="rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
                 >
                   Cancel
                 </button>

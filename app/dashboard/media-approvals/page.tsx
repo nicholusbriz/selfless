@@ -105,7 +105,7 @@ export default function MediaApprovalsPage() {
     return (
       <div className="min-h-screen bg-[#F0F2F5] flex items-center justify-center">
         <div className="text-center">
-          <AlertCircle className="w-12 h-12 text-[#A4462F] mx-auto mb-4" />
+          <AlertCircle className="w-12 h-12 text-chart-5 mx-auto mb-4" />
           <h2 className="text-xl font-semibold text-[#1C1E21]">Access Denied</h2>
           <p className="text-sm text-[#65676B] mt-2">You don&apos;t have permission to view this page.</p>
         </div>
@@ -131,14 +131,14 @@ export default function MediaApprovalsPage() {
           </div>
         ) : error ? (
           <div className="flex min-h-[300px] items-center justify-center">
-            <div className="flex items-center gap-2 text-[#A4462F]">
+            <div className="flex items-center gap-2 text-chart-5">
               <AlertCircle className="h-5 w-5" />
               <span className="text-sm">Failed to load pending posts</span>
             </div>
           </div>
         ) : pendingItems.length === 0 ? (
-          <div className="flex min-h-[300px] flex-col items-center justify-center text-center bg-white rounded-lg shadow-sm p-8">
-            <Check className="h-16 w-16 text-[#55705B] mb-4" />
+          <div className="flex min-h-[300px] flex-col items-center justify-center text-center bg-card rounded-lg shadow-sm p-8">
+            <Check className="h-16 w-16 text-chart-3 mb-4" />
             <h3 className="text-lg font-semibold text-[#1C1E21]">
               All caught up!
             </h3>
@@ -151,7 +151,7 @@ export default function MediaApprovalsPage() {
             {pendingItems.map((item) => (
               <div
                 key={item.id}
-                className="overflow-hidden rounded-lg bg-white shadow-sm"
+                className="overflow-hidden rounded-lg bg-card shadow-sm"
               >
                 {/* Post Header */}
                 <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E4E6EB]">
@@ -232,13 +232,13 @@ export default function MediaApprovalsPage() {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex items-center gap-3 px-4 py-3 border-t border-[#E4E6EB] bg-[#F7F6F2]">
+                <div className="flex items-center gap-3 px-4 py-3 border-t border-[#E4E6EB] bg-muted">
                   <button
                     onClick={() => approveMutation.mutate(item.id)}
                     disabled={approveMutation.isPending}
                     className={cn(
                       'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors',
-                      'bg-[#17734B] text-white hover:bg-[#145a3a] disabled:opacity-50 disabled:cursor-not-allowed'
+                      'bg-chart-3 text-white hover:bg-[#145a3a] disabled:opacity-50 disabled:cursor-not-allowed'
                     )}
                   >
                     <Check className="w-4 h-4" />
@@ -249,7 +249,7 @@ export default function MediaApprovalsPage() {
                     disabled={rejectMutation.isPending}
                     className={cn(
                       'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors',
-                      'bg-[#A4462F] text-white hover:bg-[#8a3830] disabled:opacity-50 disabled:cursor-not-allowed'
+                      'bg-chart-5 text-white hover:bg-[#8a3830] disabled:opacity-50 disabled:cursor-not-allowed'
                     )}
                   >
                     <X className="w-4 h-4" />

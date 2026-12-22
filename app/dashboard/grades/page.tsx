@@ -111,17 +111,17 @@ const weeks = [1, 2, 3, 4, 5, 6, 7];
 
 function GradesPageSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F7F8FA] px-3 py-4 text-[#12203B] sm:px-5 sm:py-6 lg:px-8">
+    <div className="min-h-screen bg-muted px-3 py-4 text-foreground sm:px-5 sm:py-6 lg:px-8">
       <div className="mx-auto w-full max-w-7xl animate-pulse">
         {/* Header */}
         <div className="mb-7 flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-[#E5E7EB]" />
+          <div className="h-9 w-9 rounded-lg bg-border" />
 
           <div className="h-6 w-px bg-[#E1E4E8]" />
 
           <div className="space-y-2">
-            <div className="h-3 w-16 rounded bg-[#E5E7EB]" />
-            <div className="h-6 w-28 rounded bg-[#E5E7EB]" />
+            <div className="h-3 w-16 rounded bg-border" />
+            <div className="h-6 w-28 rounded bg-border" />
           </div>
         </div>
 
@@ -130,14 +130,14 @@ function GradesPageSkeleton() {
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="rounded-2xl border border-[#DADDE3] bg-white p-5 sm:p-6"
+              className="rounded-2xl border border-border bg-card p-5 sm:p-6"
             >
               <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-xl bg-[#E8EBEF]" />
+                <div className="h-12 w-12 rounded-xl bg-muted" />
 
                 <div className="space-y-2">
-                  <div className="h-3 w-24 rounded bg-[#E8EBEF]" />
-                  <div className="h-7 w-16 rounded bg-[#E8EBEF]" />
+                  <div className="h-3 w-24 rounded bg-muted" />
+                  <div className="h-7 w-16 rounded bg-muted" />
                 </div>
               </div>
             </div>
@@ -145,21 +145,21 @@ function GradesPageSkeleton() {
         </div>
 
         {/* Week filter */}
-        <div className="mb-7 rounded-2xl border border-[#DADDE3] bg-white p-4 sm:p-5">
-          <div className="mb-4 h-4 w-28 rounded bg-[#E8EBEF]" />
+        <div className="mb-7 rounded-2xl border border-border bg-card p-4 sm:p-5">
+          <div className="mb-4 h-4 w-28 rounded bg-muted" />
 
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
             {[1, 2, 3, 4, 5, 6, 7].map((item) => (
-              <div key={item} className="h-9 rounded-lg bg-[#E8EBEF]" />
+              <div key={item} className="h-9 rounded-lg bg-muted" />
             ))}
           </div>
         </div>
 
         {/* GPA chart */}
-        <div className="mb-7 rounded-2xl border border-[#DADDE3] bg-white p-5 sm:p-6">
+        <div className="mb-7 rounded-2xl border border-border bg-card p-5 sm:p-6">
           <div className="mb-6 space-y-2">
-            <div className="h-5 w-36 rounded bg-[#E8EBEF]" />
-            <div className="h-3 w-56 rounded bg-[#E8EBEF]" />
+            <div className="h-5 w-36 rounded bg-muted" />
+            <div className="h-3 w-56 rounded bg-muted" />
           </div>
 
           <div className="flex h-40 items-end gap-2 sm:gap-4">
@@ -169,32 +169,32 @@ function GradesPageSkeleton() {
                 className="flex flex-1 flex-col items-center gap-2"
               >
                 <div
-                  className="w-full max-w-16 rounded-t-md bg-[#E8EBEF]"
+                  className="w-full max-w-16 rounded-t-md bg-muted"
                   style={{ height: `${height}%` }}
                 />
-                <div className="h-3 w-8 rounded bg-[#E8EBEF]" />
+                <div className="h-3 w-8 rounded bg-muted" />
               </div>
             ))}
           </div>
         </div>
 
         {/* Grades */}
-        <div className="mb-7 overflow-hidden rounded-2xl border border-[#DADDE3] bg-white">
-          <div className="border-b border-[#DADDE3] px-5 py-5 sm:px-6">
-            <div className="h-5 w-32 rounded bg-[#E8EBEF]" />
+        <div className="mb-7 overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="border-b border-border px-5 py-5 sm:px-6">
+            <div className="h-5 w-32 rounded bg-muted" />
           </div>
 
-          <div className="divide-y divide-[#E8EBEF]">
+          <div className="divide-y divide-border">
             {[1, 2, 3].map((item) => (
               <div key={item} className="p-5 sm:p-6">
                 <div className="flex gap-4">
                   <div className="flex-1 space-y-3">
-                    <div className="h-5 w-48 rounded bg-[#E8EBEF]" />
-                    <div className="h-3 w-72 max-w-full rounded bg-[#E8EBEF]" />
-                    <div className="h-3 w-56 max-w-full rounded bg-[#E8EBEF]" />
+                    <div className="h-5 w-48 rounded bg-muted" />
+                    <div className="h-3 w-72 max-w-full rounded bg-muted" />
+                    <div className="h-3 w-56 max-w-full rounded bg-muted" />
                   </div>
 
-                  <div className="h-12 w-14 rounded-lg bg-[#E8EBEF]" />
+                  <div className="h-12 w-14 rounded-lg bg-muted" />
                 </div>
               </div>
             ))}
@@ -202,23 +202,23 @@ function GradesPageSkeleton() {
         </div>
 
         {/* Course summary */}
-        <div className="overflow-hidden rounded-2xl border border-[#DADDE3] bg-white">
-          <div className="border-b border-[#DADDE3] px-5 py-5 sm:px-6">
-            <div className="h-5 w-36 rounded bg-[#E8EBEF]" />
+        <div className="overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="border-b border-border px-5 py-5 sm:px-6">
+            <div className="h-5 w-36 rounded bg-muted" />
           </div>
 
-          <div className="divide-y divide-[#E8EBEF]">
+          <div className="divide-y divide-border">
             {[1, 2, 3, 4].map((item) => (
               <div
                 key={item}
                 className="flex items-center justify-between gap-4 p-5 sm:p-6"
               >
                 <div className="space-y-2">
-                  <div className="h-4 w-44 rounded bg-[#E8EBEF]" />
-                  <div className="h-3 w-32 rounded bg-[#E8EBEF]" />
+                  <div className="h-4 w-44 rounded bg-muted" />
+                  <div className="h-3 w-32 rounded bg-muted" />
                 </div>
 
-                <div className="h-9 w-12 rounded-lg bg-[#E8EBEF]" />
+                <div className="h-9 w-12 rounded-lg bg-muted" />
               </div>
             ))}
           </div>
@@ -289,13 +289,13 @@ export default function MyGradesPage() {
       D: 'border-[#E5C8BA] bg-[#FBF0EC] text-[#98513D]',
       'D-': 'border-[#E5C8BA] bg-[#FBF0EC] text-[#98513D]',
 
-      E: 'border-[#E7C0C0] bg-[#FBEDED] text-[#A4462F]',
-      F: 'border-[#E7C0C0] bg-[#FBEDED] text-[#A4462F]',
+      E: 'border-[#E7C0C0] bg-[#FBEDED] text-chart-5',
+      F: 'border-[#E7C0C0] bg-[#FBEDED] text-chart-5',
     };
 
     return (
       colors[gradeLetter] ||
-      'border-[#DADDE3] bg-[#F5F6F7] text-[#526075]'
+      'border-border bg-[#F5F6F7] text-[#526075]'
     );
   };
 
@@ -305,7 +305,7 @@ export default function MyGradesPage() {
     if (gpa >= 2.0) return 'text-[#806322]';
     if (gpa >= 1.0) return 'text-[#98513D]';
 
-    return 'text-[#A4462F]';
+    return 'text-chart-5';
   };
 
   /*
@@ -342,18 +342,18 @@ export default function MyGradesPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#F7F8FA] px-4 py-8 text-[#12203B]">
+      <div className="min-h-screen bg-muted px-4 py-8 text-foreground">
         <div className="mx-auto flex min-h-[70vh] w-full max-w-xl items-center justify-center">
-          <div className="w-full rounded-2xl border border-[#DADDE3] bg-white p-8 text-center shadow-[0_8px_30px_rgba(18,32,59,0.04)]">
+          <div className="w-full rounded-2xl border border-border bg-card p-8 text-center shadow-[0_8px_30px_rgba(18,32,59,0.04)]">
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#FBEDED]">
-              <GraduationCap className="h-6 w-6 text-[#A4462F]" />
+              <GraduationCap className="h-6 w-6 text-chart-5" />
             </div>
 
-            <h2 className="text-lg font-semibold text-[#12203B]">
+            <h2 className="text-lg font-semibold text-foreground">
               We couldn't load your grades
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-[#6B7268]">
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
               Something went wrong while retrieving your academic records.
               Please try again.
             </p>
@@ -361,7 +361,7 @@ export default function MyGradesPage() {
             <button
               type="button"
               onClick={() => refetch()}
-              className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#12203B] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1C2E4A] focus:outline-none focus:ring-2 focus:ring-[#12203B]/20"
+              className="mt-6 inline-flex items-center justify-center rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1C2E4A] focus:outline-none focus:ring-2 focus:ring-navy/20"
             >
               Try again
             </button>
@@ -372,7 +372,7 @@ export default function MyGradesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#12203B]">
+    <div className="min-h-screen bg-muted text-foreground">
       <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-5 sm:py-6 lg:px-8 lg:py-8">
 
         {/* =========================================================
@@ -383,26 +383,26 @@ export default function MyGradesPage() {
             <button
               type="button"
               onClick={() => router.back()}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DADDE3] bg-white text-[#526075] shadow-sm transition-all hover:border-[#C7CCD4] hover:bg-[#F3F5F7] hover:text-[#12203B] focus:outline-none focus:ring-2 focus:ring-[#12203B]/10"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-[#526075] shadow-sm transition-all hover:border-[#C7CCD4] hover:bg-[#F3F5F7] hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
               aria-label="Go back"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
 
-            <div className="h-6 w-px bg-[#DADDE3]" />
+            <div className="h-6 w-px bg-muted" />
 
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A8495]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Academic Records
               </p>
 
-              <h1 className="mt-0.5 text-xl font-semibold tracking-tight text-[#12203B] sm:text-2xl">
+              <h1 className="mt-0.5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 My Grades
               </h1>
             </div>
           </div>
 
-          <div className="mt-5 border-b border-[#DADDE3]" />
+          <div className="mt-5 border-b border-border" />
         </header>
 
         {/* =========================================================
@@ -413,10 +413,10 @@ export default function MyGradesPage() {
           className="mb-6 grid grid-cols-1 gap-4 sm:mb-7 sm:grid-cols-2 lg:grid-cols-3"
         >
           {/* Current GPA */}
-          <div className="rounded-2xl border border-[#DADDE3] bg-white p-5 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:p-6">
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7A8495]">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                   Current GPA
                 </p>
 
@@ -428,7 +428,7 @@ export default function MyGradesPage() {
                   {currentGPA.toFixed(2)}
                 </p>
 
-                <p className="mt-1 text-xs text-[#8A9088]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Cumulative academic performance
                 </p>
               </div>
@@ -440,41 +440,41 @@ export default function MyGradesPage() {
           </div>
 
           {/* Courses */}
-          <div className="rounded-2xl border border-[#DADDE3] bg-white p-5 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:p-6">
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7A8495]">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                   Total Courses
                 </p>
 
-                <p className="mt-2 text-3xl font-bold tracking-tight text-[#12203B]">
+                <p className="mt-2 text-3xl font-bold tracking-tight text-foreground">
                   {courses.length}
                 </p>
 
-                <p className="mt-1 text-xs text-[#8A9088]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Courses in your academic record
                 </p>
               </div>
 
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FBF5E9]">
-                <BookOpen className="h-5 w-5 text-[#A67A34]" />
+                <BookOpen className="h-5 w-5 text-gold" />
               </div>
             </div>
           </div>
 
           {/* Grades */}
-          <div className="rounded-2xl border border-[#DADDE3] bg-white p-5 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:p-6">
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7A8495]">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                   Grades Recorded
                 </p>
 
-                <p className="mt-2 text-3xl font-bold tracking-tight text-[#12203B]">
+                <p className="mt-2 text-3xl font-bold tracking-tight text-foreground">
                   {grades.length}
                 </p>
 
-                <p className="mt-1 text-xs text-[#8A9088]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Assessments recorded so far
                 </p>
               </div>
@@ -489,7 +489,7 @@ export default function MyGradesPage() {
         {/* =========================================================
             WEEK FILTER
         ========================================================= */}
-        <section className="mb-6 rounded-2xl border border-[#DADDE3] bg-white p-4 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:mb-7 sm:p-5">
+        <section className="mb-6 rounded-2xl border border-border bg-card p-4 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:mb-7 sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-4">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF3F8]">
@@ -497,10 +497,10 @@ export default function MyGradesPage() {
               </div>
 
               <div className="min-w-0">
-                <h2 className="text-sm font-semibold text-[#12203B]">
+                <h2 className="text-sm font-semibold text-foreground">
                   Academic Week
                 </h2>
-                <p className="hidden text-xs text-[#8A9088] sm:block">
+                <p className="hidden text-xs text-muted-foreground sm:block">
                   Select a week to view your grades
                 </p>
               </div>
@@ -525,10 +525,10 @@ export default function MyGradesPage() {
                   type="button"
                   onClick={() => setSelectedWeek(week)}
                   aria-pressed={isActive}
-                  className={`relative inline-flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-2 py-2.5 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#12203B]/10 sm:flex-row sm:gap-1.5 sm:px-3.5 ${
+                  className={`relative inline-flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-2 py-2.5 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-navy/10 sm:flex-row sm:gap-1.5 sm:px-3.5 ${
                     isActive
-                      ? 'border-[#12203B] bg-[#12203B] text-white shadow-sm'
-                      : 'border-[#DADDE3] bg-white text-[#526075] hover:border-[#B8BEC7] hover:bg-[#F8F9FA] hover:text-[#12203B]'
+                      ? 'border-navy bg-navy text-white shadow-sm'
+                      : 'border-border bg-card text-[#526075] hover:border-[#B8BEC7] hover:bg-background hover:text-foreground'
                   }`}
                 >
                   <span className="whitespace-nowrap">W{week}</span>
@@ -538,7 +538,7 @@ export default function MyGradesPage() {
                       className={`text-[10px] font-semibold ${
                         isActive
                           ? 'text-white/70'
-                          : 'text-[#8A9088]'
+                          : 'text-muted-foreground'
                       }`}
                     >
                       {weekGrades.length}
@@ -559,10 +559,10 @@ export default function MyGradesPage() {
             SELECTED WEEK SUMMARY
         ========================================================= */}
         <section className="mb-6 grid grid-cols-2 gap-3 sm:mb-7 sm:grid-cols-3 sm:gap-4">
-          <div className="rounded-2xl border border-[#DADDE3] bg-white p-4 sm:p-5">
+          <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A8495] sm:text-xs">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground sm:text-xs">
                   Week GPA
                 </p>
 
@@ -575,45 +575,45 @@ export default function MyGradesPage() {
                 </p>
               </div>
 
-              <BarChart3 className="hidden h-5 w-5 shrink-0 text-[#7A8495] sm:block" />
+              <BarChart3 className="hidden h-5 w-5 shrink-0 text-muted-foreground sm:block" />
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#DADDE3] bg-white p-4 sm:p-5">
+          <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A8495] sm:text-xs">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground sm:text-xs">
                   Grades
                 </p>
 
-                <p className="mt-1.5 text-xl font-bold text-[#12203B] sm:mt-2 sm:text-2xl">
+                <p className="mt-1.5 text-xl font-bold text-foreground sm:mt-2 sm:text-2xl">
                   {filteredGrades.length}
                 </p>
               </div>
 
-              <CheckCircle2 className="hidden h-5 w-5 shrink-0 text-[#55705B] sm:block" />
+              <CheckCircle2 className="hidden h-5 w-5 shrink-0 text-chart-3 sm:block" />
             </div>
           </div>
 
-          <div className="col-span-2 rounded-2xl border border-[#DADDE3] bg-white p-4 sm:col-span-1 sm:p-5">
+          <div className="col-span-2 rounded-2xl border border-border bg-card p-4 sm:col-span-1 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A8495] sm:text-xs">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground sm:text-xs">
                   Course Coverage
                 </p>
 
-                <p className="mt-1.5 text-xl font-bold text-[#12203B] sm:mt-2 sm:text-2xl">
+                <p className="mt-1.5 text-xl font-bold text-foreground sm:mt-2 sm:text-2xl">
                   {gradeCompletion}%
                 </p>
               </div>
 
-              <GraduationCap className="hidden h-5 w-5 shrink-0 text-[#A67A34] sm:block" />
+              <GraduationCap className="hidden h-5 w-5 shrink-0 text-gold sm:block" />
             </div>
 
             {/* Progress bar for visual clarity */}
             <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#EEF0F2]">
               <div
-                className="h-full rounded-full bg-[#12203B] transition-all duration-300"
+                className="h-full rounded-full bg-navy transition-all duration-300"
                 style={{ width: `${gradeCompletion}%` }}
               />
             </div>
@@ -623,19 +623,19 @@ export default function MyGradesPage() {
         {/* =========================================================
             WEEKLY GPA TREND
         ========================================================= */}
-        <section className="mb-6 rounded-2xl border border-[#DADDE3] bg-white p-5 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:mb-7 sm:p-6">
+        <section className="mb-6 rounded-2xl border border-border bg-card p-5 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:mb-7 sm:p-6">
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-[#12203B] sm:text-lg">
+              <h2 className="text-base font-semibold text-foreground sm:text-lg">
                 Weekly GPA Trend
               </h2>
 
-              <p className="mt-1 text-xs leading-5 text-[#7A8495] sm:text-sm">
+              <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm">
                 Your academic performance across the seven-week period.
               </p>
             </div>
 
-            <BarChart3 className="hidden h-5 w-5 shrink-0 text-[#7A8495] sm:block" />
+            <BarChart3 className="hidden h-5 w-5 shrink-0 text-muted-foreground sm:block" />
           </div>
 
           <div className="relative">
@@ -667,8 +667,8 @@ export default function MyGradesPage() {
                     <span
                       className={`text-[10px] font-semibold sm:text-xs ${
                         isSelected
-                          ? 'text-[#12203B]'
-                          : 'text-[#7A8495]'
+                          ? 'text-foreground'
+                          : 'text-muted-foreground'
                       }`}
                     >
                       {weekGPA.toFixed(2)}
@@ -677,7 +677,7 @@ export default function MyGradesPage() {
                     <div
                       className={`w-full max-w-14 rounded-t-md transition-all duration-200 ${
                         isSelected
-                          ? 'bg-[#12203B]'
+                          ? 'bg-navy'
                           : 'bg-[#AAB2BC] group-hover:bg-[#7C8794]'
                       }`}
                       style={{
@@ -688,8 +688,8 @@ export default function MyGradesPage() {
                     <span
                       className={`text-[10px] font-semibold sm:text-xs ${
                         isSelected
-                          ? 'text-[#12203B]'
-                          : 'text-[#7A8495]'
+                          ? 'text-foreground'
+                          : 'text-muted-foreground'
                       }`}
                     >
                       W{week}
@@ -704,20 +704,20 @@ export default function MyGradesPage() {
         {/* =========================================================
             COURSE GRADES
         ========================================================= */}
-        <section className="mb-6 overflow-hidden rounded-2xl border border-[#DADDE3] bg-white shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:mb-7">
-          <div className="border-b border-[#DADDE3] bg-[#FBFBFA] px-5 py-5 sm:px-6">
+        <section className="mb-6 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:mb-7">
+          <div className="border-b border-border bg-[#FBFBFA] px-5 py-5 sm:px-6">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-base font-semibold text-[#12203B] sm:text-lg">
+                <h2 className="text-base font-semibold text-foreground sm:text-lg">
                   Course Grades
                 </h2>
 
-                <p className="mt-1 text-xs text-[#7A8495] sm:text-sm">
+                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
                   Grades recorded for Week {selectedWeek}.
                 </p>
               </div>
 
-              <div className="shrink-0 rounded-full border border-[#DADDE3] bg-white px-3 py-1.5 text-xs font-semibold text-[#526075]">
+              <div className="shrink-0 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-[#526075]">
                 {filteredGrades.length}{' '}
                 {filteredGrades.length === 1 ? 'grade' : 'grades'}
               </div>
@@ -727,14 +727,14 @@ export default function MyGradesPage() {
           {filteredGrades.length === 0 ? (
             <div className="px-5 py-14 text-center sm:px-8">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F3F5F7]">
-                <GraduationCap className="h-6 w-6 text-[#7A8495]" />
+                <GraduationCap className="h-6 w-6 text-muted-foreground" />
               </div>
 
-              <h3 className="mt-4 text-base font-semibold text-[#12203B]">
+              <h3 className="mt-4 text-base font-semibold text-foreground">
                 No grades for Week {selectedWeek}
               </h3>
 
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#7A8495]">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">
                 Your grades will appear here once they are assigned by your
                 teachers.
               </p>
@@ -750,15 +750,15 @@ export default function MyGradesPage() {
                     {/* Course information */}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <h3 className="text-sm font-semibold leading-6 text-[#12203B] sm:text-base">
+                        <h3 className="text-sm font-semibold leading-6 text-foreground sm:text-base">
                           {grade.studentCourse.name}
                         </h3>
 
-                        <span className="rounded-md bg-[#F1F3F5] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#667085]">
+                        <span className="rounded-md bg-[#F1F3F5] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                           {grade.studentCourse.code}
                         </span>
 
-                        <span className="text-xs text-[#8A9088]">
+                        <span className="text-xs text-muted-foreground">
                           {grade.studentCourse.credits}{' '}
                           {grade.studentCourse.credits === 1
                             ? 'credit'
@@ -766,7 +766,7 @@ export default function MyGradesPage() {
                         </span>
                       </div>
 
-                      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#7A8495] sm:text-sm">
+                      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground sm:text-sm">
                         <span className="inline-flex items-center gap-1.5">
                           <Calendar className="h-3.5 w-3.5 shrink-0" />
                           Week {grade.week}
@@ -789,8 +789,8 @@ export default function MyGradesPage() {
                       </div>
 
                       {grade.notes && (
-                        <div className="mt-4 border-l-2 border-[#DADDE3] pl-3">
-                          <p className="text-xs leading-5 text-[#6B7268]">
+                        <div className="mt-4 border-l-2 border-border pl-3">
+                          <p className="text-xs leading-5 text-muted-foreground">
                             {grade.notes}
                           </p>
                         </div>
@@ -809,20 +809,20 @@ export default function MyGradesPage() {
 
                       <div className="flex items-center gap-4 text-right">
                         <div>
-                          <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8A9088]">
+                          <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                             Points
                           </p>
-                          <p className="mt-0.5 text-sm font-semibold text-[#12203B]">
+                          <p className="mt-0.5 text-sm font-semibold text-foreground">
                             {grade.gradePoints}
                           </p>
                         </div>
 
                         {grade.score !== null && (
                           <div>
-                            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8A9088]">
+                            <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                               Score
                             </p>
-                            <p className="mt-0.5 text-sm font-semibold text-[#12203B]">
+                            <p className="mt-0.5 text-sm font-semibold text-foreground">
                               {grade.score}%
                             </p>
                           </div>
@@ -839,26 +839,26 @@ export default function MyGradesPage() {
         {/* =========================================================
             COURSE SUMMARY
         ========================================================= */}
-        <section className="overflow-hidden rounded-2xl border border-[#DADDE3] bg-white shadow-[0_6px_24px_rgba(18,32,59,0.035)]">
-          <div className="border-b border-[#DADDE3] bg-[#FBFBFA] px-5 py-5 sm:px-6">
+        <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_6px_24px_rgba(18,32,59,0.035)]">
+          <div className="border-b border-border bg-[#FBFBFA] px-5 py-5 sm:px-6">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-base font-semibold text-[#12203B] sm:text-lg">
+                <h2 className="text-base font-semibold text-foreground sm:text-lg">
                   Course Summary
                 </h2>
 
-                <p className="mt-1 text-xs text-[#7A8495] sm:text-sm">
+                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
                   Latest recorded result for each course.
                 </p>
               </div>
 
-              <BookOpen className="hidden h-5 w-5 text-[#7A8495] sm:block" />
+              <BookOpen className="hidden h-5 w-5 text-muted-foreground sm:block" />
             </div>
           </div>
 
           {courses.length === 0 ? (
             <div className="px-5 py-12 text-center">
-              <BookOpen className="mx-auto h-8 w-8 text-[#8A9088]" />
+              <BookOpen className="mx-auto h-8 w-8 text-muted-foreground" />
 
               <p className="mt-3 text-sm font-medium text-[#526075]">
                 No courses available
@@ -889,16 +889,16 @@ export default function MyGradesPage() {
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-sm font-semibold text-[#12203B] sm:text-base">
+                          <h3 className="text-sm font-semibold text-foreground sm:text-base">
                             {course.name}
                           </h3>
 
-                          <span className="rounded-md bg-[#F1F3F5] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#667085]">
+                          <span className="rounded-md bg-[#F1F3F5] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                             {course.code}
                           </span>
                         </div>
 
-                        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#7A8495]">
+                        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                           <span>
                             {course.credits}{' '}
                             {course.credits === 1
@@ -920,11 +920,11 @@ export default function MyGradesPage() {
                         {latestGrade ? (
                           <div className="flex items-center gap-3">
                             <div className="text-right">
-                              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8A9088]">
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                                 Latest
                               </p>
 
-                              <p className="mt-0.5 text-xs text-[#7A8495]">
+                              <p className="mt-0.5 text-xs text-muted-foreground">
                                 Week {latestGrade.week}
                               </p>
                             </div>
@@ -938,7 +938,7 @@ export default function MyGradesPage() {
                             </div>
                           </div>
                         ) : (
-                          <span className="text-xs font-medium text-[#8A9088]">
+                          <span className="text-xs font-medium text-muted-foreground">
                             No grade recorded
                           </span>
                         )}

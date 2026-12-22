@@ -405,14 +405,14 @@ export default function EmailPage() {
   const renderStatsCard = (s: EmailStats | null, name: string) => {
     if (!s)
       return (
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
+        <div className="bg-card rounded-xl border border-gray-200 p-6">
           <p className="text-sm text-gray-500">{name} not configured</p>
         </div>
       );
     const dp = pct(s.dailyUsed, s.dailyLimit);
     const mp = pct(s.monthlyUsed, s.monthlyLimit);
     return (
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-card rounded-xl border border-gray-200 p-6">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center">
             <Mail className="w-4 h-4 text-blue-600" />
@@ -465,7 +465,7 @@ export default function EmailPage() {
     <div className="min-h-screen bg-[#F8F9FB]">
 
       {/* ── Page header ── */}
-      <div className="bg-white border-b border-gray-200 px-6 py-5">
+      <div className="bg-card border-b border-gray-200 px-6 py-5">
         <div className="flex items-center justify-between max-w-4xl">
           <div>
             <h1 className="text-xl font-semibold text-gray-900">Email Center</h1>
@@ -477,7 +477,7 @@ export default function EmailPage() {
       </div>
 
       {/* ── Tabs ── */}
-      <div className="bg-white border-b border-gray-200 px-6">
+      <div className="bg-card border-b border-gray-200 px-6">
         <div className="flex gap-0 max-w-4xl">
           {([
             { key: 'compose', label: 'Compose', icon: Send },
@@ -508,7 +508,7 @@ export default function EmailPage() {
             <div className="space-y-5">
 
               {/* Info note */}
-              <div className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl px-5 py-4">
+              <div className="flex items-start gap-3 bg-card border border-gray-200 rounded-xl px-5 py-4">
                 <Info className="w-4 h-4 text-gray-400 shrink-0 mt-0.5" />
                 <p className="text-sm text-gray-500 leading-relaxed">
                   Each selected recipient will receive this message{' '}
@@ -555,7 +555,7 @@ export default function EmailPage() {
               )}
 
               {/* Main compose card */}
-              <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+              <div className="bg-card border border-gray-200 rounded-xl overflow-hidden">
 
                 {/* Daily quota bar at top of card */}
                 {mailjetStats ? (
@@ -661,7 +661,7 @@ export default function EmailPage() {
                         value={selectedTechCenter}
                         onChange={(e) => handleTechCenterChange(e.target.value)}
                         disabled={audienceLoading}
-                        className="w-full pl-9 pr-8 py-2.5 border border-gray-300 rounded-lg bg-white text-sm focus:ring-2 focus:ring-gray-900 focus:border-transparent appearance-none disabled:opacity-50 text-gray-700"
+                        className="w-full pl-9 pr-8 py-2.5 border border-gray-300 rounded-lg bg-card text-sm focus:ring-2 focus:ring-gray-900 focus:border-transparent appearance-none disabled:opacity-50 text-gray-700"
                       >
                         <option value="">All tech centers</option>
                         {techCenters.map((tc) => (
@@ -847,7 +847,7 @@ export default function EmailPage() {
                         }`}
                       >
                         <span
-                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                          className={`inline-block h-4 w-4 transform rounded-full bg-card transition-transform ${
                             emailSendingEnabled ? 'translate-x-6' : 'translate-x-1'
                           }`}
                         />
@@ -899,7 +899,7 @@ export default function EmailPage() {
               {statsLoading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {[0, 1].map((i) => (
-                    <div key={i} className="bg-white rounded-xl border border-gray-200 p-6 animate-pulse space-y-3">
+                    <div key={i} className="bg-card rounded-xl border border-gray-200 p-6 animate-pulse space-y-3">
                       <div className="h-4 bg-gray-100 rounded w-1/3" />
                       <div className="h-3 bg-gray-100 rounded w-1/2" />
                       <div className="h-3 bg-gray-100 rounded w-2/3" />
@@ -907,7 +907,7 @@ export default function EmailPage() {
                   ))}
                 </div>
               ) : statsError ? (
-                <div className="bg-white rounded-xl border border-red-100 p-6 flex items-start gap-3">
+                <div className="bg-card rounded-xl border border-red-100 p-6 flex items-start gap-3">
                   <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
                   <p className="text-sm text-gray-600">{statsError}</p>
                 </div>

@@ -51,6 +51,7 @@ import {
 } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { DiscoverStudents, type DiscoverStudent } from './components/DiscoverStudents';
+import { WhatsNewBanner } from './components/WhatsNewBanner';
 import { VideoPlayer } from './components/VideoPlayer';
 import SpinningGlobe from '@/components/SpinningGlobe';
 import VerifiedBadge from '@/components/VerifiedBadge';
@@ -403,108 +404,6 @@ function DirectorsDisplay({
 }
 
 /* ============================================================
-   ANNOUNCEMENTS
-============================================================ */
-
-interface DashboardAnnouncement {
-  id: string;
-  title: string;
-  createdAt: string;
-  isGlobal: boolean;
-  author?: {
-    firstName?: string | null;
-    lastName?: string | null;
-    hasVerifiedBadge?: boolean | null;
-  } | null;
-}
-
-function RecentAnnouncementsPanel() {
-  const { data: announcements = [], isLoading, error } = useQuery<
-    DashboardAnnouncement[]
-  >({
-    queryKey: ['announcements', 'dashboard-preview'],
-    queryFn: async () => {
-      const response = await fetch('/api/announcements');
-      const data: unknown = await response.json();
-      if (!response.ok) {
-        throw new Error(getResponseError(data, 'Failed to fetch announcements'));
-      }
-      if (!isRecord(data) || !Array.isArray(data.announcements)) {
-        throw new Error('Invalid announcements response');
-      }
-      return data.announcements
-        .filter(
-          (announcement): announcement is DashboardAnnouncement =>
-            isRecord(announcement) &&
-            typeof announcement.id === 'string' &&
-            typeof announcement.title === 'string' &&
-            typeof announcement.createdAt === 'string' &&
-            typeof announcement.isGlobal === 'boolean',
-        )
-        .slice(0, 3);
-    },
-    staleTime: 2 * 60 * 1000,
-    gcTime: 10 * 60 * 1000,
-  });
-
-  return (
-    <div className="mt-3 border-t border-white/10 pt-2.5">
-      <Link
-        href="/dashboard/announcements"
-        className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#D4A84B] transition-colors hover:text-white"
-      >
-        Recent announcements
-      </Link>
-
-      {isLoading ? (
-        <div className="mt-2 space-y-1.5" aria-label="Loading announcements">
-          {[0, 1, 2].map((item) => (
-            <div key={item} className="h-2.5 w-full animate-pulse rounded bg-white/10" />
-          ))}
-        </div>
-      ) : error ? (
-        <p role="status" className="mt-2 text-[11px] text-red-300">
-          Announcements could not be loaded.
-        </p>
-      ) : announcements.length === 0 ? (
-        <p className="mt-2 text-[11px] text-white/50">No announcements yet.</p>
-      ) : (
-        <ul className="mt-2 space-y-1 pr-1">
-          {announcements.map((announcement) => (
-            <li key={announcement.id} className="border-b border-white/5 py-1 last:border-b-0">
-              <Link
-                href="/dashboard/announcements"
-                title={announcement.title}
-                className="block break-words text-[11.5px] leading-4 text-white/85 transition-colors hover:text-white hover:underline"
-              >
-                {announcement.title}
-              </Link>
-              <span className="block truncate text-[9.5px] text-white/40">
-                <span className="inline-flex items-center gap-1">
-                  {[announcement.author?.firstName, announcement.author?.lastName]
-                    .filter(Boolean)
-                    .join(' ') || 'Selfless'}
-                  {announcement.author?.hasVerifiedBadge && (
-                    <VerifiedBadge className="h-3 w-3 shrink-0" />
-                  )}
-                </span>
-                ·{' '}
-                <time dateTime={announcement.createdAt}>
-                  {new Date(announcement.createdAt).toLocaleDateString('en-US', {
-                    month: 'short',
-                    day: 'numeric',
-                  })}
-                </time>
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-/* ============================================================
    RECENT POSTS
 ============================================================ */
 
@@ -560,11 +459,11 @@ function RecentPostsSection() {
     <section>
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
-          <p className="mt-0.5 text-[11.5px] text-[#6B7280]">
+          <p className="mt-0.5 text-[11.5px] text-muted-foreground">
             Discover community stories, videos, and updates
           </p>
         </div>
-        <span className="shrink-0 rounded-md border border-[#E5E7EB] bg-white px-2 py-0.5 text-[11px] font-medium text-[#4B5646]">
+        <span className="shrink-0 rounded-md border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
           {posts.length > 9 ? '9+ posts' : `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}
         </span>
       </div>
@@ -573,7 +472,7 @@ function RecentPostsSection() {
         <div className="flex snap-x gap-3 overflow-x-auto pb-2">
           {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((item) => (
             <div key={item} className="w-[240px] shrink-0 animate-pulse sm:w-[260px]">
-              <div className="aspect-[3/4] w-full rounded-lg bg-[#F3F4F6]" />
+              <div className="aspect-[3/4] w-full rounded-lg bg-muted" />
             </div>
           ))}
         </div>
@@ -584,14 +483,14 @@ function RecentPostsSection() {
           </p>
         </div>
       ) : posts.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[#E5E7EB] bg-[#F8F9FA] p-6 text-center">
-          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#E5E7EB]">
-            <ImageIcon className="h-5 w-5 text-[#9CA3AF]" />
+        <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center">
+          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-border">
+            <ImageIcon className="h-5 w-5 text-muted-foreground" />
           </div>
-          <p className="text-[13px] font-semibold text-[#1A2B4C]">
+          <p className="text-[13px] font-semibold text-foreground">
             No recent posts yet
           </p>
-          <p className="mt-0.5 text-[11.5px] text-[#6B7280]">
+          <p className="mt-0.5 text-[11.5px] text-muted-foreground">
             Be the first to share with the community
           </p>
         </div>
@@ -608,7 +507,7 @@ function RecentPostsSection() {
             return (
               <article
                 key={post.id}
-                className="w-[240px] shrink-0 snap-start overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C59B4C]/50 hover:shadow-md animate-slide-up sm:w-[260px]"
+                className="w-[240px] shrink-0 snap-start overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-md animate-slide-up sm:w-[260px]"
                 style={{
                   animationDelay: `${Math.min(index, 8) * 70}ms`,
                   animationFillMode: 'both',
@@ -788,7 +687,7 @@ function RecentPostsSection() {
                   </div>
                 ) : isAudio ? (
                   <>
-                    <div className="flex aspect-video flex-col items-center justify-center gap-3 bg-[#1A2B4C] p-3 text-white">
+                    <div className="flex aspect-video flex-col items-center justify-center gap-3 bg-navy p-3 text-white">
                       <Music2 className="h-9 w-9 text-white/85" />
                       <audio
                         src={post.publicUrl}
@@ -807,15 +706,15 @@ function RecentPostsSection() {
                               alt=""
                               width={20}
                               height={20}
-                              className="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-[#E5E7EB]"
+                              className="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-border"
                             />
                           ) : (
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E5E7EB] text-[9px] font-bold text-[#1A2B4C]">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-border text-[9px] font-bold text-foreground">
                               {post.user.firstName[0]}
                               {post.user.lastName[0]}
                             </span>
                           )}
-                          <p className="flex min-w-0 items-center gap-1 text-[11px] font-semibold text-[#1A2B4C]">
+                          <p className="flex min-w-0 items-center gap-1 text-[11px] font-semibold text-foreground">
                             <span className="truncate">
                               {post.user.firstName} {post.user.lastName}
                             </span>
@@ -826,16 +725,16 @@ function RecentPostsSection() {
                         </div>
                       )}
                       {post.title && (
-                        <h3 className="line-clamp-2 text-[12.5px] font-bold leading-5 text-[#1A2B4C]">
+                        <h3 className="line-clamp-2 text-[12.5px] font-bold leading-5 text-foreground">
                           {post.title}
                         </h3>
                       )}
                       {post.description && (
-                        <p className="line-clamp-2 text-[11px] leading-4 text-[#6B7280]">
+                        <p className="line-clamp-2 text-[11px] leading-4 text-muted-foreground">
                           {post.description}
                         </p>
                       )}
-                      <div className="flex items-center gap-1.5 text-[9.5px] text-[#9CA3AF]">
+                      <div className="flex items-center gap-1.5 text-[9.5px] text-muted-foreground">
                         <time dateTime={post.createdAt}>
                           {new Date(post.createdAt).toLocaleDateString('en-US', {
                             month: 'short',
@@ -845,7 +744,7 @@ function RecentPostsSection() {
                         </time>
                         {post.category && (
                           <>
-                            <span className="h-0.5 w-0.5 rounded-full bg-[#D1D5DB]" />
+                            <span className="h-0.5 w-0.5 rounded-full bg-muted" />
                             <span className="capitalize">{post.category}</span>
                           </>
                         )}
@@ -977,7 +876,7 @@ function RecentPostsSection() {
         <div className="flex items-center gap-1.5">
           <Link
             href="/dashboard/gallery"
-            className="inline-flex items-center gap-1 rounded-md bg-[#1A2B4C] px-3 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#263D66]"
+            className="inline-flex items-center gap-1 rounded-md bg-navy px-3 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-navy"
           >
             <Plus className="h-3.5 w-3.5" />
             Create post
@@ -989,7 +888,7 @@ function RecentPostsSection() {
                 postsCarouselRef.current?.scrollBy({ left: -252, behavior: 'smooth' })
               }
               aria-label="Show previous posts"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#4B5646] transition-colors hover:border-[#C59B4C] hover:text-[#1A2B4C]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
@@ -1001,7 +900,7 @@ function RecentPostsSection() {
                 postsCarouselRef.current?.scrollBy({ left: 252, behavior: 'smooth' })
               }
               aria-label="Show next posts"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#4B5646] transition-colors hover:border-[#C59B4C] hover:text-[#1A2B4C]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
@@ -1010,7 +909,7 @@ function RecentPostsSection() {
         <button
           type="button"
           onClick={() => router.push('/dashboard/gallery')}
-          className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#4B5646] transition-colors hover:border-[#C59B4C] hover:text-[#1A2B4C]"
+          className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
         >
           View all posts
           <ChevronRight className="h-3.5 w-3.5" />
@@ -1081,13 +980,13 @@ function SectionHeader({
   bordered?: boolean;
 }) {
   return (
-    <div className={`mb-3 flex items-end justify-between gap-3 ${bordered ? 'border-b border-[#E5E7EB] pb-2' : ''}`}>
+    <div className={`mb-3 flex items-end justify-between gap-3 ${bordered ? 'border-b border-border pb-2' : ''}`}>
       <div className="flex items-baseline gap-2">
-        <h2 className="text-[14px] font-semibold tracking-tight text-[#1A2B4C]">
+        <h2 className="text-[14px] font-semibold tracking-tight text-foreground">
           {label}
         </h2>
         {typeof count === 'number' && (
-          <span className="text-[11px] font-semibold tabular-nums text-[#C59B4C]">
+          <span className="text-[11px] font-semibold tabular-nums text-gold">
             {count}
           </span>
         )}
@@ -1139,7 +1038,7 @@ function MediaLibrary() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center gap-2 rounded-lg border border-[#E5E7EB] bg-white py-12 text-[12.5px] text-[#6B7280]">
+      <div className="flex items-center justify-center gap-2 rounded-lg border border-border bg-card py-12 text-[12.5px] text-muted-foreground">
         <Loader2 className="h-3.5 w-3.5 animate-spin" />
         Loading reels…
       </div>
@@ -1156,11 +1055,11 @@ function MediaLibrary() {
 
   if (videos.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-[#E5E7EB] bg-white">
+      <div className="rounded-lg border border-dashed border-border bg-card">
         <div className="px-5 py-10 text-center">
-          <Video className="mx-auto mb-2 h-5 w-5 text-[#9CA3AF]" />
-          <p className="text-[13px] font-semibold text-[#1A2B4C]">No reels yet</p>
-          <p className="mt-0.5 text-[11.5px] text-[#6B7280]">
+          <Video className="mx-auto mb-2 h-5 w-5 text-muted-foreground" />
+          <p className="text-[13px] font-semibold text-foreground">No reels yet</p>
+          <p className="mt-0.5 text-[11.5px] text-muted-foreground">
             Be the first to share a video with the community
           </p>
         </div>
@@ -1169,7 +1068,7 @@ function MediaLibrary() {
   }
 
   return (
-    <div className="mx-auto w-full overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+    <div className="mx-auto w-full overflow-hidden rounded-lg border border-border bg-card">
       <div className="mx-auto w-full bg-black">
         {current && (
           <VideoPlayer
@@ -1189,7 +1088,7 @@ function MediaLibrary() {
       </div>
       <ul
         aria-label="Available videos"
-        className="mx-auto max-h-56 w-full space-y-0.5 overflow-y-auto bg-white p-2"
+        className="mx-auto max-h-56 w-full space-y-0.5 overflow-y-auto bg-card p-2"
       >
         {videos.map((video, index) => {
           const isCurrentVideo = index === currentIndex;
@@ -1204,14 +1103,14 @@ function MediaLibrary() {
                 }}
                 className={`flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12px] transition-colors ${
                   isCurrentVideo
-                    ? 'bg-[#FBF7EE] font-semibold text-[#8A6328]'
-                    : 'text-[#4B5646] hover:bg-[#F8F9FA]'
+                    ? 'bg-accent font-semibold text-[#8A6328]'
+                    : 'text-muted-foreground hover:bg-background'
                 }`}
               >
-                <Video className="h-3.5 w-3.5 shrink-0 text-[#C59B4C]" />
+                <Video className="h-3.5 w-3.5 shrink-0 text-gold" />
                 <span className="min-w-0 flex-1 truncate">{video.title}</span>
                 {isCurrentVideo && (
-                  <span className="shrink-0 text-[9px] font-bold uppercase tracking-wide text-[#C59B4C]">
+                  <span className="shrink-0 text-[9px] font-bold uppercase tracking-wide text-gold">
                     Playing
                   </span>
                 )}
@@ -1231,13 +1130,13 @@ function MediaLibrary() {
 function DashboardLoadingSkeleton() {
   return (
     <main
-      className="min-h-screen bg-[#F8F9FA] text-[#1A2B4C]"
+      className="min-h-screen bg-background text-foreground"
       aria-label="Loading dashboard"
       aria-busy="true"
     >
       <div className="w-full min-w-0 py-3 sm:py-5">
-        <header className="relative overflow-hidden bg-[#1A2B4C] text-white">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0F1B33]/92 via-[#1A2B4C]/82 to-[#0F1B33]/95" />
+        <header className="relative overflow-hidden bg-navy text-white">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F1B33]/92 via-navy/82 to-[#0F1B33]/95" />
           <div className="relative px-4 py-5 sm:px-6 sm:py-6">
             <div className="flex items-start justify-between gap-5">
               <div className="min-w-0 flex-1 space-y-2.5">
@@ -1259,13 +1158,13 @@ function DashboardLoadingSkeleton() {
         </header>
 
         <section className="mt-8">
-          <div className="mb-2 h-3.5 w-40 animate-pulse rounded bg-[#E5E7EB]" />
+          <div className="mb-2 h-3.5 w-40 animate-pulse rounded bg-border" />
           <div className="flex gap-3 overflow-hidden">
             {[0, 1, 2, 3].map((card) => (
               <div key={card} className="w-40 shrink-0">
-                <div className="aspect-square w-full animate-pulse rounded-lg bg-[#E5E7EB]" />
-                <div className="mt-2 h-2.5 w-3/4 animate-pulse rounded bg-[#E5E7EB]" />
-                <div className="mt-1.5 h-2 w-1/2 animate-pulse rounded bg-[#F3F4F6]" />
+                <div className="aspect-square w-full animate-pulse rounded-lg bg-border" />
+                <div className="mt-2 h-2.5 w-3/4 animate-pulse rounded bg-border" />
+                <div className="mt-1.5 h-2 w-1/2 animate-pulse rounded bg-muted" />
               </div>
             ))}
           </div>
@@ -1278,7 +1177,7 @@ function DashboardLoadingSkeleton() {
           {[0, 1, 2, 3, 4, 5].map((item) => (
             <div
               key={item}
-              className="h-20 animate-pulse rounded-lg border border-[#E5E7EB] bg-white"
+              className="h-20 animate-pulse rounded-lg border border-border bg-card"
             />
           ))}
         </section>
@@ -1313,7 +1212,7 @@ function SuggestedStudents({
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="h-64 w-[240px] shrink-0 animate-pulse rounded-lg bg-[#F3F4F6] sm:w-[260px]"
+            className="h-64 w-[240px] shrink-0 animate-pulse rounded-lg bg-muted sm:w-[260px]"
           />
         ))}
       </div>
@@ -1322,12 +1221,12 @@ function SuggestedStudents({
 
   if (sortedTrending.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-[#E5E7EB] bg-white px-5 py-8 text-center">
-        <TrendingUp className="mx-auto mb-2 h-5 w-5 text-[#9CA3AF]" />
-        <p className="text-[13px] font-semibold text-[#1A2B4C]">
+      <div className="rounded-lg border border-dashed border-border bg-card px-5 py-8 text-center">
+        <TrendingUp className="mx-auto mb-2 h-5 w-5 text-muted-foreground" />
+        <p className="text-[13px] font-semibold text-foreground">
           No active students yet
         </p>
-        <p className="mt-0.5 text-[11.5px] text-[#6B7280]">
+        <p className="mt-0.5 text-[11.5px] text-muted-foreground">
           Students appear here as they get followers and likes
         </p>
       </div>
@@ -1344,9 +1243,9 @@ function SuggestedStudents({
           return (
             <article
               key={user.id}
-              className="w-[240px] shrink-0 overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm transition-colors hover:border-[#C59B4C]/50 sm:w-[260px]"
+              className="w-[240px] shrink-0 overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-colors hover:border-gold/50 sm:w-[260px]"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1A2B4C]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-navy">
                 {user.profileImageUrl ? (
                   <Image
                     src={user.profileImageUrl}
@@ -1467,7 +1366,7 @@ function SuggestedStudents({
       </div>
 
       {sortedTrending.length > 3 && (
-        <div className="mt-2 flex items-center justify-center gap-1.5 text-[10.5px] text-[#9CA3AF]">
+        <div className="mt-2 flex items-center justify-center gap-1.5 text-[10.5px] text-muted-foreground">
           <span className="uppercase tracking-wide">Scroll to discover more</span>
           <ChevronRight className="h-3 w-3" />
         </div>
@@ -1535,10 +1434,10 @@ function RecentSocialActivity({
 
   if (events.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-[#E5E7EB] bg-white px-5 py-8 text-center">
-        <Heart className="mx-auto mb-2 h-5 w-5 text-[#9CA3AF]" />
-        <p className="text-[13px] font-semibold text-[#1A2B4C]">No activity yet</p>
-        <p className="mt-0.5 text-[11.5px] text-[#6B7280]">
+      <div className="rounded-lg border border-dashed border-border bg-card px-5 py-8 text-center">
+        <Heart className="mx-auto mb-2 h-5 w-5 text-muted-foreground" />
+        <p className="text-[13px] font-semibold text-foreground">No activity yet</p>
+        <p className="mt-0.5 text-[11.5px] text-muted-foreground">
           Likes and follows on your profile appear here
         </p>
       </div>
@@ -1546,7 +1445,7 @@ function RecentSocialActivity({
   }
 
   return (
-    <ul className="max-h-[328px] divide-y divide-[#F3F4F6] overflow-y-auto rounded-lg border border-[#E5E7EB] bg-white">
+    <ul className="max-h-[328px] divide-y divide-border overflow-y-auto rounded-lg border border-border bg-card">
       {events.map((event) => {
         const initials = `${event.user.firstName[0] ?? ''}${event.user.lastName[0] ?? ''}`.toUpperCase();
         const isLike = event.kind === 'like';
@@ -1564,13 +1463,13 @@ function RecentSocialActivity({
                   className="rounded-full object-cover"
                 />
               ) : (
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1A2B4C] text-[10px] font-bold text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-[10px] font-bold text-white">
                   {initials}
                 </div>
               )}
               <span
-                className={`absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-white ${
-                  isLike ? 'bg-[#A4462F]' : 'bg-[#55705B]'
+                className={`absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-card ${
+                  isLike ? 'bg-chart-5' : 'bg-chart-3'
                 }`}
               >
                 {isLike ? (
@@ -1582,17 +1481,17 @@ function RecentSocialActivity({
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12px] leading-5 text-[#1A2B4C]">
+              <p className="truncate text-[12px] leading-5 text-foreground">
                 <span className="font-semibold">
                   {event.user.firstName} {event.user.lastName}
                 </span>{' '}
-                <span className="text-[#6B7280]">
+                <span className="text-muted-foreground">
                   {isLike ? 'liked your profile' : 'started following you'}
                 </span>
               </p>
             </div>
 
-            <span className="shrink-0 text-[10px] tabular-nums text-[#9CA3AF]">
+            <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
               {new Date(event.at).toLocaleDateString(undefined, {
                 month: 'short',
                 day: 'numeric',
@@ -1692,14 +1591,14 @@ function TechCenterActivity({
 
   if (isLoading) {
     return (
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-3">
+      <div className="rounded-lg border border-border bg-card p-3">
         <div className="space-y-1.5">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="flex items-center gap-2.5">
-              <div className="h-8 w-8 animate-pulse rounded-full bg-[#F3F4F6]" />
+              <div className="h-8 w-8 animate-pulse rounded-full bg-muted" />
               <div className="flex-1 space-y-1">
-                <div className="h-2.5 w-32 animate-pulse rounded bg-[#F3F4F6]" />
-                <div className="h-2 w-24 animate-pulse rounded bg-[#F3F4F6]" />
+                <div className="h-2.5 w-32 animate-pulse rounded bg-muted" />
+                <div className="h-2 w-24 animate-pulse rounded bg-muted" />
               </div>
             </div>
           ))}
@@ -1710,10 +1609,10 @@ function TechCenterActivity({
 
   if (!activities || activities.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-[#E5E7EB] bg-white px-5 py-8 text-center">
-        <Sparkles className="mx-auto mb-2 h-5 w-5 text-[#9CA3AF]" />
-        <p className="text-[13px] font-semibold text-[#1A2B4C]">No activity yet</p>
-        <p className="mt-0.5 text-[11.5px] text-[#6B7280]">
+      <div className="rounded-lg border border-dashed border-border bg-card px-5 py-8 text-center">
+        <Sparkles className="mx-auto mb-2 h-5 w-5 text-muted-foreground" />
+        <p className="text-[13px] font-semibold text-foreground">No activity yet</p>
+        <p className="mt-0.5 text-[11.5px] text-muted-foreground">
           {isSuperAdminOrDev
             ? 'Activities from all tech centers will appear here'
             : 'Recent activities from your tech center will appear here'}
@@ -1723,7 +1622,7 @@ function TechCenterActivity({
   }
 
   return (
-    <ul className="max-h-[400px] divide-y divide-[#F3F4F6] overflow-y-auto rounded-lg border border-[#E5E7EB] bg-white">
+    <ul className="max-h-[400px] divide-y divide-border overflow-y-auto rounded-lg border border-border bg-card">
       {activities.map((activity) => {
         const initials = `${activity.user.firstName[0] ?? ''}${activity.user.lastName[0] ?? ''}`.toUpperCase();
 
@@ -1739,32 +1638,32 @@ function TechCenterActivity({
                   className="rounded-full object-cover"
                 />
               ) : (
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1A2B4C] text-[10px] font-bold text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-[10px] font-bold text-white">
                   {initials}
                 </div>
               )}
-              <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-white bg-[#C59B4C]">
+              <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-card bg-gold">
                 {getActionIcon(activity.action)}
               </span>
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12px] leading-5 text-[#1A2B4C]">
+              <p className="truncate text-[12px] leading-5 text-foreground">
                 <span className="font-semibold">
                   {activity.user.firstName} {activity.user.lastName}
                 </span>{' '}
-                <span className="text-[#6B7280]">
+                <span className="text-muted-foreground">
                   {getActionLabel(activity.action)}
                 </span>
                 {activity.techCenter && (
-                  <span className="ml-1.5 text-[10.5px] text-[#C59B4C]">
+                  <span className="ml-1.5 text-[10.5px] text-gold">
                     ({activity.techCenter.name})
                   </span>
                 )}
               </p>
             </div>
 
-            <span className="shrink-0 text-[10px] tabular-nums text-[#9CA3AF]">
+            <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
               {new Date(activity.createdAt).toLocaleDateString(undefined, {
                 month: 'short',
                 day: 'numeric',
@@ -2017,8 +1916,9 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen w-full min-w-0 bg-[#F8F9FA] text-[#1A2B4C]">
-      <div className="w-full min-w-0 py-3 sm:py-5">
+    <div className="min-h-screen w-full min-w-0 bg-background text-foreground">
+      <div className="w-full min-w-0 py-2 sm:py-3">
+        <WhatsNewBanner />
         {/* ============================================================
             HERO — full featured with globe, status bar, clock, stats
         ============================================================ */}
@@ -2064,16 +1964,16 @@ export default function DashboardPage() {
 
           {/* Snowfall effect */}
           <div className="absolute top-0 left-0 w-full h-full opacity-15">
-            <div className="absolute w-2 h-2 bg-white rounded-full" style={{ top: '10%', left: '5%', animation: 'fall 8s infinite' }}></div>
-            <div className="absolute w-1.5 h-1.5 bg-white rounded-full" style={{ top: '15%', left: '15%', animation: 'fall 10s infinite 2s' }}></div>
-            <div className="absolute w-2 h-2 bg-white rounded-full" style={{ top: '20%', left: '25%', animation: 'fall 12s infinite 1s' }}></div>
-            <div className="absolute w-1.5 h-1.5 bg-white rounded-full" style={{ top: '10%', left: '35%', animation: 'fall 11s infinite 3s' }}></div>
-            <div className="absolute w-2 h-2 bg-white rounded-full" style={{ top: '15%', left: '45%', animation: 'fall 9s infinite 1.5s' }}></div>
-            <div className="absolute w-1.5 h-1.5 bg-white rounded-full" style={{ top: '20%', left: '55%', animation: 'fall 13s infinite 2.5s' }}></div>
-            <div className="absolute w-2 h-2 bg-white rounded-full" style={{ top: '10%', left: '65%', animation: 'fall 10s infinite' }}></div>
-            <div className="absolute w-1.5 h-1.5 bg-white rounded-full" style={{ top: '15%', left: '75%', animation: 'fall 11s infinite 1.5s' }}></div>
-            <div className="absolute w-2 h-2 bg-white rounded-full" style={{ top: '20%', left: '85%', animation: 'fall 12s infinite 2s' }}></div>
-            <div className="absolute w-1.5 h-1.5 bg-white rounded-full" style={{ top: '10%', left: '95%', animation: 'fall 9s infinite 3s' }}></div>
+            <div className="absolute w-2 h-2 bg-card rounded-full" style={{ top: '10%', left: '5%', animation: 'fall 8s infinite' }}></div>
+            <div className="absolute w-1.5 h-1.5 bg-card rounded-full" style={{ top: '15%', left: '15%', animation: 'fall 10s infinite 2s' }}></div>
+            <div className="absolute w-2 h-2 bg-card rounded-full" style={{ top: '20%', left: '25%', animation: 'fall 12s infinite 1s' }}></div>
+            <div className="absolute w-1.5 h-1.5 bg-card rounded-full" style={{ top: '10%', left: '35%', animation: 'fall 11s infinite 3s' }}></div>
+            <div className="absolute w-2 h-2 bg-card rounded-full" style={{ top: '15%', left: '45%', animation: 'fall 9s infinite 1.5s' }}></div>
+            <div className="absolute w-1.5 h-1.5 bg-card rounded-full" style={{ top: '20%', left: '55%', animation: 'fall 13s infinite 2.5s' }}></div>
+            <div className="absolute w-2 h-2 bg-card rounded-full" style={{ top: '10%', left: '65%', animation: 'fall 10s infinite' }}></div>
+            <div className="absolute w-1.5 h-1.5 bg-card rounded-full" style={{ top: '15%', left: '75%', animation: 'fall 11s infinite 1.5s' }}></div>
+            <div className="absolute w-2 h-2 bg-card rounded-full" style={{ top: '20%', left: '85%', animation: 'fall 12s infinite 2s' }}></div>
+            <div className="absolute w-1.5 h-1.5 bg-card rounded-full" style={{ top: '10%', left: '95%', animation: 'fall 9s infinite 3s' }}></div>
           </div>
 
           {/* Large festive Christmas Trees - Multiple positioned around */}
@@ -2130,12 +2030,12 @@ export default function DashboardPage() {
 
           <div className="relative z-10">
             {/* Status Bar — kept, tightened */}
-            <div className="border-b border-white/10 px-4 py-1.5 sm:px-6">
+            <div className="border-b border-white/10 px-4 py-1 sm:px-6">
               <div className="flex items-center justify-between text-[9px] text-white/65">
                 <div className="flex items-center gap-2">
                   <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#C59B4C]" />
-                    <span className="uppercase tracking-wider text-[#D4A84B]">Live</span>
+                    <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-gold" />
+                    <span className="uppercase tracking-wider text-gold">Live</span>
                   </span>
                   <span className="text-white/20">•</span>
                   <span className="uppercase tracking-wider">
@@ -2154,8 +2054,8 @@ export default function DashboardPage() {
                   </span>
                 </div>
                 <div className="hidden items-center gap-1 sm:flex">
-                  <span className="inline-flex items-center gap-1.5 text-[8px] font-semibold uppercase tracking-wider text-[#D4A84B]">
-                    <span className="inline-block h-1 w-1 animate-pulse rounded-full bg-[#C59B4C]" />
+                  <span className="inline-flex items-center gap-1.5 text-[8px] font-semibold uppercase tracking-wider text-gold">
+                    <span className="inline-block h-1 w-1 animate-pulse rounded-full bg-gold" />
                     Online
                   </span>
                 </div>
@@ -2163,52 +2063,52 @@ export default function DashboardPage() {
             </div>
 
             {/* Profile + Stats */}
-            <div className="px-4 py-5 sm:px-6 sm:py-6">
+            <div className="px-4 py-3 sm:px-6 sm:py-4">
               <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.7fr)] md:items-start md:gap-6">
                 <div className="min-w-0">
                   <div className="flex items-start gap-3">
                     <div className="relative shrink-0 animate-scale-in">
-                      <div className="relative h-12 w-12 overflow-hidden rounded-lg sm:h-14 sm:w-14">
+                      <div className="relative h-10 w-10 overflow-hidden rounded-lg sm:h-12 sm:w-12">
                         {user?.profileImageUrl ? (
                           <Image
                             src={user.profileImageUrl}
                             alt={userName}
                             fill
-                            sizes="56px"
+                            sizes="48px"
                             className="object-cover"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-[#C59B4C]/15">
-                            <span className="text-lg font-bold text-[#D4A84B]">
+                          <div className="flex h-full w-full items-center justify-center bg-gold/15">
+                            <span className="text-lg font-bold text-gold">
                               {firstName?.charAt(0) ?? <User className="h-4 w-4" />}
                             </span>
                           </div>
                         )}
                       </div>
-                      <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 animate-pulse rounded-full border-2 border-[#1A2B4C] bg-[#55705B]" />
+                      <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 animate-pulse rounded-full border-2 border-navy bg-chart-3" />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="animate-fade-in text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D4A84B] [animation-delay:100ms] [animation-fill-mode:both]">
+                      <p className="animate-fade-in text-[10px] font-semibold uppercase tracking-[0.14em] text-gold [animation-delay:100ms] [animation-fill-mode:both]">
                         {greeting}
                       </p>
-                      <h1 className="mt-0.5 flex animate-slide-up items-center gap-1.5 text-[22px] font-bold leading-tight tracking-tight text-white sm:text-[26px] [animation-delay:180ms] [animation-fill-mode:both]">
+                      <h1 className="mt-0.5 flex animate-slide-up items-center gap-1.5 text-[18px] font-bold leading-tight tracking-tight text-white sm:text-[21px] [animation-delay:180ms] [animation-fill-mode:both]">
                         <span>
                           {userName}
                           <span className="text-[#E6C779]">.</span>
                         </span>
                         {user?.hasVerifiedBadge && (
-                          <VerifiedBadge className="h-5 w-5 shrink-0" />
+                          <VerifiedBadge className="h-4 w-4 shrink-0" />
                         )}
                       </h1>
                       {festiveMessage && (
-                        <p className="mt-2 animate-fade-in text-[13px] font-semibold tracking-wide text-[#E6C779] [animation-delay:280ms] [animation-fill-mode:both] [text-shadow:0_0_14px_rgba(230,199,121,0.4)]">
+                        <p className="mt-1 animate-fade-in text-[12px] font-semibold tracking-wide text-[#E6C779] [animation-delay:280ms] [animation-fill-mode:both] [text-shadow:0_0_14px_rgba(230,199,121,0.4)]">
                           {festiveMessage}
                         </p>
                       )}
-                      <div className="mt-2.5 flex animate-fade-in flex-wrap items-center gap-x-3 gap-y-1 text-[11px] [animation-delay:380ms] [animation-fill-mode:both]">
-                        <span className="inline-flex items-center gap-1 text-[#D4A84B]">
-                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C59B4C]" />
+                      <div className="mt-1.5 flex animate-fade-in flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] [animation-delay:380ms] [animation-fill-mode:both]">
+                        <span className="inline-flex items-center gap-1 text-gold">
+                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
                           <span className="uppercase tracking-wide">Active</span>
                         </span>
                         {user?.role && (
@@ -2218,7 +2118,7 @@ export default function DashboardPage() {
                         )}
                         {techCenter && (
                           <span className="inline-flex items-center gap-1 text-white/70">
-                            <MapPin className="h-2.5 w-2.5 text-[#D4A84B]" />
+                            <MapPin className="h-2.5 w-2.5 text-gold" />
                             <span>{techCenter.name}</span>
                           </span>
                         )}
@@ -2227,7 +2127,7 @@ export default function DashboardPage() {
                   </div>
 
                   {/* Stats */}
-                  <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3">
+                  <div className="mt-2 grid grid-cols-4 gap-1.5 sm:gap-2">
                     {[
                       { icon: <Users className="h-3 w-3" />, label: 'Followers', value: meStats?.followersCount ?? 0 },
                       { icon: <UserPlus className="h-3 w-3" />, label: 'Following', value: meStats?.followingCount ?? 0 },
@@ -2242,21 +2142,19 @@ export default function DashboardPage() {
                           animationFillMode: 'both',
                         }}
                       >
-                        <div className="flex items-center gap-1 text-[#D4A84B]">
+                        <div className="flex items-center gap-0.5 text-gold">
                           {icon}
-                          <span className="text-[9px] font-semibold uppercase tracking-[0.06em] text-white/65">
+                          <span className="truncate text-[8.5px] font-semibold uppercase tracking-[0.06em] text-white/65">
                             {label}
                           </span>
                         </div>
-                        <span className="text-[16px] font-bold tabular-nums text-[#E6C779] sm:text-[18px]">
+                        <span className="text-[13px] font-bold tabular-nums text-[#E6C779] sm:text-[14px]">
                           {value}
                         </span>
                       </div>
                     ))}
                   </div>
                 </div>
-
-                <RecentAnnouncementsPanel />
               </div>
             </div>
           </div>
@@ -2265,7 +2163,7 @@ export default function DashboardPage() {
         {/* ============================================================
             MAIN CONTENT
         ============================================================ */}
-        <div className="mt-6 space-y-8 px-4 sm:px-6">
+        <div className="mt-4 space-y-6 px-4 sm:px-6">
           <RecentPostsSection />
 
           {(!socialSummary || directorProfiles.length > 0) && (
@@ -2295,7 +2193,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => router.push('/dashboard/students')}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#4B5646] transition-colors hover:text-[#1A2B4C]"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
                 >
                   See all
                   <ChevronRight className="h-3 w-3" />
@@ -2350,15 +2248,15 @@ export default function DashboardPage() {
                   key={`${link.label}-${link.path}`}
                   type="button"
                   onClick={() => router.push(link.path)}
-                  className="group flex flex-col items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white p-3 text-center transition-colors hover:border-[#C59B4C] hover:bg-[#FBF7EE]"
+                  className="group flex flex-col items-center gap-1.5 rounded-lg border border-border bg-card p-3 text-center transition-colors hover:border-gold hover:bg-accent"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#1A2B4C] text-white transition-colors group-hover:bg-[#C59B4C]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-md bg-navy text-white transition-colors group-hover:bg-gold">
                     {link.icon}
                   </span>
-                  <span className="text-[12px] font-semibold leading-tight text-[#1A2B4C]">
+                  <span className="text-[12px] font-semibold leading-tight text-foreground">
                     {link.label}
                   </span>
-                  <span className="text-[10.5px] leading-snug text-[#6B7280]">
+                  <span className="text-[10.5px] leading-snug text-muted-foreground">
                     {link.description}
                   </span>
                 </button>
@@ -2369,22 +2267,22 @@ export default function DashboardPage() {
           {/* Action Needed */}
           {user?.role === 'admin' && (
             <section>
-              <div className="flex flex-col gap-3 rounded-lg border border-[#E5E7EB] border-l-2 border-l-[#C59B4C] bg-[#FBF7EE] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-lg border border-border border-l-2 border-l-gold bg-accent p-3.5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#8A6328]">
                     Action needed
                   </p>
-                  <h3 className="mt-0.5 text-[13px] font-semibold text-[#1A2B4C]">
+                  <h3 className="mt-0.5 text-[13px] font-semibold text-foreground">
                     Assign students to tutors
                   </h3>
-                  <p className="mt-0.5 max-w-2xl text-[11.5px] leading-5 text-[#6B7280]">
+                  <p className="mt-0.5 max-w-2xl text-[11.5px] leading-5 text-muted-foreground">
                     Help students get regular support by assigning them to tutors.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => router.push('/dashboard/admin/teachers')}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#1A2B4C] px-3 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#263D66]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-navy px-3 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-navy"
                 >
                   Open
                   <ArrowRight className="h-3 w-3" />
@@ -2406,7 +2304,7 @@ export default function DashboardPage() {
                     {[1, 2, 3, 4, 5].map((i) => (
                       <div
                         key={i}
-                        className="h-12 animate-pulse rounded-md bg-[#F3F4F6]"
+                        className="h-12 animate-pulse rounded-md bg-muted"
                       />
                     ))}
                   </div>
@@ -2415,7 +2313,7 @@ export default function DashboardPage() {
                     {centerAdmins.map((admin) => (
                       <div
                         key={admin.id}
-                        className="inline-flex items-center gap-2 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5"
+                        className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5"
                       >
                         {admin.profileImageUrl ? (
                           <Image
@@ -2426,12 +2324,12 @@ export default function DashboardPage() {
                             className="h-6 w-6 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1A2B4C] text-[9px] font-bold text-white">
+                          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-navy text-[9px] font-bold text-white">
                             {admin.firstName.charAt(0)}
                             {admin.lastName.charAt(0)}
                           </div>
                         )}
-                        <span className="truncate text-[11.5px] font-medium text-[#1A2B4C]">
+                        <span className="truncate text-[11.5px] font-medium text-foreground">
                           {admin.firstName} {admin.lastName}
                         </span>
                       </div>
@@ -2454,7 +2352,7 @@ export default function DashboardPage() {
                     {[1, 2, 3, 4, 5].map((i) => (
                       <div
                         key={i}
-                        className="h-12 animate-pulse rounded-md bg-[#F3F4F6]"
+                        className="h-12 animate-pulse rounded-md bg-muted"
                       />
                     ))}
                   </div>
@@ -2463,7 +2361,7 @@ export default function DashboardPage() {
                     {tutors.map((tutor: Tutor) => (
                       <div
                         key={tutor.id}
-                        className="inline-flex items-center gap-2 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5"
+                        className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5"
                       >
                         {tutor.profileImageUrl ? (
                           <Image
@@ -2474,12 +2372,12 @@ export default function DashboardPage() {
                             className="h-6 w-6 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1A2B4C] text-[9px] font-bold text-white">
+                          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-navy text-[9px] font-bold text-white">
                             {tutor.firstName.charAt(0)}
                             {tutor.lastName.charAt(0)}
                           </div>
                         )}
-                        <span className="truncate text-[11.5px] font-medium text-[#1A2B4C]">
+                        <span className="truncate text-[11.5px] font-medium text-foreground">
                           {tutor.firstName} {tutor.lastName}
                         </span>
                       </div>
@@ -2494,29 +2392,29 @@ export default function DashboardPage() {
             <section>
               <SectionHeader label={isTeacher ? 'Your students' : 'Your tutor(s)'} />
               {loadingAssignment ? (
-                <div className="rounded-lg border border-[#E5E7EB] bg-white p-3.5">
-                  <div className="h-3.5 w-40 animate-pulse rounded bg-[#F3F4F6]" />
+                <div className="rounded-lg border border-border bg-card p-3.5">
+                  <div className="h-3.5 w-40 animate-pulse rounded bg-muted" />
                 </div>
               ) : isTeacher ? (
                 studentCount > 0 ? (
-                  <div className="rounded-lg border border-[#E5E7EB] bg-white p-3.5">
-                    <p className="text-[13px] font-semibold text-[#1A2B4C]">
+                  <div className="rounded-lg border border-border bg-card p-3.5">
+                    <p className="text-[13px] font-semibold text-foreground">
                       {studentCount} student{studentCount > 1 ? 's' : ''} under
                       your mentorship
                     </p>
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-[#E5E7EB] bg-white p-3.5">
-                    <p className="text-[13px] font-semibold text-[#1A2B4C]">
+                  <div className="rounded-lg border border-border bg-card p-3.5">
+                    <p className="text-[13px] font-semibold text-foreground">
                       No students assigned yet
                     </p>
-                    <p className="mt-0.5 text-[11.5px] text-[#6B7280]">
+                    <p className="mt-0.5 text-[11.5px] text-muted-foreground">
                       Contact your tech center admin to be assigned students.
                     </p>
                   </div>
                 )
               ) : tutorInfo ? (
-                <div className="rounded-lg border border-[#E5E7EB] bg-white p-3.5">
+                <div className="rounded-lg border border-border bg-card p-3.5">
                   <div className="flex items-center gap-2.5">
                     {tutorInfo.profileImageUrl ? (
                       <Image
@@ -2527,27 +2425,27 @@ export default function DashboardPage() {
                         className="h-9 w-9 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1A2B4C] text-[11px] font-bold text-white">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-[11px] font-bold text-white">
                         {tutorInfo.firstName.charAt(0)}
                         {tutorInfo.lastName.charAt(0)}
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-semibold text-[#1A2B4C]">
+                      <p className="text-[13px] font-semibold text-foreground">
                         {tutorInfo.firstName} {tutorInfo.lastName}
                       </p>
-                      <p className="truncate text-[11px] text-[#6B7280]">
+                      <p className="truncate text-[11px] text-muted-foreground">
                         {tutorInfo.email}
                       </p>
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="rounded-lg border border-[#E5E7EB] bg-white p-3.5">
-                  <p className="text-[13px] font-semibold text-[#1A2B4C]">
+                <div className="rounded-lg border border-border bg-card p-3.5">
+                  <p className="text-[13px] font-semibold text-foreground">
                     Not assigned to a tutor yet
                   </p>
-                  <p className="mt-0.5 text-[11.5px] text-[#6B7280]">
+                  <p className="mt-0.5 text-[11.5px] text-muted-foreground">
                     Contact your tech center admin for support.
                   </p>
                 </div>

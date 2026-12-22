@@ -69,15 +69,15 @@ interface TechCenterData {
 }
 
 const focusRing =
-  'focus:outline-none focus:ring-2 focus:ring-[#12203B]/20 focus:ring-offset-2';
+  'focus:outline-none focus:ring-2 focus:ring-navy/20 focus:ring-offset-2';
 
 function getStatusStyles(admin: AdminUser) {
   if (admin.status === 'SUSPENDED') {
     return {
       label: 'Suspended',
       icon: XCircle,
-      text: 'text-[#A52121]',
-      bg: 'bg-[#FDF0F0]',
+      text: 'text-destructive',
+      bg: 'bg-destructive/10',
       border: 'border-[#E9C7C7]',
     };
   }
@@ -86,7 +86,7 @@ function getStatusStyles(admin: AdminUser) {
     return {
       label: 'Active',
       icon: CheckCircle,
-      text: 'text-[#17734B]',
+      text: 'text-chart-3',
       bg: 'bg-[#EDF7F2]',
       border: 'border-[#C8E7D8]',
     };
@@ -140,14 +140,14 @@ function UserAvatar({
         width={48}
         height={48}
         unoptimized
-        className={`${sizeClass} shrink-0 rounded-full border border-[#DADCD3] object-cover`}
+        className={`${sizeClass} shrink-0 rounded-full border border-border object-cover`}
       />
     );
   }
 
   return (
     <div
-      className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full bg-[#EEF2F8] text-sm font-bold text-[#12203B]`}
+      className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full bg-muted text-sm font-bold text-foreground`}
     >
       {getInitials(firstName, lastName)}
     </div>
@@ -177,18 +177,18 @@ function SectionTitle({
 
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-base font-bold tracking-tight text-[#12203B] sm:text-lg">
+          <h2 className="text-base font-bold tracking-tight text-foreground sm:text-lg">
             {title}
           </h2>
 
           {typeof count === 'number' && (
-            <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-[#12203B] px-2 py-0.5 text-[11px] font-bold text-white">
+            <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-navy px-2 py-0.5 text-[11px] font-bold text-white">
               {count}
             </span>
           )}
         </div>
 
-        <p className="mt-0.5 max-w-2xl text-sm leading-5 text-[#6B7268]">
+        <p className="mt-0.5 max-w-2xl text-sm leading-5 text-muted-foreground">
           {description}
         </p>
       </div>
@@ -400,7 +400,7 @@ export default function AdminOverviewPage() {
   const pendingCount = pendingUsers?.length ?? 0;
 
   return (
-    <main className="min-h-screen bg-[#F1F1EC] text-[#12203B]">
+    <main className="min-h-screen bg-accent text-foreground">
       <div className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
         {/* PAGE HEADER */}
         <header className="mb-6">
@@ -409,19 +409,19 @@ export default function AdminOverviewPage() {
               type="button"
               onClick={() => router.back()}
               aria-label="Go back"
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DADCD3] bg-white text-[#6B7268] transition hover:border-[#C9CCC3] hover:bg-[#F7F6F2] hover:text-[#12203B] ${focusRing}`}
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:border-[#C9CCC3] hover:bg-muted hover:text-foreground ${focusRing}`}
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
 
-            <div className="h-6 w-px bg-[#DADCD3]" />
+            <div className="h-6 w-px bg-muted" />
 
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A9088]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 Administration
               </p>
 
-              <h1 className="mt-0.5 truncate text-xl font-bold tracking-tight text-[#12203B] sm:text-2xl">
+              <h1 className="mt-0.5 truncate text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 Admin Overview
               </h1>
             </div>
@@ -431,9 +431,9 @@ export default function AdminOverviewPage() {
         {/* =========================================================
             PRIORITY AREA — PENDING REGISTRATIONS
            ========================================================= */}
-        <section className="overflow-hidden rounded-xl border border-[#DADCD3] bg-white">
+        <section className="overflow-hidden rounded-xl border border-border bg-card">
           {/* Header */}
-          <div className="border-b border-[#DADCD3] px-4 py-4 sm:px-5">
+          <div className="border-b border-border px-4 py-4 sm:px-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <SectionTitle
                 icon={Clock}
@@ -462,7 +462,7 @@ export default function AdminOverviewPage() {
                 {[1, 2].map((item) => (
                   <div
                     key={item}
-                    className="flex animate-pulse items-center justify-between rounded-lg border border-[#DADCD3] px-4 py-3.5"
+                    className="flex animate-pulse items-center justify-between rounded-lg border border-border px-4 py-3.5"
                   >
                     <div className="flex-1 space-y-2">
                       <div className="h-3.5 w-40 rounded bg-[#E8E9E4]" />
@@ -477,16 +477,16 @@ export default function AdminOverviewPage() {
               </div>
             ) : pendingError ? (
               <div
-                className="flex min-h-[180px] flex-col items-center justify-center rounded-lg border border-[#E9C7C7] bg-[#FDF0F0] px-6 text-center"
+                className="flex min-h-[180px] flex-col items-center justify-center rounded-lg border border-[#E9C7C7] bg-destructive/10 px-6 text-center"
                 role="alert"
               >
-                <AlertCircle className="h-6 w-6 text-[#A52121]" />
+                <AlertCircle className="h-6 w-6 text-destructive" />
 
-                <h3 className="mt-3 text-sm font-semibold text-[#12203B]">
+                <h3 className="mt-3 text-sm font-semibold text-foreground">
                   Unable to load registrations
                 </h3>
 
-                <p className="mt-1 max-w-md text-xs leading-5 text-[#6B7268]">
+                <p className="mt-1 max-w-md text-xs leading-5 text-muted-foreground">
                   {pendingError instanceof Error
                     ? pendingError.message
                     : 'Something went wrong while loading pending registrations.'}
@@ -495,22 +495,22 @@ export default function AdminOverviewPage() {
                 <button
                   type="button"
                   onClick={() => window.location.reload()}
-                  className={`mt-4 rounded-lg bg-[#12203B] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1B2D4F] ${focusRing}`}
+                  className={`mt-4 rounded-lg bg-navy px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1B2D4F] ${focusRing}`}
                 >
                   Try again
                 </button>
               </div>
             ) : pendingCount === 0 ? (
-              <div className="flex min-h-[160px] flex-col items-center justify-center rounded-lg border border-dashed border-[#DADCD3] bg-[#F7F6F2] px-6 text-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EDF7F2] text-[#17734B]">
+              <div className="flex min-h-[160px] flex-col items-center justify-center rounded-lg border border-dashed border-border bg-muted px-6 text-center">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EDF7F2] text-chart-3">
                   <CheckCircle className="h-5 w-5" />
                 </div>
 
-                <h3 className="mt-3 text-sm font-semibold text-[#12203B]">
+                <h3 className="mt-3 text-sm font-semibold text-foreground">
                   All registrations are processed
                 </h3>
 
-                <p className="mt-1 max-w-md text-xs leading-5 text-[#6B7268]">
+                <p className="mt-1 max-w-md text-xs leading-5 text-muted-foreground">
                   New registrations requiring approval will appear here.
                 </p>
               </div>
@@ -524,11 +524,11 @@ export default function AdminOverviewPage() {
                   >
                     {/* Name + Tech Center + Registered date stacked */}
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[13px] font-semibold text-[#12203B] sm:text-sm">
+                      <p className="truncate text-[13px] font-semibold text-foreground sm:text-sm">
                         {user.firstName} {user.lastName}
                       </p>
 
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#6B7268] sm:text-xs">
+                      <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground sm:text-xs">
                         {user.techCenter ? (
                           <>
                             <Building2 className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
@@ -537,13 +537,13 @@ export default function AdminOverviewPage() {
                             </span>
                           </>
                         ) : (
-                          <span className="text-[#8A9088]">
+                          <span className="text-muted-foreground">
                             No tech center
                           </span>
                         )}
                       </div>
 
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-[#8A9088] sm:text-[11px]">
+                      <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-muted-foreground sm:text-[11px]">
                         <Calendar className="h-3 w-3 shrink-0" />
                         <span>
                           Registered {formatJoinedDate(user.createdAt)}
@@ -556,7 +556,7 @@ export default function AdminOverviewPage() {
                       type="button"
                       onClick={() => handleApprove(user.id)}
                       disabled={approveMutation.isPending}
-                      className={`shrink-0 rounded px-1.5 py-1 text-[12px] font-semibold text-[#17734B] underline underline-offset-2 transition hover:bg-[#EDF7F2] hover:no-underline disabled:cursor-not-allowed disabled:opacity-50 sm:text-[13px] ${focusRing}`}
+                      className={`shrink-0 rounded px-1.5 py-1 text-[12px] font-semibold text-chart-3 underline underline-offset-2 transition hover:bg-[#EDF7F2] hover:no-underline disabled:cursor-not-allowed disabled:opacity-50 sm:text-[13px] ${focusRing}`}
                     >
                       {approveMutation.isPending &&
                       approveMutation.variables === user.id ? (
@@ -570,7 +570,7 @@ export default function AdminOverviewPage() {
                       type="button"
                       onClick={() => handleReject(user.id)}
                       disabled={rejectMutation.isPending}
-                      className={`shrink-0 rounded px-1.5 py-1 text-[12px] font-semibold text-[#A52121] underline underline-offset-2 transition hover:bg-[#FDF0F0] hover:no-underline disabled:cursor-not-allowed disabled:opacity-50 sm:text-[13px] ${focusRing}`}
+                      className={`shrink-0 rounded px-1.5 py-1 text-[12px] font-semibold text-destructive underline underline-offset-2 transition hover:bg-destructive/10 hover:no-underline disabled:cursor-not-allowed disabled:opacity-50 sm:text-[13px] ${focusRing}`}
                     >
                       {rejectMutation.isPending &&
                       rejectMutation.variables === user.id ? (
@@ -589,13 +589,13 @@ export default function AdminOverviewPage() {
         {/* =========================================================
             ADMINISTRATORS
            ========================================================= */}
-        <section className="mt-8 overflow-hidden rounded-xl border border-[#DADCD3] bg-white">
+        <section className="mt-8 overflow-hidden rounded-xl border border-border bg-card">
           {/* Header */}
-          <div className="border-b border-[#DADCD3] px-4 py-4 sm:px-5">
+          <div className="border-b border-border px-4 py-4 sm:px-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <SectionTitle
                 icon={Shield}
-                iconClassName="bg-[#EEF2F8] text-[#12203B]"
+                iconClassName="bg-muted text-foreground"
                 title={
                   techCenter?.name
                     ? `${techCenter.name} Administrators`
@@ -606,22 +606,22 @@ export default function AdminOverviewPage() {
 
               {!isLoading && !error && (
                 <div className="flex items-center gap-2">
-                  <div className="rounded-md border border-[#DADCD3] bg-[#F7F6F2] px-3 py-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#8A9088]">
+                  <div className="rounded-md border border-border bg-muted px-3 py-2">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                       Total
                     </span>
 
-                    <span className="ml-2 text-sm font-bold text-[#12203B]">
+                    <span className="ml-2 text-sm font-bold text-foreground">
                       {adminUsers.length}
                     </span>
                   </div>
 
                   <div className="rounded-md border border-[#C8E7D8] bg-[#EDF7F2] px-3 py-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#17734B]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-chart-3">
                       Active
                     </span>
 
-                    <span className="ml-2 text-sm font-bold text-[#17734B]">
+                    <span className="ml-2 text-sm font-bold text-chart-3">
                       {activeCount}
                     </span>
                   </div>
@@ -630,18 +630,18 @@ export default function AdminOverviewPage() {
             </div>
 
             {techCenter?.code && (
-              <div className="mt-3 flex items-center gap-2 text-[11px] text-[#8A9088]">
+              <div className="mt-3 flex items-center gap-2 text-[11px] text-muted-foreground">
                 <Building2 className="h-3.5 w-3.5" />
 
                 <span>Technology center code:</span>
 
-                <span className="font-semibold text-[#4B564C]">
+                <span className="font-semibold text-muted-foreground">
                   {techCenter.code}
                 </span>
 
                 {inactiveCount > 0 && (
                   <>
-                    <span className="mx-1 h-3 w-px bg-[#DADCD3]" />
+                    <span className="mx-1 h-3 w-px bg-muted" />
 
                     <span>{inactiveCount} inactive or suspended</span>
                   </>
@@ -657,7 +657,7 @@ export default function AdminOverviewPage() {
                 {[1, 2, 3].map((item) => (
                   <div
                     key={item}
-                    className="flex animate-pulse items-center gap-3 rounded-lg border border-[#DADCD3] p-4"
+                    className="flex animate-pulse items-center gap-3 rounded-lg border border-border p-4"
                   >
                     <div className="h-10 w-10 rounded-full bg-[#E8E9E4]" />
 
@@ -673,16 +673,16 @@ export default function AdminOverviewPage() {
               </div>
             ) : error ? (
               <div
-                className="flex min-h-[180px] flex-col items-center justify-center rounded-lg border border-[#E9C7C7] bg-[#FDF0F0] px-6 text-center"
+                className="flex min-h-[180px] flex-col items-center justify-center rounded-lg border border-[#E9C7C7] bg-destructive/10 px-6 text-center"
                 role="alert"
               >
-                <XCircle className="h-6 w-6 text-[#A52121]" />
+                <XCircle className="h-6 w-6 text-destructive" />
 
-                <h3 className="mt-3 text-sm font-semibold text-[#12203B]">
+                <h3 className="mt-3 text-sm font-semibold text-foreground">
                   Unable to load administrators
                 </h3>
 
-                <p className="mt-1 max-w-md text-xs leading-5 text-[#6B7268]">
+                <p className="mt-1 max-w-md text-xs leading-5 text-muted-foreground">
                   {error instanceof Error
                     ? error.message
                     : 'Something went wrong while loading the administrator list.'}
@@ -691,22 +691,22 @@ export default function AdminOverviewPage() {
                 <button
                   type="button"
                   onClick={() => window.location.reload()}
-                  className={`mt-4 rounded-lg bg-[#12203B] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1B2D4F] ${focusRing}`}
+                  className={`mt-4 rounded-lg bg-navy px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1B2D4F] ${focusRing}`}
                 >
                   Try again
                 </button>
               </div>
             ) : adminUsers.length === 0 ? (
-              <div className="flex min-h-[160px] flex-col items-center justify-center rounded-lg border border-dashed border-[#DADCD3] bg-[#F7F6F2] px-6 text-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF2F8] text-[#6B7268]">
+              <div className="flex min-h-[160px] flex-col items-center justify-center rounded-lg border border-dashed border-border bg-muted px-6 text-center">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
                   <Users className="h-5 w-5" />
                 </div>
 
-                <h3 className="mt-3 text-sm font-semibold text-[#12203B]">
+                <h3 className="mt-3 text-sm font-semibold text-foreground">
                   No administrators assigned
                 </h3>
 
-                <p className="mt-1 max-w-md text-xs leading-5 text-[#6B7268]">
+                <p className="mt-1 max-w-md text-xs leading-5 text-muted-foreground">
                   There are currently no administrator accounts assigned to
                   this technology center.
                 </p>
@@ -714,21 +714,21 @@ export default function AdminOverviewPage() {
             ) : (
               <>
                 {/* DESKTOP ADMIN TABLE */}
-                <div className="hidden overflow-hidden rounded-lg border border-[#DADCD3] md:block">
-                  <div className="grid grid-cols-[minmax(220px,1.35fr)_minmax(220px,1fr)_minmax(160px,.8fr)_120px] border-b border-[#DADCD3] bg-[#F7F6F2] px-4 py-3">
-                    <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#6B7268]">
+                <div className="hidden overflow-hidden rounded-lg border border-border md:block">
+                  <div className="grid grid-cols-[minmax(220px,1.35fr)_minmax(220px,1fr)_minmax(160px,.8fr)_120px] border-b border-border bg-muted px-4 py-3">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
                       Administrator
                     </div>
 
-                    <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#6B7268]">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
                       Contact
                     </div>
 
-                    <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#6B7268]">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
                       Location
                     </div>
 
-                    <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#6B7268]">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
                       Status
                     </div>
                   </div>
@@ -752,11 +752,11 @@ export default function AdminOverviewPage() {
                             />
 
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold text-[#12203B]">
+                              <p className="truncate text-sm font-semibold text-foreground">
                                 {admin.firstName} {admin.lastName}
                               </p>
 
-                              <div className="mt-1 flex items-center gap-1.5 text-[11px] text-[#8A9088]">
+                              <div className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground">
                                 <Calendar className="h-3 w-3 shrink-0" />
 
                                 <span>
@@ -768,15 +768,15 @@ export default function AdminOverviewPage() {
 
                           {/* Contact */}
                           <div className="min-w-0 space-y-1.5 pr-4">
-                            <div className="flex min-w-0 items-center gap-2 text-xs text-[#4B564C]">
-                              <Mail className="h-3.5 w-3.5 shrink-0 text-[#8A9088]" />
+                            <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
+                              <Mail className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
 
                               <span className="truncate">{admin.email}</span>
                             </div>
 
                             {admin.phoneNumber && (
-                              <div className="flex items-center gap-2 text-[11px] text-[#6B7268]">
-                                <Phone className="h-3.5 w-3.5 shrink-0 text-[#8A9088]" />
+                              <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                                <Phone className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
 
                                 <span>{admin.phoneNumber}</span>
                               </div>
@@ -786,8 +786,8 @@ export default function AdminOverviewPage() {
                           {/* Location */}
                           <div className="min-w-0 pr-4">
                             {admin.city || admin.country ? (
-                              <div className="flex items-start gap-2 text-xs text-[#4B564C]">
-                                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8A9088]" />
+                              <div className="flex items-start gap-2 text-xs text-muted-foreground">
+                                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
 
                                 <span className="truncate">
                                   {admin.city && admin.country
@@ -796,7 +796,7 @@ export default function AdminOverviewPage() {
                                 </span>
                               </div>
                             ) : (
-                              <span className="text-xs text-[#8A9088]">
+                              <span className="text-xs text-muted-foreground">
                                 Not provided
                               </span>
                             )}
@@ -827,7 +827,7 @@ export default function AdminOverviewPage() {
                     return (
                       <article
                         key={admin.id}
-                        className="rounded-lg border border-[#DADCD3] bg-white p-4"
+                        className="rounded-lg border border-border bg-card p-4"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
@@ -838,11 +838,11 @@ export default function AdminOverviewPage() {
                             />
 
                             <div className="min-w-0">
-                              <h3 className="truncate text-sm font-semibold text-[#12203B]">
+                              <h3 className="truncate text-sm font-semibold text-foreground">
                                 {admin.firstName} {admin.lastName}
                               </h3>
 
-                              <p className="mt-0.5 text-[11px] text-[#8A9088]">
+                              <p className="mt-0.5 text-[11px] text-muted-foreground">
                                 Administrator
                               </p>
                             </div>
@@ -857,8 +857,8 @@ export default function AdminOverviewPage() {
                         </div>
 
                         <div className="mt-4 space-y-2 border-t border-[#EEF0EB] pt-3">
-                          <div className="flex items-start gap-2 text-xs text-[#4B564C]">
-                            <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8A9088]" />
+                          <div className="flex items-start gap-2 text-xs text-muted-foreground">
+                            <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
 
                             <span className="min-w-0 break-all">
                               {admin.email}
@@ -866,16 +866,16 @@ export default function AdminOverviewPage() {
                           </div>
 
                           {admin.phoneNumber && (
-                            <div className="flex items-center gap-2 text-xs text-[#4B564C]">
-                              <Phone className="h-3.5 w-3.5 shrink-0 text-[#8A9088]" />
+                            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                              <Phone className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
 
                               <span>{admin.phoneNumber}</span>
                             </div>
                           )}
 
                           {(admin.city || admin.country) && (
-                            <div className="flex items-start gap-2 text-xs text-[#4B564C]">
-                              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8A9088]" />
+                            <div className="flex items-start gap-2 text-xs text-muted-foreground">
+                              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
 
                               <span>
                                 {admin.city && admin.country
@@ -885,7 +885,7 @@ export default function AdminOverviewPage() {
                             </div>
                           )}
 
-                          <div className="flex items-center gap-2 text-[11px] text-[#8A9088]">
+                          <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                             <Calendar className="h-3.5 w-3.5 shrink-0" />
 
                             <span>

@@ -220,14 +220,14 @@ export default function SupportPage() {
   const requests = data?.requests ?? [];
 
   return (
-    <main className="min-h-screen bg-[#F3F4F1] text-[#12203B]">
+    <main className="min-h-screen bg-[#F3F4F1] text-foreground">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8 lg:py-9">
-        <section className="relative overflow-hidden bg-[#12203B] px-5 py-8 shadow-sm sm:px-8 sm:py-10">
+        <section className="relative overflow-hidden bg-navy px-5 py-8 shadow-sm sm:px-8 sm:py-10">
           <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full border border-white/10" />
           <div className="absolute -right-2 -top-12 h-48 w-48 rounded-full border border-white/10" />
           <div className="relative max-w-2xl">
             <div className="mb-5 inline-flex items-center gap-2 border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white">
-              <LifeBuoy className="h-4 w-4 text-[#E8A33D]" />
+              <LifeBuoy className="h-4 w-4 text-gold" />
               IT Support
             </div>
             <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
@@ -241,14 +241,14 @@ export default function SupportPage() {
         </section>
 
         <section className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
-          <div className="border border-[#E0E2DD] bg-white p-5 shadow-sm sm:p-6">
+          <div className="border border-[#E0E2DD] bg-card p-5 shadow-sm sm:p-6">
             <div className="flex items-start gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#F5F1E8] text-[#9A702D]">
                 <MessageSquareText className="h-4 w-4" />
               </span>
               <div>
                 <h2 className="text-lg font-semibold">Send a report</h2>
-                <p className="mt-1 text-sm leading-5 text-[#667085]">
+                <p className="mt-1 text-sm leading-5 text-muted-foreground">
                   Include enough detail for the team to understand what you need.
                 </p>
               </div>
@@ -263,7 +263,7 @@ export default function SupportPage() {
                 createMutation.mutate();
               }}
             >
-              <label className="block text-sm font-medium text-[#25344D]">
+              <label className="block text-sm font-medium text-foreground">
                 What would you like to do?
                 <select
                   value={formData.category}
@@ -274,14 +274,14 @@ export default function SupportPage() {
                     });
                     setFormSuccess(false);
                   }}
-                  className="mt-1.5 block w-full border border-[#CDD1CB] bg-white px-3 py-2.5 text-sm text-[#12203B] outline-none focus:border-[#B98A3E] focus:ring-2 focus:ring-[#B98A3E]/15"
+                  className="mt-1.5 block w-full border border-[#CDD1CB] bg-card px-3 py-2.5 text-sm text-foreground outline-none focus:border-gold focus:ring-2 focus:ring-gold/15"
                 >
                   <option value="ISSUE">Report an issue</option>
                   <option value="FEATURE_REQUEST">Request a feature</option>
                 </select>
               </label>
 
-              <label className="block text-sm font-medium text-[#25344D]">
+              <label className="block text-sm font-medium text-foreground">
                 Subject
                 <input
                   required
@@ -292,11 +292,11 @@ export default function SupportPage() {
                     setFormSuccess(false);
                   }}
                   placeholder="A short summary"
-                  className="mt-1.5 block w-full border border-[#CDD1CB] bg-white px-3 py-2.5 text-sm text-[#12203B] outline-none placeholder:text-[#9A9F98] focus:border-[#B98A3E] focus:ring-2 focus:ring-[#B98A3E]/15"
+                  className="mt-1.5 block w-full border border-[#CDD1CB] bg-card px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-[#9A9F98] focus:border-gold focus:ring-2 focus:ring-gold/15"
                 />
               </label>
 
-              <label className="block text-sm font-medium text-[#25344D]">
+              <label className="block text-sm font-medium text-foreground">
                 Details
                 <textarea
                   required
@@ -309,9 +309,9 @@ export default function SupportPage() {
                     setFormSuccess(false);
                   }}
                   placeholder="Describe the issue or feature you would like to see."
-                  className="mt-1.5 block w-full resize-y border border-[#CDD1CB] bg-white px-3 py-2.5 text-sm leading-6 text-[#12203B] outline-none placeholder:text-[#9A9F98] focus:border-[#B98A3E] focus:ring-2 focus:ring-[#B98A3E]/15"
+                  className="mt-1.5 block w-full resize-y border border-[#CDD1CB] bg-card px-3 py-2.5 text-sm leading-6 text-foreground outline-none placeholder:text-[#9A9F98] focus:border-gold focus:ring-2 focus:ring-gold/15"
                 />
-                <span className="mt-1 block text-right text-xs font-normal text-[#7A8495]">
+                <span className="mt-1 block text-right text-xs font-normal text-muted-foreground">
                   {formData.message.length}/5000
                 </span>
               </label>
@@ -330,7 +330,7 @@ export default function SupportPage() {
               <button
                 type="submit"
                 disabled={createMutation.isPending}
-                className="inline-flex items-center gap-2 bg-[#12203B] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1B2C49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 bg-navy px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1B2C49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {createMutation.isPending ? (
                   <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -342,10 +342,10 @@ export default function SupportPage() {
             </form>
           </div>
 
-          <aside className="border-l-2 border-[#B98A3E] pl-4">
+          <aside className="border-l-2 border-gold pl-4">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#55705B]" />
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7A8495]">
+              <ShieldCheck className="h-4 w-4 text-chart-3" />
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 Your privacy
               </p>
             </div>
@@ -360,7 +360,7 @@ export default function SupportPage() {
         <section className="mt-10">
           <div className="flex flex-col gap-2 border-b border-[#D9DCD6] pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7A8495]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {data?.canManage ? 'Support inbox' : 'Your activity'}
               </p>
               <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
@@ -368,7 +368,7 @@ export default function SupportPage() {
               </h2>
             </div>
             {!isLoading && !error && (
-              <p className="text-xs text-[#7A8495]">
+              <p className="text-xs text-muted-foreground">
                 {requests.length} {requests.length === 1 ? 'report' : 'reports'}
               </p>
             )}
@@ -388,14 +388,14 @@ export default function SupportPage() {
 
           {isLoading && (
             <div className="mt-5 space-y-3" aria-label="Loading reports">
-              <div className="h-28 animate-pulse bg-white" />
-              <div className="h-28 animate-pulse bg-white" />
+              <div className="h-28 animate-pulse bg-card" />
+              <div className="h-28 animate-pulse bg-card" />
             </div>
           )}
 
           {!isLoading && !error && requests.length === 0 && (
-            <div className="mt-5 border border-dashed border-[#D3D6D0] bg-white px-5 py-8">
-              <p className="text-sm font-medium text-[#25344D]">
+            <div className="mt-5 border border-dashed border-[#D3D6D0] bg-card px-5 py-8">
+              <p className="text-sm font-medium text-foreground">
                 {data?.canManage
                   ? 'There are no user reports yet.'
                   : 'You have not submitted a report yet.'}
@@ -410,7 +410,7 @@ export default function SupportPage() {
             {requests.map((request) => (
               <article
                 key={request.id}
-                className="border border-[#E0E2DD] bg-white p-4 shadow-sm sm:p-5"
+                className="border border-[#E0E2DD] bg-card p-4 shadow-sm sm:p-5"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
@@ -419,16 +419,16 @@ export default function SupportPage() {
                         {CATEGORIES[request.category]}
                       </span>
                       <span className="text-xs text-[#9A9F98]">·</span>
-                      <span className="inline-flex items-center gap-1 text-xs text-[#667085]">
+                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                         <Clock3 className="h-3.5 w-3.5" />
                         {formatDate(request.createdAt)}
                       </span>
                     </div>
-                    <h3 className="mt-2 break-words text-base font-semibold text-[#12203B]">
+                    <h3 className="mt-2 break-words text-base font-semibold text-foreground">
                       {request.subject}
                     </h3>
                     {data?.canManage && request.user && (
-                      <p className="mt-1 text-xs text-[#667085]">
+                      <p className="mt-1 text-xs text-muted-foreground">
                         {request.user.firstName} {request.user.lastName} ·{' '}
                         {request.user.email}
                       </p>
@@ -450,7 +450,7 @@ export default function SupportPage() {
                           }}
                           disabled={statusMutation.isPending}
                           aria-label={`Status for ${request.subject}`}
-                          className="ml-2 border border-[#CDD1CB] bg-white px-2 py-1.5 text-xs text-[#25344D] outline-none focus:border-[#B98A3E] disabled:opacity-60"
+                          className="ml-2 border border-[#CDD1CB] bg-card px-2 py-1.5 text-xs text-foreground outline-none focus:border-gold disabled:opacity-60"
                         >
                           {Object.entries(STATUSES).map(([status, label]) => (
                             <option key={status} value={status}>
@@ -473,14 +473,14 @@ export default function SupportPage() {
                           aria-label={`More options for ${request.subject}`}
                           aria-haspopup="menu"
                           aria-expanded={openMenuId === request.id}
-                          className="inline-flex h-8 w-8 items-center justify-center text-[#596579] hover:bg-[#F3F4F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E]"
+                          className="inline-flex h-8 w-8 items-center justify-center text-[#596579] hover:bg-[#F3F4F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                         >
                           <MoreVertical className="h-4 w-4" />
                         </button>
                         {openMenuId === request.id && (
                           <div
                             role="menu"
-                            className="absolute right-0 top-full z-10 mt-1 min-w-36 border border-[#E0E2DD] bg-white p-1 shadow-lg"
+                            className="absolute right-0 top-full z-10 mt-1 min-w-36 border border-[#E0E2DD] bg-card p-1 shadow-lg"
                           >
                             <button
                               type="button"
@@ -497,7 +497,7 @@ export default function SupportPage() {
                                 }
                               }}
                               disabled={deleteMutation.isPending}
-                              className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-medium text-[#8D3E32] hover:bg-[#FCF4F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E] disabled:cursor-not-allowed disabled:opacity-60"
+                              className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-medium text-[#8D3E32] hover:bg-[#FCF4F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-not-allowed disabled:opacity-60"
                             >
                               {deleteMutation.isPending ? (
                                 <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -517,7 +517,7 @@ export default function SupportPage() {
                           ? 'bg-[#EEF5EF] text-[#365C3D]'
                           : request.status === 'IN_PROGRESS'
                             ? 'bg-[#F5F1E8] text-[#8B641F]'
-                            : 'bg-[#EEF1F5] text-[#435066]'
+                            : 'bg-muted text-[#435066]'
                       }`}
                     >
                       {request.status === 'RESOLVED' ? (

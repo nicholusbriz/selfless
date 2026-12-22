@@ -438,7 +438,7 @@ function PlayerAvatar({
           loading="lazy"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-emerald-50 font-bold text-[#55705B]">
+        <div className="flex h-full w-full items-center justify-center bg-emerald-50 font-bold text-chart-3">
           {initials(member.user.firstName, member.user.lastName)}
         </div>
       )}
@@ -478,7 +478,7 @@ function Modal({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.98 }}
         transition={{ duration: 0.22, ease }}
-        className={`max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl ${
+        className={`max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-slate-200 bg-card shadow-2xl ${
           wide ? "max-w-2xl" : "max-w-sm"
         }`}
       >
@@ -513,7 +513,7 @@ function VolleyballCourtMarkings() {
   return (
     <>
       <div className="pointer-events-none absolute inset-3 rounded border-2 border-white/60 sm:inset-4" />
-      <div className="pointer-events-none absolute left-3 right-3 top-1/2 h-[3px] -translate-y-1/2 bg-white sm:left-4 sm:right-4" />
+      <div className="pointer-events-none absolute left-3 right-3 top-1/2 h-[3px] -translate-y-1/2 bg-card sm:left-4 sm:right-4" />
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-3 w-full -translate-x-1/2 -translate-y-1/2 bg-white/20" />
       <div className="pointer-events-none absolute left-3 right-3 top-[35%] h-[1.5px] bg-white/50 sm:left-4 sm:right-4" />
       <div className="pointer-events-none absolute bottom-[35%] left-3 right-3 h-[1.5px] bg-white/50 sm:left-4 sm:right-4" />
@@ -898,9 +898,9 @@ export default function FootballTeamPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F1F1EC] p-6">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-accent p-6">
         <div className="flex items-center gap-3">
-          <Loader2 className="h-5 w-5 animate-spin text-[#55705B]" />
+          <Loader2 className="h-5 w-5 animate-spin text-chart-3" />
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
             Loading {sport.name} squad…
           </span>
@@ -913,8 +913,8 @@ export default function FootballTeamPage() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F1F1EC] p-6">
-        <div className="max-w-sm rounded-2xl border border-red-200 bg-white p-6 text-center">
+      <div className="flex min-h-screen items-center justify-center bg-accent p-6">
+        <div className="max-w-sm rounded-2xl border border-red-200 bg-card p-6 text-center">
           <div className="mx-auto mb-3 grid h-11 w-11 place-items-center rounded-full bg-red-50 text-red-600">
             <X className="h-5 w-5" />
           </div>
@@ -927,7 +927,7 @@ export default function FootballTeamPage() {
           )}
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 inline-flex h-9 items-center justify-center rounded-lg bg-[#55705B] px-4 text-xs font-bold text-white transition hover:bg-[#465e4c]"
+            className="mt-4 inline-flex h-9 items-center justify-center rounded-lg bg-chart-3 px-4 text-xs font-bold text-white transition hover:bg-[#465e4c]"
           >
             Retry
           </button>
@@ -938,8 +938,8 @@ export default function FootballTeamPage() {
 
   if (!techCenterId) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F1F1EC] p-6">
-        <div className="max-w-sm rounded-xl border border-[#DADCD3] bg-white p-6 text-center">
+      <div className="flex min-h-screen items-center justify-center bg-accent p-6">
+        <div className="max-w-sm rounded-xl border border-border bg-card p-6 text-center">
           <h1 className="text-base font-bold text-slate-900">Sports unavailable</h1>
           <p className="mt-2 text-xs leading-5 text-slate-600">
             {user?.role === "super_admin"
@@ -954,20 +954,20 @@ export default function FootballTeamPage() {
   /* ────────────── Main ────────────── */
 
   return (
-    <main className="min-h-screen bg-[#F1F1EC] text-[#12203B] selection:bg-amber-200 selection:text-[#12203B]">
+    <main className="min-h-screen bg-accent text-foreground selection:bg-amber-200 selection:text-foreground">
       {/* Compact hero header */}
-      <header className="border-b border-[#DADCD3] bg-white">
+      <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               onClick={() => router.back()}
               aria-label="Back"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-200 text-[#55705B] transition hover:bg-slate-50"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-200 text-chart-3 transition hover:bg-slate-50"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
 
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#12203B] text-[#E8A33D]">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-gold">
               <Shield className="h-5 w-5 fill-current" />
             </div>
 
@@ -983,13 +983,13 @@ export default function FootballTeamPage() {
 
           <button
             onClick={() => setShowProfileModal(true)}
-            className="flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-3 transition hover:border-[#55705B]"
+            className="flex items-center gap-2 rounded-full border border-slate-200 bg-card py-1 pl-1 pr-3 transition hover:border-chart-3"
           >
             <div className="relative h-7 w-7 overflow-hidden rounded-full bg-slate-100">
               {user?.profileImageUrl ? (
               <Image src={user.profileImageUrl} alt="" fill unoptimized sizes="28px" className="object-cover" />
               ) : (
-                <div className="grid h-full w-full place-items-center text-[#55705B]">
+                <div className="grid h-full w-full place-items-center text-chart-3">
                   <User className="h-3.5 w-3.5" />
                 </div>
               )}
@@ -1002,7 +1002,7 @@ export default function FootballTeamPage() {
       </header>
 
       {/* Sticky sport tabs */}
-      <nav className="sticky top-0 z-30 border-b border-[#DADCD3] bg-white/95 backdrop-blur">
+      <nav className="sticky top-0 z-30 border-b border-border bg-white/95 backdrop-blur">
         <div className="mx-auto max-w-7xl overflow-x-auto px-2 sm:px-6 lg:px-8">
           <div className="flex gap-1">
             {(Object.entries(sports) as [SportType, SportConfig][]).map(([key, cfg]) => {
@@ -1020,7 +1020,7 @@ export default function FootballTeamPage() {
                   <Icon className="h-3.5 w-3.5" />
                   {cfg.name}
                   {active && (
-                    <span className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-[#E8A33D]" />
+                    <span className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-gold" />
                   )}
                 </button>
               );
@@ -1047,7 +1047,7 @@ export default function FootballTeamPage() {
 
         {/* Inline stat strip */}
         <section>
-          <div className="flex items-center divide-x divide-slate-200 rounded-xl border border-[#DADCD3] bg-white">
+          <div className="flex items-center divide-x divide-slate-200 rounded-xl border border-border bg-card">
             {[
               { label: "Roster", value: totalMembers },
               { label: "Players", value: players.length },
@@ -1069,10 +1069,10 @@ export default function FootballTeamPage() {
         {/* Membership banner */}
         <section>
           {currentUserMembership?.teamType === selectedSport ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <div className="rounded-xl border border-slate-200 bg-card p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 bg-slate-100 font-mono text-base font-bold text-[#55705B]">
+                  <div className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 bg-slate-100 font-mono text-base font-bold text-chart-3">
                     #{currentUserMembership.jerseyNumber ?? "—"}
                   </div>
                   <div>
@@ -1097,7 +1097,7 @@ export default function FootballTeamPage() {
                       onClick={handleEditMembership}
                       className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-100"
                     >
-                      <UserCog className="h-3.5 w-3.5 text-[#55705B]" />
+                      <UserCog className="h-3.5 w-3.5 text-chart-3" />
                       Edit
                     </button>
                     <button
@@ -1128,7 +1128,7 @@ export default function FootballTeamPage() {
                       value={editJerseyNumber}
                       onChange={(e) => setEditJerseyNumber(e.target.value)}
                       placeholder="e.g. 10"
-                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#55705B] focus:ring-2 focus:ring-[#55705B]/10"
+                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-card px-3 text-sm outline-none focus:border-chart-3 focus:ring-2 focus:ring-chart-3/10"
                     />
                   </div>
                   <div>
@@ -1138,7 +1138,7 @@ export default function FootballTeamPage() {
                     <select
                       value={editPosition}
                       onChange={(e) => setEditPosition(e.target.value)}
-                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#55705B] focus:ring-2 focus:ring-[#55705B]/10"
+                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-card px-3 text-sm outline-none focus:border-chart-3 focus:ring-2 focus:ring-chart-3/10"
                     >
                       {sport.positions.map((p) => (
                         <option key={p} value={p}>{p}</option>
@@ -1150,7 +1150,7 @@ export default function FootballTeamPage() {
                       onClick={handleUpdateMembership}
                       disabled={updateMutation.isPending}
                       aria-busy={updateMutation.isPending}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#55705B] px-3 text-xs font-bold text-white transition hover:bg-[#465e4c] disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-chart-3 px-3 text-xs font-bold text-white transition hover:bg-[#465e4c] disabled:opacity-50"
                     >
                       {updateMutation.isPending ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1172,10 +1172,10 @@ export default function FootballTeamPage() {
           ) : (
             <button
               onClick={() => setShowJoinForm((v) => !v)}
-              className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white p-3.5 text-left transition hover:border-[#55705B]"
+              className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-card p-3.5 text-left transition hover:border-chart-3"
             >
               <div className="flex items-center gap-3">
-                <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#E8A33D] text-slate-900">
+                <div className="grid h-9 w-9 place-items-center rounded-lg bg-gold text-slate-900">
                   <Plus className="h-4 w-4" />
                 </div>
                 <div>
@@ -1187,7 +1187,7 @@ export default function FootballTeamPage() {
                   </p>
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 text-[#55705B]" />
+              <ChevronRight className="h-4 w-4 text-chart-3" />
             </button>
           )}
         </section>
@@ -1201,7 +1201,7 @@ export default function FootballTeamPage() {
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden"
             >
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="rounded-xl border border-slate-200 bg-card p-4">
                 <div className="mb-3 flex items-center justify-between">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
                     Register for {sport.name}
@@ -1223,7 +1223,7 @@ export default function FootballTeamPage() {
                     <select
                       value={selectedRole}
                       onChange={(e) => setSelectedRole(e.target.value as TeamRole)}
-                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#55705B] focus:ring-2 focus:ring-[#55705B]/10"
+                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-card px-3 text-sm outline-none focus:border-chart-3 focus:ring-2 focus:ring-chart-3/10"
                     >
                       {(Object.entries(roles) as [TeamRole, RoleConfig][]).map(([k, cfg]) => (
                         <option key={k} value={k}>{cfg.name}</option>
@@ -1241,7 +1241,7 @@ export default function FootballTeamPage() {
                       value={jerseyNumber}
                       onChange={(e) => setJerseyNumber(e.target.value)}
                       placeholder="e.g. 7"
-                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#55705B] focus:ring-2 focus:ring-[#55705B]/10"
+                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-card px-3 text-sm outline-none focus:border-chart-3 focus:ring-2 focus:ring-chart-3/10"
                     />
                   </div>
                   <div>
@@ -1251,7 +1251,7 @@ export default function FootballTeamPage() {
                     <select
                       value={position}
                       onChange={(e) => setPosition(e.target.value)}
-                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#55705B] focus:ring-2 focus:ring-[#55705B]/10"
+                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-card px-3 text-sm outline-none focus:border-chart-3 focus:ring-2 focus:ring-chart-3/10"
                     >
                       <option value="">Select…</option>
                       {sport.positions.map((p) => (
@@ -1266,7 +1266,7 @@ export default function FootballTeamPage() {
                     onClick={handleJoinTeam}
                     disabled={registerMutation.isPending}
                     aria-busy={registerMutation.isPending}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#55705B] px-4 text-xs font-bold text-white transition hover:bg-[#465e4c] disabled:opacity-50"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-chart-3 px-4 text-xs font-bold text-white transition hover:bg-[#465e4c] disabled:opacity-50"
                   >
                     {registerMutation.isPending ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1309,7 +1309,7 @@ export default function FootballTeamPage() {
                     .getElementById("formation-section")
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-[#55705B] transition hover:bg-[#F7F6F2]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-card px-3 text-xs font-semibold text-chart-3 transition hover:bg-muted"
               >
                 <Shirt className="h-3.5 w-3.5" />
                 View lineup
@@ -1318,7 +1318,7 @@ export default function FootballTeamPage() {
               <div
                 role="group"
                 aria-label="View mode"
-                className="flex items-center rounded-lg border border-slate-200 bg-white p-0.5"
+                className="flex items-center rounded-lg border border-slate-200 bg-card p-0.5"
               >
                 {(["grid", "list"] as const).map((mode) => {
                   const Icon = mode === "grid" ? Grid : List;
@@ -1351,7 +1351,7 @@ export default function FootballTeamPage() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search name, position, jersey..."
-                className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#55705B] focus:ring-2 focus:ring-[#55705B]/10"
+                className="h-9 w-full rounded-lg border border-slate-200 bg-card pl-9 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-chart-3 focus:ring-2 focus:ring-chart-3/10"
               />
             </div>
 
@@ -1359,7 +1359,7 @@ export default function FootballTeamPage() {
               <select
                 value={positionFilter}
                 onChange={(e) => setPositionFilter(e.target.value)}
-                className="h-9 flex-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 outline-none focus:border-[#55705B] focus:ring-2 focus:ring-[#55705B]/10 sm:w-40 sm:flex-none"
+                className="h-9 flex-1 rounded-lg border border-slate-200 bg-card px-2 text-xs font-semibold text-slate-700 outline-none focus:border-chart-3 focus:ring-2 focus:ring-chart-3/10 sm:w-40 sm:flex-none"
               >
                 {positionOptions.map((p) => (
                   <option key={p} value={p}>
@@ -1371,7 +1371,7 @@ export default function FootballTeamPage() {
               <select
                 value={formationKey}
                 onChange={(e) => setFormationKey(e.target.value)}
-                className="h-9 flex-1 rounded-lg border border-slate-200 bg-[#F7F6F2] px-2 text-xs font-semibold text-[#55705B] outline-none focus:border-[#55705B] focus:ring-2 focus:ring-[#55705B]/10 sm:w-44 sm:flex-none"
+                className="h-9 flex-1 rounded-lg border border-slate-200 bg-muted px-2 text-xs font-semibold text-chart-3 outline-none focus:border-chart-3 focus:ring-2 focus:ring-chart-3/10 sm:w-44 sm:flex-none"
               >
                 {Object.entries(formationsBySport[selectedSport]).map(([key, f]) => (
                   <option key={key} value={key}>{f.name}</option>
@@ -1384,8 +1384,8 @@ export default function FootballTeamPage() {
         {/* Formation / Lineup */}
         <section id="formation-section" className="mt-2 space-y-3">
           <div className="flex items-center gap-2">
-            <span className="h-1 w-6 rounded-full bg-[#E8A33D]" />
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#55705B]">
+            <span className="h-1 w-6 rounded-full bg-gold" />
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-chart-3">
               {selectedSport === "FOOTBALL"
                 ? "Team formation"
                 : selectedSport === "VOLLEYBALL" || selectedSport === "NETBALL"
@@ -1420,7 +1420,7 @@ export default function FootballTeamPage() {
                             <div className="relative grid h-12 w-12 place-items-center rounded-full border-2 border-dashed border-white/70 bg-black/30 text-[10px] font-bold text-white sm:h-14 sm:w-14">
                               {abbrev}
                               {suggestion && (
-                                <span className="absolute -bottom-1 -right-1 h-3.5 w-3.5 animate-pulse rounded-full border border-white bg-amber-400" />
+                                <span className="absolute -bottom-1 -right-1 h-3.5 w-3.5 animate-pulse rounded-full border border-card bg-amber-400" />
                               )}
                             </div>
                             <span className="text-[9px] font-bold uppercase tracking-wider text-white/80">
@@ -1429,7 +1429,7 @@ export default function FootballTeamPage() {
                             {suggestion && (
                               <button
                                 onClick={() => setSelectedMember(suggestion)}
-                                className="mt-0.5 max-w-[80px] truncate rounded bg-white/90 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-emerald-800 hover:bg-white"
+                                className="mt-0.5 max-w-[80px] truncate rounded bg-white/90 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-emerald-800 hover:bg-card"
                               >
                                 {suggestion.user.lastName || suggestion.user.firstName}
                               </button>
@@ -1447,7 +1447,7 @@ export default function FootballTeamPage() {
                           className="flex flex-col items-center gap-1.5 text-center focus-visible:outline-none"
                         >
                           <div className="relative">
-                            <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-white bg-white shadow-lg ring-2 ring-black/30 sm:h-14 sm:w-14">
+                            <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-card bg-card shadow-lg ring-2 ring-black/30 sm:h-14 sm:w-14">
                               {member.user.profileImageUrl ? (
                                 <Image
                                   src={member.user.profileImageUrl}
@@ -1458,12 +1458,12 @@ export default function FootballTeamPage() {
                                   className="object-cover"
                                 />
                               ) : (
-                                <div className="flex h-full w-full items-center justify-center bg-emerald-50 text-xs font-bold text-[#55705B]">
+                                <div className="flex h-full w-full items-center justify-center bg-emerald-50 text-xs font-bold text-chart-3">
                                   {initials(member.user.firstName, member.user.lastName)}
                                 </div>
                               )}
                             </div>
-                            <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-white bg-[#E8A33D] font-mono text-[9px] font-bold text-slate-900 sm:h-6 sm:w-6 sm:text-[10px]">
+                            <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-card bg-gold font-mono text-[9px] font-bold text-slate-900 sm:h-6 sm:w-6 sm:text-[10px]">
                               {member.jerseyNumber ?? "—"}
                             </span>
                           </div>
@@ -1501,12 +1501,12 @@ export default function FootballTeamPage() {
                     className={`flex shrink-0 items-center gap-2 rounded-lg border p-1.5 pr-3 text-left transition ${
                       ready
                         ? "border-amber-300 bg-amber-50 hover:border-amber-400"
-                        : "border-slate-200 bg-white hover:border-[#55705B]"
+                        : "border-slate-200 bg-card hover:border-chart-3"
                     }`}
                   >
                     <div className="relative">
                       <PlayerAvatar member={m} size="sm" />
-                      <span className="absolute -bottom-1 -right-1 rounded-full bg-[#E8A33D] px-1 font-mono text-[8px] font-bold text-slate-900">
+                      <span className="absolute -bottom-1 -right-1 rounded-full bg-gold px-1 font-mono text-[8px] font-bold text-slate-900">
                         {m.jerseyNumber ?? "—"}
                       </span>
                     </div>
@@ -1524,7 +1524,7 @@ export default function FootballTeamPage() {
             </div>
           )}
 
-          <div className="rounded-lg border border-slate-200 bg-white p-3">
+          <div className="rounded-lg border border-slate-200 bg-card p-3">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
                 <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -1535,7 +1535,7 @@ export default function FootballTeamPage() {
                   {activeFormation.lines.map((l) => `${l.label} ×${l.count}`).join(" · ")}
                 </p>
               </div>
-              <p className="text-[10px] font-semibold text-[#55705B]">
+              <p className="text-[10px] font-semibold text-chart-3">
                 {tacticalLineup.startersOnPitch} starting
                 {tacticalLineup.vacantSlots > 0
                   ? ` · ${tacticalLineup.vacantSlots} vacant`
@@ -1547,7 +1547,7 @@ export default function FootballTeamPage() {
 
         {/* Roster List */}
         {viewMode === "list" && (
-          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <section className="overflow-hidden rounded-xl border border-slate-200 bg-card">
             <div className="hidden gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:grid sm:grid-cols-12">
               <div className="col-span-1 text-center">#</div>
               <div className="col-span-5">Player</div>
@@ -1570,14 +1570,14 @@ export default function FootballTeamPage() {
                       onClick={() => setSelectedMember(member)}
                       className="flex w-full items-center justify-between gap-3 p-3 text-left transition hover:bg-slate-50 sm:grid sm:grid-cols-12 sm:gap-3 sm:px-4 sm:py-3 focus-visible:outline-none"
                     >
-                      <div className="hidden font-mono text-sm font-bold text-[#55705B] sm:col-span-1 sm:flex sm:items-center sm:justify-center">
+                      <div className="hidden font-mono text-sm font-bold text-chart-3 sm:col-span-1 sm:flex sm:items-center sm:justify-center">
                         {member.jerseyNumber ? `#${member.jerseyNumber}` : "—"}
                       </div>
 
                       <div className="flex min-w-0 items-center gap-2.5 sm:col-span-5">
                         <div className="relative shrink-0">
                           <PlayerAvatar member={member} size="md" />
-                          <span className="absolute -bottom-1 -right-1 rounded-full bg-[#E8A33D] px-1 font-mono text-[9px] font-bold text-slate-900 sm:hidden">
+                          <span className="absolute -bottom-1 -right-1 rounded-full bg-gold px-1 font-mono text-[9px] font-bold text-slate-900 sm:hidden">
                             {member.jerseyNumber ?? "—"}
                           </span>
                         </div>
@@ -1587,7 +1587,7 @@ export default function FootballTeamPage() {
                           </p>
                           <div className="mt-0.5 flex items-center gap-1.5 sm:hidden">
                             <RoleBadge teamRole={member.teamRole} size="xs" />
-                            <span className="text-[11px] font-semibold text-[#55705B]">
+                            <span className="text-[11px] font-semibold text-chart-3">
                               {member.position || roleConfig.name}
                             </span>
                           </div>
@@ -1627,8 +1627,8 @@ export default function FootballTeamPage() {
         {viewMode === "grid" && (
           <section className="space-y-6">
             {filteredMembers.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-                <Shirt className="mx-auto mb-3 h-9 w-9 text-[#55705B]" />
+              <div className="rounded-xl border border-dashed border-slate-300 bg-card p-10 text-center">
+                <Shirt className="mx-auto mb-3 h-9 w-9 text-chart-3" />
                 <h3 className="text-sm font-bold text-slate-900">No players found</h3>
                 <p className="mt-1 text-xs text-slate-500">
                   Try adjusting your search or filter.
@@ -1638,7 +1638,7 @@ export default function FootballTeamPage() {
               squadGrouped.map((group) => (
                 <div key={group.category} className="space-y-2">
                   <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#E8A33D]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
                       {group.category}
                     </h3>
@@ -1661,7 +1661,7 @@ export default function FootballTeamPage() {
                           type="button"
                           whileHover={{ y: -3 }}
                           onClick={() => setSelectedMember(member)}
-                          className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-left transition hover:border-[#55705B] hover:shadow-lg focus-visible:outline-none"
+                          className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-left transition hover:border-chart-3 hover:shadow-lg focus-visible:outline-none"
                         >
                           {member.user.profileImageUrl ? (
                             <Image
@@ -1706,10 +1706,10 @@ export default function FootballTeamPage() {
         )}
 
         {/* Club Highlights */}
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <section className="overflow-hidden rounded-xl border border-slate-200 bg-card">
           <div className="flex items-center justify-between border-b border-slate-200 p-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="grid h-8 w-8 place-items-center rounded-lg bg-[#E8A33D] text-slate-900">
+              <div className="grid h-8 w-8 place-items-center rounded-lg bg-gold text-slate-900">
                 <PlayCircle className="h-4 w-4" />
               </div>
               <div>
@@ -1721,7 +1721,7 @@ export default function FootballTeamPage() {
                 </p>
               </div>
             </div>
-            <span className="rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-[#55705B]">
+            <span className="rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-chart-3">
               Season reel
             </span>
           </div>
@@ -1753,11 +1753,11 @@ export default function FootballTeamPage() {
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="relative mx-auto mb-3 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-[#55705B] bg-slate-100">
+              <div className="relative mx-auto mb-3 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-chart-3 bg-slate-100">
                 {user.profileImageUrl ? (
                   <Image src={user.profileImageUrl} alt="" fill unoptimized sizes="64px" className="object-cover" />
                 ) : (
-                  <User className="h-7 w-7 text-[#55705B]" />
+                  <User className="h-7 w-7 text-chart-3" />
                 )}
               </div>
 
@@ -1767,14 +1767,14 @@ export default function FootballTeamPage() {
               <p className="text-[11px] text-slate-500">{user.email}</p>
             </div>
 
-            <div className="space-y-2 bg-white p-4 text-xs">
+            <div className="space-y-2 bg-card p-4 text-xs">
               <div className="flex justify-between border-b border-slate-200 py-1.5">
                 <span className="text-slate-500">Tech center</span>
                 <span className="font-semibold text-slate-900">{techCenterName}</span>
               </div>
               <div className="flex justify-between border-b border-slate-200 py-1.5">
                 <span className="text-slate-500">Club sport</span>
-                <span className="font-semibold text-[#55705B]">{sport.name}</span>
+                <span className="font-semibold text-chart-3">{sport.name}</span>
               </div>
               <div className="flex justify-between border-b border-slate-200 py-1.5">
                 <span className="text-slate-500">Squad status</span>
@@ -1805,12 +1805,12 @@ export default function FootballTeamPage() {
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="relative mx-auto mb-3 h-20 w-20 overflow-hidden rounded-full border-2 border-[#55705B] shadow">
+              <div className="relative mx-auto mb-3 h-20 w-20 overflow-hidden rounded-full border-2 border-chart-3 shadow">
                 <PlayerAvatar member={selectedMember} size="xl" className="h-full w-full" />
               </div>
 
               <div className="mb-1 flex items-center justify-center gap-2">
-                <span className="font-mono text-sm font-bold text-[#55705B]">
+                <span className="font-mono text-sm font-bold text-chart-3">
                   #{selectedMember.jerseyNumber ?? "—"}
                 </span>
                 <RoleBadge teamRole={selectedMember.teamRole} />
@@ -1821,7 +1821,7 @@ export default function FootballTeamPage() {
               <p className="text-[11px] text-slate-500">{selectedMember.user.email}</p>
             </div>
 
-            <div className="bg-white p-4">
+            <div className="bg-card p-4">
               <div className="grid grid-cols-2 gap-2">
                 <div className="rounded-lg bg-slate-50 p-2.5 text-center">
                   <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
@@ -1835,7 +1835,7 @@ export default function FootballTeamPage() {
                   <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
                     Role
                   </p>
-                  <p className="mt-0.5 text-sm font-bold text-[#55705B]">
+                  <p className="mt-0.5 text-sm font-bold text-chart-3">
                     {roles[selectedMember.teamRole as TeamRole]?.name ?? selectedMember.teamRole}
                   </p>
                 </div>
@@ -1878,7 +1878,7 @@ export default function FootballTeamPage() {
                     onClick={() => handlePromoteToXI(selectedMember, promotionTarget.roleType)}
                     disabled={updateMutation.isPending}
                     aria-busy={updateMutation.isPending}
-                    className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#E8A33D] py-2 text-xs font-bold text-slate-900 transition hover:bg-[#d39129] disabled:opacity-50"
+                    className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold py-2 text-xs font-bold text-slate-900 transition hover:bg-[#d39129] disabled:opacity-50"
                   >
                     {updateMutation.isPending ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />

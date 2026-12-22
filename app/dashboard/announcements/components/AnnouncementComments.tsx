@@ -180,7 +180,7 @@ export function AnnouncementComments({
     const isDeleting = deletingId === comment.id;
 
     return (
-      <div key={comment.id} className={isReply ? 'ml-8 border-l-2 border-[#E2E8F0] pl-3' : ''}>
+      <div key={comment.id} className={isReply ? 'ml-8 border-l-2 border-border pl-3' : ''}>
         <div className="flex gap-2.5">
           {/* Avatar */}
           {comment.author.profileImageUrl ? (
@@ -193,7 +193,7 @@ export function AnnouncementComments({
               className="h-7 w-7 shrink-0 rounded-full object-cover"
             />
           ) : (
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1A365D] text-[10px] font-semibold text-white">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-[10px] font-semibold text-white">
               {comment.author.firstName.charAt(0)}{comment.author.lastName.charAt(0)}
             </div>
           )}
@@ -203,11 +203,11 @@ export function AnnouncementComments({
             {/* Header row — name · tech center · options */}
             <div className="flex items-start justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold text-[#1E293B]">
+                <span className="text-xs font-semibold text-foreground">
                   {comment.author.firstName} {comment.author.lastName}
                 </span>
                 {comment.author.techCenter?.name && (
-                  <span className="text-[10px] text-[#94A3B8]">
+                  <span className="text-[10px] text-muted-foreground">
                     {comment.author.techCenter.name}
                   </span>
                 )}
@@ -220,13 +220,13 @@ export function AnnouncementComments({
                     type="button"
                     onClick={() => setOpenMenuId(openMenuId === comment.id ? null : comment.id)}
                     aria-label="Comment options"
-                    className="rounded p-0.5 text-[#CBD5E1] transition-colors hover:text-[#64748B]"
+                    className="rounded p-0.5 text-muted-foreground transition-colors hover:text-muted-foreground"
                   >
                     <MoreVertical className="h-4 w-4" />
                   </button>
 
                   {openMenuId === comment.id && (
-                    <div className="absolute right-0 top-6 z-20 min-w-[120px] overflow-hidden rounded-lg border border-[#E2E8F0] bg-white shadow-lg">
+                    <div className="absolute right-0 top-6 z-20 min-w-[120px] overflow-hidden rounded-lg border border-border bg-card shadow-lg">
                       <button
                         type="button"
                         onClick={() => {
@@ -245,7 +245,7 @@ export function AnnouncementComments({
               )}
             </div>
 
-            <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-5 text-[#475569]">
+            <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-5 text-muted-foreground">
               {comment.content}
             </p>
 
@@ -253,7 +253,7 @@ export function AnnouncementComments({
               <button
                 type="button"
                 onClick={() => setReplyingTo(comment.id)}
-                className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#3182CE] hover:text-[#1A365D]"
+                className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-chart-4 hover:text-foreground"
               >
                 <Reply className="h-3 w-3" /> Reply
               </button>
@@ -270,24 +270,24 @@ export function AnnouncementComments({
   };
 
   return (
-    <div className="border-t border-[#E2E8F0] bg-white px-4 py-5 sm:px-5">
+    <div className="border-t border-border bg-card px-4 py-5 sm:px-5">
       {/* Header */}
       <div className="mb-4 flex items-center gap-2">
-        <MessageCircle className="h-4 w-4 text-[#3182CE]" />
-        <h4 className="text-sm font-semibold text-[#1E293B]">Comments</h4>
-        <span className="text-xs text-[#94A3B8]">{comments.length}</span>
+        <MessageCircle className="h-4 w-4 text-chart-4" />
+        <h4 className="text-sm font-semibold text-foreground">Comments</h4>
+        <span className="text-xs text-muted-foreground">{comments.length}</span>
       </div>
 
       {/* Comments list */}
       {isLoading ? (
         <div className="space-y-3">
-          <div className="h-10 animate-pulse rounded bg-[#F1F5F9]" />
-          <div className="h-10 w-4/5 animate-pulse rounded bg-[#F1F5F9]" />
+          <div className="h-10 animate-pulse rounded bg-muted" />
+          <div className="h-10 w-4/5 animate-pulse rounded bg-muted" />
         </div>
       ) : comments.length > 0 ? (
         <div className="space-y-4">{roots.map((c) => renderComment(c))}</div>
       ) : (
-        <p className="mb-4 text-xs text-[#94A3B8]">Be the first to comment.</p>
+        <p className="mb-4 text-xs text-muted-foreground">Be the first to comment.</p>
       )}
 
       {/* Delete error */}
@@ -297,12 +297,12 @@ export function AnnouncementComments({
 
       {/* Replying-to banner */}
       {replyingTo && (
-        <div className="mt-4 flex items-center justify-between rounded bg-[#F8FAFC] px-3 py-2 text-xs text-[#64748B]">
+        <div className="mt-4 flex items-center justify-between rounded bg-muted px-3 py-2 text-xs text-muted-foreground">
           <span>Replying to a comment</span>
           <button
             type="button"
             onClick={() => setReplyingTo(null)}
-            className="font-semibold text-[#3182CE]"
+            className="font-semibold text-chart-4"
           >
             Cancel
           </button>
@@ -322,13 +322,13 @@ export function AnnouncementComments({
           onChange={(e) => setContent(e.target.value)}
           maxLength={1000}
           placeholder={replyingTo ? 'Write a reply...' : 'Add a comment...'}
-          className="min-w-0 flex-1 rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm outline-none focus:border-[#3182CE]"
+          className="min-w-0 flex-1 rounded-lg border border-border px-3 py-2 text-sm outline-none focus:border-chart-4"
         />
         <button
           type="submit"
           disabled={!content.trim() || postMutation.isPending}
           aria-label="Post comment"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1A365D] text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Send className="h-4 w-4" />
         </button>

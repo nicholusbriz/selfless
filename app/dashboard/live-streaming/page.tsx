@@ -192,10 +192,10 @@ function VideoListItem({
       onClick={onClick}
       className={[
         "group flex w-full gap-3 rounded-xl p-2 text-left transition",
-        selected ? "bg-[#eef2f8] ring-1 ring-[#1a365d]/20" : "hover:bg-[#f8fafc]",
+        selected ? "bg-muted ring-1 ring-navy/20" : "hover:bg-muted",
       ].join(" ")}
     >
-      <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-[#f1f5f9] sm:w-40">
+      <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-muted sm:w-40">
         {video.thumbnail ? (
           <Image
             src={video.thumbnail}
@@ -208,7 +208,7 @@ function VideoListItem({
           />
         ) : (
           <div className="flex h-full items-center justify-center">
-            <Play className="h-5 w-5 text-[#94a3b8]" />
+            <Play className="h-5 w-5 text-muted-foreground" />
           </div>
         )}
         {video.duration && (
@@ -226,17 +226,17 @@ function VideoListItem({
       </div>
 
       <div className="min-w-0 flex-1 py-0.5">
-        <h3 className="line-clamp-2 text-sm font-semibold leading-5 text-[#0f172a]">
+        <h3 className="line-clamp-2 text-sm font-semibold leading-5 text-foreground">
           {safeText(video.title, "Untitled video")}
         </h3>
         
         {video.channelTitle && (
-          <p className="mt-1 truncate text-xs text-[#64748b]">
+          <p className="mt-1 truncate text-xs text-muted-foreground">
             {safeText(video.channelTitle)}
           </p>
         )}
         
-        <div className="mt-1.5 flex items-center gap-2 text-[11px] text-[#94a3b8]">
+        <div className="mt-1.5 flex items-center gap-2 text-[11px] text-muted-foreground">
           {video.viewCount !== undefined && (
             <span className="flex items-center gap-1">
               <Eye className="h-3 w-3" /> {formatViews(video.viewCount)} views
@@ -393,12 +393,12 @@ function VideoPlayer({
   }, []);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#e2e8f0] bg-black">
+    <div className="overflow-hidden rounded-xl border border-border bg-black">
       <div className="relative aspect-video w-full bg-black">
         <div ref={playerHostRef} className="absolute inset-0 h-full w-full" />
 
         {!playerReady && !playerError && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#0f172a]">
+          <div className="absolute inset-0 flex items-center justify-center bg-navy">
             <div className="text-center">
               <Loader2 className="mx-auto h-6 w-6 animate-spin text-white" />
               <p className="mt-2 text-xs text-white/70">Loading video...</p>
@@ -407,7 +407,7 @@ function VideoPlayer({
         )}
 
         {playerError && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#0f172a] px-5">
+          <div className="absolute inset-0 flex items-center justify-center bg-navy px-5">
             <div className="text-center">
               <p className="text-sm font-medium text-white">Unable to load this video</p>
               <p className="mt-1 text-xs text-white/60">Please select another video.</p>
@@ -416,31 +416,31 @@ function VideoPlayer({
         )}
 
         {!video && !playerError && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#f8fafc]">
+          <div className="absolute inset-0 flex items-center justify-center bg-muted">
             <div className="text-center">
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#eef2f8]">
-                <Play className="h-4 w-4 text-[#1a365d]" />
+              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-muted">
+                <Play className="h-4 w-4 text-foreground" />
               </div>
-              <p className="mt-2 text-xs font-medium text-[#334155]">Select a video to start watching</p>
+              <p className="mt-2 text-xs font-medium text-muted-foreground">Select a video to start watching</p>
             </div>
           </div>
         )}
       </div>
 
       {video && (
-        <div className="flex items-start justify-between gap-3 border-t border-[#e2e8f0] bg-white px-3 py-2.5">
+        <div className="flex items-start justify-between gap-3 border-t border-border bg-card px-3 py-2.5">
           <div className="min-w-0">
-            <div className="mb-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[#1a365d]">
+            <div className="mb-0.5 flex items-center gap-1.5 text-[11px] font-medium text-foreground">
               <BookOpen className="h-3 w-3" /> {contentLabel}
             </div>
-            <h2 className="line-clamp-1 text-sm font-semibold leading-5 text-[#0f172a]">
+            <h2 className="line-clamp-1 text-sm font-semibold leading-5 text-foreground">
               {safeText(video.title, "Untitled video")}
             </h2>
             {video.channelTitle && (
-              <p className="mt-0.5 truncate text-[11px] text-[#64748b]">{safeText(video.channelTitle)}</p>
+              <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{safeText(video.channelTitle)}</p>
             )}
           </div>
-          <div className="hidden shrink-0 items-center gap-1 rounded bg-[#f8fafc] px-2 py-1 text-[11px] text-[#64748b] sm:flex">
+          <div className="hidden shrink-0 items-center gap-1 rounded bg-muted px-2 py-1 text-[11px] text-muted-foreground sm:flex">
             <Play className="h-3 w-3" />
             {playerIsPlaying ? "Playing" : playerHasStarted ? "Paused" : "Ready"}
           </div>
@@ -471,7 +471,7 @@ function CategoryNavigation({
         type="button"
         onClick={() => scroll("left")}
         aria-label="Scroll categories left"
-        className="absolute left-0 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#334155] shadow-sm hover:bg-[#f8fafc] sm:flex"
+        className="absolute left-0 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm hover:bg-muted sm:flex"
       >
         <ChevronLeft className="h-3.5 w-3.5" />
       </button>
@@ -487,8 +487,8 @@ function CategoryNavigation({
               className={[
                 "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition",
                 active
-                  ? "border-[#1a365d] bg-[#1a365d] text-white"
-                  : "border-[#e2e8f0] bg-white text-[#334155] hover:border-[#cbd5e1] hover:bg-[#f8fafc]",
+                  ? "border-navy bg-navy text-white"
+                  : "border-border bg-card text-muted-foreground hover:border-border hover:bg-muted",
               ].join(" ")}
             >
               {category.label}
@@ -501,7 +501,7 @@ function CategoryNavigation({
         type="button"
         onClick={() => scroll("right")}
         aria-label="Scroll categories right"
-        className="absolute right-0 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#334155] shadow-sm hover:bg-[#f8fafc] sm:flex"
+        className="absolute right-0 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm hover:bg-muted sm:flex"
       >
         <ChevronRight className="h-3.5 w-3.5" />
       </button>
@@ -514,11 +514,11 @@ function LoadingList() {
     <div className="space-y-2">
       {Array.from({ length: 6 }).map((_, i) => (
         <div key={i} className="flex gap-3 rounded-xl p-2">
-          <div className="aspect-video w-32 shrink-0 animate-pulse rounded-lg bg-[#f1f5f9] sm:w-40" />
+          <div className="aspect-video w-32 shrink-0 animate-pulse rounded-lg bg-muted sm:w-40" />
           <div className="flex-1 space-y-2 py-1">
-            <div className="h-4 w-full animate-pulse rounded bg-[#f1f5f9]" />
-            <div className="h-4 w-3/4 animate-pulse rounded bg-[#f1f5f9]" />
-            <div className="h-3 w-1/2 animate-pulse rounded bg-[#f1f5f9]" />
+            <div className="h-4 w-full animate-pulse rounded bg-muted" />
+            <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
+            <div className="h-3 w-1/2 animate-pulse rounded bg-muted" />
           </div>
         </div>
       ))}
@@ -685,7 +685,7 @@ export default function StreamingPage() {
     <>
       <style jsx global>{TOKENS}</style>
 
-      <main className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
+      <main className="min-h-screen bg-muted text-foreground">
         <div className="mx-auto w-full max-w-[1200px] px-3 pt-12 pb-3 sm:px-4 lg:px-6">
           
           {/* ---- Page Title ---- */}
@@ -694,11 +694,11 @@ export default function StreamingPage() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600">
                 <Radio className="h-4 w-4 animate-pulse" />
               </div>
-              <h1 className="text-2xl font-bold tracking-tight text-[#0f172a]">
+              <h1 className="text-2xl font-bold tracking-tight text-foreground">
                 Live Streaming
               </h1>
             </div>
-            <p className="text-sm text-[#64748b]">
+            <p className="text-sm text-muted-foreground">
               Watch and learn with curated English lessons and music lyrics.
             </p>
           </div>
@@ -710,7 +710,7 @@ export default function StreamingPage() {
                 type="button"
                 onClick={() => router.back()}
                 aria-label="Go back"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white text-[#334155] transition hover:bg-[#f8fafc]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:bg-muted"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -722,7 +722,7 @@ export default function StreamingPage() {
                 onClick={() => setSearchOpen((o) => !o)}
                 aria-label={searchOpen ? "Close search" : "Open search"}
                 aria-expanded={searchOpen}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white text-[#334155] transition hover:bg-[#f8fafc]"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:bg-muted"
               >
                 {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
               </button>
@@ -739,27 +739,27 @@ export default function StreamingPage() {
           >
             <div className="min-h-0 overflow-hidden">
               <form onSubmit={handleSearch} className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94a3b8]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="search"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder={activeTab === "english" ? "Search academic English skills..." : "Search music lyrics..."}
-                  className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-white pl-9 pr-24 text-sm outline-none transition placeholder:text-[#94a3b8] focus:border-[#1a365d] focus:ring-2 focus:ring-[#1a365d]/10"
+                  className="h-10 w-full rounded-lg border border-border bg-card pl-9 pr-24 text-sm outline-none transition placeholder:text-muted-foreground focus:border-navy focus:ring-2 focus:ring-navy/10"
                 />
                 {searchInput && (
                   <button
                     type="button"
                     onClick={clearSearch}
                     aria-label="Clear search"
-                    className="absolute right-16 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-[#64748b] hover:bg-[#f8fafc]"
+                    className="absolute right-16 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:bg-muted"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 )}
                 <button
                   type="submit"
-                  className="absolute right-1 top-1/2 flex h-8 -translate-y-1/2 items-center gap-1 rounded-md bg-[#1a365d] px-2.5 text-xs font-semibold text-white transition hover:bg-[#14294a]"
+                  className="absolute right-1 top-1/2 flex h-8 -translate-y-1/2 items-center gap-1 rounded-md bg-navy px-2.5 text-xs font-semibold text-white transition hover:bg-navy"
                 >
                   <Search className="h-3 w-3" />
                   <span className="hidden sm:inline">Search</span>
@@ -784,7 +784,7 @@ export default function StreamingPage() {
                 onPlayingStateChange={handlePlayingStateChange}
               />
               {activeTab === "music" && (
-                <p className="mt-1.5 text-[11px] text-[#64748b]">
+                <p className="mt-1.5 text-[11px] text-muted-foreground">
                   Use YouTube CC for captions when available.
                 </p>
               )}
@@ -794,7 +794,7 @@ export default function StreamingPage() {
             <div
               role="tablist"
               aria-label="Streaming categories"
-              className="grid grid-cols-2 gap-2 rounded-xl border border-[#e2e6ec] bg-white p-1.5 shadow-sm"
+              className="grid grid-cols-2 gap-2 rounded-xl border border-[#e2e6ec] bg-card p-1.5 shadow-sm"
             >
               {(["english", "music"] as const).map((tab) => {
                 const isActive = activeTab === tab;
@@ -808,10 +808,10 @@ export default function StreamingPage() {
                     aria-selected={isActive}
                     onClick={() => handleTabChange(tab)}
                     className={[
-                      "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30",
+                      "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy/30",
                       isActive
-                        ? "border-[#1a365d] bg-[#1a365d] text-white shadow-sm"
-                        : "border-transparent text-[#3d4a61] hover:bg-[#f7f8fa]",
+                        ? "border-navy bg-navy text-white shadow-sm"
+                        : "border-transparent text-[#3d4a61] hover:bg-muted",
                     ].join(" ")}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
@@ -835,24 +835,24 @@ export default function StreamingPage() {
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   {activeTab === "english" ? (
-                    <BookOpen className="h-3.5 w-3.5 text-[#1a365d]" />
+                    <BookOpen className="h-3.5 w-3.5 text-foreground" />
                   ) : (
-                    <Music2 className="h-3.5 w-3.5 text-[#1a365d]" />
+                    <Music2 className="h-3.5 w-3.5 text-foreground" />
                   )}
-                  <h2 className="truncate text-sm font-semibold text-[#0f172a]">
+                  <h2 className="truncate text-sm font-semibold text-foreground">
                     {searchInput.trim()
                       ? `Results for "${searchInput.trim()}"`
                       : activeCategoryLabel}
                   </h2>
                 </div>
-                <p className="mt-0.5 text-[11px] text-[#64748b]">
+                <p className="mt-0.5 text-[11px] text-muted-foreground">
                   {playerHasStarted
                     ? "Selected videos start automatically."
                     : "Select a video to load it into the player."}
                 </p>
               </div>
               {!isLoading && videos.length > 0 && (
-                <span className="shrink-0 text-[11px] text-[#64748b]">{videos.length} videos</span>
+                <span className="shrink-0 text-[11px] text-muted-foreground">{videos.length} videos</span>
               )}
             </div>
 
@@ -860,18 +860,18 @@ export default function StreamingPage() {
             {isLoading && <LoadingList />}
 
             {!isLoading && error && (
-              <div className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-8 text-center">
+              <div className="rounded-lg border border-border bg-card px-4 py-8 text-center">
                 <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#fef2f2]">
                   <X className="h-4 w-4 text-[#b91c1c]" />
                 </div>
-                <h3 className="mt-2.5 text-sm font-semibold text-[#0f172a]">Unable to load videos</h3>
-                <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-[#64748b]">
+                <h3 className="mt-2.5 text-sm font-semibold text-foreground">Unable to load videos</h3>
+                <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-muted-foreground">
                   There was a problem loading these videos. Please try again.
                 </p>
                 <button
                   type="button"
                   onClick={() => (activeTab === "english" ? refetchEnglish() : refetchMusic())}
-                  className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#1a365d] px-3 text-xs font-semibold text-white hover:bg-[#14294a]"
+                  className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-navy px-3 text-xs font-semibold text-white hover:bg-navy"
                 >
                   Try again
                 </button>
@@ -879,12 +879,12 @@ export default function StreamingPage() {
             )}
 
             {!isLoading && !error && videos.length === 0 && (
-              <div className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-10 text-center">
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#eef2f8]">
-                  <Search className="h-4 w-4 text-[#1a365d]" />
+              <div className="rounded-lg border border-border bg-card px-4 py-10 text-center">
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-muted">
+                  <Search className="h-4 w-4 text-foreground" />
                 </div>
-                <h3 className="mt-2.5 text-sm font-semibold text-[#0f172a]">No videos found</h3>
-                <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-[#64748b]">
+                <h3 className="mt-2.5 text-sm font-semibold text-foreground">No videos found</h3>
+                <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-muted-foreground">
                   Try a different search term or choose another category.
                 </p>
               </div>
@@ -904,7 +904,7 @@ export default function StreamingPage() {
             )}
 
             {!isLoading && videos.length > 0 && (
-              <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-[#94a3b8]">
+              <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
                 <Clock3 className="h-3 w-3" />
                 <span>
                   {activeTab === "english"
@@ -923,7 +923,7 @@ export default function StreamingPage() {
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-5 left-5 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-[#1a365d] text-white shadow-lg transition hover:bg-[#14294a] hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30"
+          className="fixed bottom-5 left-5 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-navy text-white shadow-lg transition hover:bg-navy hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy/30"
         >
           <ArrowUp className="h-4 w-4" />
         </button>

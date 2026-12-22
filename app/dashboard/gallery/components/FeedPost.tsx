@@ -93,9 +93,9 @@ export function FeedPost({
   };
 
   return (
-    <article className="mb-4 overflow-hidden rounded-lg border border-[#e2e8f0] bg-white shadow-sm">
+    <article className="mb-4 overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[#e2e8f0] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <div className="flex items-center gap-3">
           {author.profileImageUrl ? (
             <Image
@@ -106,7 +106,7 @@ export function FeedPost({
               className="h-10 w-10 rounded-full object-cover"
             />
           ) : (
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1a365d] text-xs font-bold text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">
               {author.firstName[0]}
               {author.lastName[0]}
             </div>
@@ -116,7 +116,7 @@ export function FeedPost({
             <div className="flex items-center gap-1.5">
               <Link
                 href={`/dashboard/students/${author.id}`}
-                className="font-semibold text-[#0f172a] hover:underline"
+                className="font-semibold text-foreground hover:underline"
               >
                 {author.firstName} {author.lastName}
               </Link>
@@ -124,7 +124,7 @@ export function FeedPost({
                 <VerifiedBadge className="h-3.5 w-3.5" />
               )}
             </div>
-            <p className="text-xs text-[#64748b]">
+            <p className="text-xs text-muted-foreground">
               {techCenter?.name && `${techCenter.name} · `}
               {formatDate(createdAt)}
             </p>
@@ -135,7 +135,7 @@ export function FeedPost({
           <button
             onClick={onMenu}
             aria-label="Post options"
-            className="rounded-full p-2 text-[#64748b] hover:bg-[#f1f5f9]"
+            className="rounded-full p-2 text-muted-foreground hover:bg-muted"
           >
             <MoreVertical className="h-5 w-5" />
           </button>
@@ -143,7 +143,7 @@ export function FeedPost({
       </div>
 
       {/* Media */}
-      <div className="relative aspect-square w-full overflow-hidden bg-[#0f172a]">
+      <div className="relative aspect-square w-full overflow-hidden bg-navy">
         {isVideo ? (
           <div className="relative h-full w-full">
             <video
@@ -162,7 +162,7 @@ export function FeedPost({
                 className="absolute inset-0 flex items-center justify-center bg-black/20"
                 aria-label="Play video"
               >
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 hover:bg-white">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 hover:bg-card">
                   <Play className="ml-1 h-6 w-6 fill-current text-black" />
                 </span>
               </button>
@@ -211,7 +211,7 @@ export function FeedPost({
 
       {/* Stats */}
       {stats.likes > 0 && (
-        <div className="px-4 py-1.5 text-sm font-semibold text-[#0f172a]">
+        <div className="px-4 py-1.5 text-sm font-semibold text-foreground">
           {stats.likes} {stats.likes === 1 ? 'like' : 'likes'}
         </div>
       )}
@@ -220,10 +220,10 @@ export function FeedPost({
       {title || description ? (
         <div className="px-4 py-2">
           {title && (
-            <h3 className="font-semibold text-[#0f172a]">{title}</h3>
+            <h3 className="font-semibold text-foreground">{title}</h3>
           )}
           {description && (
-            <p className="text-sm text-[#475569]">{description}</p>
+            <p className="text-sm text-muted-foreground">{description}</p>
           )}
         </div>
       ) : null}

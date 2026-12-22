@@ -604,14 +604,14 @@ export default function EnglishHubPage() {
     : registrations.filter((registration) => registration.attendanceStatus === attendanceFilter);
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#F8F9FA] text-[#1A2B4C]">
+    <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
 
       {/* HEADER */}
-      <section className="border-b border-[#E5E7EB] bg-[#1A2B4C]">
+      <section className="border-b border-border bg-navy">
         <div className="mx-auto max-w-6xl px-3 py-4 sm:px-5 sm:py-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C59B4C]">English Hub</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">English Hub</p>
               <h1 className="mt-0.5 text-[17px] font-bold leading-tight tracking-tight text-white sm:text-[19px]">
                 English Hub Learning &amp; Attendance
               </h1>
@@ -620,9 +620,9 @@ export default function EnglishHubPage() {
               </p>
             </div>
             <div className="flex items-center gap-2.5 rounded-md border border-white/10 bg-white/5 px-3 py-2">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[#C59B4C]" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-gold" />
               <div>
-                <p className="text-[9.5px] font-semibold uppercase tracking-wide text-[#C59B4C]">Status</p>
+                <p className="text-[9.5px] font-semibold uppercase tracking-wide text-gold">Status</p>
                 <p className="text-[11.5px] font-medium text-white">Mandatory for all students</p>
               </div>
             </div>
@@ -631,15 +631,15 @@ export default function EnglishHubPage() {
       </section>
 
       {/* CRITICAL RULES + DEADLINE */}
-      <section className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
+      <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-3 py-5 sm:px-5">
           <div className="mb-3 flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#A4462F] text-white">
+            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-chart-5 text-white">
               <AlertTriangle className="h-3.5 w-3.5" />
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A4462F]">The non-negotiables</p>
-              <h2 className="text-[14px] font-semibold text-[#1A2B4C] sm:text-[15px]">Four rules that decide attendance</h2>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-chart-5">The non-negotiables</p>
+              <h2 className="text-[14px] font-semibold text-foreground sm:text-[15px]">Four rules that decide attendance</h2>
             </div>
           </div>
 
@@ -648,20 +648,20 @@ export default function EnglishHubPage() {
               {criticalRules.map((rule) => {
                 const Icon = rule.icon;
                 return (
-                  <div key={rule.title} className="rounded-lg border border-[#E5E7EB] bg-white p-3">
+                  <div key={rule.title} className="rounded-lg border border-border bg-card p-3">
                     <div className="flex items-center gap-2">
-                      <Icon className="h-3.5 w-3.5 text-[#C59B4C]" />
-                      <h3 className="text-[12.5px] font-semibold leading-snug text-[#1A2B4C]">{rule.title}</h3>
+                      <Icon className="h-3.5 w-3.5 text-gold" />
+                      <h3 className="text-[12.5px] font-semibold leading-snug text-foreground">{rule.title}</h3>
                     </div>
-                    <p className="mt-1.5 text-[11.5px] leading-5 text-[#6B7280]">{rule.description}</p>
+                    <p className="mt-1.5 text-[11.5px] leading-5 text-muted-foreground">{rule.description}</p>
                   </div>
                 );
               })}
             </div>
 
-            <div className="flex flex-col justify-center rounded-lg bg-[#1A2B4C] p-4 text-white">
-              <Clock3 className="h-4 w-4 text-[#C59B4C]" />
-              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C59B4C]">Registration window</p>
+            <div className="flex flex-col justify-center rounded-lg bg-navy p-4 text-white">
+              <Clock3 className="h-4 w-4 text-gold" />
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold">Registration window</p>
               <h3 className="mt-0.5 text-[13px] font-semibold leading-snug">1:30 PM to 2:00 PM — no exceptions.</h3>
               <p className="mt-1.5 text-[11.5px] leading-5 text-[#A8B8D0]">
                 Registration opens at 1:30 PM and closes exactly at 2:00 PM. Late registration will not be accepted.
@@ -672,17 +672,17 @@ export default function EnglishHubPage() {
       </section>
 
       {/* FULL CODE OF CONDUCT */}
-      <section className="border-b border-[#E5E7EB] bg-white">
+      <section className="border-b border-border bg-card">
         <div className="mx-auto max-w-6xl px-3 py-5 sm:px-5">
           <div className="mb-3 flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="flex items-center gap-1.5 text-[#4B5646]">
+              <div className="flex items-center gap-1.5 text-muted-foreground">
                 <FileText className="h-3.5 w-3.5" />
                 <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">Full policy</span>
               </div>
-              <h2 className="mt-1 text-[16px] font-semibold leading-tight text-[#1A2B4C] sm:text-[17px]">Code of Conduct</h2>
+              <h2 className="mt-1 text-[16px] font-semibold leading-tight text-foreground sm:text-[17px]">Code of Conduct</h2>
             </div>
-            <p className="max-w-md text-[11.5px] leading-5 text-[#6B7280]">
+            <p className="max-w-md text-[11.5px] leading-5 text-muted-foreground">
               All rules are grouped by theme so you can review them quickly. Not knowing these policies will not be accepted as an excuse.
             </p>
           </div>
@@ -691,22 +691,22 @@ export default function EnglishHubPage() {
             {conductGroups.map((group) => {
               const GroupIcon = group.icon;
               return (
-                <div key={group.id} className="rounded-lg border border-[#E5E7EB] bg-white p-3.5">
-                  <div className="mb-2.5 flex items-center gap-2 border-b border-[#F3F4F6] pb-2">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[#EEF1F5] text-[#1A2B4C]">
+                <div key={group.id} className="rounded-lg border border-border bg-card p-3.5">
+                  <div className="mb-2.5 flex items-center gap-2 border-b border-border pb-2">
+                    <div className="flex h-6 w-6 items-center justify-center rounded-md bg-muted text-foreground">
                       <GroupIcon className="h-3 w-3" />
                     </div>
-                    <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#1A2B4C]">{group.label}</h3>
+                    <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-foreground">{group.label}</h3>
                   </div>
                   <div className="space-y-2.5">
                     {group.rules.map((rule) => (
                       <article key={rule.number} className="grid grid-cols-[28px_1fr] gap-2.5">
-                        <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[#1A2B4C] text-[9.5px] font-bold text-white">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-md bg-navy text-[9.5px] font-bold text-white">
                           {rule.number}
                         </div>
                         <div>
-                          <h4 className="text-[12.5px] font-semibold text-[#1A2B4C]">{rule.title}</h4>
-                          <p className="mt-0.5 text-[11.5px] leading-5 text-[#4B5646]">{rule.text}</p>
+                          <h4 className="text-[12.5px] font-semibold text-foreground">{rule.title}</h4>
+                          <p className="mt-0.5 text-[11.5px] leading-5 text-muted-foreground">{rule.text}</p>
                         </div>
                       </article>
                     ))}
@@ -716,9 +716,9 @@ export default function EnglishHubPage() {
             })}
           </div>
 
-          <div className="mt-3 flex flex-col items-start gap-2 rounded-lg bg-[#1A2B4C] px-4 py-3 text-white sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-3 flex flex-col items-start gap-2 rounded-lg bg-navy px-4 py-3 text-white sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C59B4C]">Final reminder</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gold">Final reminder</p>
               <h3 className="mt-0.5 text-[12.5px] font-semibold sm:text-[13px]">Respect the space. Participate. Come prepared.</h3>
             </div>
             <p className="max-w-xl text-[11.5px] leading-5 text-[#A8B8D0]">
@@ -729,12 +729,12 @@ export default function EnglishHubPage() {
       </section>
 
       {/* LEARNING PATH */}
-      <section className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
+      <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-3 py-5 sm:px-5">
           <div className="mb-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4B5646]">Once you are ready to practice</p>
-            <h2 className="mt-1 text-[16px] font-semibold leading-tight text-[#1A2B4C] sm:text-[17px]">Your learning path</h2>
-            <p className="mt-1 max-w-xl text-[11.5px] leading-5 text-[#6B7280]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Once you are ready to practice</p>
+            <h2 className="mt-1 text-[16px] font-semibold leading-tight text-foreground sm:text-[17px]">Your learning path</h2>
+            <p className="mt-1 max-w-xl text-[11.5px] leading-5 text-muted-foreground">
               Three ways to keep improving, once you understand the standard.
             </p>
           </div>
@@ -744,7 +744,7 @@ export default function EnglishHubPage() {
               <Link
                 key={track.title}
                 href={track.href}
-                className="group flex items-center gap-2.5 text-[12.5px] font-semibold text-[#1A2B4C] transition-colors hover:text-[#C59B4C]"
+                className="group flex items-center gap-2.5 text-[12.5px] font-semibold text-foreground transition-colors hover:text-gold"
               >
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                 {track.title}
@@ -755,55 +755,55 @@ export default function EnglishHubPage() {
       </section>
 
       {/* DAILY PRACTICE + COMMUNITY */}
-      <section className="border-b border-[#E5E7EB] bg-white">
+      <section className="border-b border-border bg-card">
         <div className="mx-auto max-w-6xl px-3 py-5 sm:px-5">
           <div className="grid gap-5 lg:grid-cols-2">
             <div>
-              <div className="flex items-center gap-1.5 text-[#C59B4C]">
+              <div className="flex items-center gap-1.5 text-gold">
                 <Target className="h-3.5 w-3.5" />
                 <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">Daily practice</span>
               </div>
-              <h2 className="mt-1 text-[15px] font-semibold leading-tight text-[#1A2B4C] sm:text-[16px]">Small practice. Real progress.</h2>
-              <p className="mt-1 max-w-md text-[11.5px] leading-5 text-[#6B7280]">
+              <h2 className="mt-1 text-[15px] font-semibold leading-tight text-foreground sm:text-[16px]">Small practice. Real progress.</h2>
+              <p className="mt-1 max-w-md text-[11.5px] leading-5 text-muted-foreground">
                 A simple routine beats a long session. Return to it consistently.
               </p>
 
-              <div className="mt-3 divide-y divide-[#F3F4F6]">
+              <div className="mt-3 divide-y divide-border">
                 {practiceSteps.map((step) => {
                   const Icon = step.icon;
                   return (
                     <div key={step.number} className="grid grid-cols-[24px_16px_1fr] items-center gap-2.5 py-2.5">
-                      <span className="text-[9.5px] font-bold text-[#9CA3AF]">{step.number}</span>
-                      <Icon className="h-3.5 w-3.5 text-[#4B5646]" />
+                      <span className="text-[9.5px] font-bold text-muted-foreground">{step.number}</span>
+                      <Icon className="h-3.5 w-3.5 text-muted-foreground" />
                       <div>
-                        <h3 className="text-[12.5px] font-semibold text-[#1A2B4C]">{step.title}</h3>
-                        <p className="text-[11.5px] leading-5 text-[#6B7280]">{step.description}</p>
+                        <h3 className="text-[12.5px] font-semibold text-foreground">{step.title}</h3>
+                        <p className="text-[11.5px] leading-5 text-muted-foreground">{step.description}</p>
                       </div>
                     </div>
                   );
                 })}
               </div>
 
-              <Link href="/dashboard/live-streaming" className="group mt-2.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#4B5646]">
+              <Link href="/dashboard/live-streaming" className="group mt-2.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-muted-foreground">
                 Begin today&apos;s practice
                 <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>
 
-            <div className="flex flex-col justify-between rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] p-4">
+            <div className="flex flex-col justify-between rounded-lg border border-border bg-background p-4">
               <div>
                 <div className="flex items-center gap-1.5">
-                  <BookOpen className="h-3.5 w-3.5 text-[#4B5646]" />
-                  <h2 className="text-[12.5px] font-semibold text-[#1A2B4C]">Keep your momentum</h2>
+                  <BookOpen className="h-3.5 w-3.5 text-muted-foreground" />
+                  <h2 className="text-[12.5px] font-semibold text-foreground">Keep your momentum</h2>
                 </div>
-                <p className="mt-1.5 text-[11.5px] leading-5 text-[#6B7280]">
+                <p className="mt-1.5 text-[11.5px] leading-5 text-muted-foreground">
                   Consistency matters more than long study sessions. Learn something useful, practice it, and use it with someone.
                 </p>
               </div>
-              <div className="mt-3 border-t border-[#E5E7EB] pt-3">
-                <p className="text-[11.5px] font-semibold text-[#1A2B4C]">Learning is better together.</p>
-                <p className="mt-0.5 text-[11.5px] text-[#6B7280]">Practice with someone from your community.</p>
-                <Link href="/dashboard/messages" className="group mt-1.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#4B5646]">
+              <div className="mt-3 border-t border-border pt-3">
+                <p className="text-[11.5px] font-semibold text-foreground">Learning is better together.</p>
+                <p className="mt-0.5 text-[11.5px] text-muted-foreground">Practice with someone from your community.</p>
+                <Link href="/dashboard/messages" className="group mt-1.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-muted-foreground">
                   Open messages
                   <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
@@ -814,32 +814,32 @@ export default function EnglishHubPage() {
       </section>
 
       {/* REGISTRATION */}
-      <section className="bg-white">
+      <section className="bg-card">
         <div className="mx-auto max-w-6xl px-3 py-5 sm:px-5">
-          <p className="mb-1.5 text-[11.5px] font-medium text-[#6B7280]">
+          <p className="mb-1.5 text-[11.5px] font-medium text-muted-foreground">
             {todayDate ? `Today: ${formatRegistrationDate(todayDate)}` : (
-              <span className="inline-block h-3 w-48 animate-pulse rounded bg-[#F3F4F6]" aria-hidden="true" />
+              <span className="inline-block h-3 w-48 animate-pulse rounded bg-muted" aria-hidden="true" />
             )}
           </p>
           <div
             aria-busy={isStatusLoading}
             className={`flex items-center justify-between rounded-lg p-3 ${
               isStatusLoading || statusLoadError
-                ? 'border border-[#E5E7EB] bg-[#F8F9FA] text-[#1A2B4C]'
+                ? 'border border-border bg-background text-foreground'
                 : registrationStatus.status === 'OPEN'
-                  ? 'bg-[#4B5646] text-white'
+                  ? 'bg-muted text-white'
                   : registrationStatus.status === 'NOT_AVAILABLE'
-                    ? 'bg-[#A4462F] text-white'
-                    : 'border border-[#E5E7EB] bg-[#F8F9FA] text-[#1A2B4C]'
+                    ? 'bg-chart-5 text-white'
+                    : 'border border-border bg-background text-foreground'
             }`}
           >
             {isStatusLoading ? (
               <div className="w-full space-y-1.5" aria-hidden="true">
-                <div className="h-2.5 w-56 animate-pulse rounded bg-[#E5E7EB]" />
-                <div className="h-3.5 w-40 animate-pulse rounded bg-[#E5E7EB]" />
+                <div className="h-2.5 w-56 animate-pulse rounded bg-border" />
+                <div className="h-3.5 w-40 animate-pulse rounded bg-border" />
               </div>
             ) : statusLoadError ? (
-              <p className="text-[12.5px] font-semibold text-[#A4462F]" role="alert">
+              <p className="text-[12.5px] font-semibold text-chart-5" role="alert">
                 {statusLoadError}
               </p>
             ) : (
@@ -877,7 +877,7 @@ export default function EnglishHubPage() {
                 onClick={() => handleOverride(registrationStatus.status === 'OPEN' ? 'close' : 'open')}
                 disabled={isOverriding}
                 className={`text-[11.5px] font-semibold underline-offset-2 transition-colors hover:underline disabled:cursor-not-allowed disabled:opacity-50 ${
-                  registrationStatus.status === 'OPEN' ? 'text-[#A4462F]' : 'text-[#4B5646]'
+                  registrationStatus.status === 'OPEN' ? 'text-chart-5' : 'text-muted-foreground'
                 }`}
               >
                 {isOverriding
@@ -891,7 +891,7 @@ export default function EnglishHubPage() {
               <button
                 onClick={handleRegister}
                 disabled={isRegistering}
-                className="ml-auto inline-flex items-center gap-1.5 rounded-md bg-[#C59B4C] px-3 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#B08A3F] disabled:cursor-not-allowed disabled:opacity-50"
+                className="ml-auto inline-flex items-center gap-1.5 rounded-md bg-gold px-3 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#B08A3F] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isRegistering ? 'Registering…' : 'Register now'}
               </button>
@@ -914,7 +914,7 @@ export default function EnglishHubPage() {
                       setIsLoading(true);
                       setSelectedDate(event.target.value);
                     }}
-                    className="w-auto min-w-[280px] rounded-md border border-[#E5E7EB] bg-white px-3 py-1.5 pr-9 text-[12px] font-medium text-[#1A2B4C] shadow-sm outline-none transition-colors focus:border-[#C59B4C] focus:ring-2 focus:ring-[#C59B4C]/15 appearance-none"
+                    className="w-auto min-w-[280px] rounded-md border border-border bg-card px-3 py-1.5 pr-9 text-[12px] font-medium text-foreground shadow-sm outline-none transition-colors focus:border-gold focus:ring-2 focus:ring-gold/15 appearance-none"
                     style={{
                       backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23C59B4C'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`,
                       backgroundRepeat: 'no-repeat',
@@ -933,18 +933,18 @@ export default function EnglishHubPage() {
             </div>
 
             {!isSelectedToday && isTeacherOrAdmin && (
-              <p className="mb-3 text-[11.5px] text-[#6B7280]">
+              <p className="mb-3 text-[11.5px] text-muted-foreground">
                 Staff will update your status.
               </p>
             )}
 
             {isLoading ? (
               <div className="mb-3 flex flex-wrap items-center gap-3" aria-hidden="true">
-                <div className="h-3.5 w-36 animate-pulse rounded bg-[#F3F4F6]" />
-                <div className="h-3.5 w-14 animate-pulse rounded bg-[#F3F4F6]" />
-                <div className="h-3.5 w-20 animate-pulse rounded bg-[#F3F4F6]" />
-                <div className="h-3.5 w-16 animate-pulse rounded bg-[#F3F4F6]" />
-                <div className="h-3.5 w-16 animate-pulse rounded bg-[#F3F4F6]" />
+                <div className="h-3.5 w-36 animate-pulse rounded bg-muted" />
+                <div className="h-3.5 w-14 animate-pulse rounded bg-muted" />
+                <div className="h-3.5 w-20 animate-pulse rounded bg-muted" />
+                <div className="h-3.5 w-16 animate-pulse rounded bg-muted" />
+                <div className="h-3.5 w-16 animate-pulse rounded bg-muted" />
               </div>
             ) : !registrationLoadError ? (
               <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
@@ -952,7 +952,7 @@ export default function EnglishHubPage() {
                   onClick={() => setAttendanceFilter('ALL')}
                   aria-pressed={attendanceFilter === 'ALL'}
                   className={`mr-1 text-[11.5px] font-semibold underline-offset-2 transition-colors hover:underline ${
-                    attendanceFilter === 'ALL' ? 'text-[#1A2B4C] underline' : 'text-[#6B7280]'
+                    attendanceFilter === 'ALL' ? 'text-foreground underline' : 'text-muted-foreground'
                   }`}
                 >
                   Total registered: {registrations.length}
@@ -966,7 +966,7 @@ export default function EnglishHubPage() {
                     onClick={() => setAttendanceFilter(status)}
                     aria-pressed={attendanceFilter === status}
                     className={`text-[11.5px] font-semibold underline-offset-2 transition-colors hover:underline ${
-                      attendanceFilter === status ? 'text-[#1A2B4C] underline' : 'text-[#6B7280]'
+                      attendanceFilter === status ? 'text-foreground underline' : 'text-muted-foreground'
                     }`}
                   >
                     {label} ({attendanceCounts[status]})
@@ -976,12 +976,12 @@ export default function EnglishHubPage() {
             ) : null}
 
             {isTeacherOrAdmin && dayOverrides.length > 0 && (
-              <div className="mb-3 space-y-1 border-l-2 border-[#C59B4C] bg-[#FBF7EE] px-3 py-2">
-                <p className="text-[10.5px] font-semibold uppercase tracking-wide text-[#6B7280]">
+              <div className="mb-3 space-y-1 border-l-2 border-gold bg-accent px-3 py-2">
+                <p className="text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
                   Registration changes
                 </p>
                 {dayOverrides.map((dayOverride) => (
-                  <p key={`${dayOverride.sessionDate}-${dayOverride.manualOverrideAt ?? 'override'}`} className="text-[11.5px] text-[#1A2B4C]">
+                  <p key={`${dayOverride.sessionDate}-${dayOverride.manualOverrideAt ?? 'override'}`} className="text-[11.5px] text-foreground">
                     {formatRegistrationDate(dayOverride.sessionDate)}:
                     {' Registration '}
                     {dayOverride.manuallyClosed ? 'closed' : 'opened'}
@@ -999,28 +999,28 @@ export default function EnglishHubPage() {
             {isLoading ? (
               <div className="grid grid-cols-1 gap-x-5 gap-y-2 lg:grid-cols-2 xl:grid-cols-3" aria-label="Loading registrations">
                 {Array.from({ length: 6 }, (_, index) => (
-                  <div key={index} className="flex items-start gap-2.5 rounded-md border border-[#F3F4F6] bg-white p-2.5">
-                    <div className="h-9 w-9 shrink-0 animate-pulse rounded-full bg-[#F3F4F6]" />
+                  <div key={index} className="flex items-start gap-2.5 rounded-md border border-border bg-card p-2.5">
+                    <div className="h-9 w-9 shrink-0 animate-pulse rounded-full bg-muted" />
                     <div className="min-w-0 flex-1 space-y-1.5 py-1">
-                      <div className="h-3 w-2/3 animate-pulse rounded bg-[#F3F4F6]" />
-                      <div className="h-2.5 w-1/2 animate-pulse rounded bg-[#F3F4F6]" />
-                      <div className="h-2.5 w-1/3 animate-pulse rounded bg-[#F3F4F6]" />
+                      <div className="h-3 w-2/3 animate-pulse rounded bg-muted" />
+                      <div className="h-2.5 w-1/2 animate-pulse rounded bg-muted" />
+                      <div className="h-2.5 w-1/3 animate-pulse rounded bg-muted" />
                     </div>
                   </div>
                 ))}
               </div>
             ) : registrationLoadError ? (
-              <div className="py-6 text-center text-[12px] text-[#A4462F]" role="alert">
+              <div className="py-6 text-center text-[12px] text-chart-5" role="alert">
                 {registrationLoadError}
               </div>
             ) : registrations.length === 0 ? (
-              <div className="rounded-md border border-dashed border-[#E5E7EB] bg-[#F8F9FA] py-8 text-center text-[12px] text-[#6B7280]">
+              <div className="rounded-md border border-dashed border-border bg-background py-8 text-center text-[12px] text-muted-foreground">
                 {isSelectedToday
                   ? 'No registrations yet today.'
                   : `No registrations yet for ${formatRegistrationDate(selectedDate)}.`}
               </div>
             ) : filteredRegistrations.length === 0 ? (
-              <div className="rounded-md border border-dashed border-[#E5E7EB] bg-[#F8F9FA] py-8 text-center text-[12px] text-[#6B7280]">
+              <div className="rounded-md border border-dashed border-border bg-background py-8 text-center text-[12px] text-muted-foreground">
                 No users match the {attendanceFilter === 'NO_SHOW' ? 'No Show' : attendanceFilter.toLowerCase()} filter.
               </div>
             ) : (
@@ -1041,8 +1041,8 @@ export default function EnglishHubPage() {
                       key={registration.id}
                       className={`flex items-start gap-2.5 rounded-md border p-2.5 transition-colors ${
                         isTemp
-                          ? 'border-[#C59B4C]/30 bg-[#FBF7EE] animate-pulse'
-                          : 'border-[#F3F4F6] bg-white'
+                          ? 'border-gold/30 bg-accent animate-pulse'
+                          : 'border-border bg-card'
                       }`}
                     >
                       <div className="flex min-w-0 flex-1 items-start gap-2.5">
@@ -1053,21 +1053,21 @@ export default function EnglishHubPage() {
                             width={36}
                             height={36}
                             unoptimized
-                            className="h-9 w-9 shrink-0 rounded-full border border-[#E5E7EB] object-cover"
+                            className="h-9 w-9 shrink-0 rounded-full border border-border object-cover"
                           />
                         ) : (
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1A2B4C] text-[11px] font-bold text-white">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-[11px] font-bold text-white">
                             {registration.user.firstName?.[0] ?? '?'}
                             {registration.user.lastName?.[0] ?? ''}
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
                           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-                            <p className="break-words text-[12.5px] font-semibold leading-5 text-[#1A2B4C]">
+                            <p className="break-words text-[12.5px] font-semibold leading-5 text-foreground">
                               {registration.user.firstName} {registration.user.lastName}
                             </p>
                           </div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#6B7280]">
+                          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
                             <span>
                               {new Date(registration.registeredAt).toLocaleTimeString([], {
                                 hour: 'numeric',
@@ -1076,19 +1076,19 @@ export default function EnglishHubPage() {
                                 timeZone: 'Africa/Nairobi',
                               })}
                             </span>
-                            <span aria-hidden="true" className="text-[#D1D5DB]">·</span>
+                            <span aria-hidden="true" className="text-muted-foreground">·</span>
                             {registration.attendanceStatus === 'REGISTERED' && (
-                              <span className="font-medium text-[#6B7280]">Registered</span>
+                              <span className="font-medium text-muted-foreground">Registered</span>
                             )}
                             {registration.attendanceStatus === 'ATTENDED' && (
-                              <span className="font-semibold text-[#2F6B45]">Attended</span>
+                              <span className="font-semibold text-chart-3">Attended</span>
                             )}
                             {registration.attendanceStatus === 'NO_SHOW' && (
-                              <span className="font-semibold text-[#A4462F]">No Show</span>
+                              <span className="font-semibold text-chart-5">No Show</span>
                             )}
                           </div>
                           {registration.markedBy && (
-                            <p className="mt-0.5 text-[10px] leading-4 text-[#9CA3AF]">
+                            <p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">
                               Marked by {registration.markedBy.firstName} {registration.markedBy.lastName}
                             </p>
                           )}
@@ -1099,14 +1099,14 @@ export default function EnglishHubPage() {
                                 <button
                                   onClick={() => handleMarkAttendance(registration.id, 'ATTENDED')}
                                   disabled={markingId === registration.id}
-                                  className="text-[11px] font-semibold text-[#2F6B45] underline-offset-2 transition-colors hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+                                  className="text-[11px] font-semibold text-chart-3 underline-offset-2 transition-colors hover:underline disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   {markingId === registration.id ? 'Marking…' : 'Mark attended'}
                                 </button>
                                 <button
                                   onClick={() => handleMarkAttendance(registration.id, 'NO_SHOW')}
                                   disabled={markingId === registration.id}
-                                  className="text-[11px] font-semibold text-[#A4462F] underline-offset-2 transition-colors hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+                                  className="text-[11px] font-semibold text-chart-5 underline-offset-2 transition-colors hover:underline disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   Mark no show
                                 </button>
@@ -1116,7 +1116,7 @@ export default function EnglishHubPage() {
                               <button
                                 onClick={() => handleCancelRegistration(registration.id)}
                                 disabled={cancelingId === registration.id}
-                                className="text-[11px] font-semibold text-[#A4462F] underline-offset-2 transition-colors hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+                                className="text-[11px] font-semibold text-chart-5 underline-offset-2 transition-colors hover:underline disabled:cursor-not-allowed disabled:opacity-50"
                               >
                                 {cancelingId === registration.id ? 'Unregistering…' : 'Unregister'}
                               </button>
@@ -1134,17 +1134,17 @@ export default function EnglishHubPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#E5E7EB] bg-white">
+      <footer className="border-t border-border bg-card">
         <div className="mx-auto max-w-6xl px-3 py-3 sm:px-5">
-          <div className="flex flex-col gap-2 text-[11px] text-[#6B7280] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 text-[11px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-1.5">
-              <Video className="h-3.5 w-3.5 text-[#4B5646]" />
+              <Video className="h-3.5 w-3.5 text-muted-foreground" />
               <span>Learn at your own pace.</span>
             </div>
             <div className="flex flex-wrap gap-x-5 gap-y-1.5">
-              <Link href="/dashboard/courses" className="font-semibold text-[#4B5646] transition-colors hover:text-[#1A2B4C]">Courses</Link>
-              <Link href="/dashboard/messages" className="font-semibold text-[#4B5646] transition-colors hover:text-[#1A2B4C]">Community</Link>
-              <Link href="/dashboard/policies" className="font-semibold text-[#4B5646] transition-colors hover:text-[#1A2B4C]">Learning policies</Link>
+              <Link href="/dashboard/courses" className="font-semibold text-muted-foreground transition-colors hover:text-foreground">Courses</Link>
+              <Link href="/dashboard/messages" className="font-semibold text-muted-foreground transition-colors hover:text-foreground">Community</Link>
+              <Link href="/dashboard/policies" className="font-semibold text-muted-foreground transition-colors hover:text-foreground">Learning policies</Link>
             </div>
           </div>
         </div>

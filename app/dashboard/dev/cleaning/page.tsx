@@ -714,7 +714,7 @@ function ActionMenu({
         className={`relative z-20 flex h-9 w-9 items-center justify-center rounded-lg border transition ${
           isOpen
             ? 'border-slate-300 bg-slate-100 text-slate-900'
-            : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800'
+            : 'border-slate-200 bg-card text-slate-500 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800'
         }`}
       >
         <MoreVertical className="h-4 w-4" />
@@ -745,7 +745,7 @@ function ActionMenu({
               width: 224,
             }}
             onMouseDown={(event) => event.stopPropagation()}
-            className="overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl"
+            className="overflow-hidden rounded-xl border border-slate-200 bg-card p-1.5 shadow-xl"
           >
             {children}
           </motion.div>,
@@ -1537,7 +1537,7 @@ export default function DevCleaningManagement() {
             <div className="flex items-center gap-3">
               <ArrowLeft
                 onClick={() => window.history.back()}
-                className="cursor-pointer h-10 w-10 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+                className="cursor-pointer h-10 w-10 flex items-center justify-center rounded-lg border border-slate-200 bg-card text-slate-500 hover:bg-slate-50 hover:text-slate-800"
               />
               <div>
                 <h1 className="text-2xl font-bold text-slate-900">Cleaning Management</h1>
@@ -1546,7 +1546,7 @@ export default function DevCleaningManagement() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-card p-6 shadow-sm">
             <div className="max-w-md">
               <label className="mb-2 block text-sm font-medium text-slate-700">
                 Select Tech Center
@@ -1554,7 +1554,7 @@ export default function DevCleaningManagement() {
               <select
                 value={selectedTechCenterId || ''}
                 onChange={(e) => setSelectedTechCenterId(e.target.value || null)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               >
                 <option value="">Select a tech center...</option>
                 {techCenters.map((tc) => (
@@ -1593,7 +1593,7 @@ export default function DevCleaningManagement() {
           {[1, 2, 3, 4, 5, 6, 7].map((item) => (
             <div
               key={item}
-              className="rounded-lg border border-slate-200 bg-white p-3"
+              className="rounded-lg border border-slate-200 bg-card p-3"
             >
               <div className="mx-auto mb-2 h-8 w-8 rounded-md bg-slate-200" />
               <div className="mx-auto mb-1 h-6 w-10 rounded bg-slate-200" />
@@ -1606,7 +1606,7 @@ export default function DevCleaningManagement() {
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="rounded-xl border border-slate-200 bg-white p-5"
+              className="rounded-xl border border-slate-200 bg-card p-5"
             >
               <div className="flex justify-between">
                 <div className="flex gap-3">
@@ -1672,11 +1672,11 @@ export default function DevCleaningManagement() {
           PAGE HEADER
       ======================================================== */}
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 bg-card p-5 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50">
-              <Settings className="h-5 w-5 text-[#1a365d]" />
+              <Settings className="h-5 w-5 text-foreground" />
             </div>
 
             <div className="min-w-0">
@@ -1692,7 +1692,7 @@ export default function DevCleaningManagement() {
 
           <button
             onClick={() => setShowCreateWeek(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#153475] focus:outline-none focus:ring-2 focus:ring-[#3182ce] focus:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy focus:outline-none focus:ring-2 focus:ring-chart-4 focus:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
             Create Week
@@ -1704,7 +1704,7 @@ export default function DevCleaningManagement() {
           TECH CENTER FILTER
       ======================================================== */}
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 bg-card p-5 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-100 bg-purple-50">
@@ -1726,7 +1726,7 @@ export default function DevCleaningManagement() {
             <select
               value={selectedTechCenterId || ''}
               onChange={(e) => setSelectedTechCenterId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
             >
               {techCenters.map((tc: TechCenter) => (
                 <option key={tc.id} value={tc.id}>
@@ -1743,19 +1743,19 @@ export default function DevCleaningManagement() {
       ======================================================== */}
 
       <div className="flex flex-wrap items-center gap-3 text-sm text-[#3D4A61]">
-        <span>Weeks: <span className="font-bold text-[#12203B]">{stats.totalWeeks}</span></span>
-        <span className="text-[#DADCD3]">•</span>
-        <span>Days: <span className="font-bold text-[#12203B]">{stats.totalDays}</span></span>
-        <span className="text-[#DADCD3]">•</span>
-        <span>Registered: <span className="font-bold text-[#2F6B45]">{stats.totalRegistrations}</span></span>
-        <span className="text-[#DADCD3]">•</span>
-        <span>Unregistered: <span className="font-bold text-[#8B3A24]">{stats.totalUnregistered || availableStudents.length}</span></span>
-        <span className="text-[#DADCD3]">•</span>
-        <span>Attended: <span className="font-bold text-[#2F6B45]">{stats.totalAttended}</span></span>
-        <span className="text-[#DADCD3]">•</span>
+        <span>Weeks: <span className="font-bold text-foreground">{stats.totalWeeks}</span></span>
+        <span className="text-muted-foreground">•</span>
+        <span>Days: <span className="font-bold text-foreground">{stats.totalDays}</span></span>
+        <span className="text-muted-foreground">•</span>
+        <span>Registered: <span className="font-bold text-chart-3">{stats.totalRegistrations}</span></span>
+        <span className="text-muted-foreground">•</span>
+        <span>Unregistered: <span className="font-bold text-destructive">{stats.totalUnregistered || availableStudents.length}</span></span>
+        <span className="text-muted-foreground">•</span>
+        <span>Attended: <span className="font-bold text-chart-3">{stats.totalAttended}</span></span>
+        <span className="text-muted-foreground">•</span>
         <span>Pending: <span className="font-bold text-[#6E5520]">{stats.totalPending}</span></span>
-        <span className="text-[#DADCD3]">•</span>
-        <span>No Show: <span className="font-bold text-[#8B3A24]">{stats.totalNoShow}</span></span>
+        <span className="text-muted-foreground">•</span>
+        <span>No Show: <span className="font-bold text-destructive">{stats.totalNoShow}</span></span>
       </div>
 
       {/* ========================================================
@@ -1811,7 +1811,7 @@ export default function DevCleaningManagement() {
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center shadow-sm"
+          className="rounded-2xl border border-dashed border-slate-300 bg-card px-6 py-12 text-center shadow-sm"
         >
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
             <Settings className="h-7 w-7 text-slate-500" />
@@ -1830,7 +1830,7 @@ export default function DevCleaningManagement() {
           {weeks.length === 0 && (
             <button
               onClick={() => setShowCreateWeek(true)}
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475]"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy"
             >
               <Plus className="h-4 w-4" />
               Create First Week
@@ -1913,7 +1913,7 @@ export default function DevCleaningManagement() {
 
                         <MenuItem
                           onClick={() => openAssignModal(day)}
-                          icon={<UserPlus className="h-4 w-4 text-[#1a365d]" />}
+                          icon={<UserPlus className="h-4 w-4 text-foreground" />}
                         >
                           Assign student
                         </MenuItem>
@@ -2105,7 +2105,7 @@ export default function DevCleaningManagement() {
                 opacity: 0,
                 y: 10,
               }              }
-              className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+              className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-card p-6 shadow-2xl"
               onClick={(e) =>
                 e.stopPropagation()
               }
@@ -2253,7 +2253,7 @@ export default function DevCleaningManagement() {
                     name="techCenterId"
                     required
                     defaultValue={selectedTechCenterId}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                    className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                   >
                     {techCenters.map((tc: TechCenter) => (
                       <option key={tc.id} value={tc.id}>
@@ -2273,7 +2273,7 @@ export default function DevCleaningManagement() {
                     name="startDate"
                     required
                     defaultValue={getNextMonday()}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                    className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                   />
 
                   <p className="mt-1 text-xs text-slate-400">
@@ -2290,7 +2290,7 @@ export default function DevCleaningManagement() {
                     type="text"
                     name="weekLabel"
                     placeholder="e.g. Week 1"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                    className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                   />
                 </div>
 
@@ -2305,7 +2305,7 @@ export default function DevCleaningManagement() {
                     defaultValue={5}
                     min={1}
                     required
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                    className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                   />
 
                   <p className="mt-1 text-xs text-slate-400">
@@ -2324,7 +2324,7 @@ export default function DevCleaningManagement() {
                     name="registrationDeadline"
                     required
                     defaultValue={defaultRegistrationDeadline}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                    className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                   />
                 </div>
 
@@ -2336,7 +2336,7 @@ export default function DevCleaningManagement() {
                         false
                       )
                     }
-                    className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                   >
                     Cancel
                   </button>
@@ -2346,7 +2346,7 @@ export default function DevCleaningManagement() {
                     disabled={
                       createWeekMutation.isPending
                     }
-                    className="flex-1 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex-1 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {createWeekMutation.isPending
                       ? 'Creating...'
@@ -2369,7 +2369,7 @@ export default function DevCleaningManagement() {
                 initial={{ scale: 0.96, opacity: 0, y: 10 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.96, opacity: 0, y: 10 }}
-                className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+                className="w-full max-w-md rounded-2xl border border-slate-200 bg-card p-6 shadow-2xl"
                 onClick={(event) => event.stopPropagation()}
               >
                 <h3 className="text-xl font-bold text-slate-900">
@@ -2385,7 +2385,7 @@ export default function DevCleaningManagement() {
                     type="datetime-local"
                     value={newDeadline}
                     onChange={(event) => setNewDeadline(event.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                   />
                 </label>
 
@@ -2393,7 +2393,7 @@ export default function DevCleaningManagement() {
                   <button
                     type="button"
                     onClick={() => setDeadlineWeekId(null)}
-                    className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                   >
                     Cancel
                   </button>
@@ -2401,7 +2401,7 @@ export default function DevCleaningManagement() {
                     type="button"
                     onClick={handleExtendDeadline}
                     disabled={!newDeadline || updateWeekMutation.isPending}
-                    className="flex-1 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex-1 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {updateWeekMutation.isPending ? 'Saving...' : 'Save deadline'}
                   </button>
@@ -2447,7 +2447,7 @@ export default function DevCleaningManagement() {
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby="assign-student-title"
-                  className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+                  className="w-full max-w-md rounded-2xl border border-slate-200 bg-card p-6 shadow-2xl"
                   onClick={(e) => e.stopPropagation()}
                 >
                 <h3
@@ -2486,7 +2486,7 @@ export default function DevCleaningManagement() {
                           e.target.value
                         )
                       }
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                     >
                       <option value="">
                         Choose a student...
@@ -2512,7 +2512,7 @@ export default function DevCleaningManagement() {
                         setSelectedDayForAssignment(null);
                         setSelectedStudentForAssignment('');
                       }}
-                      className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                      className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                     >
                       Cancel
                     </button>
@@ -2525,7 +2525,7 @@ export default function DevCleaningManagement() {
                         !selectedStudentForAssignment ||
                         manualAssignMutation.isPending
                       }
-                      className="flex-1 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475] disabled:opacity-50"
+                      className="flex-1 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy disabled:opacity-50"
                     >
                       {manualAssignMutation.isPending
                         ? 'Assigning...'
@@ -2573,7 +2573,7 @@ export default function DevCleaningManagement() {
                   opacity: 0,
                   y: 10,
                 }}
-                className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+                className="w-full max-w-md rounded-2xl border border-slate-200 bg-card p-6 shadow-2xl"
                 onClick={(e) =>
                   e.stopPropagation()
                 }
@@ -2615,7 +2615,7 @@ export default function DevCleaningManagement() {
                         )
                       }
                       min={1}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                     />
 
                     <div className="mt-2 space-y-1">
@@ -2643,7 +2643,7 @@ export default function DevCleaningManagement() {
                           false
                         )
                       }
-                      className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                      className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                     >
                       Cancel
                     </button>
@@ -2659,7 +2659,7 @@ export default function DevCleaningManagement() {
                           selectedDayForCapacity.currentRegistrations ||
                         updateDayMutation.isPending
                       }
-                      className="flex-1 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex-1 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {updateDayMutation.isPending
                         ? 'Updating...'

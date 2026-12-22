@@ -278,7 +278,7 @@ export default function SuperAdminUsersPage() {
 
   if ((isLoading && !usersData) || (filtersLoading && !userFiltersData)) {
     return (
-      <div className="min-h-screen bg-white p-6">
+      <div className="min-h-screen bg-card p-6">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex items-center gap-4">
             <div className="h-8 w-8 animate-pulse rounded bg-gray-200" />
@@ -294,8 +294,8 @@ export default function SuperAdminUsersPage() {
     const loadError = error ?? filtersError;
 
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white p-6">
-        <div className="w-full max-w-md rounded-lg border border-gray-200 bg-white p-6 text-center">
+      <div className="flex min-h-screen items-center justify-center bg-card p-6">
+        <div className="w-full max-w-md rounded-lg border border-gray-200 bg-card p-6 text-center">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gray-100">
             <UsersIcon className="h-6 w-6 text-gray-500" />
           </div>
@@ -322,7 +322,7 @@ export default function SuperAdminUsersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-card">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
@@ -385,7 +385,7 @@ export default function SuperAdminUsersPage() {
                     setPage(1);
                   }
                 }}
-                className="w-full rounded-md border border-gray-200 bg-white py-1.5 pl-9 pr-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-gray-400 focus:ring-1 focus:ring-gray-100"
+                className="w-full rounded-md border border-gray-200 bg-card py-1.5 pl-9 pr-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-gray-400 focus:ring-1 focus:ring-gray-100"
               />
             </div>
             <button
@@ -424,7 +424,7 @@ export default function SuperAdminUsersPage() {
                     setFilters((prev) => ({ ...prev, techCenterId: e.target.value }));
                     setPage(1);
                   }}
-                  className="w-32 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-1 focus:ring-gray-100 appearance-none"
+                  className="w-32 rounded-md border border-gray-200 bg-card px-3 py-1.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-1 focus:ring-gray-100 appearance-none"
                 >
                   <option value="">All Centers</option>
                   {userFiltersData.filters.techCenters.map((tc) => (
@@ -443,7 +443,7 @@ export default function SuperAdminUsersPage() {
                     setFilters((prev) => ({ ...prev, role: e.target.value }));
                     setPage(1);
                   }}
-                  className="w-32 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-1 focus:ring-gray-100 appearance-none"
+                  className="w-32 rounded-md border border-gray-200 bg-card px-3 py-1.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-1 focus:ring-gray-100 appearance-none"
                 >
                   <option value="">All Roles</option>
                   {userFiltersData.filters.roles.map((role) => (
@@ -462,7 +462,7 @@ export default function SuperAdminUsersPage() {
                     setFilters((prev) => ({ ...prev, status: e.target.value }));
                     setPage(1);
                   }}
-                  className="w-32 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-1 focus:ring-gray-100 appearance-none"
+                  className="w-32 rounded-md border border-gray-200 bg-card px-3 py-1.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-1 focus:ring-gray-100 appearance-none"
                 >
                   <option value="">All Statuses</option>
                   {userFiltersData.filters.statuses.map((status) => (
@@ -514,7 +514,7 @@ export default function SuperAdminUsersPage() {
                   setFilters({ techCenterId: '', country: '', role: '', status: '' });
                   setPage(1);
                 }}
-                className="mt-5 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
+                className="mt-5 rounded-lg border border-gray-300 bg-card px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
               >
                 Clear search and filters
               </button>
@@ -571,7 +571,7 @@ export default function SuperAdminUsersPage() {
 
                       {/* Dropdown menu */}
                       {menuOpen === user.id && (
-                        <div className="absolute right-0 top-full z-50 mt-1 w-48 rounded-md border border-gray-200 bg-white shadow-lg">
+                        <div className="absolute right-0 top-full z-50 mt-1 w-48 rounded-md border border-gray-200 bg-card shadow-lg">
                           <div className="py-1">
                             <button
                               onClick={() => {
@@ -665,7 +665,7 @@ export default function SuperAdminUsersPage() {
                                     name="firstName"
                                     value={editFormData.firstName}
                                     onChange={handleEditInputChange}
-                                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-gray-100"
+                                    className="w-full rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-gray-100"
                                   />
                                 </div>
                                 <div>
@@ -677,7 +677,7 @@ export default function SuperAdminUsersPage() {
                                     name="lastName"
                                     value={editFormData.lastName}
                                     onChange={handleEditInputChange}
-                                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-gray-100"
+                                    className="w-full rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-gray-100"
                                   />
                                 </div>
                                 {selectedUser.email && (
@@ -690,7 +690,7 @@ export default function SuperAdminUsersPage() {
                                       name="email"
                                       value={editFormData.email}
                                       onChange={handleEditInputChange}
-                                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-gray-100"
+                                      className="w-full rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-gray-100"
                                     />
                                   </div>
                                 )}
@@ -707,7 +707,7 @@ export default function SuperAdminUsersPage() {
                                     value={editFormData.techCenterId}
                                     onChange={handleEditInputChange}
                                     disabled={filtersLoading}
-                                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-gray-100 disabled:cursor-not-allowed disabled:bg-gray-100"
+                                    className="w-full rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-gray-100 disabled:cursor-not-allowed disabled:bg-gray-100"
                                   >
                                     <option value="">No tech center</option>
                                     {selectedUser.techCenterId &&
@@ -736,7 +736,7 @@ export default function SuperAdminUsersPage() {
                                 <button
                                   type="button"
                                   onClick={closeExpanded}
-                                  className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                                  className="rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
                                 >
                                   Cancel
                                 </button>
@@ -774,7 +774,7 @@ export default function SuperAdminUsersPage() {
                                     className={`w-full rounded-lg border px-4 py-3 text-left text-sm font-semibold transition ${
                                       selectedUser.role?.id === role.id
                                         ? 'border-purple-300 bg-purple-50 text-purple-700'
-                                        : 'border-gray-300 bg-white text-gray-700 hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700'
+                                        : 'border-gray-300 bg-card text-gray-700 hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700'
                                     } disabled:cursor-not-allowed disabled:opacity-50`}
                                   >
                                     {roleDisplayName(role.name, role.displayName)}
@@ -784,7 +784,7 @@ export default function SuperAdminUsersPage() {
 
                               <button
                                 onClick={closeExpanded}
-                                className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                                className="rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
                               >
                                 Cancel
                               </button>
@@ -814,7 +814,7 @@ export default function SuperAdminUsersPage() {
                                     className={`w-full rounded-lg border px-4 py-3 text-left text-sm font-semibold transition ${
                                       selectedUser.status === status
                                         ? 'border-amber-300 bg-amber-50 text-amber-700'
-                                        : 'border-gray-300 bg-white text-gray-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700'
+                                        : 'border-gray-300 bg-card text-gray-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700'
                                     } disabled:cursor-not-allowed disabled:opacity-50`}
                                   >
                                     {status === 'ACTIVE' ? 'Active' : status === 'INACTIVE' ? 'Inactive' : 'Suspended'}
@@ -824,7 +824,7 @@ export default function SuperAdminUsersPage() {
 
                               <button
                                 onClick={closeExpanded}
-                                className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                                className="rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
                               >
                                 Cancel
                               </button>
@@ -849,7 +849,7 @@ export default function SuperAdminUsersPage() {
                   <button
                     onClick={() => handlePageChange(page - 1)}
                     disabled={page === 1}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-600 transition hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-card text-gray-600 transition hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
                     aria-label="Previous page"
                   >
                     <ChevronLeft className="h-4 w-4" />
@@ -862,7 +862,7 @@ export default function SuperAdminUsersPage() {
                   <button
                     onClick={() => handlePageChange(page + 1)}
                     disabled={page === totalPages}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-600 transition hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-card text-gray-600 transition hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
                     aria-label="Next page"
                   >
                     <ChevronRight className="h-4 w-4" />
