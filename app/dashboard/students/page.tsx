@@ -18,7 +18,6 @@ import Link from 'next/link';
 import {
   Search,
   X,
-  BookOpen,
   ArrowUp,
   AlertCircle,
   ChevronLeft,
@@ -345,8 +344,8 @@ const StudentCard = ({
     student.studentCourses?.reduce((sum, course) => sum + (course.credits || 0), 0) || 0;
 
   return (
-    <article className="group w-[260px] shrink-0 snap-start overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm transition-colors hover:border-[#C59B4C]/50 sm:w-[280px]">
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1A2B4C]">
+    <article className="group w-[260px] shrink-0 snap-start overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-colors hover:border-gold/50 sm:w-[280px]">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-navy">
         <div className="absolute inset-x-2.5 top-2.5 z-10 flex items-center justify-between gap-2 text-white">
           {!isSuperAdmin && (
             <span className="inline-flex shrink-0 items-center rounded border border-white/30 bg-black/40 px-2 py-0.5 text-[9.5px] font-semibold">
@@ -355,7 +354,7 @@ const StudentCard = ({
           )}
           <Link
             href={`/dashboard/students/${student.id}`}
-            className="ml-auto inline-flex shrink-0 items-center rounded border border-white/30 bg-black/40 px-2 py-0.5 text-[9.5px] font-semibold transition-colors hover:border-white/50 hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C]"
+            className="ml-auto inline-flex shrink-0 items-center rounded border border-white/30 bg-black/40 px-2 py-0.5 text-[9.5px] font-semibold transition-colors hover:border-white/50 hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             aria-label={`View ${fullName}'s profile`}
           >
             View
@@ -382,7 +381,7 @@ const StudentCard = ({
 
         <Link
           href={`/dashboard/students/${student.id}`}
-          className="absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C59B4C]"
+          className="absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
           aria-label={`View ${fullName}'s profile`}
         />
 
@@ -392,7 +391,7 @@ const StudentCard = ({
             <h3 className="line-clamp-1 text-[13px] font-bold leading-tight text-white">
               <Link
                 href={`/dashboard/students/${student.id}`}
-                className="rounded-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C]"
+                className="rounded-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 aria-label={`View ${fullName}'s profile`}
               >
                 {fullName}
@@ -418,7 +417,7 @@ const StudentCard = ({
           {/* Tech Center */}
           {student.techCenter?.name && (
             <div className="mt-0.5 flex items-center gap-1">
-              <MapPin className="h-2.5 w-2.5 shrink-0 text-[#D4A84B]" />
+              <MapPin className="h-2.5 w-2.5 shrink-0 text-gold" />
               <span className="line-clamp-1 text-[10.5px] font-medium text-white/90">
                 {student.techCenter.name}
               </span>
@@ -437,44 +436,6 @@ const StudentCard = ({
             <span>views</span>
           </div>
 
-          {/* Enrolled Courses */}
-          {student.studentCourses?.length > 0 ? (
-            <div className="mt-1">
-              <div className="mb-0.5 flex items-center justify-between gap-1">
-                <div className="flex items-center gap-1">
-                  <BookOpen className="h-2.5 w-2.5 shrink-0 text-[#D4A84B]" />
-                  <span className="text-[9px] font-semibold uppercase tracking-wide text-white/90">
-                    Courses
-                  </span>
-                </div>
-                <span className="text-[9px] font-semibold text-[#D4A84B] tabular-nums">
-                  {totalCredits} cr
-                </span>
-              </div>
-              <div className="space-y-0.5">
-                {student.studentCourses.slice(0, 3).map((course) => (
-                  <div key={course.id} className="flex items-start justify-between gap-2">
-                    <span className="line-clamp-1 text-white/95 text-[10px] font-medium">
-                      {course.courseUnit}
-                    </span>
-                    <span className="shrink-0 text-[9px] font-semibold text-white tabular-nums">
-                      {course.credits}cr
-                    </span>
-                  </div>
-                ))}
-                {student.studentCourses.length > 3 && (
-                  <p className="text-[9px] font-medium text-white/70">
-                    +{student.studentCourses.length - 3} more
-                  </p>
-                )}
-              </div>
-            </div>
-          ) : !isSuperAdmin ? (
-            <p className="mt-1 text-[10px] font-medium text-white/85">
-              No courses submitted
-            </p>
-          ) : null}
-
           {/* Actions */}
           <div className="pointer-events-auto relative z-10 mt-1.5 flex items-center justify-end gap-1.5 overflow-hidden">
             {!isCurrentUser && (
@@ -482,7 +443,7 @@ const StudentCard = ({
                 <button
                   type="button"
                   onClick={() => router.push(`/dashboard/messages?userId=${student.id}`)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded border border-white/30 bg-black/25 px-2 py-0.5 text-[9.5px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-black/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C]"
+                  className="inline-flex shrink-0 items-center gap-1 rounded border border-white/30 bg-black/25 px-2 py-0.5 text-[9.5px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-black/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   aria-label={`Message ${fullName}`}
                   title={`Message ${fullName}`}
                 >
@@ -694,14 +655,14 @@ function HorizontalRail({
   if (error && students.length === 0) {
     return (
       <section ref={sectionRef} className="mb-5">
-        <div className="mb-2 flex items-end gap-2 border-b border-[#E5E7EB] pb-1.5">
+        <div className="mb-2 flex items-end gap-2 border-b border-border pb-1.5">
           {hue && (
             <span
               className="h-2.5 w-1 shrink-0 rounded-sm"
               style={{ backgroundColor: hue }}
             />
           )}
-          <h2 className="text-[13px] font-semibold tracking-tight text-[#1A2B4C] sm:text-[14px]">
+          <h2 className="text-[13px] font-semibold tracking-tight text-foreground sm:text-[14px]">
             {label}
           </h2>
         </div>
@@ -712,7 +673,7 @@ function HorizontalRail({
           <button
             type="button"
             onClick={() => void refetch()}
-            className="mt-2 text-[11.5px] font-semibold text-[#1A2B4C] underline"
+            className="mt-2 text-[11.5px] font-semibold text-foreground underline"
           >
             Try again
           </button>
@@ -727,7 +688,7 @@ function HorizontalRail({
       className="mb-5"
       aria-busy={isLoading || isFetchingNextPage}
     >
-      <div className="mb-2 flex items-end justify-between gap-2 border-b border-[#E5E7EB] pb-1.5">
+      <div className="mb-2 flex items-end justify-between gap-2 border-b border-border pb-1.5">
         <div className="flex min-w-0 items-center gap-2">
           {hue && (
             <span
@@ -735,7 +696,7 @@ function HorizontalRail({
               style={{ backgroundColor: hue }}
             />
           )}
-          <h2 className="truncate text-[13px] font-semibold tracking-tight text-[#1A2B4C] sm:text-[14px]">
+          <h2 className="truncate text-[13px] font-semibold tracking-tight text-foreground sm:text-[14px]">
             {label}
           </h2>
         </div>
@@ -746,7 +707,7 @@ function HorizontalRail({
               type="button"
               onClick={scrollLeft}
               aria-label="Scroll left"
-              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#6B7280] transition-colors hover:border-[#C59B4C] hover:text-[#1A2B4C]"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
             >
               <ChevronLeft className="h-3 w-3" />
             </button>
@@ -755,7 +716,7 @@ function HorizontalRail({
               onClick={() => setIsPlaying((playing) => !playing)}
               aria-label={isPlaying ? `Pause ${label} animation` : `Play ${label} animation`}
               aria-pressed={isPlaying}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#6B7280] transition-colors hover:border-[#C59B4C] hover:text-[#1A2B4C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C]"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
             </button>
@@ -763,7 +724,7 @@ function HorizontalRail({
               type="button"
               onClick={scrollRight}
               aria-label="Scroll right"
-              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#6B7280] transition-colors hover:border-[#C59B4C] hover:text-[#1A2B4C]"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
             >
               <ChevronRight className="h-3 w-3" />
             </button>
@@ -772,8 +733,8 @@ function HorizontalRail({
       </div>
 
       {data && students.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[#E5E7EB] bg-[#F8F9FA] px-4 py-5 text-center">
-          <p className="text-[12px] text-[#6B7280]">
+        <div className="rounded-lg border border-dashed border-border bg-background px-4 py-5 text-center">
+          <p className="text-[12px] text-muted-foreground">
             {showEmptyMessage
               ? 'No matching student records found. Try another name or search term.'
               : 'No student records available'}
@@ -784,7 +745,7 @@ function HorizontalRail({
           {[0, 1, 2].map((item) => (
             <div
               key={item}
-              className="aspect-[3/4] w-[260px] shrink-0 animate-pulse rounded-lg bg-[#F3F4F6] sm:w-[280px]"
+              className="aspect-[3/4] w-[260px] shrink-0 animate-pulse rounded-lg bg-muted sm:w-[280px]"
             />
           ))}
         </div>
@@ -807,15 +768,15 @@ function HorizontalRail({
               type="button"
               onClick={loadMoreStudents}
               disabled={isFetchingNextPage}
-              className="flex aspect-[3/4] w-[260px] shrink-0 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#E5E7EB] bg-white px-4 text-center text-[#1A2B4C] transition-colors hover:border-[#C59B4C] hover:bg-[#F8F9FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C] disabled:cursor-wait disabled:opacity-70 sm:w-[280px]"
+              className="flex aspect-[3/4] w-[260px] shrink-0 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-card px-4 text-center text-foreground transition-colors hover:border-gold hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-wait disabled:opacity-70 sm:w-[280px]"
             >
               {isFetchingNextPage ? (
                 <span
                   aria-hidden="true"
-                  className="h-4 w-4 animate-spin rounded-full border-2 border-[#E5E7EB] border-t-[#1A2B4C]"
+                  className="h-4 w-4 animate-spin rounded-full border-2 border-border border-t-navy"
                 />
               ) : (
-                <ChevronRight className="h-5 w-5 text-[#C59B4C]" />
+                <ChevronRight className="h-5 w-5 text-gold" />
               )}
               <span className="text-[12px] font-semibold">
                 {isFetchingNextPage
@@ -824,7 +785,7 @@ function HorizontalRail({
                     ? 'Try loading more students'
                     : 'Load more students'}
               </span>
-              <span className="text-[10.5px] text-[#6B7280]">
+              <span className="text-[10.5px] text-muted-foreground">
                 {isFetchingNextPage
                   ? 'Please wait'
                   : 'Show the next 20 profiles'}
@@ -844,10 +805,10 @@ function HorizontalRail({
             type="button"
             onClick={() => setSelectedLetter(null)}
             aria-pressed={selectedLetter === null}
-            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C] ${
+            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
               selectedLetter === null
-                ? 'bg-[#1A2B4C] text-white'
-                : 'bg-white text-[#4B5646] hover:bg-[#F8F9FA] hover:text-[#1A2B4C]'
+                ? 'bg-navy text-white'
+                : 'bg-card text-muted-foreground hover:bg-background hover:text-foreground'
             }`}
           >
             All
@@ -862,12 +823,12 @@ function HorizontalRail({
                 onClick={() => setSelectedLetter(letter)}
                 aria-label={`Show ${label} names beginning with ${letter}`}
                 aria-pressed={selectedLetter === letter}
-                className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C] ${
+                className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                   selectedLetter === letter
-                    ? 'bg-[#1A2B4C] text-white'
+                    ? 'bg-navy text-white'
                     : isAvailable
-                      ? 'bg-white text-[#4B5646] hover:bg-[#F8F9FA] hover:text-[#1A2B4C]'
-                      : 'cursor-not-allowed bg-[#F3F4F6] text-[#D1D5DB]'
+                      ? 'bg-card text-muted-foreground hover:bg-background hover:text-foreground'
+                      : 'cursor-not-allowed bg-muted text-muted-foreground'
                 }`}
               >
                 {letter}
@@ -878,7 +839,7 @@ function HorizontalRail({
       )}
 
       {isFetchNextPageError && (
-        <p role="alert" className="mt-2 text-center text-[11px] text-[#A4462F]">
+        <p role="alert" className="mt-2 text-center text-[11px] text-chart-5">
           Could not load more students. Try again.
         </p>
       )}
@@ -895,16 +856,16 @@ function StudentDirectorySkeleton() {
     <div className="space-y-5" aria-label="Loading student directory" aria-busy="true">
       {[0, 1, 2].map((rail) => (
         <section key={rail} className="mb-5">
-          <div className="mb-2 flex items-center gap-2 border-b border-[#E5E7EB] pb-1.5">
-            <span className="h-2.5 w-1 shrink-0 rounded-sm bg-[#E5E7EB]" />
-            <span className="h-3.5 w-36 animate-pulse rounded bg-[#F3F4F6]" />
+          <div className="mb-2 flex items-center gap-2 border-b border-border pb-1.5">
+            <span className="h-2.5 w-1 shrink-0 rounded-sm bg-border" />
+            <span className="h-3.5 w-36 animate-pulse rounded bg-muted" />
           </div>
           <div className="flex gap-3 overflow-hidden pb-2">
             {[0, 1, 2, 3, 4].map((card) => (
               <div
                 key={card}
                 aria-hidden="true"
-                className="aspect-[3/4] w-[260px] shrink-0 animate-pulse rounded-lg bg-[#F3F4F6] sm:w-[280px]"
+                className="aspect-[3/4] w-[260px] shrink-0 animate-pulse rounded-lg bg-muted sm:w-[280px]"
               />
             ))}
           </div>
@@ -917,16 +878,16 @@ function StudentDirectorySkeleton() {
 function TrendingSkeleton() {
   return (
     <section className="mb-5">
-      <div className="mb-2 flex items-center gap-2 border-b border-[#E5E7EB] pb-1.5">
-        <span className="h-2.5 w-1 shrink-0 rounded-sm bg-[#C59B4C]" />
-        <span className="h-3.5 w-48 animate-pulse rounded bg-[#F3F4F6]" />
+      <div className="mb-2 flex items-center gap-2 border-b border-border pb-1.5">
+        <span className="h-2.5 w-1 shrink-0 rounded-sm bg-gold" />
+        <span className="h-3.5 w-48 animate-pulse rounded bg-muted" />
       </div>
       <div className="flex gap-3 overflow-hidden pb-2">
         {[0, 1, 2, 3, 4].map((card) => (
           <div
             key={card}
             aria-hidden="true"
-            className="aspect-[3/4] w-[260px] shrink-0 animate-pulse rounded-lg bg-[#F3F4F6] sm:w-[280px]"
+            className="aspect-[3/4] w-[260px] shrink-0 animate-pulse rounded-lg bg-muted sm:w-[280px]"
           />
         ))}
       </div>
@@ -967,20 +928,20 @@ function SearchFilterBar({
 
   const chipBase =
     'inline-flex items-center gap-1 h-6.5 px-2 text-[11px] font-semibold rounded-md border transition-colors';
-  const chipOn = 'bg-[#1A2B4C] border-[#1A2B4C] text-white';
+  const chipOn = 'bg-navy border-navy text-white';
   const chipOff =
-    'bg-white border-[#E5E7EB] text-[#4B5646] hover:border-[#C59B4C] hover:text-[#1A2B4C]';
+    'bg-card border-border text-muted-foreground hover:border-gold hover:text-foreground';
 
   return (
-    <section className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
-      <div className="border-b border-[#F3F4F6] bg-[#F8F9FA] px-3 py-2 sm:px-4">
+    <section className="overflow-hidden rounded-lg border border-border bg-card">
+      <div className="border-b border-border bg-background px-3 py-2 sm:px-4">
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#6B7280]">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
               Filter &amp; sort
             </p>
             <div className="flex items-center gap-1.5">
-              <ArrowDownUp className="h-3 w-3 text-[#6B7280]" />
+              <ArrowDownUp className="h-3 w-3 text-muted-foreground" />
               <label htmlFor="sort-select" className="sr-only">
                 Sort students
               </label>
@@ -988,7 +949,7 @@ function SearchFilterBar({
                 id="sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="h-7 rounded-md border border-[#E5E7EB] bg-white px-2 pr-6 text-[11.5px] font-medium text-[#1A2B4C] outline-none transition-colors focus:border-[#C59B4C] focus:ring-2 focus:ring-[#C59B4C]/15"
+                className="h-7 rounded-md border border-border bg-card px-2 pr-6 text-[11.5px] font-medium text-foreground outline-none transition-colors focus:border-gold focus:ring-2 focus:ring-gold/15"
               >
                 <option value="trending">Trending</option>
                 <option value="popularity">Most popular</option>
@@ -1005,7 +966,7 @@ function SearchFilterBar({
             <select
               value={selectedLocation}
               onChange={(e) => setSelectedLocation(e.target.value)}
-              className="h-7 w-full rounded-md border border-[#E5E7EB] bg-white px-2 text-[11.5px] font-medium text-[#1A2B4C] outline-none transition-colors focus:border-[#C59B4C] focus:ring-2 focus:ring-[#C59B4C]/15"
+              className="h-7 w-full rounded-md border border-border bg-card px-2 text-[11.5px] font-medium text-foreground outline-none transition-colors focus:border-gold focus:ring-2 focus:ring-gold/15"
             >
               <option value="all">All Tech Centers</option>
               {locations.map((loc) => (
@@ -1047,15 +1008,15 @@ function SearchFilterBar({
           )}
 
           {selectedLocation !== 'all' && (
-            <div className="flex items-center gap-1.5 text-[11px] text-[#6B7280]">
+            <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <span>Active center:</span>
-              <span className="font-semibold text-[#1A2B4C]">
+              <span className="font-semibold text-foreground">
                 {locations.find((l) => l.id === selectedLocation)?.name}
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedLocation('all')}
-                className="text-[11px] font-semibold text-[#A4462F] underline-offset-2 hover:underline"
+                className="text-[11px] font-semibold text-chart-5 underline-offset-2 hover:underline"
               >
                 Clear
               </button>
@@ -1073,7 +1034,7 @@ function SearchFilterBar({
           className="flex items-center gap-2"
         >
           <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
               inputMode="search"
@@ -1081,14 +1042,14 @@ function SearchFilterBar({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by name or course unit..."
               aria-label="Search students"
-              className="h-8 w-full rounded-md border border-[#E5E7EB] bg-white pl-8 pr-7 text-[12px] text-[#1A2B4C] outline-none transition-colors placeholder:text-[#9CA3AF] focus:border-[#C59B4C] focus:ring-2 focus:ring-[#C59B4C]/15"
+              className="h-8 w-full rounded-md border border-border bg-card pl-8 pr-7 text-[12px] text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold focus:ring-2 focus:ring-gold/15"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={onClearSearch}
                 aria-label="Clear search"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#9CA3AF] transition-colors hover:bg-[#F8F9FA] hover:text-[#1A2B4C]"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -1096,7 +1057,7 @@ function SearchFilterBar({
           </div>
           <button
             type="submit"
-            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-[#1A2B4C] px-3 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#263D66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C] focus-visible:ring-offset-2"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-navy px-3 text-[11.5px] font-semibold text-white transition-colors hover:bg-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
           >
             <Search className="h-3 w-3" />
             Search
@@ -1106,11 +1067,11 @@ function SearchFilterBar({
           <p
             role="status"
             aria-live="polite"
-            className="mt-1.5 flex items-center gap-1.5 text-[11px] text-[#6B7280]"
+            className="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground"
           >
             <span
               aria-hidden="true"
-              className="h-3 w-3 animate-spin rounded-full border-2 border-[#E5E7EB] border-t-[#1A2B4C]"
+              className="h-3 w-3 animate-spin rounded-full border-2 border-border border-t-navy"
             />
             Searching for &ldquo;{submittedSearchQuery}&rdquo;...
           </p>
@@ -1135,12 +1096,12 @@ function CommunityTicker({ students }: { students: Student[] }) {
   const profileCount = profileStudents.length;
 
   return (
-    <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+    <div className="overflow-hidden rounded-lg border border-border bg-card">
       {selectedStudent && (
-        <div className="border-b border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2.5">
+        <div className="border-b border-border bg-background px-3 py-2.5">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#E5E7EB] bg-white">
+              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-border bg-card">
                 {selectedStudent.profileImageUrl ? (
                   <Image
                     src={selectedStudent.profileImageUrl}
@@ -1150,18 +1111,18 @@ function CommunityTicker({ students }: { students: Student[] }) {
                     className="object-cover object-top"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-[#1A2B4C]">
-                    <span className="text-[12px] font-bold text-[#D4A84B]">
+                  <div className="flex h-full w-full items-center justify-center bg-navy">
+                    <span className="text-[12px] font-bold text-gold">
                       {`${selectedStudent.firstName.charAt(0)}${selectedStudent.lastName.charAt(0)}`.toUpperCase()}
                     </span>
                   </div>
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="line-clamp-1 text-[12.5px] font-semibold text-[#1A2B4C]">
+                <h3 className="line-clamp-1 text-[12.5px] font-semibold text-foreground">
                   {selectedStudent.firstName} {selectedStudent.lastName}
                 </h3>
-                <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#6B7280]">
+                <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
                   <span
                     className="h-1.5 w-1.5 shrink-0 rounded-sm"
                     style={{
@@ -1182,7 +1143,7 @@ function CommunityTicker({ students }: { students: Student[] }) {
                   router.push(`/dashboard/students/${selectedStudent.id}`)
                 }
                 aria-label={`View ${selectedStudent.firstName} ${selectedStudent.lastName}'s profile`}
-                className="inline-flex h-7 items-center gap-1 rounded-md bg-[#1A2B4C] px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#263D66]"
+                className="inline-flex h-7 items-center gap-1 rounded-md bg-navy px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-navy"
               >
                 View profile
                 <ChevronRight className="h-3 w-3" />
@@ -1191,7 +1152,7 @@ function CommunityTicker({ students }: { students: Student[] }) {
                 type="button"
                 onClick={() => setSelectedStudent(null)}
                 aria-label="Close student info"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#6B7280] transition-colors hover:border-[#C59B4C] hover:text-[#1A2B4C]"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -1201,9 +1162,9 @@ function CommunityTicker({ students }: { students: Student[] }) {
       )}
 
       {!selectedStudent && profileStudents.length > 0 && (
-        <div className="border-b border-[#F3F4F6] bg-[#F8F9FA] px-3 py-1.5">
-          <p className="text-[10.5px] text-[#6B7280]">
-            <span className="font-semibold text-[#4B5646]">Tip:</span> Tap a photo to see the student&apos;s name and tech center
+        <div className="border-b border-border bg-background px-3 py-1.5">
+          <p className="text-[10.5px] text-muted-foreground">
+            <span className="font-semibold text-muted-foreground">Tip:</span> Tap a photo to see the student&apos;s name and tech center
           </p>
         </div>
       )}
@@ -1220,7 +1181,7 @@ function CommunityTicker({ students }: { students: Student[] }) {
                   key={`${student.id}-${index}`}
                   type="button"
                   onClick={() => setSelectedStudent(student)}
-                  className="relative mr-2 h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-transparent bg-white transition-all hover:border-[#C59B4C] focus:border-[#C59B4C] focus:outline-none active:scale-95 touch-manipulation"
+                  className="relative mr-2 h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-transparent bg-card transition-all hover:border-gold focus:border-gold focus:outline-none active:scale-95 touch-manipulation"
                   title={`${student.firstName} ${student.lastName}`}
                   aria-label={`View ${student.firstName} ${student.lastName}'s info`}
                 >
@@ -1235,7 +1196,7 @@ function CommunityTicker({ students }: { students: Student[] }) {
               ))}
             </div>
           ) : (
-            <p className="text-[12px] text-[#6B7280]">
+            <p className="text-[12px] text-muted-foreground">
               Active student roster
             </p>
           )}
@@ -1348,7 +1309,7 @@ export default function StudentsPage() {
     !searchResultsQuery.isPlaceholderData;
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#1A2B4C]">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-5">
         {!isSearching && !isLoading && (
           <div className="mb-4">
@@ -1383,13 +1344,13 @@ export default function StudentsPage() {
         ) : error ? (
           <div className="rounded-lg border border-red-200 bg-red-50 p-5 text-center">
             <AlertCircle className="mx-auto h-5 w-5 text-red-600" />
-            <p className="mt-1.5 text-[13px] font-semibold text-[#1A2B4C]">
+            <p className="mt-1.5 text-[13px] font-semibold text-foreground">
               Unable to load roster records.
             </p>
             <button
               type="button"
               onClick={() => void refetchStudents()}
-              className="mt-3 rounded-md bg-[#1A2B4C] px-3 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#263D66]"
+              className="mt-3 rounded-md bg-navy px-3 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-navy"
             >
               Retry
             </button>
@@ -1473,7 +1434,7 @@ export default function StudentsPage() {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="fixed bottom-5 right-5 z-50 inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#1A2B4C] text-white shadow-md transition-colors hover:bg-[#263D66]"
+            className="fixed bottom-5 right-5 z-50 inline-flex h-8 w-8 items-center justify-center rounded-md bg-navy text-white shadow-md transition-colors hover:bg-navy"
           >
             <ArrowUp className="h-4 w-4" />
           </button>

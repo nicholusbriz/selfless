@@ -207,10 +207,10 @@ function formatRole(role?: { name: string } | null) {
 
 const CardSkeleton = () => (
   <div
-    className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#F3F4F6]"
+    className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-border bg-muted"
     aria-hidden="true"
   >
-    <div className="h-full w-full animate-pulse bg-[#E5E7EB]" />
+    <div className="h-full w-full animate-pulse bg-border" />
   </div>
 );
 
@@ -225,7 +225,7 @@ const GridSkeleton = ({ cards = 6 }: { cards?: number }) => (
 const StatsSkeleton = () => (
   <div className="mt-3 flex flex-wrap items-center gap-1.5 animate-pulse">
     {[0, 1, 2, 3].map((i) => (
-      <div key={i} className="h-6 w-24 rounded-md bg-[#E5E7EB]" />
+      <div key={i} className="h-6 w-24 rounded-md bg-border" />
     ))}
   </div>
 );
@@ -264,16 +264,16 @@ function ConnectionCard({
 
   const rankBadgeStyles =
     rank === 1
-      ? 'bg-[#F5C518] text-[#1A2B4C]'
+      ? 'bg-[#F5C518] text-foreground'
       : rank === 2
-        ? 'bg-[#C0C0C0] text-[#1A2B4C]'
+        ? 'bg-[#C0C0C0] text-foreground'
         : rank === 3
           ? 'bg-[#CD7F32] text-white'
           : 'bg-black/50 text-white';
 
   return (
     <article
-      className="group row-enter relative w-full overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#0F1115] shadow-sm transition-all hover:border-[#C59B4C]/50 hover:shadow-md"
+      className="group row-enter relative w-full overflow-hidden rounded-lg border border-border bg-[#0F1115] shadow-sm transition-all hover:border-gold/50 hover:shadow-md"
       style={{ animationDelay: `${Math.min(rank * 25, 250)}ms` }}
     >
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-black">
@@ -338,7 +338,7 @@ function ConnectionCard({
             {/* Tech Center */}
             {user.techCenter?.name && (
               <div className="flex items-center gap-1">
-                <MapPin className="h-2.5 w-2.5 shrink-0 text-[#D4A84B]" />
+                <MapPin className="h-2.5 w-2.5 shrink-0 text-gold" />
                 <span className="line-clamp-1 text-[10.5px] font-medium text-white/85">
                   {user.techCenter.name}
                 </span>
@@ -386,7 +386,7 @@ function ConnectionCard({
                 <button
                   type="button"
                   onClick={() => router.push(`/dashboard/students/${user.id}`)}
-                  className="inline-flex items-center gap-1 rounded border border-white/30 bg-black/30 px-2 py-0.5 text-[10px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A84B]"
+                  className="inline-flex items-center gap-1 rounded border border-white/30 bg-black/30 px-2 py-0.5 text-[10px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   View
                 </button>
@@ -396,7 +396,7 @@ function ConnectionCard({
                   onClick={() =>
                     router.push(`/dashboard/messages?userId=${user.id}`)
                   }
-                  className="inline-flex items-center gap-1 rounded border border-white/30 bg-black/30 px-2 py-0.5 text-[10px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A84B]"
+                  className="inline-flex items-center gap-1 rounded border border-white/30 bg-black/30 px-2 py-0.5 text-[10px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   aria-label={`Message ${fullName}`}
                   title={`Message ${fullName}`}
                 >
@@ -419,7 +419,7 @@ function ConnectionCard({
                   <>
                     {activeTab === 'followers' &&
                       (user.isFollowing ? (
-                        <span className="inline-flex items-center gap-1 rounded border border-[#55705B] bg-[#55705B] px-2 py-0.5 text-[10px] font-semibold text-white">
+                        <span className="inline-flex items-center gap-1 rounded border border-chart-3 bg-chart-3 px-2 py-0.5 text-[10px] font-semibold text-white">
                           <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
                           Following
                         </span>
@@ -431,7 +431,7 @@ function ConnectionCard({
                             social.isFollowPending &&
                             social.followTarget === user.id
                           }
-                          className="inline-flex items-center gap-1 rounded bg-[#1A2B4C] px-2 py-0.5 text-[10px] font-semibold text-white transition-colors hover:bg-[#263D66] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="inline-flex items-center gap-1 rounded bg-navy px-2 py-0.5 text-[10px] font-semibold text-white transition-colors hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {social.isFollowPending &&
                           social.followTarget === user.id ? (
@@ -450,14 +450,14 @@ function ConnectionCard({
                       ))}
 
                     {activeTab === 'following' && (
-                      <span className="inline-flex items-center gap-1 rounded border border-[#55705B] bg-[#55705B] px-2 py-0.5 text-[10px] font-semibold text-white">
+                      <span className="inline-flex items-center gap-1 rounded border border-chart-3 bg-chart-3 px-2 py-0.5 text-[10px] font-semibold text-white">
                         <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
                         Following
                       </span>
                     )}
 
                     {activeTab === 'likes' && likesView === 'sent' && (
-                      <span className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-[#A4462F]">
+                      <span className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-chart-5">
                         <Heart className="h-2.5 w-2.5 fill-red-500 text-red-500" strokeWidth={2} />
                         Liked
                       </span>
@@ -636,7 +636,7 @@ export default function ConnectionsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#1A2B4C]">
+    <div className="min-h-screen bg-background text-foreground">
       <style jsx global>{`
         @keyframes rowEnter {
           from {
@@ -663,10 +663,10 @@ export default function ConnectionsPage() {
         <header className="mb-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0">
-              <h1 className="text-[20px] font-bold leading-tight tracking-tight text-[#1A2B4C] sm:text-[22px]">
+              <h1 className="text-[20px] font-bold leading-tight tracking-tight text-foreground sm:text-[22px]">
                 Connections
               </h1>
-              <p className="mt-0.5 text-[12px] leading-5 text-[#6B7280]">
+              <p className="mt-0.5 text-[12px] leading-5 text-muted-foreground">
                 Trending peers, followers, following, and likes.
               </p>
             </div>
@@ -674,7 +674,7 @@ export default function ConnectionsPage() {
             <button
               type="button"
               onClick={handleRefresh}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#4B5646] transition-colors hover:border-[#C59B4C] hover:text-[#1A2B4C]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-[11px] font-semibold text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
             >
               <RefreshCw className="h-3 w-3" strokeWidth={2.2} />
               Refresh
@@ -686,33 +686,33 @@ export default function ConnectionsPage() {
             <StatsSkeleton />
           ) : (
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 py-1 text-[11px] font-medium text-[#4B5646]">
-                <Users className="h-3 w-3 text-[#6B7280]" strokeWidth={2.2} />
-                <span className="font-semibold text-[#1A2B4C] tabular-nums">
+              <span className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-1 text-[11px] font-medium text-muted-foreground">
+                <Users className="h-3 w-3 text-muted-foreground" strokeWidth={2.2} />
+                <span className="font-semibold text-foreground tabular-nums">
                   {me.followersCount}
                 </span>
                 followers
               </span>
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 py-1 text-[11px] font-medium text-[#4B5646]">
-                <Users className="h-3 w-3 text-[#6B7280]" strokeWidth={2.2} />
-                <span className="font-semibold text-[#1A2B4C] tabular-nums">
+              <span className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-1 text-[11px] font-medium text-muted-foreground">
+                <Users className="h-3 w-3 text-muted-foreground" strokeWidth={2.2} />
+                <span className="font-semibold text-foreground tabular-nums">
                   {me.followingCount}
                 </span>
                 following
               </span>
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 py-1 text-[11px] font-medium text-[#4B5646]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-1 text-[11px] font-medium text-muted-foreground">
                 <Heart
                   className="h-3 w-3 fill-red-500 text-red-500"
                   strokeWidth={2}
                 />
-                <span className="font-semibold text-[#1A2B4C] tabular-nums">
+                <span className="font-semibold text-foreground tabular-nums">
                   {me.likesReceivedCount}
                 </span>
                 likes
               </span>
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 py-1 text-[11px] font-medium text-[#4B5646]">
-                <Eye className="h-3 w-3 text-[#6B7280]" strokeWidth={2.2} />
-                <span className="font-semibold text-[#1A2B4C] tabular-nums">
+              <span className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-1 text-[11px] font-medium text-muted-foreground">
+                <Eye className="h-3 w-3 text-muted-foreground" strokeWidth={2.2} />
+                <span className="font-semibold text-foreground tabular-nums">
                   {me.profileViewsCount}
                 </span>
                 views
@@ -724,7 +724,7 @@ export default function ConnectionsPage() {
           <nav
             role="tablist"
             aria-label="Connection views"
-            className="mt-3 flex flex-wrap items-center gap-0.5 border-b border-[#E5E7EB]"
+            className="mt-3 flex flex-wrap items-center gap-0.5 border-b border-border"
           >
             {tabs.map((tab) => {
               const isActive = activeTab === tab.key;
@@ -737,11 +737,11 @@ export default function ConnectionsPage() {
                   onClick={() => setActiveTab(tab.key)}
                   className={`relative -mb-px inline-flex items-center gap-1.5 border-b-2 px-2.5 py-2 text-[12px] font-semibold transition-colors ${
                     isActive
-                      ? 'border-[#C59B4C] text-[#1A2B4C]'
-                      : 'border-transparent text-[#6B7280] hover:text-[#1A2B4C]'
+                      ? 'border-gold text-foreground'
+                      : 'border-transparent text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  <span className={isActive ? 'text-[#C59B4C]' : ''}>
+                  <span className={isActive ? 'text-gold' : ''}>
                     {tab.icon}
                   </span>
                   <span>{tab.label}</span>
@@ -749,8 +749,8 @@ export default function ConnectionsPage() {
                     <span
                       className={`ml-0.5 rounded px-1 py-0.5 text-[9.5px] font-bold tabular-nums ${
                         isActive
-                          ? 'bg-[#1A2B4C] text-white'
-                          : 'bg-[#F3F4F6] text-[#4B5646]'
+                          ? 'bg-navy text-white'
+                          : 'bg-muted text-muted-foreground'
                       }`}
                     >
                       {tab.count}
@@ -765,7 +765,7 @@ export default function ConnectionsPage() {
         {/* LIKES SUB-TABS */}
         {activeTab === 'likes' && (
           <div
-            className="mb-3 flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white p-0.5"
+            className="mb-3 flex items-center gap-1 rounded-md border border-border bg-card p-0.5"
             role="tablist"
             aria-label="Likes filter"
           >
@@ -776,8 +776,8 @@ export default function ConnectionsPage() {
               onClick={() => setLikesView('received')}
               className={`inline-flex flex-1 items-center justify-center gap-1 rounded px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                 likesView === 'received'
-                  ? 'bg-[#1A2B4C] text-white'
-                  : 'text-[#4B5646] hover:bg-[#F8F9FA]'
+                  ? 'bg-navy text-white'
+                  : 'text-muted-foreground hover:bg-background'
               }`}
             >
               <Heart className="h-3 w-3" strokeWidth={2.2} />
@@ -790,8 +790,8 @@ export default function ConnectionsPage() {
               onClick={() => setLikesView('sent')}
               className={`inline-flex flex-1 items-center justify-center gap-1 rounded px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                 likesView === 'sent'
-                  ? 'bg-[#1A2B4C] text-white'
-                  : 'text-[#4B5646] hover:bg-[#F8F9FA]'
+                  ? 'bg-navy text-white'
+                  : 'text-muted-foreground hover:bg-background'
               }`}
             >
               <Heart className="h-3 w-3" strokeWidth={2.2} />
@@ -804,15 +804,15 @@ export default function ConnectionsPage() {
         {showSessionLoading || isFetchingWithoutData ? (
           <GridSkeleton cards={8} />
         ) : error && connections.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-lg border border-[#E5E7EB] bg-white px-5 py-12 text-center">
+          <div className="flex flex-col items-center justify-center rounded-lg border border-border bg-card px-5 py-12 text-center">
             <AlertCircle
-              className="mb-2 h-8 w-8 text-[#A4462F]"
+              className="mb-2 h-8 w-8 text-chart-5"
               strokeWidth={1.6}
             />
-            <h3 className="mb-1 text-[14px] font-semibold text-[#1A2B4C]">
+            <h3 className="mb-1 text-[14px] font-semibold text-foreground">
               Couldn&apos;t load connections
             </h3>
-            <p className="mb-3 max-w-md text-[12px] text-[#6B7280]">
+            <p className="mb-3 max-w-md text-[12px] text-muted-foreground">
               {error instanceof Error
                 ? error.message
                 : 'Failed to load connections'}
@@ -820,37 +820,37 @@ export default function ConnectionsPage() {
             <button
               type="button"
               onClick={() => activeQuery?.refetch()}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#1A2B4C] px-3 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#263D66]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-navy px-3 text-[11.5px] font-semibold text-white transition-colors hover:bg-navy"
             >
               Retry
             </button>
           </div>
         ) : connections.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#E5E7EB] bg-white px-5 py-12 text-center">
+          <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card px-5 py-12 text-center">
             {activeTab === 'likes' ? (
               <Heart
-                className="mb-2 h-8 w-8 text-[#9CA3AF]"
+                className="mb-2 h-8 w-8 text-muted-foreground"
                 strokeWidth={1.6}
               />
             ) : activeTab === 'trending' ? (
               <TrendingUp
-                className="mb-2 h-8 w-8 text-[#9CA3AF]"
+                className="mb-2 h-8 w-8 text-muted-foreground"
                 strokeWidth={1.6}
               />
             ) : (
               <Users
-                className="mb-2 h-8 w-8 text-[#9CA3AF]"
+                className="mb-2 h-8 w-8 text-muted-foreground"
                 strokeWidth={1.6}
               />
             )}
-            <h3 className="mb-1 text-[14px] font-semibold text-[#1A2B4C]">
+            <h3 className="mb-1 text-[14px] font-semibold text-foreground">
               {activeTab === 'trending'
                 ? 'No trending students yet'
                 : activeTab === 'likes' && likesView === 'sent'
                   ? 'No profiles liked yet'
                   : `No ${activeTab} yet`}
             </h3>
-            <p className="max-w-md text-[12px] text-[#6B7280]">
+            <p className="max-w-md text-[12px] text-muted-foreground">
               {activeTab === 'likes' && likesView === 'sent'
                 ? 'Profiles you like will appear here.'
                 : activeTab === 'followers'
@@ -913,7 +913,7 @@ export default function ConnectionsPage() {
                   type="button"
                   onClick={() => void activeQuery.fetchNextPage()}
                   disabled={activeQuery.isFetchingNextPage}
-                  className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#E5E7EB] bg-white px-4 text-center text-[#1A2B4C] transition-colors hover:border-[#C59B4C] hover:bg-[#F8F9FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C] disabled:cursor-wait disabled:opacity-70"
+                  className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-card px-4 text-center text-foreground transition-colors hover:border-gold hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-wait disabled:opacity-70"
                   aria-label={
                     activeQuery.isFetchNextPageError
                       ? 'Retry loading more connections'
@@ -932,7 +932,7 @@ export default function ConnectionsPage() {
                         ? 'Try loading more'
                         : 'Load more'}
                   </span>
-                  <span className="text-[10.5px] text-[#6B7280]">
+                  <span className="text-[10.5px] text-muted-foreground">
                     {activeQuery.isFetchingNextPage
                       ? 'Please wait'
                       : 'Show next 20'}
@@ -942,9 +942,9 @@ export default function ConnectionsPage() {
             </div>
 
             {activeTab === 'trending' && (
-              <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[11.5px] text-[#6B7280]">
+              <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[11.5px] text-muted-foreground">
                 <TrendingUp
-                  className="h-3 w-3 shrink-0 text-[#C59B4C]"
+                  className="h-3 w-3 shrink-0 text-gold"
                   strokeWidth={2.2}
                 />
                 <span>Ranked by followers, then likes.</span>

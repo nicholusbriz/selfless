@@ -267,7 +267,7 @@ export function VideoPlayer({
           <div className="absolute inset-0 flex items-center justify-center">
             <button
               onClick={togglePlay}
-              className="w-16 h-16 bg-white/90 hover:bg-white rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 shadow-2xl"
+              className="w-16 h-16 bg-white/90 hover:bg-card rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 shadow-2xl"
               aria-label="Play"
             >
               <Play className="w-8 h-8 text-black ml-1" fill="black" />
@@ -290,11 +290,11 @@ export function VideoPlayer({
           onTouchMove={handleTouchSeek}
         >
           <div
-            className="absolute left-0 top-0 h-full bg-[#C59B4C] transition-colors group-hover/progress:bg-[#D4A84F]"
+            className="absolute left-0 top-0 h-full bg-gold transition-colors group-hover/progress:bg-[#D4A84F]"
             style={{ width: `${progressPercent}%` }}
           >
             <div
-              className={`absolute right-0 top-1/2 -translate-y-1/2 bg-white rounded-full shadow-lg transition-opacity ${isMobile
+              className={`absolute right-0 top-1/2 -translate-y-1/2 bg-card rounded-full shadow-lg transition-opacity ${isMobile
                 ? "w-3.5 h-3.5 opacity-100"
                 : "w-2.5 h-2.5 opacity-0 group-hover/progress:opacity-100"
                 }`}
@@ -308,7 +308,7 @@ export function VideoPlayer({
           {/* Play / Pause */}
           <button
             onClick={togglePlay}
-            className="shrink-0 text-white hover:text-[#C59B4C] transition-colors"
+            className="shrink-0 text-white hover:text-gold transition-colors"
             aria-label={isPlaying ? "Pause" : "Play"}
           >
             {isPlaying
@@ -325,7 +325,7 @@ export function VideoPlayer({
           {/* Mute */}
           <button
             onClick={toggleMute}
-            className="shrink-0 text-white/70 hover:text-[#C59B4C] transition-colors"
+            className="shrink-0 text-white/70 hover:text-gold transition-colors"
             aria-label={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted
@@ -341,11 +341,11 @@ export function VideoPlayer({
                 <span className={`text-white/75 font-medium ${isMobile ? "text-xs" : "text-[11px]"}`}>
                   {marqueeText}
                 </span>
-                <span className={`mx-3 text-[#C59B4C] ${isMobile ? "text-xs" : "text-[11px]"}`}>•</span>
+                <span className={`mx-3 text-gold ${isMobile ? "text-xs" : "text-[11px]"}`}>•</span>
                 <span className={`text-white/75 font-medium ${isMobile ? "text-xs" : "text-[11px]"}`}>
                   {marqueeText}
                 </span>
-                <span className={`mx-3 text-[#C59B4C] ${isMobile ? "text-xs" : "text-[11px]"}`}>•</span>
+                <span className={`mx-3 text-gold ${isMobile ? "text-xs" : "text-[11px]"}`}>•</span>
                 <span className={`text-white/75 font-medium ${isMobile ? "text-xs" : "text-[11px]"}`}>
                   {marqueeText}
                 </span>
@@ -358,7 +358,7 @@ export function VideoPlayer({
           {/* Fullscreen */}
           <button
             onClick={toggleFullscreen}
-            className="shrink-0 text-white/70 hover:text-[#C59B4C] transition-colors"
+            className="shrink-0 text-white/70 hover:text-gold transition-colors"
             aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
           >
             {isFullscreen

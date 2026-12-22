@@ -10,7 +10,6 @@ const COURSE_UNIT_ROLES = new Set([
   'dev',
   'super_admin',
 ]);
-const ALL_CENTER_ROLES = new Set(['dev', 'super_admin']);
 
 export async function GET() {
   try {
@@ -25,18 +24,8 @@ export async function GET() {
       return NextResponse.json({ error: 'Access denied' }, { status: 403 });
     }
 
-    const canViewAllCenters = ALL_CENTER_ROLES.has(roleName);
-    let scopedTechCenterId: string | undefined;
-    if (!canViewAllCenters) {
-      scopedTechCenterId = viewer.techCenterId ?? undefined;
-      if (!scopedTechCenterId) {
-        return NextResponse.json(
-          { error: 'No tech center is assigned to this account' },
-          { status: 403 },
-        );
-      }
-    }
-
+    // The roster is the org-wide source of truth for every allowed role —
+    // no per-tech-center scoping.
     const userWhere: Prisma.UserWhereInput = {
       isVerified: true,
       verificationStatus: 'APPROVED',
@@ -45,11 +34,8 @@ export async function GET() {
           name: { in: ['dev', 'super_admin'] },
         },
       },
-      ...(scopedTechCenterId ? { techCenterId: scopedTechCenterId } : {}),
     };
-    const techCenterWhere: Prisma.TechCenterWhereInput = scopedTechCenterId
-      ? { id: scopedTechCenterId }
-      : {};
+    const techCenterWhere: Prisma.TechCenterWhereInput = {};
 
     const [techCenters, students] = await Promise.all([
       prisma.techCenter.findMany({
@@ -66,7 +52,7 @@ export async function GET() {
           role: { select: { name: true } },
           techCenter: { select: { id: true, name: true } },
           submittedCourses: {
-            select: { id: true, courseUnit: true, credits: true },
+            select: { id: true, courseUnit: true, credits: true, takesReligion: true },
           },
         },
         orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],

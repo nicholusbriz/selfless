@@ -320,7 +320,7 @@ function PauseButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#1A2B4C] shadow-sm transition-all hover:border-[#C8D0DB] hover:bg-[#F3F5F8] disabled:opacity-40"
+      className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-sm transition-all hover:border-[#C8D0DB] hover:bg-[#F3F5F8] disabled:opacity-40"
       aria-label={isPaused ? "Play autoplay" : "Pause autoplay"}
     >
       {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
@@ -342,7 +342,7 @@ function NavButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#1A2B4C] shadow-sm transition-all hover:border-[#C8D0DB] hover:bg-[#F3F5F8] disabled:opacity-40"
+      className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-sm transition-all hover:border-[#C8D0DB] hover:bg-[#F3F5F8] disabled:opacity-40"
       aria-label={direction === "up" ? "Previous student" : "Next student"}
     >
       {direction === "up" ? (
@@ -510,21 +510,21 @@ export function DiscoverStudents({
   if (isLoading || !currentStudent) {
     return (
       <section className="mx-auto w-full max-w-[520px]">
-        <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-md">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-md">
           <div className="relative mx-auto mt-2 w-full px-2 sm:px-3">
             <div
-              className="relative mx-auto flex w-full max-w-[460px] flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA]"
+              className="relative mx-auto flex w-full max-w-[460px] flex-col overflow-hidden rounded-2xl border border-border bg-background"
               style={{ aspectRatio: CARD_ASPECT }}
             >
               {isLoading ? (
-                <div className="relative min-h-0 flex-1 animate-pulse overflow-hidden bg-gradient-to-br from-[#E5E7EB] to-[#D1D5DB]" />
+                <div className="relative min-h-0 flex-1 animate-pulse overflow-hidden bg-gradient-to-br from-border to-border" />
               ) : (
                 <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
-                  <p className="text-sm font-medium text-[#1A2B4C]">
+                  <p className="text-sm font-medium text-foreground">
                     {error ? "Couldn’t load students" : "No students to show yet"}
                   </p>
                   {error && (
-                    <p className="text-xs text-[#6B7280]">{error}</p>
+                    <p className="text-xs text-muted-foreground">{error}</p>
                   )}
                 </div>
               )}
@@ -552,7 +552,7 @@ export function DiscoverStudents({
   return (
     <section className="mx-auto w-full max-w-[520px]">
       <div
-        className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-md"
+        className="overflow-hidden rounded-2xl border border-border bg-card shadow-md"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -573,7 +573,7 @@ export function DiscoverStudents({
           >
             <div
               key={currentStudent.id}
-              className="absolute inset-0 flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-lg"
+              className="absolute inset-0 flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-lg"
             >
               {/* IMAGE */}
               <div className="relative h-full w-full overflow-hidden bg-[#E9EDF3]">
@@ -589,7 +589,7 @@ export function DiscoverStudents({
                     priority
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-[#1A2B4C] text-4xl font-semibold text-white/70">
+                  <div className="flex h-full w-full items-center justify-center bg-navy text-4xl font-semibold text-white/70">
                     {initials}
                   </div>
                 )}
@@ -619,7 +619,7 @@ export function DiscoverStudents({
 
                     {!isSuperAdmin && techCenterName && (
                       <div className="flex items-center gap-1.5">
-                        <MapPin className="h-[12px] w-[12px] shrink-0 text-[#B98A3E]" />
+                        <MapPin className="h-[12px] w-[12px] shrink-0 text-gold" />
                         <span className="text-xs font-medium text-white/90">
                           {techCenterName}
                         </span>
@@ -633,10 +633,10 @@ export function DiscoverStudents({
         </div>
 
         {/* FOOTER CONTROLS */}
-        <div className="mx-auto flex w-full items-center justify-between border-t border-[#E5E7EB] bg-[#F8F9FA] px-4 py-3 sm:px-6 sm:py-4">
+        <div className="mx-auto flex w-full items-center justify-between border-t border-border bg-background px-4 py-3 sm:px-6 sm:py-4">
           <span className="text-xs font-medium tracking-wide text-[#687386]">
             {normalizedCurrentIndex + 1}{" "}
-            <span className="text-[#B98A3E]">/</span> {visibleStudents.length}
+            <span className="text-gold">/</span> {visibleStudents.length}
           </span>
 
           <div className="flex items-center gap-2">

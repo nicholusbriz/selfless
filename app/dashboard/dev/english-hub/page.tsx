@@ -162,47 +162,47 @@ export default function EnglishHubMonitorPage() {
 
   if (!['super_admin', 'dev'].includes(currentUserRole ?? '')) {
     return (
-      <div className="min-h-screen bg-[#F1F1EC] flex items-center justify-center">
+      <div className="min-h-screen bg-accent flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-[#12203B] mb-2">Access Denied</h1>
-          <p className="text-[#6B7268]">This page is only accessible to super admins and developers.</p>
+          <h1 className="text-2xl font-bold text-foreground mb-2">Access Denied</h1>
+          <p className="text-muted-foreground">This page is only accessible to super admins and developers.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#F1F1EC]">
+    <main className="min-h-screen bg-accent">
       <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center gap-3">
             <button
               onClick={() => router.back()}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#DADCD3] bg-white text-[#6B7268] hover:bg-[#F7F6F2] hover:text-[#12203B]"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
             <div>
-              <h1 className="text-2xl font-bold text-[#12203B]">English Class</h1>
-              <p className="text-sm text-[#6B7268]">Monitor English class attendance across all tech centers</p>
+              <h1 className="text-2xl font-bold text-foreground">English Class</h1>
+              <p className="text-sm text-muted-foreground">Monitor English class attendance across all tech centers</p>
             </div>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="mb-6 rounded-xl border border-[#DADCD3] bg-white p-4 shadow-sm">
+        <div className="mb-6 rounded-xl border border-border bg-card p-4 shadow-sm">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {/* Tech Center Selector */}
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-[#12203B]">
+              <label className="mb-1.5 block text-sm font-medium text-foreground">
                 Tech Center
               </label>
               <select
                 value={selectedTechCenter}
                 onChange={(e) => setSelectedTechCenter(e.target.value)}
                 disabled={isLoadingTechCenters}
-                className="w-full rounded-lg border border-[#DADCD3] bg-white px-3 py-2 text-sm text-[#12203B] focus:border-[#B98A3E] focus:outline-none focus:ring-2 focus:ring-[#B98A3E]/20 disabled:opacity-50"
+                className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 disabled:opacity-50"
               >
                 <option value="">
                   {isLoadingTechCenters ? 'Loading tech centers...' : 'Select a tech center...'}
@@ -218,14 +218,14 @@ export default function EnglishHubMonitorPage() {
             {/* Date Selector - Only show when tech center is selected */}
             {selectedTechCenter && (
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[#12203B]">
+                <label className="mb-1.5 block text-sm font-medium text-foreground">
                   Date
                 </label>
                 <select
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
                   disabled={isLoadingDates}
-                  className="w-full rounded-lg border border-[#DADCD3] bg-white px-3 py-2 text-sm text-[#12203B] focus:border-[#B98A3E] focus:outline-none focus:ring-2 focus:ring-[#B98A3E]/20 disabled:opacity-50"
+                  className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 disabled:opacity-50"
                 >
                   <option value="">
                     {isLoadingDates ? 'Loading dates...' : 'Select a date...'}
@@ -250,7 +250,7 @@ export default function EnglishHubMonitorPage() {
                 }
               }}
               disabled={!selectedTechCenter || isLoading || isLoadingDates}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#12203B] px-4 py-2 text-sm font-semibold text-white hover:bg-[#9A7333] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-[#9A7333] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <RefreshCw className={`h-4 w-4 ${isLoading || isLoadingDates ? 'animate-spin' : ''}`} />
               Refresh
@@ -280,7 +280,7 @@ export default function EnglishHubMonitorPage() {
             ))}
           </div>
         ) : error ? (
-          <div className="py-8 text-center text-sm text-[#A4462F]" role="alert">
+          <div className="py-8 text-center text-sm text-chart-5" role="alert">
             {error}
           </div>
         ) : registrations.length === 0 && selectedTechCenter && selectedDate ? (
@@ -294,10 +294,10 @@ export default function EnglishHubMonitorPage() {
               <span className="text-xs font-semibold text-[#142B46]">
                 Total registered: {registrations.length}
               </span>
-              <span className="text-xs font-semibold text-[#55705B]">
+              <span className="text-xs font-semibold text-chart-3">
                 Attended ({registrations.filter((r) => r.attendanceStatus === 'ATTENDED').length})
               </span>
-              <span className="text-xs font-semibold text-[#A4462F]">
+              <span className="text-xs font-semibold text-chart-5">
                 No Show ({registrations.filter((r) => r.attendanceStatus === 'NO_SHOW').length})
               </span>
             </div>
@@ -327,7 +327,7 @@ export default function EnglishHubMonitorPage() {
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                        <p className="break-words text-sm font-semibold leading-5 text-[#172033]">
+                        <p className="break-words text-sm font-semibold leading-5 text-foreground">
                           {registration.user.firstName} {registration.user.lastName}
                         </p>
                       </div>
@@ -345,10 +345,10 @@ export default function EnglishHubMonitorPage() {
                           <span className="font-semibold text-[#687268]">Registered</span>
                         )}
                         {registration.attendanceStatus === 'ATTENDED' && (
-                          <span className="font-semibold text-[#55705B]">Attended</span>
+                          <span className="font-semibold text-chart-3">Attended</span>
                         )}
                         {registration.attendanceStatus === 'NO_SHOW' && (
-                          <span className="font-semibold text-[#A4462F]">No Show</span>
+                          <span className="font-semibold text-chart-5">No Show</span>
                         )}
                       </div>
                       {registration.markedBy && (

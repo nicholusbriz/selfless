@@ -701,7 +701,7 @@ function ActionMenu({
         aria-expanded={isOpen}
         className={`relative z-20 flex h-9 w-9 items-center justify-center rounded-lg border transition ${isOpen
             ? 'border-slate-300 bg-slate-100 text-slate-900'
-            : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800'
+            : 'border-slate-200 bg-card text-slate-500 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800'
           }`}
       >
         <MoreVertical className="h-4 w-4" />
@@ -732,7 +732,7 @@ function ActionMenu({
               width: 224,
             }}
             onMouseDown={(event) => event.stopPropagation()}
-            className="overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl"
+            className="overflow-hidden rounded-xl border border-slate-200 bg-card p-1.5 shadow-xl"
           >
             {children}
           </motion.div>,
@@ -1512,7 +1512,7 @@ export default function AdminCleaningManagement() {
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="rounded-xl border border-slate-200 bg-white p-5"
+              className="rounded-xl border border-slate-200 bg-card p-5"
             >
               <div className="mx-auto mb-3 h-6 w-6 rounded bg-slate-200" />
               <div className="mx-auto mb-2 h-8 w-14 rounded bg-slate-200" />
@@ -1525,7 +1525,7 @@ export default function AdminCleaningManagement() {
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="rounded-xl border border-slate-200 bg-white p-5"
+              className="rounded-xl border border-slate-200 bg-card p-5"
             >
               <div className="flex justify-between">
                 <div className="flex gap-3">
@@ -1594,7 +1594,7 @@ export default function AdminCleaningManagement() {
         <div className="flex justify-end">
           <button
             onClick={() => setShowCreateWeek(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#153475] focus:outline-none focus:ring-2 focus:ring-[#3182ce] focus:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy focus:outline-none focus:ring-2 focus:ring-chart-4 focus:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
             Create Week
@@ -1606,19 +1606,19 @@ export default function AdminCleaningManagement() {
       ======================================================== */}
 
         <div className="flex flex-wrap items-center gap-3 text-sm text-[#3D4A61]">
-          <span>Weeks: <span className="font-bold text-[#12203B]">{stats.totalWeeks || 0}</span></span>
-          <span className="text-[#DADCD3]">•</span>
-          <span>Days: <span className="font-bold text-[#12203B]">{stats.totalDays || 0}</span></span>
-          <span className="text-[#DADCD3]">•</span>
-          <span>Registered: <span className="font-bold text-[#2F6B45]">{stats.totalRegistrations || 0}</span></span>
-          <span className="text-[#DADCD3]">•</span>
-          <span>Unregistered: <span className="font-bold text-[#8B3A24]">{stats.totalUnregistered || availableStudents.length || 0}</span></span>
-          <span className="text-[#DADCD3]">•</span>
-          <span>Attended: <span className="font-bold text-[#2F6B45]">{stats.totalAttended || 0}</span></span>
-          <span className="text-[#DADCD3]">•</span>
+          <span>Weeks: <span className="font-bold text-foreground">{stats.totalWeeks || 0}</span></span>
+          <span className="text-muted-foreground">•</span>
+          <span>Days: <span className="font-bold text-foreground">{stats.totalDays || 0}</span></span>
+          <span className="text-muted-foreground">•</span>
+          <span>Registered: <span className="font-bold text-chart-3">{stats.totalRegistrations || 0}</span></span>
+          <span className="text-muted-foreground">•</span>
+          <span>Unregistered: <span className="font-bold text-destructive">{stats.totalUnregistered || availableStudents.length || 0}</span></span>
+          <span className="text-muted-foreground">•</span>
+          <span>Attended: <span className="font-bold text-chart-3">{stats.totalAttended || 0}</span></span>
+          <span className="text-muted-foreground">•</span>
           <span>Pending: <span className="font-bold text-[#6E5520]">{stats.totalPending || 0}</span></span>
-          <span className="text-[#DADCD3]">•</span>
-          <span>No Show: <span className="font-bold text-[#8B3A24]">{stats.totalNoShow || 0}</span></span>
+          <span className="text-muted-foreground">•</span>
+          <span>No Show: <span className="font-bold text-destructive">{stats.totalNoShow || 0}</span></span>
         </div>
 
         {/* ========================================================
@@ -1674,7 +1674,7 @@ export default function AdminCleaningManagement() {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center shadow-sm"
+            className="rounded-2xl border border-dashed border-slate-300 bg-card px-6 py-12 text-center shadow-sm"
           >
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
               <Calendar className="h-7 w-7 text-slate-500" />
@@ -1693,7 +1693,7 @@ export default function AdminCleaningManagement() {
             {weeks.length === 0 && (
               <button
                 onClick={() => setShowCreateWeek(true)}
-                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475]"
+                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy"
               >
                 <Plus className="h-4 w-4" />
                 Create First Week
@@ -1778,7 +1778,7 @@ export default function AdminCleaningManagement() {
 
                           <MenuItem
                             onClick={() => openAssignModal(day)}
-                            icon={<UserPlus className="h-4 w-4 text-[#1a365d]" />}
+                            icon={<UserPlus className="h-4 w-4 text-foreground" />}
                           >
                             Assign student
                           </MenuItem>
@@ -1971,7 +1971,7 @@ export default function AdminCleaningManagement() {
                   opacity: 0,
                   y: 10,
                 }}
-                className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+                className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-card p-6 shadow-2xl"
                 onClick={(e) =>
                   e.stopPropagation()
                 }
@@ -2107,7 +2107,7 @@ export default function AdminCleaningManagement() {
                       name="startDate"
                       required
                       defaultValue={getNextMonday()}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                     />
 
                     <p className="mt-1 text-xs text-slate-400">
@@ -2124,7 +2124,7 @@ export default function AdminCleaningManagement() {
                       type="text"
                       name="weekLabel"
                       placeholder="e.g. Week 1"
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                     />
                   </div>
 
@@ -2139,7 +2139,7 @@ export default function AdminCleaningManagement() {
                       defaultValue={5}
                       min={1}
                       required
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                     />
 
                     <p className="mt-1 text-xs text-slate-400">
@@ -2158,7 +2158,7 @@ export default function AdminCleaningManagement() {
                       name="registrationDeadline"
                       required
                       defaultValue={defaultRegistrationDeadline}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                     />
                   </div>
 
@@ -2170,7 +2170,7 @@ export default function AdminCleaningManagement() {
                           false
                         )
                       }
-                      className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                      className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                     >
                       Cancel
                     </button>
@@ -2180,7 +2180,7 @@ export default function AdminCleaningManagement() {
                       disabled={
                         createWeekMutation.isPending
                       }
-                      className="flex-1 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex-1 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {createWeekMutation.isPending
                         ? 'Creating...'
@@ -2205,7 +2205,7 @@ export default function AdminCleaningManagement() {
                 initial={{ scale: 0.96, opacity: 0, y: 10 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.96, opacity: 0, y: 10 }}
-                className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+                className="w-full max-w-md rounded-2xl border border-slate-200 bg-card p-6 shadow-2xl"
                 onClick={(event) => event.stopPropagation()}
               >
                 <h3 className="text-xl font-bold text-slate-900">
@@ -2221,7 +2221,7 @@ export default function AdminCleaningManagement() {
                     type="datetime-local"
                     value={newDeadline}
                     onChange={(event) => setNewDeadline(event.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                   />
                 </label>
 
@@ -2229,7 +2229,7 @@ export default function AdminCleaningManagement() {
                   <button
                     type="button"
                     onClick={() => setDeadlineWeekId(null)}
-                    className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                   >
                     Cancel
                   </button>
@@ -2237,7 +2237,7 @@ export default function AdminCleaningManagement() {
                     type="button"
                     onClick={handleExtendDeadline}
                     disabled={!newDeadline || updateWeekMutation.isPending}
-                    className="flex-1 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex-1 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {updateWeekMutation.isPending ? 'Saving...' : 'Save deadline'}
                   </button>
@@ -2278,7 +2278,7 @@ export default function AdminCleaningManagement() {
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby="assign-student-title"
-                  className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+                  className="w-full max-w-md rounded-2xl border border-slate-200 bg-card p-6 shadow-2xl"
                   onClick={(e) =>
                     e.stopPropagation()
                   }
@@ -2316,7 +2316,7 @@ export default function AdminCleaningManagement() {
                             e.target.value
                           )
                         }
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                        className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                       >
                         <option value="">
                           Choose a student...
@@ -2342,7 +2342,7 @@ export default function AdminCleaningManagement() {
                           setSelectedDayForAssignment(null);
                           setSelectedStudentForAssignment('');
                         }}
-                        className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                       >
                         Cancel
                       </button>
@@ -2355,7 +2355,7 @@ export default function AdminCleaningManagement() {
                           !selectedStudentForAssignment ||
                           manualAssignMutation.isPending
                         }
-                        className="flex-1 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475] disabled:opacity-50"
+                        className="flex-1 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy disabled:opacity-50"
                       >
                         {manualAssignMutation.isPending
                           ? 'Assigning...'
@@ -2398,7 +2398,7 @@ export default function AdminCleaningManagement() {
                     opacity: 0,
                     y: 10,
                   }}
-                  className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+                  className="w-full max-w-md rounded-2xl border border-slate-200 bg-card p-6 shadow-2xl"
                   onClick={(e) =>
                     e.stopPropagation()
                   }
@@ -2440,7 +2440,7 @@ export default function AdminCleaningManagement() {
                           )
                         }
                         min={1}
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#3182ce] focus:ring-2 focus:ring-blue-100"
+                        className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                       />
 
                       <div className="mt-2 space-y-1">
@@ -2468,7 +2468,7 @@ export default function AdminCleaningManagement() {
                             false
                           )
                         }
-                        className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                       >
                         Cancel
                       </button>
@@ -2484,7 +2484,7 @@ export default function AdminCleaningManagement() {
                           selectedDayForCapacity.currentRegistrations ||
                           updateDayMutation.isPending
                         }
-                        className="flex-1 rounded-lg bg-[#1a365d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex-1 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {updateDayMutation.isPending
                           ? 'Updating...'

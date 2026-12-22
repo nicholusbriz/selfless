@@ -292,7 +292,7 @@ export default function ProfilePage() {
 
   const getAvatarColor = () => {
     const colors = [
-      'bg-[#1A365D]', 'bg-[#3182CE]', 'bg-[#087F6C]',
+      'bg-navy', 'bg-chart-4', 'bg-[#087F6C]',
       'bg-[#6842C2]', 'bg-[#C85B00]', 'bg-[#087C95]',
     ];
     const hash = formData.firstName.charCodeAt(0) + formData.lastName.charCodeAt(0);
@@ -302,12 +302,12 @@ export default function ProfilePage() {
   /* ================= STYLES ================= */
   const inputClass = `
     w-full rounded-lg border border-[#D9E2EC]
-    bg-white px-3 py-2
-    text-sm text-[#0F2440]
+    bg-card px-3 py-2
+    text-sm text-foreground
     placeholder:text-[#94A8BD]
     outline-none transition-all duration-200
-    focus:border-[#3182CE]
-    focus:ring-2 focus:ring-[#3182CE]/10
+    focus:border-chart-4
+    focus:ring-2 focus:ring-chart-4/10
     disabled:cursor-not-allowed
     disabled:bg-[#F3F6F9]
     disabled:text-[#64788A]
@@ -321,7 +321,7 @@ export default function ProfilePage() {
         {/* ================= PAGE TITLE ================= */}
         <div className="mb-4 flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <h1 className="text-lg font-bold text-[#0F2440] sm:text-xl">My Profile</h1>
+            <h1 className="text-lg font-bold text-foreground sm:text-xl">My Profile</h1>
             <p className="text-xs text-[#64788A]">Manage your personal information</p>
           </div>
         </div>
@@ -341,9 +341,9 @@ export default function ProfilePage() {
         )}
 
         {/* ================= MAIN CARD ================= */}
-        <div className="overflow-hidden rounded-xl border border-[#D9E2EC] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-[#D9E2EC] bg-card shadow-sm">
           {/* Header / Avatar row — more compact */}
-          <div className="border-b border-[#E7EDF3] bg-[linear-gradient(120deg,#F8FAFC_0%,#FFFFFF_72%)] px-4 py-4 sm:px-6">
+          <div className="border-b border-border bg-[linear-gradient(120deg,#F8FAFC_0%,#FFFFFF_72%)] px-4 py-4 sm:px-6">
             <div className="flex items-center gap-4">
               {/* Avatar */}
               <div className="relative shrink-0">
@@ -351,7 +351,7 @@ export default function ProfilePage() {
                   onClick={handleImageClick}
                   className="
                     group relative h-20 w-20 cursor-pointer overflow-hidden
-                    rounded-full border-2 border-white bg-[#EEF5FB] shadow ring-2 ring-white
+                    rounded-full border-2 border-card bg-[#EEF5FB] shadow ring-2 ring-white
                     sm:h-24 sm:w-24
                   "
                 >
@@ -366,12 +366,12 @@ export default function ProfilePage() {
                       <span className="text-2xl font-bold text-white">{getInitials()}</span>
                     </div>
                   )}
-                  <div className="absolute inset-0 flex items-center justify-center bg-[#0F2440]/60 opacity-0 transition-opacity group-hover:opacity-100">
+                  <div className="absolute inset-0 flex items-center justify-center bg-navy/60 opacity-0 transition-opacity group-hover:opacity-100">
                     <Camera className="h-5 w-5 text-white" />
                   </div>
                   {isLoading && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-[#0F2440]/70">
-                      <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    <div className="absolute inset-0 flex items-center justify-center bg-navy/70">
+                      <div className="h-5 w-5 animate-spin rounded-full border-2 border-card border-t-transparent" />
                     </div>
                   )}
                 </div>
@@ -387,7 +387,7 @@ export default function ProfilePage() {
               {/* Summary */}
               <div className="min-w-0 flex-1">
                 <div className="flex min-w-0 items-center gap-2">
-                  <h2 className="min-w-0 truncate text-base font-bold text-[#0F2440] sm:text-lg">
+                  <h2 className="min-w-0 truncate text-base font-bold text-foreground sm:text-lg">
                     {formData.firstName} {formData.lastName}
                   </h2>
                   {!isEditing && (
@@ -395,7 +395,7 @@ export default function ProfilePage() {
                       type="button"
                       onClick={() => { setIsEditing(true); setError(''); setSuccess(''); }}
                       disabled={isLoading}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#1A365D] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#153475] disabled:cursor-not-allowed disabled:opacity-50 sm:px-3"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-navy px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50 sm:px-3"
                     >
                       <Edit2 className="h-3.5 w-3.5" />
                       Edit
@@ -415,8 +415,8 @@ export default function ProfilePage() {
                     disabled={isLoading}
                     className="
                       inline-flex items-center gap-1 rounded-md border border-[#C9D5E1]
-                      bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1A365D]
-                      transition-all hover:border-[#1A365D] hover:bg-[#F4F7FA]
+                      bg-card px-2.5 py-1 text-[11px] font-semibold text-foreground
+                      transition-all hover:border-navy hover:bg-[#F4F7FA]
                       disabled:opacity-50
                     "
                   >
@@ -428,8 +428,8 @@ export default function ProfilePage() {
                       href={`/dashboard/students/${user.id}`}
                       className="
                         inline-flex items-center gap-1 rounded-md border border-[#C9D5E1]
-                        bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1A365D]
-                        transition-all hover:border-[#1A365D] hover:bg-[#F4F7FA]
+                        bg-card px-2.5 py-1 text-[11px] font-semibold text-foreground
+                        transition-all hover:border-navy hover:bg-[#F4F7FA]
                       "
                     >
                       <Eye className="h-3 w-3" /> Public
@@ -446,7 +446,7 @@ export default function ProfilePage() {
 
               {/* PERSONAL */}
               <section>
-                <h3 className="mb-3 text-sm font-bold text-[#0F2440]">Personal Information</h3>
+                <h3 className="mb-3 text-sm font-bold text-foreground">Personal Information</h3>
                 <div className="grid grid-cols-1 gap-x-4 gap-y-3 md:grid-cols-2">
                   <div>
                     <label htmlFor="firstName" className={labelClass}>First Name</label>
@@ -464,7 +464,7 @@ export default function ProfilePage() {
                   <div className="md:col-span-2">
                     <label htmlFor="email" className={labelClass}>
                       <span className="flex items-center gap-1.5">
-                        <Mail className="h-3.5 w-3.5 text-[#1A365D]" /> Email Address
+                        <Mail className="h-3.5 w-3.5 text-foreground" /> Email Address
                       </span>
                     </label>
                     <input id="email" type="email" name="email" value={formData.email} disabled className={inputClass} />
@@ -473,7 +473,7 @@ export default function ProfilePage() {
                   <div>
                     <label htmlFor="phoneNumber" className={labelClass}>
                       <span className="flex items-center gap-1.5">
-                        <Phone className="h-3.5 w-3.5 text-[#1A365D]" /> Phone
+                        <Phone className="h-3.5 w-3.5 text-foreground" /> Phone
                       </span>
                     </label>
                     <input id="phoneNumber" type="tel" name="phoneNumber" value={formData.phoneNumber}
@@ -500,13 +500,13 @@ export default function ProfilePage() {
               </section>
 
               {/* LOCATION */}
-              <section className="border-t border-[#E7EDF3] pt-5">
-                <h3 className="mb-3 text-sm font-bold text-[#0F2440]">Location</h3>
+              <section className="border-t border-border pt-5">
+                <h3 className="mb-3 text-sm font-bold text-foreground">Location</h3>
                 <div className="grid grid-cols-1 gap-x-4 gap-y-3 md:grid-cols-2">
                   <div>
                     <label htmlFor="country" className={labelClass}>
                       <span className="flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-[#1A365D]" /> Country
+                        <MapPin className="h-3.5 w-3.5 text-foreground" /> Country
                       </span>
                     </label>
                     <input id="country" type="text" name="country" value={formData.country}
@@ -535,12 +535,12 @@ export default function ProfilePage() {
               </section>
 
               {/* EDUCATION */}
-              <section className="border-t border-[#E7EDF3] pt-5">
-                <h3 className="mb-3 text-sm font-bold text-[#0F2440]">Education</h3>
+              <section className="border-t border-border pt-5">
+                <h3 className="mb-3 text-sm font-bold text-foreground">Education</h3>
                 <div>
                   <label htmlFor="generalCourse" className={labelClass}>
                     <span className="flex items-center gap-1.5">
-                      <Book className="h-3.5 w-3.5 text-[#1A365D]" /> General Course
+                      <Book className="h-3.5 w-3.5 text-foreground" /> General Course
                     </span>
                   </label>
                   <input id="generalCourse" type="text" name="generalCourse" value={formData.generalCourse}
@@ -550,8 +550,8 @@ export default function ProfilePage() {
               </section>
 
               {/* PROFESSIONAL */}
-              <section className="border-t border-[#E7EDF3] pt-5">
-                <h3 className="mb-3 text-sm font-bold text-[#0F2440]">Professional</h3>
+              <section className="border-t border-border pt-5">
+                <h3 className="mb-3 text-sm font-bold text-foreground">Professional</h3>
                 <div className="grid grid-cols-1 gap-x-4 gap-y-3 md:grid-cols-2">
                   <div>
                     <label htmlFor="linkedinUrl" className={labelClass}>LinkedIn</label>
@@ -578,10 +578,10 @@ export default function ProfilePage() {
 
               {/* PASSWORD */}
               {isEditing && (
-                <section className="border-t border-[#E7EDF3] pt-5">
+                <section className="border-t border-border pt-5">
                   <div className="mb-3 flex items-center gap-2">
-                    <Lock className="h-4 w-4 text-[#1A365D]" />
-                    <h3 className="text-sm font-bold text-[#0F2440]">Change Password</h3>
+                    <Lock className="h-4 w-4 text-foreground" />
+                    <h3 className="text-sm font-bold text-foreground">Change Password</h3>
                   </div>
                   <p className="mb-3 text-xs text-[#64788A]">Leave empty if you don't want to change it.</p>
                   <div className="grid grid-cols-1 gap-x-4 gap-y-3 md:grid-cols-2">
@@ -593,7 +593,7 @@ export default function ProfilePage() {
                           onChange={handleInputChange} placeholder="Current password"
                           className={`${inputClass} pr-10`} />
                         <button type="button" onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A8BD] hover:text-[#1A365D]">
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A8BD] hover:text-foreground">
                           {showCurrentPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
                       </div>
@@ -606,7 +606,7 @@ export default function ProfilePage() {
                           onChange={handleInputChange} placeholder="New password"
                           className={`${inputClass} pr-10`} />
                         <button type="button" onClick={() => setShowNewPassword(!showNewPassword)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A8BD] hover:text-[#1A365D]">
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A8BD] hover:text-foreground">
                           {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
                       </div>
@@ -619,7 +619,7 @@ export default function ProfilePage() {
                           onChange={handleInputChange} placeholder="Confirm new password"
                           className={`${inputClass} pr-10`} />
                         <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A8BD] hover:text-[#1A365D]">
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A8BD] hover:text-foreground">
                           {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
                       </div>
@@ -630,19 +630,19 @@ export default function ProfilePage() {
 
               {/* ACTIONS */}
               {isEditing && (
-                <div className="flex flex-col-reverse gap-2 border-t border-[#E7EDF3] pt-4 sm:flex-row sm:justify-end">
+                <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
                   <button onClick={handleCancel} disabled={isLoading}
                     className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#C9D5E1]
-                      bg-white px-4 py-2 text-sm font-semibold text-[#526678]
+                      bg-card px-4 py-2 text-sm font-semibold text-[#526678]
                       transition-all hover:border-[#94A8BD] hover:bg-[#F4F7FA] disabled:opacity-50">
                     <X className="h-4 w-4" /> Cancel
                   </button>
                   <button onClick={handleSave} disabled={isLoading}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1A365D]
-                      px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-[#153475] disabled:opacity-50">
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-navy
+                      px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-navy disabled:opacity-50">
                     {isLoading ? (
                       <>
-                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-card border-t-transparent" />
                         Saving…
                       </>
                     ) : (
@@ -655,21 +655,21 @@ export default function ProfilePage() {
               )}
 
               {/* ACCOUNT INFO */}
-              <section className="border-t border-[#E7EDF3] pt-5">
-                <h3 className="mb-3 text-sm font-bold text-[#0F2440]">Account</h3>
+              <section className="border-t border-border pt-5">
+                <h3 className="mb-3 text-sm font-bold text-foreground">Account</h3>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  <div className="rounded-lg border border-[#E7EDF3] bg-[#F8FAFC] p-3">
+                  <div className="rounded-lg border border-border bg-muted p-3">
                     <p className="text-[10px] font-semibold uppercase tracking-wide text-[#94A8BD]">Role</p>
-                    <p className="mt-1 text-sm font-semibold capitalize text-[#0F2440]">
+                    <p className="mt-1 text-sm font-semibold capitalize text-foreground">
                       {user?.role === 'teacher' ? 'Tutor'
                         : user?.role === 'admin' ? 'Manager'
                           : user?.role === 'super_admin' || user?.role === 'superadmin' ? 'Director'
                             : user?.role?.replace('_', ' ') || 'Student'}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-[#E7EDF3] bg-[#F8FAFC] p-3">
+                  <div className="rounded-lg border border-border bg-muted p-3">
                     <p className="text-[10px] font-semibold uppercase tracking-wide text-[#94A8BD]">Student ID</p>
-                    <p className="mt-1 truncate text-sm font-semibold text-[#0F2440]" title={user?.id || 'N/A'}>
+                    <p className="mt-1 truncate text-sm font-semibold text-foreground" title={user?.id || 'N/A'}>
                       {user?.id || 'N/A'}
                     </p>
                   </div>
@@ -687,10 +687,10 @@ export default function ProfilePage() {
         </div>
 
         {/* ================= GALLERY ================= */}
-        <section id="profile-gallery" className="mt-4 rounded-xl border border-[#D9E2EC] bg-white p-4 shadow-sm sm:p-6">
+        <section id="profile-gallery" className="mt-4 rounded-xl border border-[#D9E2EC] bg-card p-4 shadow-sm sm:p-6">
           <div className="mb-4 flex items-center gap-2">
-            <ImageIcon className="h-4 w-4 text-[#1A365D]" />
-            <h2 className="text-sm font-bold text-[#0F2440]">Profile Gallery</h2>
+            <ImageIcon className="h-4 w-4 text-foreground" />
+            <h2 className="text-sm font-bold text-foreground">Profile Gallery</h2>
           </div>
           <p className="mb-3 text-xs text-[#64788A]">
             Upload photos to your gallery. Click "Set as Profile" on any photo to make it your profile image.
@@ -707,12 +707,12 @@ export default function ProfilePage() {
             submitLabel="Add photo"
           />
 
-          <div className="mt-5 border-t border-[#E7EDF3] pt-4">
-            <h3 className="mb-3 text-xs font-bold text-[#0F2440]">Your uploaded photos</h3>
+          <div className="mt-5 border-t border-border pt-4">
+            <h3 className="mb-3 text-xs font-bold text-foreground">Your uploaded photos</h3>
             {loadingFreshUser ? (
               <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="overflow-hidden rounded-lg border border-[#dfe5ec] bg-white shadow-sm">
+                  <div key={i} className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
                     <div className="aspect-square animate-pulse bg-slate-200" />
                     <div className="p-2"><div className="h-3 w-16 animate-pulse rounded bg-slate-200" /></div>
                   </div>
@@ -721,7 +721,7 @@ export default function ProfilePage() {
             ) : freshUser?.profileImageUrls && freshUser.profileImageUrls.length > 0 ? (
               <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
                 {freshUser.profileImageUrls.map((url, index) => (
-                  <div key={url} className="overflow-hidden rounded-lg border border-[#dfe5ec] bg-white shadow-sm">
+                  <div key={url} className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
                     <div className="relative aspect-square bg-slate-100">
                       <Image src={url} alt={`Profile photo ${index + 1}`} fill className="object-cover"
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />

@@ -145,26 +145,26 @@ function isSuggestedUser(value: unknown): value is SuggestedUser {
 
 function PostCardSkeleton() {
   return (
-    <div className="mb-4 overflow-hidden rounded-lg border border-[#e2e8f0] bg-white">
-      <div className="flex items-center gap-3 border-b border-[#e2e8f0] px-4 py-3">
-        <div className="h-10 w-10 animate-pulse rounded-full bg-[#f1f5f9]" />
+    <div className="mb-4 overflow-hidden rounded-lg border border-border bg-card">
+      <div className="flex items-center gap-3 border-b border-border px-4 py-3">
+        <div className="h-10 w-10 animate-pulse rounded-full bg-muted" />
         <div className="flex-1 space-y-2">
-          <div className="h-3 w-24 animate-pulse rounded bg-[#f1f5f9]" />
-          <div className="h-2.5 w-16 animate-pulse rounded bg-[#f1f5f9]" />
+          <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+          <div className="h-2.5 w-16 animate-pulse rounded bg-muted" />
         </div>
       </div>
-      <div className="aspect-square w-full animate-pulse bg-[#f1f5f9]" />
+      <div className="aspect-square w-full animate-pulse bg-muted" />
     </div>
   );
 }
 
 function StoriesSkeleton() {
   return (
-    <div className="mb-4 flex gap-3 rounded-xl border border-[#e2e8f0] bg-white p-3">
+    <div className="mb-4 flex gap-3 rounded-xl border border-border bg-card p-3">
       {Array.from({ length: 5 }).map((_, i) => (
         <div
           key={i}
-          className="h-20 w-20 shrink-0 animate-pulse rounded-xl bg-[#f1f5f9]"
+          className="h-20 w-20 shrink-0 animate-pulse rounded-xl bg-muted"
         />
       ))}
     </div>
@@ -322,20 +322,20 @@ export default function GalleryPage() {
   /* ────────────── Render ────────────── */
 
   return (
-    <main className="min-h-screen bg-[#f8fafc]">
+    <main className="min-h-screen bg-muted">
       <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
         {/* Header */}
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-[#0f172a]">Community Feed</h1>
-            <p className="mt-1 text-sm text-[#64748b]">
+            <h1 className="text-3xl font-bold text-foreground">Community Feed</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
               Photos and videos from your community
             </p>
           </div>
 
           <button
             onClick={() => setIsCreatePostModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1a365d] px-4 py-2.5 font-semibold text-white transition hover:bg-[#14294a] active:scale-95"
+            className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 font-semibold text-white transition hover:bg-navy active:scale-95"
           >
             <Plus className="h-5 w-5" />
             Create Post
@@ -397,17 +397,17 @@ export default function GalleryPage() {
                 </button>
               </div>
             ) : posts.length === 0 ? (
-              <div className="flex min-h-[400px] flex-col items-center justify-center rounded-lg border border-dashed border-[#cbd5e1] bg-white p-6">
-                <ImageIcon className="h-12 w-12 text-[#cbd5e1]" />
-                <h3 className="mt-3 text-lg font-semibold text-[#0f172a]">
+              <div className="flex min-h-[400px] flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card p-6">
+                <ImageIcon className="h-12 w-12 text-muted-foreground" />
+                <h3 className="mt-3 text-lg font-semibold text-foreground">
                   No posts yet
                 </h3>
-                <p className="mt-1 text-sm text-[#64748b]">
+                <p className="mt-1 text-sm text-muted-foreground">
                   Be the first to share a photo or video
                 </p>
                 <button
                   onClick={() => setIsCreatePostModalOpen(true)}
-                  className="mt-4 rounded-lg bg-[#1a365d] px-4 py-2 font-semibold text-white hover:bg-[#14294a]"
+                  className="mt-4 rounded-lg bg-navy px-4 py-2 font-semibold text-white hover:bg-navy"
                 >
                   Create First Post
                 </button>
@@ -450,10 +450,10 @@ export default function GalleryPage() {
                 <div ref={observerTarget} className="py-4">
                   {feedQuery.isFetchingNextPage ? (
                     <div className="flex justify-center">
-                      <Loader2 className="h-6 w-6 animate-spin text-[#1a365d]" />
+                      <Loader2 className="h-6 w-6 animate-spin text-foreground" />
                     </div>
                   ) : feedQuery.hasNextPage ? (
-                    <p className="text-center text-sm text-[#64748b]">
+                    <p className="text-center text-sm text-muted-foreground">
                       Scroll for more
                     </p>
                   ) : null}
@@ -469,7 +469,7 @@ export default function GalleryPage() {
                 {Array.from({ length: 2 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-64 animate-pulse rounded-lg border border-[#e2e8f0] bg-[#f1f5f9]"
+                    className="h-64 animate-pulse rounded-lg border border-border bg-muted"
                   />
                 ))}
               </div>
@@ -492,16 +492,16 @@ export default function GalleryPage() {
           <div
             role="dialog"
             aria-modal="true"
-            className="w-full max-w-2xl overflow-y-auto rounded-xl bg-white shadow-xl"
+            className="w-full max-w-2xl overflow-y-auto rounded-xl bg-card shadow-xl"
             style={{ maxHeight: '90vh' }}
           >
-            <div className="flex items-center justify-between border-b border-[#e2e8f0] p-4">
-              <h2 className="text-lg font-semibold text-[#0f172a]">
+            <div className="flex items-center justify-between border-b border-border p-4">
+              <h2 className="text-lg font-semibold text-foreground">
                 Create Post
               </h2>
               <button
                 onClick={() => setIsCreatePostModalOpen(false)}
-                className="rounded p-1 text-[#64748b] hover:bg-[#f1f5f9]"
+                className="rounded p-1 text-muted-foreground hover:bg-muted"
               >
                 <X className="h-5 w-5" />
               </button>

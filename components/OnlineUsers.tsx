@@ -81,7 +81,7 @@ export function OnlineUsers({ onlineUsers, currentUserId, currentUser }: OnlineU
       className="
         ml-2 flex min-w-0 max-w-[calc(100vw-168px)] overflow-hidden
         items-center gap-2
-        border-l border-[#DADCD3]
+        border-l border-border
         pl-2
         sm:ml-3 sm:max-w-[460px] sm:gap-3 sm:pl-3
       "
@@ -105,8 +105,8 @@ export function OnlineUsers({ onlineUsers, currentUserId, currentUser }: OnlineU
             className="
               flex items-center gap-2
               rounded-full
-              border border-[#DADCD3]
-              bg-[#F7F6F2]
+              border border-border
+              bg-muted
               px-2 py-1.5
               shadow-[0_1px_2px_rgba(18,32,59,0.04)]
               sm:px-2.5
@@ -117,17 +117,17 @@ export function OnlineUsers({ onlineUsers, currentUserId, currentUser }: OnlineU
             {/* User Info */}
             <div className="min-w-0 hidden sm:block">
               <p
-                className="text-[10px] font-extrabold leading-tight truncate text-[#B98A3E] sm:text-[11px]"
+                className="text-[10px] font-extrabold leading-tight truncate text-gold sm:text-[11px]"
                 title={user.fullName || `${user.firstName} ${user.lastName}`}
               >
                 {user.fullName || `${user.firstName} ${user.lastName}`}{user.hasVerifiedBadge && (<VerifiedBadge className="ml-1 inline h-3 w-3 align-[-2px]" />)}
                 {user.userId === currentUserId && (
-                  <span className="ml-1.5 text-[8px] font-mono uppercase text-[#2F6B45]">(You)</span>
+                  <span className="ml-1.5 text-[8px] font-mono uppercase text-gold">(You)</span>
                 )}
               </p>
               {user.techCenter && (
                 <p
-                  className="text-[8px] font-semibold leading-tight truncate text-[#5A6472] sm:text-[9px]"
+                  className="text-[8px] font-semibold leading-tight truncate text-muted-foreground sm:text-[9px]"
                   title={user.techCenter.name}
                 >
                   {user.techCenter.name}
@@ -143,7 +143,7 @@ export function OnlineUsers({ onlineUsers, currentUserId, currentUser }: OnlineU
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.3, delay: 0.4 }}
-            className="flex items-center justify-center w-7 h-7 rounded-full text-[9px] font-semibold border border-[#DADCD3] bg-[#F7F6F2] text-[#5A6472]"
+            className="flex items-center justify-center w-7 h-7 rounded-full text-[9px] font-semibold border border-border bg-muted text-muted-foreground"
           >
             +{additionalCount}
           </motion.div>

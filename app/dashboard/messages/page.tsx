@@ -484,12 +484,12 @@ export default function MessagesPage() {
   /* ── Gate: no auth ── */
   if (!currentUserId) {
     return (
-      <div className="flex min-h-[calc(100dvh-96px)] items-center justify-center bg-[#f8fafc] px-4">
+      <div className="flex min-h-[calc(100dvh-96px)] items-center justify-center bg-muted px-4">
         <div className="text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#eef2f8] text-[#1a365d]">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-muted text-foreground">
             <AlertCircle className="h-5 w-5" />
           </div>
-          <p className="mt-3 text-sm font-medium text-[#0f172a]">
+          <p className="mt-3 text-sm font-medium text-foreground">
             Please sign in to view messages
           </p>
         </div>
@@ -507,18 +507,18 @@ export default function MessagesPage() {
           : 'Failed to load data';
 
     return (
-      <div className="flex min-h-[calc(100dvh-96px)] items-center justify-center bg-[#f8fafc] px-4">
-        <div className="max-w-sm rounded-xl border border-red-100 bg-white p-6 text-center">
+      <div className="flex min-h-[calc(100dvh-96px)] items-center justify-center bg-muted px-4">
+        <div className="max-w-sm rounded-xl border border-red-100 bg-card p-6 text-center">
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-red-50 text-red-600">
             <AlertCircle className="h-5 w-5" />
           </div>
-          <h2 className="mt-3 text-sm font-semibold text-[#0f172a]">
+          <h2 className="mt-3 text-sm font-semibold text-foreground">
             Unable to load messages
           </h2>
-          <p className="mt-1 text-xs leading-5 text-[#64748b]">{errorMessage}</p>
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">{errorMessage}</p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1a365d] px-3 text-xs font-semibold text-white transition hover:bg-[#14294a]"
+            className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-navy px-3 text-xs font-semibold text-white transition hover:bg-navy"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
@@ -536,34 +536,34 @@ export default function MessagesPage() {
   const onlineUserIds = new Set(onlineUsers.map((u) => u.userId));
 
   return (
-    <div className="flex h-[calc(100dvh-96px)] min-h-[520px] w-full bg-[#f8fafc]">
-      <div className="mx-auto flex h-full w-full max-w-[1400px] gap-0 overflow-hidden rounded-none border-0 bg-white sm:m-3 sm:h-[calc(100dvh-120px)] sm:rounded-2xl sm:border sm:border-[#e2e8f0]">
+    <div className="flex h-[calc(100dvh-96px)] min-h-[520px] w-full bg-muted">
+      <div className="mx-auto flex h-full w-full max-w-[1400px] gap-0 overflow-hidden rounded-none border-0 bg-card sm:m-3 sm:h-[calc(100dvh-120px)] sm:rounded-2xl sm:border sm:border-border">
         {/* ── Sidebar ── */}
         <aside
           className={`${
             isConversationOpen ? 'hidden' : 'flex'
-          } h-full min-h-0 w-full flex-col border-r-0 bg-white lg:flex lg:w-[340px] lg:shrink-0 lg:border-r lg:border-[#e2e8f0] xl:w-[380px]`}
+          } h-full min-h-0 w-full flex-col border-r-0 bg-card lg:flex lg:w-[340px] lg:shrink-0 lg:border-r lg:border-border xl:w-[380px]`}
         >
           {/* Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-[#e2e8f0] px-4 py-3 sm:px-5">
+          <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3 sm:px-5">
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1a365d] text-white">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-navy text-white">
                 <MessageSquare className="h-3.5 w-3.5" />
               </div>
-              <h1 className="text-sm font-bold text-[#0f172a]">Messages</h1>
+              <h1 className="text-sm font-bold text-foreground">Messages</h1>
             </div>
             <button
               type="button"
               onClick={handleStartNewChat}
               aria-label="Start new chat"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white text-[#64748b] transition hover:bg-[#f8fafc] hover:text-[#1a365d]"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground"
             >
               <Plus className="h-4 w-4" />
             </button>
           </div>
 
           {/* Tabs */}
-          <div className="flex shrink-0 border-b border-[#e2e8f0] bg-white px-2">
+          <div className="flex shrink-0 border-b border-border bg-card px-2">
             <button
               type="button"
               onClick={() => {
@@ -573,21 +573,21 @@ export default function MessagesPage() {
               aria-current={activeTab === 'chats' ? 'page' : undefined}
               className={`relative flex-1 px-3 py-2.5 text-xs font-semibold transition ${
                 activeTab === 'chats'
-                  ? 'text-[#1a365d]'
-                  : 'text-[#64748b] hover:text-[#0f172a]'
+                  ? 'text-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <span className="inline-flex items-center gap-1.5">
                 <MessageSquare className="h-3.5 w-3.5" />
                 Chats
                 {conversations.length > 0 && (
-                  <span className="rounded-full bg-[#f1f5f9] px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-[#64748b]">
+                  <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-muted-foreground">
                     {conversations.length}
                   </span>
                 )}
               </span>
               {activeTab === 'chats' && (
-                <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-[#b98a3e]" />
+                <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-gold" />
               )}
             </button>
             <button
@@ -599,8 +599,8 @@ export default function MessagesPage() {
               aria-current={activeTab === 'users' ? 'page' : undefined}
               className={`relative flex-1 px-3 py-2.5 text-xs font-semibold transition ${
                 activeTab === 'users'
-                  ? 'text-[#1a365d]'
-                  : 'text-[#64748b] hover:text-[#0f172a]'
+                  ? 'text-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <span className="inline-flex items-center gap-1.5">
@@ -608,16 +608,16 @@ export default function MessagesPage() {
                 People
               </span>
               {activeTab === 'users' && (
-                <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-[#b98a3e]" />
+                <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-gold" />
               )}
             </button>
           </div>
 
           {/* Search */}
-          <div className="shrink-0 border-b border-[#e2e8f0] bg-white px-3 py-2.5">
+          <div className="shrink-0 border-b border-border bg-card px-3 py-2.5">
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#94a3b8]"
+                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
                 strokeWidth={2}
               />
               <input
@@ -634,14 +634,14 @@ export default function MessagesPage() {
                     ? 'Search conversations'
                     : 'Search people'
                 }
-                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-9 pr-9 text-xs text-[#0f172a] placeholder:text-[#94a3b8] outline-none transition focus:border-[#1a365d] focus:bg-white focus:ring-2 focus:ring-[#1a365d]/10"
+                className="h-9 w-full rounded-lg border border-border bg-muted pl-9 pr-9 text-xs text-foreground placeholder:text-muted-foreground outline-none transition focus:border-navy focus:bg-card focus:ring-2 focus:ring-navy/10"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={handleClearSearch}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#94a3b8] transition hover:bg-[#f1f5f9] hover:text-[#0f172a]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition hover:bg-muted hover:text-foreground"
                 >
                   <X className="h-3.5 w-3.5" strokeWidth={2} />
                 </button>
@@ -701,17 +701,17 @@ export default function MessagesPage() {
         <section
           className={`${
             isConversationOpen ? 'flex' : 'hidden'
-          } min-h-0 min-w-0 flex-1 flex-col bg-[#f8fafc] lg:flex`}
+          } min-h-0 min-w-0 flex-1 flex-col bg-muted lg:flex`}
         >
           {selectedUser && (
             <>
               {/* Chat header */}
-              <div className="relative flex shrink-0 items-center border-b border-[#e2e8f0] bg-white px-3 py-2.5 sm:px-4">
+              <div className="relative flex shrink-0 items-center border-b border-border bg-card px-3 py-2.5 sm:px-4">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <button
                     type="button"
                     onClick={handleBackToList}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#64748b] transition hover:bg-[#f8fafc] hover:text-[#0f172a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30 lg:hidden"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/30 lg:hidden"
                     aria-label="Back to conversations"
                   >
                     <ArrowLeft className="h-4 w-4" />
@@ -725,21 +725,21 @@ export default function MessagesPage() {
                         width={36}
                         height={36}
                         unoptimized
-                        className="h-9 w-9 rounded-full object-cover ring-2 ring-[#f1f5f9]"
+                        className="h-9 w-9 rounded-full object-cover ring-2 ring-border"
                       />
                     ) : (
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1a365d] text-xs font-bold text-white">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">
                         {initialsOf(selectedUserName)}
                       </div>
                     )}
                     {selectedUserIsOnline && (
-                      <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
+                      <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-card bg-emerald-500" />
                     )}
                   </div>
 
                   <div className="flex min-w-0 items-center gap-1">
                     <div className="min-w-0">
-                      <h2 className="truncate text-sm font-bold text-[#0f172a]">
+                      <h2 className="truncate text-sm font-bold text-foreground">
                         {selectedUserName}
                       </h2>
                       <div className="flex items-center gap-1.5 text-[11px]">
@@ -747,15 +747,15 @@ export default function MessagesPage() {
                           className={`font-medium ${
                             selectedUserIsOnline
                               ? 'text-emerald-600'
-                              : 'text-[#94a3b8]'
+                              : 'text-muted-foreground'
                           }`}
                         >
                           {selectedUserIsOnline ? 'Online' : 'Offline'}
                         </span>
                         {selectedUser.techCenter?.name && (
                           <>
-                            <span className="text-[#cbd5e1]">·</span>
-                            <span className="truncate text-[#64748b]">
+                            <span className="text-muted-foreground">·</span>
+                            <span className="truncate text-muted-foreground">
                               {selectedUser.techCenter.name}
                             </span>
                           </>
@@ -770,7 +770,7 @@ export default function MessagesPage() {
                         aria-label="Chat options"
                         aria-haspopup="menu"
                         aria-expanded={isChatMenuOpen}
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-lg text-[#64748b] transition hover:bg-[#f8fafc] hover:text-[#0f172a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/30"
                       >
                         <MoreVertical className="h-4 w-4" />
                       </button>
@@ -779,21 +779,21 @@ export default function MessagesPage() {
                         <div
                           role="menu"
                           aria-label="Chat options"
-                          className="absolute right-0 top-7 z-20 w-60 rounded-xl border border-[#e2e8f0] bg-white p-1.5 shadow-xl"
+                          className="absolute right-0 top-7 z-20 w-60 rounded-xl border border-border bg-card p-1.5 shadow-xl"
                         >
                       <Link
                         href={`/dashboard/students/${selectedUser.id}`}
                         role="menuitem"
                         onClick={() => setIsChatMenuOpen(false)}
-                        className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-[#0f172a] transition hover:bg-[#f8fafc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30"
+                        className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/30"
                       >
-                        <Users className="h-3.5 w-3.5 text-[#64748b]" />
+                        <Users className="h-3.5 w-3.5 text-muted-foreground" />
                         View profile
                       </Link>
 
-                      <div className="my-1 border-t border-[#f1f5f9]" />
+                      <div className="my-1 border-t border-border" />
 
-                      <p className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#94a3b8]">
+                      <p className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
                         Chat theme
                       </p>
 
@@ -816,7 +816,7 @@ export default function MessagesPage() {
                               ? 'Add a profile image to use this background'
                               : undefined
                           }
-                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs text-[#0f172a] transition hover:bg-[#f8fafc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30 disabled:cursor-wait disabled:opacity-60"
+                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/30 disabled:cursor-wait disabled:opacity-60"
                         >
                           <span
                             aria-hidden="true"
@@ -835,7 +835,7 @@ export default function MessagesPage() {
                             )}
                             {theme.id !== 'profile-image' && (
                               <>
-                                <span className="absolute left-1 top-1 h-1 w-2.5 rounded-full bg-white" />
+                                <span className="absolute left-1 top-1 h-1 w-2.5 rounded-full bg-card" />
                                 <span
                                   className="absolute bottom-1 right-1 h-1 w-3 rounded-full"
                                   style={{ backgroundColor: theme.preview }}
@@ -850,7 +850,7 @@ export default function MessagesPage() {
                             {theme.label}
                           </span>
                           {chatTheme === theme.id && (
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-[#b98a3e]">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-gold">
                               On
                             </span>
                           )}
@@ -902,10 +902,10 @@ export default function MessagesPage() {
                       </>
                     )}
                     <div className="relative z-10 flex flex-col items-center">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#1a365d] shadow-sm">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-foreground shadow-sm">
                         <Settings className="h-4 w-4" />
                       </div>
-                      <p className="mt-2 text-xs font-medium text-[#64748b]">
+                      <p className="mt-2 text-xs font-medium text-muted-foreground">
                         Conversation is ready. Send a message to begin.
                       </p>
                     </div>
@@ -918,20 +918,20 @@ export default function MessagesPage() {
           {/* Empty state (desktop) */}
           {!selectedUser && (
             <div className="hidden h-full flex-col items-center justify-center px-8 text-center lg:flex">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#1a365d] shadow-sm">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-card text-foreground shadow-sm">
                 <MessageSquare className="h-6 w-6" strokeWidth={1.6} />
               </div>
-              <h2 className="mt-4 text-sm font-bold text-[#0f172a]">
+              <h2 className="mt-4 text-sm font-bold text-foreground">
                 Select a conversation
               </h2>
-              <p className="mt-1 max-w-xs text-xs leading-5 text-[#64748b]">
+              <p className="mt-1 max-w-xs text-xs leading-5 text-muted-foreground">
                 Choose a chat from the list or start a new conversation with
                 someone.
               </p>
               <button
                 type="button"
                 onClick={handleStartNewChat}
-                className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1a365d] px-3 text-xs font-semibold text-white transition hover:bg-[#14294a]"
+                className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-navy px-3 text-xs font-semibold text-white transition hover:bg-navy"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Start new chat

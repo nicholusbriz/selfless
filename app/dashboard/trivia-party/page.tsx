@@ -36,7 +36,7 @@ export default function TriviaPartyPage() {
   }
 
   return (
-    <main className="flex min-h-[calc(100dvh-5rem)] w-full flex-col overflow-y-auto bg-white">
+    <main className="flex min-h-[calc(100dvh-5rem)] w-full flex-col overflow-y-auto bg-card">
       <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-4 py-3 sm:px-6">
         <Link
           href="/dashboard"

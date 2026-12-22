@@ -386,18 +386,18 @@ export default function AnnouncementsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA]">
+      <div className="min-h-screen bg-background">
         <div className="mx-auto max-w-5xl px-3 py-4 sm:px-5">
           <div className="mb-5 flex items-center gap-2.5">
-            <div className="h-9 w-9 animate-pulse rounded-md border border-[#E5E7EB] bg-white" />
-            <div className="h-5 w-px bg-[#E5E7EB]" />
-            <div className="h-4 w-40 animate-pulse rounded bg-[#E5E7EB]" />
+            <div className="h-9 w-9 animate-pulse rounded-md border border-border bg-card" />
+            <div className="h-5 w-px bg-border" />
+            <div className="h-4 w-40 animate-pulse rounded bg-border" />
           </div>
           <div className="space-y-3">
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-28 animate-pulse rounded-lg border border-[#E5E7EB] bg-white"
+                className="h-28 animate-pulse rounded-lg border border-border bg-card"
               />
             ))}
           </div>
@@ -412,22 +412,22 @@ export default function AnnouncementsPage() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F8F9FA] px-5">
-        <div className="w-full max-w-md rounded-lg border border-[#E5E7EB] bg-white p-6 text-center shadow-sm">
+      <div className="flex min-h-screen items-center justify-center bg-background px-5">
+        <div className="w-full max-w-md rounded-lg border border-border bg-card p-6 text-center shadow-sm">
           <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-red-50">
             <Bell className="h-5 w-5 text-red-600" />
           </div>
-          <h2 className="text-[15px] font-semibold text-[#1A2B4C]">
+          <h2 className="text-[15px] font-semibold text-foreground">
             Unable to load announcements
           </h2>
-          <p className="mt-1 text-[12.5px] text-[#6B7280]">
+          <p className="mt-1 text-[12.5px] text-muted-foreground">
             Something went wrong while loading the announcements.
           </p>
           <button
             onClick={() =>
               queryClient.invalidateQueries({ queryKey: ['announcements'] })
             }
-            className="mt-4 rounded-md bg-[#1A2B4C] px-4 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#263D66]"
+            className="mt-4 rounded-md bg-navy px-4 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-navy"
           >
             Try Again
           </button>
@@ -441,37 +441,37 @@ export default function AnnouncementsPage() {
   // ---------------------------------------------------------
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#1A2B4C]">
+    <div className="min-h-screen bg-background text-foreground">
       {/* =====================================================
           PAGE HEADER — Home button removed
       ====================================================== */}
 
-      <header className="border-b border-[#E5E7EB] bg-white">
+      <header className="border-b border-border bg-card">
         <div className="mx-auto max-w-5xl px-3 py-3.5 sm:px-5">
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => router.back()}
               aria-label="Go back"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#6B7280] transition-colors hover:border-[#C59B4C] hover:text-[#1A2B4C]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
 
-            <div className="mx-1 hidden h-5 w-px bg-[#E5E7EB] sm:block" />
+            <div className="mx-1 hidden h-5 w-px bg-border sm:block" />
 
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#EEF1F5]">
-                <Bell className="h-4 w-4 text-[#1A2B4C]" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted">
+                <Bell className="h-4 w-4 text-foreground" />
               </div>
 
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C59B4C]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gold">
                   Communication
                 </p>
-                <h1 className="mt-0.5 truncate text-[17px] font-bold leading-tight text-[#1A2B4C] sm:text-[18px]">
+                <h1 className="mt-0.5 truncate text-[17px] font-bold leading-tight text-foreground sm:text-[18px]">
                   Announcements
                 </h1>
-                <p className="text-[11.5px] text-[#6B7280]">
+                <p className="text-[11.5px] text-muted-foreground">
                   {announcements.length}{' '}
                   {announcements.length === 1
                     ? 'announcement'
@@ -497,7 +497,7 @@ export default function AnnouncementsPage() {
               setEditingAnnouncement(null);
               setFormData(INITIAL_FORM);
             }}
-            className="mb-4 flex w-full items-center justify-center gap-1.5 rounded-md bg-[#1A2B4C] px-4 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#263D66] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C] focus-visible:ring-offset-2"
+            className="mb-4 flex w-full items-center justify-center gap-1.5 rounded-md bg-navy px-4 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
             {showCreateForm ? 'Close Announcement Form' : 'Create Announcement'}
@@ -552,14 +552,14 @@ export default function AnnouncementsPage() {
 
         {/* ANNOUNCEMENTS */}
         {announcements.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#E5E7EB] bg-white px-5 py-12 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F3F4F6]">
-              <Bell className="h-5 w-5 text-[#9CA3AF]" />
+          <div className="rounded-lg border border-dashed border-border bg-card px-5 py-12 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+              <Bell className="h-5 w-5 text-muted-foreground" />
             </div>
-            <h3 className="mt-3 text-[13.5px] font-semibold text-[#1A2B4C]">
+            <h3 className="mt-3 text-[13.5px] font-semibold text-foreground">
               No announcements yet
             </h3>
-            <p className="mx-auto mt-1 max-w-md text-[12px] text-[#6B7280]">
+            <p className="mx-auto mt-1 max-w-md text-[12px] text-muted-foreground">
               There are currently no announcements available. Create the first
               announcement to keep students informed.
             </p>
@@ -575,7 +575,7 @@ export default function AnnouncementsPage() {
                   duration: 0.22,
                   delay: Math.min(index * 0.03, 0.18),
                 }}
-                className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(26,43,76,0.04)] transition-colors hover:border-[#C59B4C]/40"
+                className="overflow-hidden rounded-lg border border-border bg-card shadow-[0_1px_2px_rgba(26,43,76,0.04)] transition-colors hover:border-gold/40"
               >
                 {/* Announcement header */}
                 <div
@@ -591,10 +591,10 @@ export default function AnnouncementsPage() {
                         width={36}
                         height={36}
                         unoptimized
-                        className="h-9 w-9 shrink-0 rounded-full border border-[#E5E7EB] object-cover"
+                        className="h-9 w-9 shrink-0 rounded-full border border-border object-cover"
                       />
                     ) : (
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1A2B4C] text-[11px] font-bold text-white">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-[11px] font-bold text-white">
                         {announcement.author.firstName.charAt(0)}
                         {announcement.author.lastName.charAt(0)}
                       </div>
@@ -604,7 +604,7 @@ export default function AnnouncementsPage() {
                     <div className="min-w-0 flex-1">
                       <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
                         {announcement.isGlobal && (
-                          <span className="rounded border border-[#EEF1F5] bg-[#EEF1F5] px-1.5 py-0.5 text-[10px] font-semibold text-[#1A2B4C]">
+                          <span className="rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-foreground">
                             Global
                           </span>
                         )}
@@ -615,24 +615,24 @@ export default function AnnouncementsPage() {
                         )}
                       </div>
 
-                      <h3 className="text-[13.5px] font-semibold leading-5 text-[#1A2B4C] sm:text-[14.5px]">
+                      <h3 className="text-[13.5px] font-semibold leading-5 text-foreground sm:text-[14.5px]">
                         {announcement.title}
                       </h3>
 
-                      <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-[#6B7280]">
-                        <span className="font-medium text-[#4B5646]">
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-muted-foreground">
+                        <span className="font-medium text-muted-foreground">
                           {announcement.author.firstName}{' '}
                           {announcement.author.lastName}
                         </span>
                         {announcement.author.hasVerifiedBadge && (
                           <VerifiedBadge className="h-3.5 w-3.5" />
                         )}
-                        <span className="hidden text-[#D1D5DB] sm:inline">·</span>
+                        <span className="hidden text-muted-foreground sm:inline">·</span>
                         <span>{getRoleLabel(announcement.author.role)}</span>
                         {announcement.author.role.name === 'super_admin' &&
                           announcement.author.techCenter && (
                             <>
-                              <span className="hidden text-[#D1D5DB] sm:inline">
+                              <span className="hidden text-muted-foreground sm:inline">
                                 ·
                               </span>
                               <span>
@@ -642,11 +642,11 @@ export default function AnnouncementsPage() {
                           )}
                         {announcement.deadline && (
                           <>
-                            <span className="hidden text-[#D1D5DB] sm:inline">
+                            <span className="hidden text-muted-foreground sm:inline">
                               ·
                             </span>
                             <span className="flex items-center gap-1">
-                              <Calendar className="h-3 w-3 text-[#C59B4C]" />
+                              <Calendar className="h-3 w-3 text-gold" />
                               Deadline: {formatDate(announcement.deadline)}
                             </span>
                           </>
@@ -666,7 +666,7 @@ export default function AnnouncementsPage() {
                             ? 'Collapse announcement'
                             : 'Expand announcement'
                         }
-                        className="flex h-8 w-8 items-center justify-center rounded-md text-[#6B7280] transition-colors hover:bg-[#F8F9FA] hover:text-[#1A2B4C]"
+                        className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
                       >
                         {!collapsedAnnouncements.has(announcement.id) ? (
                           <ChevronUp className="h-4 w-4" />
@@ -700,19 +700,19 @@ export default function AnnouncementsPage() {
                       transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-[#E5E7EB] bg-[#F8F9FA] px-3.5 py-3.5 sm:px-4">
+                      <div className="border-t border-border bg-background px-3.5 py-3.5 sm:px-4">
                         <div className="sm:pl-[3rem]">
-                          <p className="whitespace-pre-wrap text-[12.5px] leading-6 text-[#4B5646] sm:text-[13px]">
+                          <p className="whitespace-pre-wrap text-[12.5px] leading-6 text-muted-foreground sm:text-[13px]">
                             {announcement.content}
                           </p>
-                          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[10.5px] text-[#9CA3AF]">
+                          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[10.5px] text-muted-foreground">
                             <span>
                               Published {formatDate(announcement.createdAt)}
                             </span>
                             {announcement.deadline && (
                               <>
                                 <span>·</span>
-                                <span className="font-medium text-[#6B7280]">
+                                <span className="font-medium text-muted-foreground">
                                   Deadline {formatDate(announcement.deadline)}
                                 </span>
                               </>
@@ -774,16 +774,16 @@ function AnnouncementForm({
   allowGlobal,
 }: AnnouncementFormProps) {
   return (
-    <div className="rounded-lg border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-5">
+    <div className="rounded-lg border border-border bg-card p-4 shadow-sm sm:p-5">
       {/* Form heading */}
-      <div className="mb-4 border-b border-[#E5E7EB] pb-3">
+      <div className="mb-4 border-b border-border pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#EEF1F5]">
-            <Bell className="h-4 w-4 text-[#1A2B4C]" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-muted">
+            <Bell className="h-4 w-4 text-foreground" />
           </div>
           <div>
-            <h3 className="text-[14px] font-semibold text-[#1A2B4C]">{title}</h3>
-            <p className="text-[11.5px] text-[#6B7280]">
+            <h3 className="text-[14px] font-semibold text-foreground">{title}</h3>
+            <p className="text-[11.5px] text-muted-foreground">
               Share important information with students.
             </p>
           </div>
@@ -795,7 +795,7 @@ function AnnouncementForm({
         <div>
           <label
             htmlFor="announcement-title"
-            className="mb-1.5 block text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#4B5646]"
+            className="mb-1.5 block text-[11.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground"
           >
             Title
           </label>
@@ -806,7 +806,7 @@ function AnnouncementForm({
             onChange={(e) =>
               setFormData({ ...formData, title: e.target.value })
             }
-            className="w-full rounded-md border border-[#E5E7EB] bg-white px-3 py-2 text-[13px] text-[#1A2B4C] placeholder-[#9CA3AF] outline-none transition-colors focus:border-[#C59B4C] focus:ring-2 focus:ring-[#C59B4C]/15"
+            className="w-full rounded-md border border-border bg-card px-3 py-2 text-[13px] text-foreground placeholder-muted-foreground outline-none transition-colors focus:border-gold focus:ring-2 focus:ring-gold/15"
             placeholder="Enter announcement title"
           />
         </div>
@@ -815,7 +815,7 @@ function AnnouncementForm({
         <div>
           <label
             htmlFor="announcement-content"
-            className="mb-1.5 block text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#4B5646]"
+            className="mb-1.5 block text-[11.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground"
           >
             Description
           </label>
@@ -825,7 +825,7 @@ function AnnouncementForm({
             onChange={(e) =>
               setFormData({ ...formData, content: e.target.value })
             }
-            className="min-h-[120px] w-full resize-y rounded-md border border-[#E5E7EB] bg-white px-3 py-2 text-[13px] leading-6 text-[#1A2B4C] placeholder-[#9CA3AF] outline-none transition-colors focus:border-[#C59B4C] focus:ring-2 focus:ring-[#C59B4C]/15"
+            className="min-h-[120px] w-full resize-y rounded-md border border-border bg-card px-3 py-2 text-[13px] leading-6 text-foreground placeholder-muted-foreground outline-none transition-colors focus:border-gold focus:ring-2 focus:ring-gold/15"
             placeholder="Write the announcement details..."
           />
         </div>
@@ -834,10 +834,10 @@ function AnnouncementForm({
         <div>
           <label
             htmlFor="announcement-deadline"
-            className="mb-1.5 block text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#4B5646]"
+            className="mb-1.5 block text-[11.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground"
           >
             Deadline{' '}
-            <span className="font-normal normal-case tracking-normal text-[#9CA3AF]">
+            <span className="font-normal normal-case tracking-normal text-muted-foreground">
               (Optional)
             </span>
           </label>
@@ -850,11 +850,11 @@ function AnnouncementForm({
                 setFormData({ ...formData, deadline: e.target.value })
               }
               min={new Date().toISOString().slice(0, 16)}
-              className="w-full rounded-md border border-[#E5E7EB] bg-white px-3 py-2 pr-10 text-[13px] text-[#1A2B4C] outline-none transition-colors focus:border-[#C59B4C] focus:ring-2 focus:ring-[#C59B4C]/15"
+              className="w-full rounded-md border border-border bg-card px-3 py-2 pr-10 text-[13px] text-foreground outline-none transition-colors focus:border-gold focus:ring-2 focus:ring-gold/15"
             />
-            <Calendar className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]" />
+            <Calendar className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           </div>
-          <p className="mt-1 text-[11px] text-[#9CA3AF]">
+          <p className="mt-1 text-[11px] text-muted-foreground">
             Select a date and time if this announcement has a deadline.
           </p>
         </div>
@@ -862,7 +862,7 @@ function AnnouncementForm({
         {allowGlobal ? (
           <label
             htmlFor={`global-${title}`}
-            className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#E5E7EB] bg-[#F8F9FA] p-3 transition-colors hover:bg-[#F3F4F6]"
+            className="flex cursor-pointer items-start gap-2.5 rounded-md border border-border bg-background p-3 transition-colors hover:bg-muted"
           >
             <input
               id={`global-${title}`}
@@ -871,20 +871,20 @@ function AnnouncementForm({
               onChange={(e) =>
                 setFormData({ ...formData, isGlobal: e.target.checked })
               }
-              className="mt-0.5 h-3.5 w-3.5 rounded border-[#D1D5DB] text-[#1A2B4C] focus:ring-[#C59B4C]"
+              className="mt-0.5 h-3.5 w-3.5 rounded border-border text-foreground focus:ring-gold"
             />
             <span>
-              <span className="block text-[12.5px] font-semibold text-[#1A2B4C]">
+              <span className="block text-[12.5px] font-semibold text-foreground">
                 Global announcement
               </span>
-              <span className="mt-0.5 block text-[11.5px] leading-5 text-[#6B7280]">
+              <span className="mt-0.5 block text-[11.5px] leading-5 text-muted-foreground">
                 Mark this to show the announcement to all students and teachers
                 across every tech center.
               </span>
             </span>
           </label>
         ) : (
-          <p className="rounded-md border border-[#E5E7EB] bg-[#F8F9FA] p-3 text-[11.5px] leading-5 text-[#6B7280]">
+          <p className="rounded-md border border-border bg-background p-3 text-[11.5px] leading-5 text-muted-foreground">
             This announcement will be visible to users in your tech center.
           </p>
         )}
@@ -894,14 +894,14 @@ function AnnouncementForm({
           <button
             onClick={onCancel}
             disabled={isPending}
-            className="rounded-md border border-[#E5E7EB] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#4B5646] transition-colors hover:border-[#C59B4C] hover:bg-[#F8F9FA] disabled:opacity-50 sm:w-auto"
+            className="rounded-md border border-border bg-card px-4 py-2 text-[12.5px] font-semibold text-muted-foreground transition-colors hover:border-gold hover:bg-background disabled:opacity-50 sm:w-auto"
           >
             Cancel
           </button>
           <button
             onClick={onSubmit}
             disabled={isPending}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[#1A2B4C] px-4 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#263D66] disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-navy px-4 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isPending ? (
               <>
@@ -963,7 +963,7 @@ function AnnouncementMenu({
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Announcement options"
         aria-expanded={isOpen}
-        className="flex h-8 w-8 items-center justify-center rounded-md text-[#6B7280] transition-colors hover:bg-[#F8F9FA] hover:text-[#1A2B4C]"
+        className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
       >
         <MoreVertical className="h-3.5 w-3.5" />
       </button>
@@ -975,7 +975,7 @@ function AnnouncementMenu({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.97 }}
             transition={{ duration: 0.14 }}
-            className="absolute right-0 top-full z-30 mt-1 w-32 overflow-hidden rounded-md border border-[#E5E7EB] bg-white py-1 shadow-lg"
+            className="absolute right-0 top-full z-30 mt-1 w-32 overflow-hidden rounded-md border border-border bg-card py-1 shadow-lg"
           >
             {canEdit && (
               <button
@@ -984,9 +984,9 @@ function AnnouncementMenu({
                   setIsOpen(false);
                   onEdit();
                 }}
-                className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-[12px] font-medium text-[#1A2B4C] transition-colors hover:bg-[#F8F9FA]"
+                className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-[12px] font-medium text-foreground transition-colors hover:bg-background"
               >
-                <Edit className="h-3 w-3 text-[#C59B4C]" />
+                <Edit className="h-3 w-3 text-gold" />
                 Edit
               </button>
             )}

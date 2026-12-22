@@ -209,7 +209,7 @@ function ActionMenu({
         aria-expanded={isOpen}
         className={`flex h-7 w-7 items-center justify-center rounded-md border transition-colors ${isOpen
           ? 'border-[var(--line-strong)] bg-[var(--surface-3)] text-[var(--ink)]'
-          : 'border-[var(--line)] bg-white text-[var(--ink-4)] hover:border-[var(--line-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]'
+          : 'border-[var(--line)] bg-card text-[var(--ink-4)] hover:border-[var(--line-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]'
           }`}
       >
         <MoreVertical className="h-3.5 w-3.5" />
@@ -222,7 +222,7 @@ function ActionMenu({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.12 }}
-            className="absolute right-0 top-[calc(100%+6px)] z-[9999] w-52 overflow-hidden rounded-lg border border-[var(--line)] bg-white p-1 shadow-lg"
+            className="absolute right-0 top-[calc(100%+6px)] z-[9999] w-52 overflow-hidden rounded-lg border border-[var(--line)] bg-card p-1 shadow-lg"
           >
             {children}
           </motion.div>
@@ -323,7 +323,7 @@ function SwitchDropdown({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.12 }}
-            className="absolute right-0 top-[calc(100%+6px)] z-[9999] w-56 overflow-hidden rounded-lg border border-[var(--line)] bg-white p-1 shadow-lg"
+            className="absolute right-0 top-[calc(100%+6px)] z-[9999] w-56 overflow-hidden rounded-lg border border-[var(--line)] bg-card p-1 shadow-lg"
           >
             <div className="px-2.5 py-1.5">
               <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
@@ -1979,7 +1979,7 @@ export default function CleaningPage() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
           title="Back to top"
-          className="fixed bottom-4 left-3 z-40 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--ink)] shadow-md transition-all hover:-translate-y-0.5 hover:border-[var(--brass)] hover:bg-[var(--surface-2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brass)] focus-visible:ring-offset-2 sm:left-5"
+          className="fixed bottom-4 left-3 z-40 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-card text-[var(--ink)] shadow-md transition-all hover:-translate-y-0.5 hover:border-[var(--brass)] hover:bg-[var(--surface-2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brass)] focus-visible:ring-offset-2 sm:left-5"
         >
           <ArrowUp className="h-4 w-4" strokeWidth={2.5} />
         </button>

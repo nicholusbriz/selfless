@@ -14,8 +14,8 @@ export default function OverviewPage() {
   return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#E8A33D] mx-auto mb-4"></div>
-        <p className="text-[#A79C8C]">Redirecting to home...</p>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold mx-auto mb-4"></div>
+        <p className="text-muted-foreground">Redirecting to home...</p>
       </div>
     </div>
   );

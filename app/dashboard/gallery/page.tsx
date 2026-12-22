@@ -143,11 +143,11 @@ function isMediaItem(value: unknown): value is MediaItem {
 
 function PostCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-xl border border-[#e2e8f0] bg-white">
-      <div className="aspect-video w-full animate-pulse bg-[#f1f5f9]" />
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="aspect-video w-full animate-pulse bg-muted" />
       <div className="space-y-2 p-3">
-        <div className="h-3 w-1/2 animate-pulse rounded bg-[#f1f5f9]" />
-        <div className="h-3 w-3/4 animate-pulse rounded bg-[#f1f5f9]" />
+        <div className="h-3 w-1/2 animate-pulse rounded bg-muted" />
+        <div className="h-3 w-3/4 animate-pulse rounded bg-muted" />
       </div>
     </div>
   );
@@ -160,9 +160,9 @@ function StoriesSkeleton() {
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="flex shrink-0 flex-col items-center gap-2">
             <div className="h-[88px] w-[88px] animate-pulse rounded-full bg-[#e8edf4] p-[3px]">
-              <div className="h-full w-full animate-pulse rounded-full bg-[#f1f5f9]" />
+              <div className="h-full w-full animate-pulse rounded-full bg-muted" />
             </div>
-            <div className="h-2.5 w-12 animate-pulse rounded bg-[#f1f5f9]" />
+            <div className="h-2.5 w-12 animate-pulse rounded bg-muted" />
           </div>
         ))}
       </div>
@@ -251,10 +251,10 @@ function SponsoredCreators({ users }: { users: SuggestedUser[] }) {
   return (
     <div>
       <div className="mb-2.5 flex items-center gap-2">
-        <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#C59B4C]">
+        <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-gold">
           Sponsored
         </p>
-        <span className="rounded-full bg-[#f1f5f9] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#64748b]">
+        <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted-foreground">
           Creators to follow
         </span>
       </div>
@@ -266,7 +266,7 @@ function SponsoredCreators({ users }: { users: SuggestedUser[] }) {
         {users.map((u) => (
           <div
             key={u.id}
-            className="flex h-[230px] w-[170px] shrink-0 flex-col items-center rounded-xl border border-[#e2e8f0] bg-white px-2.5 py-3 shadow-sm"
+            className="flex h-[230px] w-[170px] shrink-0 flex-col items-center rounded-xl border border-border bg-card px-2.5 py-3 shadow-sm"
           >
             <div className="mb-2.5 flex justify-center">
               {u.profileImageUrl ? (
@@ -275,10 +275,10 @@ function SponsoredCreators({ users }: { users: SuggestedUser[] }) {
                   alt={`${u.firstName} ${u.lastName}`}
                   width={56}
                   height={56}
-                  className="h-14 w-14 rounded-full border-2 border-white object-cover shadow-sm"
+                  className="h-14 w-14 rounded-full border-2 border-card object-cover shadow-sm"
                 />
               ) : (
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-[#eef2f8] text-base font-bold text-[#1a365d] shadow-sm">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-card bg-muted text-base font-bold text-foreground shadow-sm">
                   {u.firstName[0]}
                   {u.lastName[0]}
                 </div>
@@ -286,7 +286,7 @@ function SponsoredCreators({ users }: { users: SuggestedUser[] }) {
             </div>
             <p className="flex items-center justify-center gap-1 text-center">
               <span
-                className="line-clamp-2 text-[11px] font-bold leading-tight text-[#0f172a]"
+                className="line-clamp-2 text-[11px] font-bold leading-tight text-foreground"
                 title={`${u.firstName} ${u.lastName}`}
               >
                 {u.firstName} {u.lastName}
@@ -296,22 +296,22 @@ function SponsoredCreators({ users }: { users: SuggestedUser[] }) {
               )}
             </p>
             {u.techCenter?.name && (
-              <p className="mt-0.5 truncate text-center text-[9px] font-medium text-[#94A3B8]">
+              <p className="mt-0.5 truncate text-center text-[9px] font-medium text-muted-foreground">
                 {u.techCenter.name}
               </p>
             )}
             {u.bio && (
-              <p className="mt-1 min-h-[44px] flex-1 overflow-y-auto text-center text-[9.5px] leading-3.5 text-[#64748b] [scrollbar-width:thin]">
+              <p className="mt-1 min-h-[44px] flex-1 overflow-y-auto text-center text-[9.5px] leading-3.5 text-muted-foreground [scrollbar-width:thin]">
                 {u.bio}
               </p>
             )}
             {!u.bio && <div className="flex-1" />}
-            <p className="mt-0.5 text-center text-[9px] font-semibold tabular-nums text-[#94A3B8]">
+            <p className="mt-0.5 text-center text-[9px] font-semibold tabular-nums text-muted-foreground">
               {u.followersCount} {u.followersCount === 1 ? 'follower' : 'followers'}
             </p>
             <div className="mt-auto flex w-full justify-center pt-1.5">
               {u.isSelf ? (
-                <span className="rounded-full bg-[#eef2f8] px-3 py-1 text-[10px] font-semibold text-[#1a365d]">
+                <span className="rounded-full bg-muted px-3 py-1 text-[10px] font-semibold text-foreground">
                   You
                 </span>
               ) : (
@@ -332,7 +332,7 @@ function SponsoredCreators({ users }: { users: SuggestedUser[] }) {
           }
           aria-label="Scroll to discover more creators"
           title="Scroll to discover more"
-          className="absolute -right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#1a365d] shadow-sm transition hover:bg-[#f1f5f9]"
+          className="absolute -right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition hover:bg-muted"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -379,8 +379,8 @@ function PostFollowButton({
       disabled={pending}
       className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition active:scale-95 disabled:opacity-60 ${
         following
-          ? 'border border-[#e2e8f0] bg-white text-[#64748b] hover:bg-[#f1f5f9]'
-          : 'bg-[#1a365d] text-white hover:bg-[#14294a]'
+          ? 'border border-border bg-card text-muted-foreground hover:bg-muted'
+          : 'bg-navy text-white hover:bg-navy'
       }`}
     >
       {pending ? '…' : following ? 'Following' : 'Follow'}
@@ -807,8 +807,8 @@ export default function GalleryPage() {
       label: 'Total posts',
       value: visibleCount,
       icon: ImageIcon,
-      tone: 'bg-white text-[#0f172a] border-[#e2e8f0]',
-      accent: 'text-[#0f172a]',
+      tone: 'bg-card text-foreground border-border',
+      accent: 'text-foreground',
     },
     {
       label: 'Live in feed',
@@ -836,7 +836,7 @@ export default function GalleryPage() {
   /* ────────────── Render ────────────── */
 
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
+    <main className="min-h-screen bg-muted text-foreground">
 
       {/* ── Full-width header: stories + filters + actions ── */}
       <div className="w-full px-3 pt-4 pb-0 sm:px-6">
@@ -878,8 +878,8 @@ export default function GalleryPage() {
                       className="flex shrink-0 flex-col items-center gap-2 focus:outline-none group"
                     >
                       {/* gradient ring */}
-                      <div className="rounded-full p-[3px] bg-gradient-to-tr from-[#1a365d] via-[#3182ce] to-[#90cdf4] shadow-md group-hover:shadow-lg transition-shadow">
-                        <div className="rounded-full p-[2.5px] bg-[#f8fafc]">
+                      <div className="rounded-full p-[3px] bg-gradient-to-tr from-navy via-chart-4 to-[#90cdf4] shadow-md group-hover:shadow-lg transition-shadow">
+                        <div className="rounded-full p-[2.5px] bg-muted">
                           {u.profileImageUrl ? (
                             <Image
                               src={u.profileImageUrl}
@@ -891,7 +891,7 @@ export default function GalleryPage() {
                             />
                           ) : (
                             <div
-                              className="flex items-center justify-center rounded-full bg-gradient-to-br from-[#1a365d] to-[#2b6cb0] text-lg font-bold text-white tracking-wide"
+                              className="flex items-center justify-center rounded-full bg-gradient-to-br from-navy to-[#2b6cb0] text-lg font-bold text-white tracking-wide"
                               style={{ width: 82, height: 82 }}
                             >
                               {initials}
@@ -899,10 +899,10 @@ export default function GalleryPage() {
                           )}
                         </div>
                       </div>
-                      <span className="max-w-[72px] truncate text-[11px] font-semibold text-[#334155] group-hover:text-[#1a365d] transition-colors">
+                      <span className="max-w-[72px] truncate text-[11px] font-semibold text-muted-foreground group-hover:text-foreground transition-colors">
                         {u.firstName}
                       </span>
-                      <span className="text-[9px] font-medium leading-none text-[#94A3B8]">
+                      <span className="text-[9px] font-medium leading-none text-muted-foreground">
                         View posts
                       </span>
                     </button>
@@ -919,7 +919,7 @@ export default function GalleryPage() {
           <div
             role="group"
             aria-label="Filter posts"
-            className="flex items-center gap-1 overflow-x-auto rounded-full border border-[#e2e8f0] bg-white p-1 shadow-sm scrollbar-none"
+            className="flex items-center gap-1 overflow-x-auto rounded-full border border-border bg-card p-1 shadow-sm scrollbar-none"
           >
             {(
               [
@@ -934,8 +934,8 @@ export default function GalleryPage() {
                 aria-pressed={activeFilter === f}
                 onClick={() => setActiveFilter(f)}
                 className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all duration-200 active:scale-95 sm:px-4 sm:text-xs ${activeFilter === f
-                  ? 'bg-[#1a365d] text-white shadow-sm'
-                  : 'text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]'
+                  ? 'bg-navy text-white shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                   }`}
               >
                 {label}
@@ -951,7 +951,7 @@ export default function GalleryPage() {
               onClick={handleRefresh}
               disabled={isRefreshing}
               aria-busy={isRefreshing}
-              className="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#f1f5f9] disabled:opacity-60 sm:h-8 sm:w-8"
+              className="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted disabled:opacity-60 sm:h-8 sm:w-8"
               aria-label="Refresh posts"
             >
               <RefreshCw className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -961,7 +961,7 @@ export default function GalleryPage() {
             <button
               type="button"
               onClick={() => setIsCreatePostModalOpen(true)}
-              className="shrink-0 inline-flex h-7 items-center gap-1 rounded-full bg-[#1a365d] px-2.5 text-[11px] font-semibold text-white transition hover:bg-[#14294a] active:scale-95 sm:h-8 sm:px-3 sm:text-xs"
+              className="shrink-0 inline-flex h-7 items-center gap-1 rounded-full bg-navy px-2.5 text-[11px] font-semibold text-white transition hover:bg-navy active:scale-95 sm:h-8 sm:px-3 sm:text-xs"
             >
               <Plus className="h-3.5 w-3.5" />
               Post
@@ -997,7 +997,7 @@ export default function GalleryPage() {
               ? Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-[68px] animate-pulse rounded-xl border border-[#e2e8f0] bg-[#f1f5f9]"
+                  className="h-[68px] animate-pulse rounded-xl border border-border bg-muted"
                 />
               ))
               : statCards.map(({ label, value, icon: Icon, tone, accent }) => (
@@ -1023,13 +1023,13 @@ export default function GalleryPage() {
             {/* User posts filter chip */}
             {userPostsFilter && (
               <div className="mb-3 flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1a365d]/20 bg-[#eef2f8] px-3 py-1 text-xs font-semibold text-[#1a365d]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-navy/20 bg-muted px-3 py-1 text-xs font-semibold text-foreground">
                   Posts by {userPostsFilter.name}
                   <button
                     type="button"
                     onClick={() => setUserPostsFilter(null)}
                     aria-label="Clear user filter"
-                    className="rounded-full p-0.5 hover:bg-[#1a365d]/10"
+                    className="rounded-full p-0.5 hover:bg-navy/10"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -1045,24 +1045,24 @@ export default function GalleryPage() {
                 ))}
               </div>
             ) : activeError ? (
-              <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl border border-red-100 bg-white px-4 text-center">
+              <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl border border-red-100 bg-card px-4 text-center">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600">
                   <AlertCircle className="h-5 w-5" />
                 </div>
                 <h3 className="mt-3 text-sm font-semibold">Could not load posts</h3>
-                <p className="mt-1 text-xs text-[#64748b]">Please try again.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Please try again.</p>
                 <button
                   type="button"
                   onClick={handleTryAgain}
-                  className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#1a365d] px-3 text-xs font-semibold text-white hover:bg-[#14294a]"
+                  className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-navy px-3 text-xs font-semibold text-white hover:bg-navy"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   Try again
                 </button>
               </div>
             ) : visibleItems.length === 0 ? (
-              <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl border border-dashed border-[#cbd5e1] bg-white px-4 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f1f5f9] text-[#334155]">
+              <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card px-4 text-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-muted text-muted-foreground">
                   <ImageIcon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-3 text-sm font-semibold">
@@ -1074,7 +1074,7 @@ export default function GalleryPage() {
                         ? 'Your feed starts here'
                         : `No ${activeFilter} to show`}
                 </h3>
-                <p className="mt-1 max-w-sm text-xs leading-5 text-[#64748b]">
+                <p className="mt-1 max-w-sm text-xs leading-5 text-muted-foreground">
                   {activeFilter === 'mine'
                     ? 'Share your first photo or video.'
                     : activeFilter === 'saved'
@@ -1087,7 +1087,7 @@ export default function GalleryPage() {
                   <button
                     type="button"
                     onClick={() => setIsCreatePostModalOpen(true)}
-                    className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#1a365d] px-3 text-xs font-semibold text-white hover:bg-[#14294a]"
+                    className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-navy px-3 text-xs font-semibold text-white hover:bg-navy"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Create your first post
@@ -1096,7 +1096,7 @@ export default function GalleryPage() {
                   <button
                     type="button"
                     onClick={() => setActiveFilter('all')}
-                    className="mt-3 text-xs font-semibold text-[#1a365d] hover:underline"
+                    className="mt-3 text-xs font-semibold text-foreground hover:underline"
                   >
                     Show all posts
                   </button>
@@ -1126,7 +1126,7 @@ export default function GalleryPage() {
                     return (
                       <Fragment key={item.id}>
                       <article
-                        className="group overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+                        className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
                       >
                         <div className="flex flex-col flex-1 overflow-hidden">
                           <div className="flex items-center gap-2 px-3 py-2.5">
@@ -1139,7 +1139,7 @@ export default function GalleryPage() {
                                     name: `${item.user!.firstName} ${item.user!.lastName}`,
                                   })
                                 }
-                                className="shrink-0 rounded-full transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]"
+                                className="shrink-0 rounded-full transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
                                 aria-label={`Show posts by ${item.user.firstName} ${item.user.lastName}`}
                               >
                                 {item.user.profileImageUrl ? (
@@ -1148,17 +1148,17 @@ export default function GalleryPage() {
                                     alt={`${item.user.firstName} ${item.user.lastName}`}
                                     width={32}
                                     height={32}
-                                    className="h-8 w-8 rounded-full object-cover ring-1 ring-[#e2e8f0]"
+                                    className="h-8 w-8 rounded-full object-cover ring-1 ring-border"
                                   />
                                 ) : (
-                                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eef2f8] text-xs font-bold text-[#1a365d] ring-1 ring-[#e2e8f0]">
+                                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-xs font-bold text-foreground ring-1 ring-border">
                                     {item.user.firstName[0]}
                                     {item.user.lastName[0]}
                                   </div>
                                 )}
                               </button>
                             ) : (
-                              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eef2f8] text-xs font-bold text-[#1a365d]">
+                              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-xs font-bold text-foreground">
                                 U
                               </div>
                             )}
@@ -1178,7 +1178,7 @@ export default function GalleryPage() {
                                   <VerifiedBadge className="h-3.5 w-3.5 shrink-0" />
                                 )}
                               </h3>
-                              <p className="truncate text-[11px] text-[#64748b]">
+                              <p className="truncate text-[11px] text-muted-foreground">
                                 {item.user?.techCenter?.name} ·{' '}
                                 {new Date(displayDate).toLocaleDateString('en-US', {
                                   month: 'short',
@@ -1197,7 +1197,7 @@ export default function GalleryPage() {
                               onClick={() => openFullscreenMedia(item)}
                               aria-label={`View ${item.title || 'post'} fullscreen`}
                               title="View fullscreen"
-                              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#f1f5f9] hover:text-[#0f172a]"
+                              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
                             >
                               <Maximize2 className="h-3.5 w-3.5" />
                             </button>
@@ -1223,14 +1223,14 @@ export default function GalleryPage() {
                                   aria-label="Post options"
                                   aria-haspopup="menu"
                                   aria-expanded={openPostMenuId === item.id}
-                                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
+                                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
                                 >
                                   <MoreVertical className="h-4 w-4" />
                                 </button>
                                 {openPostMenuId === item.id && (
                                   <div
                                     role="menu"
-                                    className="absolute right-0 top-full z-20 mt-1 min-w-32 rounded-lg border border-[#e2e8f0] bg-white p-1 shadow-lg"
+                                    className="absolute right-0 top-full z-20 mt-1 min-w-32 rounded-lg border border-border bg-card p-1 shadow-lg"
                                   >
                                     <button
                                       type="button"
@@ -1258,7 +1258,7 @@ export default function GalleryPage() {
                             )}
                           </div>
 
-                          <div className="relative aspect-video w-full overflow-hidden bg-[#0f172a]">
+                          <div className="relative aspect-video w-full overflow-hidden bg-navy">
                             {isVideo ? (
                               <div className="relative h-full w-full">
                                 <video
@@ -1371,7 +1371,7 @@ export default function GalleryPage() {
 
                           {item.description && (
                             <div className="px-3 pb-2 flex-1 overflow-hidden">
-                              <p className="line-clamp-2 text-[11px] leading-4 text-[#64748b]">
+                              <p className="line-clamp-2 text-[11px] leading-4 text-muted-foreground">
                                 {item.description}
                               </p>
                             </div>
@@ -1404,7 +1404,7 @@ export default function GalleryPage() {
                       type="button"
                       onClick={() => void myPostsQuery.fetchNextPage()}
                       disabled={myPostsQuery.isFetchingNextPage}
-                      className="inline-flex h-9 min-w-36 items-center justify-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-4 text-xs font-semibold text-[#1a365d] transition hover:bg-[#f8fafc] disabled:opacity-60"
+                      className="inline-flex h-9 min-w-36 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-4 text-xs font-semibold text-foreground transition hover:bg-muted disabled:opacity-60"
                     >
                       {myPostsQuery.isFetchingNextPage ? (
                         <>
@@ -1434,7 +1434,7 @@ export default function GalleryPage() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="confirm-delete-title"
-              className="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl"
+              className="w-full max-w-sm rounded-xl bg-card p-5 shadow-xl"
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600">
                 <Trash2 className="h-5 w-5" />
@@ -1442,7 +1442,7 @@ export default function GalleryPage() {
               <h3 id="confirm-delete-title" className="mt-3 text-base font-semibold">
                 Delete this post?
               </h3>
-              <p className="mt-1 text-xs leading-5 text-[#64748b]">
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 &ldquo;{confirmDelete.title || 'Untitled post'}&rdquo; and all its
                 comments will be permanently deleted. This cannot be undone.
               </p>
@@ -1450,7 +1450,7 @@ export default function GalleryPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(null)}
-                  className="flex-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-2 text-xs font-semibold text-[#1a365d] hover:bg-[#f8fafc]"
+                  className="flex-1 rounded-lg border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                 >
                   Cancel
                 </button>
@@ -1559,19 +1559,19 @@ export default function GalleryPage() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="create-post-title"
-              className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+              className="w-full max-w-2xl overflow-hidden rounded-2xl bg-card shadow-2xl"
               style={{ maxHeight: '90vh' }}
             >
-              <div className="flex items-center justify-between border-b border-[#eef1f5] bg-[#f8fafc] px-5 py-3.5">
+              <div className="flex items-center justify-between border-b border-border bg-muted px-5 py-3.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1a365d] text-white">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy text-white">
                     <ImageIcon className="h-4 w-4" />
                   </span>
                   <div>
-                    <h3 id="create-post-title" className="text-[15px] font-bold leading-tight text-[#0f172a]">
+                    <h3 id="create-post-title" className="text-[15px] font-bold leading-tight text-foreground">
                       Create post
                     </h3>
-                    <p className="text-[11px] text-[#64748b]">
+                    <p className="text-[11px] text-muted-foreground">
                       Share a photo or video with the community
                     </p>
                   </div>
@@ -1580,7 +1580,7 @@ export default function GalleryPage() {
                   type="button"
                   onClick={() => setIsCreatePostModalOpen(false)}
                   aria-label="Close"
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#e2e8f0] hover:text-[#0f172a]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1598,8 +1598,8 @@ export default function GalleryPage() {
                 />
 
                 {/* Coming soon tools */}
-                <div className="mt-4 border-t border-[#eef1f5] pt-4">
-                  <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#94A3B8]">
+                <div className="mt-4 border-t border-border pt-4">
+                  <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                     More options
                   </p>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -1614,13 +1614,13 @@ export default function GalleryPage() {
                         type="button"
                         disabled
                         title="Coming soon"
-                        className="flex cursor-not-allowed flex-col items-center gap-1.5 rounded-xl border border-dashed border-[#e2e8f0] bg-[#f8fafc] px-2 py-3 text-center opacity-70"
+                        className="flex cursor-not-allowed flex-col items-center gap-1.5 rounded-xl border border-dashed border-border bg-muted px-2 py-3 text-center opacity-70"
                       >
-                        <Icon className="h-[18px] w-[18px] text-[#94A3B8]" />
-                        <span className="text-[10.5px] font-semibold leading-tight text-[#64748b]">
+                        <Icon className="h-[18px] w-[18px] text-muted-foreground" />
+                        <span className="text-[10.5px] font-semibold leading-tight text-muted-foreground">
                           {label}
                         </span>
-                        <span className="rounded-full bg-[#eef1f5] px-1.5 py-px text-[8px] font-bold uppercase tracking-wide text-[#94A3B8]">
+                        <span className="rounded-full bg-muted px-1.5 py-px text-[8px] font-bold uppercase tracking-wide text-muted-foreground">
                           Soon
                         </span>
                       </button>

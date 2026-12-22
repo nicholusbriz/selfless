@@ -67,36 +67,36 @@ const timeline = [
 
 export default function BrowseInternshipsPage() {
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#12203B]">
+    <div className="min-h-screen bg-muted text-foreground">
       <div className="mx-auto max-w-4xl px-5 py-10 md:px-8 md:py-14">
         {/* Header */}
         <div className="mb-14">
-          <p className="mb-2 text-xs font-medium uppercase tracking-[0.08em] text-[#7A8495]">
+          <p className="mb-2 text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
             Career Opportunities
           </p>
 
-          <h1 className="text-2xl font-semibold tracking-tight text-[#12203B] md:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
             Browse Internships
           </h1>
 
-          <p className="mt-3 text-base leading-7 text-[#667085]">
+          <p className="mt-3 text-base leading-7 text-muted-foreground">
             Explore internship opportunities available to students.
           </p>
         </div>
 
         {/* Intro */}
         <div className="mb-14">
-          <h2 className="text-2xl font-semibold leading-snug tracking-tight text-[#12203B] md:text-3xl">
+          <h2 className="text-2xl font-semibold leading-snug tracking-tight text-foreground md:text-3xl">
             Internships will appear here.
           </h2>
 
-          <p className="mt-4 text-base leading-7 text-[#667085]">
+          <p className="mt-4 text-base leading-7 text-muted-foreground">
             Once the feature launches, you&apos;ll be able to browse verified
             listings, save your favourites, and follow up on your preferred
             internships — all in one place.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#7A8495]">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
               <Target className="h-4 w-4" />
               <span>Matched to your goals</span>
@@ -116,7 +116,7 @@ export default function BrowseInternshipsPage() {
 
         {/* What you'll be able to do */}
         <div className="mb-14">
-          <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.1em] text-[#7A8495]">
+          <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.1em] text-muted-foreground">
             What you&apos;ll be able to do
           </h3>
 
@@ -126,14 +126,14 @@ export default function BrowseInternshipsPage() {
 
               return (
                 <div key={feature.title} className="flex gap-4">
-                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#1A365D]" />
+                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-foreground" />
 
                   <div>
-                    <p className="text-base font-semibold text-[#25344D]">
+                    <p className="text-base font-semibold text-foreground">
                       {feature.title}
                     </p>
 
-                    <p className="mt-1 text-sm leading-6 text-[#7A8495]">
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">
                       {feature.description}
                     </p>
                   </div>
@@ -145,7 +145,7 @@ export default function BrowseInternshipsPage() {
 
         {/* Timeline */}
         <div className="mb-14">
-          <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.1em] text-[#7A8495]">
+          <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.1em] text-muted-foreground">
             What happens next
           </h3>
 
@@ -157,24 +157,24 @@ export default function BrowseInternshipsPage() {
                 <div key={step.title} className="flex gap-4">
                   <Icon
                     className={`mt-0.5 h-5 w-5 shrink-0 ${
-                      step.active ? 'text-[#B98A3E]' : 'text-[#9AA4B2]'
+                      step.active ? 'text-gold' : 'text-[#9AA4B2]'
                     }`}
                   />
 
                   <div>
                     <p
                       className={`text-xs font-semibold uppercase tracking-wider ${
-                        step.active ? 'text-[#A67A34]' : 'text-[#9AA4B2]'
+                        step.active ? 'text-gold' : 'text-[#9AA4B2]'
                       }`}
                     >
                       {step.label}
                     </p>
 
-                    <p className="mt-1 text-base font-semibold text-[#25344D]">
+                    <p className="mt-1 text-base font-semibold text-foreground">
                       {step.title}
                     </p>
 
-                    <p className="mt-0.5 text-sm leading-6 text-[#7A8495]">
+                    <p className="mt-0.5 text-sm leading-6 text-muted-foreground">
                       {step.description}
                     </p>
                   </div>
@@ -186,7 +186,7 @@ export default function BrowseInternshipsPage() {
 
         {/* Closing note */}
         <div className="mb-14">
-          <p className="text-base leading-7 text-[#667085]">
+          <p className="text-base leading-7 text-muted-foreground">
             Nothing to do yet. Internship listings will be added here
             automatically as soon as the feature is ready. You&apos;ll be
             notified.
@@ -196,18 +196,18 @@ export default function BrowseInternshipsPage() {
         {/* CTA */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-6">
           <div>
-            <p className="text-base font-semibold text-[#25344D]">
+            <p className="text-base font-semibold text-foreground">
               Want to be ready when internships go live?
             </p>
 
-            <p className="mt-1 text-sm text-[#7A8495]">
+            <p className="mt-1 text-sm text-muted-foreground">
               Keep your profile and CV up to date in the meantime.
             </p>
           </div>
 
           <a
             href="/dashboard/profile"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-[#12203B]"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-foreground"
           >
             Update your profile
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

@@ -298,15 +298,15 @@ export default function TempleTripsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#f8fafc]">
+      <div className="min-h-screen bg-muted">
         <div className="mx-auto max-w-4xl px-4 pt-12 pb-10 sm:px-6 lg:px-8">
-          <div className="mb-6 h-9 w-48 animate-pulse rounded-lg bg-[#e2e8f0]" />
-          <div className="mb-5 h-16 animate-pulse rounded-xl border border-[#e2e8f0] bg-white" />
+          <div className="mb-6 h-9 w-48 animate-pulse rounded-lg bg-muted" />
+          <div className="mb-5 h-16 animate-pulse rounded-xl border border-border bg-card" />
           <div className="space-y-4">
             {[1, 2].map((i) => (
               <div
                 key={i}
-                className="h-64 animate-pulse rounded-xl border border-[#e2e8f0] bg-white"
+                className="h-64 animate-pulse rounded-xl border border-border bg-card"
               />
             ))}
           </div>
@@ -319,20 +319,20 @@ export default function TempleTripsPage() {
 
   if (error instanceof Error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] px-4">
-        <div className="w-full max-w-md rounded-xl border border-[#e2e8f0] bg-white p-6 text-center">
+      <div className="flex min-h-screen items-center justify-center bg-muted px-4">
+        <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 text-center">
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-red-50 text-red-600">
             <AlertCircle className="h-5 w-5" />
           </div>
-          <h2 className="mt-3 text-base font-semibold text-[#0f172a]">
+          <h2 className="mt-3 text-base font-semibold text-foreground">
             Unable to load temple trips
           </h2>
-          <p className="mt-1 text-xs leading-5 text-[#64748b]">
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">
             Something went wrong while loading the temple trips. Please try again.
           </p>
           <button
             onClick={() => void refetch()}
-            className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1a365d] px-3 text-xs font-semibold text-white transition hover:bg-[#14294a]"
+            className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-navy px-3 text-xs font-semibold text-white transition hover:bg-navy"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Try again
@@ -345,11 +345,11 @@ export default function TempleTripsPage() {
   /* ────────────── Main ────────────── */
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
+    <div className="min-h-screen bg-muted text-foreground">
       <div className="mx-auto max-w-4xl px-4 pt-12 pb-10 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-6">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#a67a34]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
             Student Activities
           </p>
           <div className="mt-1.5 flex items-center gap-2.5">
@@ -357,7 +357,7 @@ export default function TempleTripsPage() {
               type="button"
               onClick={() => router.back()}
               aria-label="Go back"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white text-[#64748b] transition hover:bg-[#f8fafc] hover:text-[#1a365d]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -365,7 +365,7 @@ export default function TempleTripsPage() {
               Temple Trips
             </h1>
           </div>
-          <p className="mt-1.5 text-sm leading-6 text-[#64748b]">
+          <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
             View upcoming temple trips and register for the trips you would like to attend.
           </p>
         </div>
@@ -374,7 +374,7 @@ export default function TempleTripsPage() {
         {currentUser?.isAdmin && (
           <button
             onClick={() => setShowCreateForm(!showCreateForm)}
-            className="mb-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#1a365d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#14294a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30"
+            className="mb-5 flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-navy/30"
           >
             <Plus className="h-4 w-4" />
             {showCreateForm ? 'Close form' : 'Create temple trip'}
@@ -401,12 +401,12 @@ export default function TempleTripsPage() {
 
         {/* List */}
         {trips.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#cbd5e1] bg-white px-6 py-14 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#f1f5f9] text-[#334155]">
+          <div className="rounded-xl border border-dashed border-border bg-card px-6 py-14 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-muted text-muted-foreground">
               <Landmark className="h-5 w-5" />
             </div>
             <h3 className="mt-3 text-sm font-semibold">No temple trips available</h3>
-            <p className="mx-auto mt-1 max-w-xs text-xs leading-5 text-[#64748b]">
+            <p className="mx-auto mt-1 max-w-xs text-xs leading-5 text-muted-foreground">
               Check back later for upcoming temple trips.
             </p>
           </div>
@@ -461,9 +461,9 @@ function TripCard({
   isDeleting,
 }: TripCardProps) {
   return (
-    <article className="overflow-hidden rounded-xl border border-[#e2e8f0] bg-white transition hover:shadow-sm">
+    <article className="overflow-hidden rounded-xl border border-border bg-card transition hover:shadow-sm">
       {/* Gold accent bar for flagged trips */}
-      {trip.flag && <div className="h-1 w-full bg-[#a67a34]" />}
+      {trip.flag && <div className="h-1 w-full bg-gold" />}
 
       <div className="p-5 sm:p-6">
         {/* Coordinator header */}
@@ -475,18 +475,18 @@ function TripCard({
               width={36}
               height={36}
               unoptimized
-              className="h-9 w-9 rounded-full object-cover ring-1 ring-[#e2e8f0]"
+              className="h-9 w-9 rounded-full object-cover ring-1 ring-border"
             />
           ) : (
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eef2f8] ring-1 ring-[#e2e8f0]">
-              <User className="h-4 w-4 text-[#1a365d]" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-muted ring-1 ring-border">
+              <User className="h-4 w-4 text-foreground" />
             </div>
           )}
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#0f172a]">
+            <p className="truncate text-sm font-semibold text-foreground">
               {trip.coordinatorName}
             </p>
-            <p className="truncate text-[11px] text-[#64748b]">
+            <p className="truncate text-[11px] text-muted-foreground">
               {trip.createdBy.role.displayName} · {trip.techCenter?.name ?? 'Community'}
             </p>
           </div>
@@ -495,15 +495,15 @@ function TripCard({
         {/* Title block */}
         <div className="mb-4">
           {trip.flag && (
-            <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#a67a34]">
+            <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
               {trip.flag} Upcoming trip
             </p>
           )}
-          <h2 className="text-lg font-bold leading-snug tracking-tight text-[#0f172a] sm:text-xl">
+          <h2 className="text-lg font-bold leading-snug tracking-tight text-foreground sm:text-xl">
             {trip.title}
           </h2>
           {trip.subtitle && (
-            <p className="mt-0.5 text-sm font-semibold text-[#a67a34]">
+            <p className="mt-0.5 text-sm font-semibold text-gold">
               {trip.subtitle}
             </p>
           )}
@@ -511,14 +511,14 @@ function TripCard({
           {(trip.dateRange || trip.location) && (
             <div className="mt-3 flex flex-wrap gap-2">
               {trip.dateRange && (
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#f8fafc] px-2.5 py-1 text-[11px] font-medium text-[#334155]">
-                  <CalendarDays className="h-3 w-3 text-[#1a365d]" />
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+                  <CalendarDays className="h-3 w-3 text-foreground" />
                   {trip.dateRange}
                 </span>
               )}
               {trip.location && (
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#f8fafc] px-2.5 py-1 text-[11px] font-medium text-[#334155]">
-                  <MapPin className="h-3 w-3 text-[#1a365d]" />
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+                  <MapPin className="h-3 w-3 text-foreground" />
                   {trip.location}
                 </span>
               )}
@@ -527,20 +527,20 @@ function TripCard({
         </div>
 
         {/* Description */}
-        <p className="whitespace-pre-wrap text-sm leading-6 text-[#64748b]">
+        <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
           {trip.description}
         </p>
 
         {/* Requirements */}
         {trip.requirements && trip.requirements.length > 0 && (
-          <div className="mt-4 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
-            <h3 className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#64748b]">
+          <div className="mt-4 rounded-lg border border-border bg-muted p-3.5">
+            <h3 className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
               Requirements for participation
             </h3>
             <ul className="space-y-1.5">
               {trip.requirements.map((req, i) => (
-                <li key={i} className="flex items-start gap-2 text-xs leading-5 text-[#334155]">
-                  <Check className="mt-0.5 h-3 w-3 shrink-0 text-[#1a365d]" />
+                <li key={i} className="flex items-start gap-2 text-xs leading-5 text-muted-foreground">
+                  <Check className="mt-0.5 h-3 w-3 shrink-0 text-foreground" />
                   <span>{req}</span>
                 </li>
               ))}
@@ -550,21 +550,21 @@ function TripCard({
 
         {/* Closing text */}
         {trip.closingText && (
-          <p className="mt-4 whitespace-pre-wrap text-xs leading-5 text-[#64748b]">
+          <p className="mt-4 whitespace-pre-wrap text-xs leading-5 text-muted-foreground">
             {trip.closingText}
           </p>
         )}
 
         {/* Participants */}
         {trip.registrations.length > 0 && (
-          <div className="mt-4 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
+          <div className="mt-4 rounded-lg border border-border bg-muted p-3.5">
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
-                <Users className="h-3.5 w-3.5 text-[#1a365d]" />
-                <h3 className="text-xs font-semibold text-[#0f172a]">
+                <Users className="h-3.5 w-3.5 text-foreground" />
+                <h3 className="text-xs font-semibold text-foreground">
                   Registered participants
                 </h3>
-                <span className="rounded-full bg-[#1a365d] px-1.5 py-0.5 text-[10px] font-bold text-white tabular-nums">
+                <span className="rounded-full bg-navy px-1.5 py-0.5 text-[10px] font-bold text-white tabular-nums">
                   {trip.registrations.length}
                 </span>
               </div>
@@ -573,7 +573,7 @@ function TripCard({
               {trip.registrations.map((reg) => (
                 <div
                   key={reg.id}
-                  className="flex items-center gap-2.5 rounded-md bg-white px-2 py-1.5"
+                  className="flex items-center gap-2.5 rounded-md bg-card px-2 py-1.5"
                 >
                   {reg.user.profileImageUrl ? (
                     <Image
@@ -582,20 +582,20 @@ function TripCard({
                       width={28}
                       height={28}
                       unoptimized
-                      className="h-7 w-7 rounded-full object-cover ring-1 ring-[#e2e8f0]"
+                      className="h-7 w-7 rounded-full object-cover ring-1 ring-border"
                     />
                   ) : (
-                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#eef2f8] text-[10px] font-bold text-[#1a365d]">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-muted text-[10px] font-bold text-foreground">
                       {reg.user.firstName[0]}
                       {reg.user.lastName[0]}
                     </div>
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-medium text-[#0f172a]">
+                    <p className="truncate text-xs font-medium text-foreground">
                       {reg.user.firstName} {reg.user.lastName}
                     </p>
                     {reg.user.techCenter && (
-                      <p className="truncate text-[10px] text-[#64748b]">
+                      <p className="truncate text-[10px] text-muted-foreground">
                         {reg.user.techCenter.name}
                       </p>
                     )}
@@ -607,7 +607,7 @@ function TripCard({
         )}
 
         {/* Actions */}
-        <div className="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-[#e2e8f0] pt-4">
+        <div className="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-border pt-4">
           {canDelete && (
             <button
               onClick={onDelete}
@@ -640,7 +640,7 @@ function TripCard({
             <button
               onClick={onRegister}
               disabled={isRegistering}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1a365d] px-4 text-xs font-semibold text-white transition hover:bg-[#14294a] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-navy px-4 text-xs font-semibold text-white transition hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isRegistering ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />

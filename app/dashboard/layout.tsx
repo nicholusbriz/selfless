@@ -53,15 +53,7 @@ function getPageInfo(pathname: string, userRole?: string): PageInfo {
     '/dashboard/trivia/leaderboard': { title: 'Trivia Leaderboard', section: 'Community' },
     '/dashboard/trivia-party': { title: 'End of Year Party', section: 'Community' },
     '/dashboard/courses': { title: 'Courses', section: 'Academics' },
-    '/dashboard/course-units': {
-      title: 'Course Units',
-      section:
-        userRole === 'admin'
-          ? 'Administration'
-          : userRole === 'super_admin'
-            ? 'System'
-            : 'Academics',
-    },
+    '/dashboard/course-units': { title: 'Course Units', section: 'Workspace' },
     '/dashboard/manage-grades': { title: 'Manage Grades', section: 'System' },
     '/dashboard/grades': { title: 'Grades', section: 'Academics' },
     '/dashboard/admin/teachers': { title: 'Tutors', section: 'Academics' },
@@ -107,6 +99,8 @@ const PAGES_WITH_OWN_HEADER = new Set([
   '/dashboard/gallery',
   '/dashboard/messages',
   '/dashboard/connections',
+  '/dashboard/course-units',
+  '/dashboard/grades',
   '/dashboard/ai',
   '/dashboard/english-hub',
   '/dashboard/live-streaming',
@@ -230,7 +224,7 @@ export default function DashboardLayout({
 
   if (isLoading) {
     return (
-      <div className="flex min-h-dvh w-full items-center justify-center bg-[#F8F9FA]">
+      <div className="flex min-h-dvh w-full items-center justify-center bg-background">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -240,11 +234,11 @@ export default function DashboardLayout({
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-0 rounded-full border-2 border-[#E5E7EB] border-t-[#1A2B4C]"
+              className="absolute inset-0 rounded-full border-2 border-border border-t-primary"
             />
-            <div className="absolute inset-[7px] rounded-full bg-[#C59B4C]" />
+            <div className="absolute inset-[7px] rounded-full bg-gold" />
           </div>
-          <p className="text-[12px] font-medium tracking-wide text-[#6B7280]">
+          <p className="text-[12px] font-medium tracking-wide text-muted-foreground">
             Loading Selfless…
           </p>
         </motion.div>
@@ -261,7 +255,7 @@ export default function DashboardLayout({
       <PageTracker />
       <GlobalOnlineUsersPopup />
 
-      <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-white">
+      <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-background">
         {/* MOBILE OVERLAY */}
         {isMobile && sidebarOpen && (
           <div
@@ -328,20 +322,20 @@ export default function DashboardLayout({
                     className="mb-3"
                   >
                     {pageInfo.section && (
-                      <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C59B4C]">
+                      <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold">
                         {pageInfo.section}
                       </p>
                     )}
                     <div className="flex items-end justify-between gap-4">
                       <div>
-                        <h1 className="text-[20px] font-bold tracking-tight text-[#1A2B4C]">
+                        <h1 className="text-[20px] font-bold tracking-tight text-foreground">
                           {pageInfo.title}
                         </h1>
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: 28 }}
                           transition={{ duration: 0.3, delay: 0.08 }}
-                          className="mt-2 h-[2px] bg-[#C59B4C]"
+                          className="mt-2 h-[2px] bg-gold"
                         />
                       </div>
                     </div>
@@ -353,18 +347,18 @@ export default function DashboardLayout({
             </main>
 
             {/* DESKTOP FOOTER */}
-            <footer className="hidden border-t border-[#E5E7EB] bg-white lg:block">
+            <footer className="hidden border-t border-border bg-card lg:block">
               <div className="w-full min-w-0 px-3 py-3 lg:px-4">
                 <div className="flex flex-col items-center justify-between gap-2 md:flex-row">
-                  <p className="text-[11.5px] text-[#6B7280]">
+                  <p className="text-[11.5px] text-muted-foreground">
                     Selfless Portal — Learn, connect, grow.
                   </p>
-                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11.5px] text-[#6B7280] md:justify-end">
+                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11.5px] text-muted-foreground md:justify-end">
                     {DASHBOARD_FOOTER_LINKS.map((link) => (
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="transition-colors hover:text-[#1A2B4C]"
+                        className="transition-colors hover:text-foreground"
                       >
                         {link.label}
                       </Link>
@@ -390,7 +384,7 @@ export default function DashboardLayout({
             aria-label="Primary navigation"
             className={cn(
               'fixed bottom-0 right-0 z-50',
-              'border-t border-[#243857] bg-[#1A2B4C]',
+              'border-t border-[#243857] bg-navy',
               'pb-[env(safe-area-inset-bottom)]',
             )}
             style={{
@@ -414,12 +408,12 @@ export default function DashboardLayout({
 
                     <LayoutDashboard
                       aria-hidden="true"
-                      className={cn('h-4 w-4 transition-colors duration-150', active ? 'text-[#C59B4C]' : 'text-white/70 group-hover:text-white')}
+                      className={cn('h-4 w-4 transition-colors duration-150', active ? 'text-gold' : 'text-white/70 group-hover:text-white')}
                     />
                     <span
                       className={cn(
                         'text-[9px] font-semibold leading-none tracking-wide transition-colors duration-150',
-                        active ? 'text-[#C59B4C]' : 'text-white/70 group-hover:text-white',
+                        active ? 'text-gold' : 'text-white/70 group-hover:text-white',
                       )}
                     >
                       Home
@@ -427,7 +421,7 @@ export default function DashboardLayout({
                     {active && (
                       <motion.span
                         layoutId="bottom-nav-indicator"
-                        className="absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-[#C59B4C]"
+                        className="absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-gold"
                         transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                       />
                     )}
@@ -449,12 +443,12 @@ export default function DashboardLayout({
                     <span className="relative inline-flex flex-col items-center gap-0.5">
                       <Images
                         aria-hidden="true"
-                        className={cn('h-4 w-4 transition-colors duration-150', active ? 'text-[#C59B4C]' : 'text-white/70 group-hover:text-white')}
+                        className={cn('h-4 w-4 transition-colors duration-150', active ? 'text-gold' : 'text-white/70 group-hover:text-white')}
                       />
                       <span
                         className={cn(
                           'text-[9px] font-semibold leading-none tracking-wide transition-colors duration-150',
-                          active ? 'text-[#C59B4C]' : 'text-white/70 group-hover:text-white',
+                          active ? 'text-gold' : 'text-white/70 group-hover:text-white',
                         )}
                       >
                         Posts
@@ -464,7 +458,7 @@ export default function DashboardLayout({
                           initial={{ scale: 0 }}
                           animate={{ scale: 1 }}
                           transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                          className="absolute -right-3 -top-1 flex h-3.5 min-w-[14px] items-center justify-center rounded-full border border-[#1A2B4C] bg-[#C59B4C] px-1 text-[8px] font-bold leading-none text-white"
+                          className="absolute -right-3 -top-1 flex h-3.5 min-w-[14px] items-center justify-center rounded-full border border-navy bg-gold px-1 text-[8px] font-bold leading-none text-navy"
                         >
                           {postCount > 9 ? '9+' : postCount}
                         </motion.span>
@@ -473,7 +467,7 @@ export default function DashboardLayout({
                     {active && (
                       <motion.span
                         layoutId="bottom-nav-indicator"
-                        className="absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-[#C59B4C]"
+                        className="absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-gold"
                         transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                       />
                     )}
@@ -494,12 +488,12 @@ export default function DashboardLayout({
                   >
                     <BookOpen
                       aria-hidden="true"
-                      className={cn('h-4 w-4 transition-colors duration-150', active ? 'text-[#C59B4C]' : 'text-white/70 group-hover:text-white')}
+                      className={cn('h-4 w-4 transition-colors duration-150', active ? 'text-gold' : 'text-white/70 group-hover:text-white')}
                     />
                     <span
                       className={cn(
                         'text-[9px] font-semibold leading-none tracking-wide transition-colors duration-150',
-                        active ? 'text-[#C59B4C]' : 'text-white/70 group-hover:text-white',
+                        active ? 'text-gold' : 'text-white/70 group-hover:text-white',
                       )}
                     >
                       Courses
@@ -507,7 +501,7 @@ export default function DashboardLayout({
                     {active && (
                       <motion.span
                         layoutId="bottom-nav-indicator"
-                        className="absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-[#C59B4C]"
+                        className="absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-gold"
                         transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                       />
                     )}
@@ -524,8 +518,8 @@ export default function DashboardLayout({
                   className="flex flex-col items-center justify-center transition hover:scale-110 active:scale-95"
                 >
                   <span className="relative inline-flex">
-                    <Gamepad2 className="h-[22px] w-[22px] text-[#C59B4C] drop-shadow-[0_0_6px_rgba(197,155,76,0.6)]" />
-                    <span className="absolute -right-1 -top-1 h-1.5 w-1.5 rounded-full bg-[#C59B4C]" />
+                    <Gamepad2 className="h-[22px] w-[22px] text-gold drop-shadow-[0_0_6px_rgba(197,155,76,0.6)]" />
+                    <span className="absolute -right-1 -top-1 h-1.5 w-1.5 rounded-full bg-gold" />
                   </span>
                 </button>
                 <span className="text-[9px] font-semibold leading-none tracking-wide text-white/70">
@@ -547,12 +541,12 @@ export default function DashboardLayout({
 
                     <User
                       aria-hidden="true"
-                      className={cn('h-4 w-4 transition-colors duration-150', active ? 'text-[#C59B4C]' : 'text-white/70 group-hover:text-white')}
+                      className={cn('h-4 w-4 transition-colors duration-150', active ? 'text-gold' : 'text-white/70 group-hover:text-white')}
                     />
                     <span
                       className={cn(
                         'text-[9px] font-semibold leading-none tracking-wide transition-colors duration-150',
-                        active ? 'text-[#C59B4C]' : 'text-white/70 group-hover:text-white',
+                        active ? 'text-gold' : 'text-white/70 group-hover:text-white',
                       )}
                     >
                       Connect
@@ -560,7 +554,7 @@ export default function DashboardLayout({
                     {active && (
                       <motion.span
                         layoutId="bottom-nav-indicator"
-                        className="absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-[#C59B4C]"
+                        className="absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-gold"
                         transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                       />
                     )}
@@ -589,12 +583,12 @@ export default function DashboardLayout({
 
                     <RoleIcon
                       aria-hidden="true"
-                      className={cn('h-4 w-4 transition-colors duration-150', active ? 'text-[#C59B4C]' : 'text-white/70 group-hover:text-white')}
+                      className={cn('h-4 w-4 transition-colors duration-150', active ? 'text-gold' : 'text-white/70 group-hover:text-white')}
                     />
                     <span
                       className={cn(
                         'text-[9px] font-semibold leading-none tracking-wide transition-colors duration-150',
-                        active ? 'text-[#C59B4C]' : 'text-white/70 group-hover:text-white',
+                        active ? 'text-gold' : 'text-white/70 group-hover:text-white',
                       )}
                     >
                       {label}
@@ -602,7 +596,7 @@ export default function DashboardLayout({
                     {active && (
                       <motion.span
                         layoutId="bottom-nav-indicator"
-                        className="absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-[#C59B4C]"
+                        className="absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-gold"
                         transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                       />
                     )}

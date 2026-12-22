@@ -148,15 +148,15 @@ const SectionHeading = ({
   icon: React.ReactNode;
 }) => {
   return (
-    <div className="mb-2.5 flex items-center gap-2 border-b border-[#E5E7EB] pb-2">
-      <span className="font-mono text-[10px] font-bold tracking-wider text-[#C59B4C]">
+    <div className="mb-2.5 flex items-center gap-2 border-b border-border pb-2">
+      <span className="font-mono text-[10px] font-bold tracking-wider text-gold">
         {number}
       </span>
-      <span className="h-3.5 w-px bg-[#D1D5DB]" />
-      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#F3F4F6] text-[#1A2B4C]">
+      <span className="h-3.5 w-px bg-muted" />
+      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-muted text-foreground">
         {icon}
       </span>
-      <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1A2B4C] md:text-[12px]">
+      <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-foreground md:text-[12px]">
         {title}
       </h2>
     </div>
@@ -173,17 +173,17 @@ const InfoRow = ({
   icon?: React.ReactNode;
 }) => {
   return (
-    <div className="group flex min-w-0 items-start gap-2.5 border-b border-[#F3F4F6] py-2.5 last:border-b-0 md:last:border-b">
+    <div className="group flex min-w-0 items-start gap-2.5 border-b border-border py-2.5 last:border-b-0 md:last:border-b">
       {icon && (
-        <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-[#F8F9FA] text-[#6B7280] transition-colors group-hover:bg-[#C59B4C]/10 group-hover:text-[#C59B4C]">
+        <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-background text-muted-foreground transition-colors group-hover:bg-gold/10 group-hover:text-gold">
           {icon}
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#6B7280]">
+        <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
           {label}
         </p>
-        <div className="mt-0.5 break-words text-[13px] font-medium leading-5 text-[#1A2B4C] md:text-[14px]">
+        <div className="mt-0.5 break-words text-[13px] font-medium leading-5 text-foreground md:text-[14px]">
           {value}
         </div>
       </div>
@@ -203,21 +203,21 @@ const StatItem = ({
   accent?: 'brass' | 'moss' | 'rust' | 'slate';
 }) => {
   const accentColor = {
-    brass: 'text-[#C59B4C]',
-    moss: 'text-[#55705B]',
-    rust: 'text-[#A4462F]',
+    brass: 'text-gold',
+    moss: 'text-chart-3',
+    rust: 'text-chart-5',
     slate: 'text-[#3E5C76]',
   }[accent || 'slate'];
 
   return (
     <div className="min-w-0 px-3 py-3 md:px-4 md:py-3.5">
-      <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#6B7280]">
+      <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
         {label}
       </p>
       <div className={`mt-0.5 truncate text-lg font-black tracking-tight md:text-xl ${accentColor}`}>
         {value}
       </div>
-      {detail && <p className="mt-0.5 text-[10px] text-[#9CA3AF]">{detail}</p>}
+      {detail && <p className="mt-0.5 text-[10px] text-muted-foreground">{detail}</p>}
     </div>
   );
 };
@@ -356,27 +356,27 @@ export default function StudentProfilePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA]">
+      <div className="min-h-screen bg-background">
         <div className="mx-auto max-w-6xl px-3 py-4 sm:px-5 md:py-6">
           <div className="mb-4 flex items-center gap-3">
-            <div className="h-9 w-9 animate-pulse rounded-lg border border-[#E5E7EB] bg-white" />
-            <div className="h-6 w-px bg-[#E5E7EB]" />
-            <div className="h-3 w-32 animate-pulse rounded bg-[#E5E7EB]" />
+            <div className="h-9 w-9 animate-pulse rounded-lg border border-border bg-card" />
+            <div className="h-6 w-px bg-border" />
+            <div className="h-3 w-32 animate-pulse rounded bg-border" />
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
-            <div className="h-[280px] animate-pulse bg-[#E5E7EB] sm:h-[360px]" />
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
+            <div className="h-[280px] animate-pulse bg-border sm:h-[360px]" />
             <div className="px-4 py-4">
-              <div className="h-7 w-2/3 animate-pulse rounded bg-[#E5E7EB]" />
-              <div className="mt-2 h-3.5 w-1/2 animate-pulse rounded bg-[#F3F4F6]" />
+              <div className="h-7 w-2/3 animate-pulse rounded bg-border" />
+              <div className="mt-2 h-3.5 w-1/2 animate-pulse rounded bg-muted" />
             </div>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 divide-x divide-y divide-[#E5E7EB] overflow-hidden rounded-xl border border-[#E5E7EB] bg-white md:grid-cols-4 md:divide-y-0">
+          <div className="mt-3 grid grid-cols-2 divide-x divide-y divide-border overflow-hidden rounded-xl border border-border bg-card md:grid-cols-4 md:divide-y-0">
             {[1, 2, 3, 4].map((item) => (
               <div key={item} className="p-3.5">
-                <div className="mb-1.5 h-2.5 w-16 animate-pulse rounded bg-[#E5E7EB]" />
-                <div className="h-6 w-20 animate-pulse rounded bg-[#E5E7EB]" />
+                <div className="mb-1.5 h-2.5 w-16 animate-pulse rounded bg-border" />
+                <div className="h-6 w-20 animate-pulse rounded bg-border" />
               </div>
             ))}
           </div>
@@ -391,29 +391,29 @@ export default function StudentProfilePage() {
 
   if (error || !student) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA]">
+      <div className="min-h-screen bg-background">
         <div className="mx-auto max-w-6xl px-3 py-4 sm:px-5 md:py-6">
           <button
             onClick={() => router.back()}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#4B5646] transition-colors hover:border-[#C59B4C] hover:text-[#1A2B4C]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
             aria-label="Go back"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
 
-          <div className="mt-4 rounded-xl border border-[#E5E7EB] bg-white px-4 py-12 text-center shadow-sm md:px-6">
+          <div className="mt-4 rounded-xl border border-border bg-card px-4 py-12 text-center shadow-sm md:px-6">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FBF0EC]">
-              <XCircle className="h-6 w-6 text-[#A4462F]" />
+              <XCircle className="h-6 w-6 text-chart-5" />
             </div>
-            <h2 className="mt-4 text-base font-semibold text-[#1A2B4C]">
+            <h2 className="mt-4 text-base font-semibold text-foreground">
               Student profile unavailable
             </h2>
-            <p className="mx-auto mt-1.5 max-w-md text-[12px] leading-5 text-[#4B5646]">
+            <p className="mx-auto mt-1.5 max-w-md text-[12px] leading-5 text-muted-foreground">
               {error || 'Student not found'}
             </p>
             <button
               onClick={() => router.back()}
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#1A2B4C] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#C59B4C]"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-gold"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Students
@@ -431,7 +431,7 @@ export default function StudentProfilePage() {
   const initials = `${student.firstName.charAt(0)}${student.lastName.charAt(0)}`.toUpperCase();
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA]">
+    <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-6xl px-3 py-4 sm:px-5 md:py-6">
         {/* ======================================================
             TOP NAVIGATION
@@ -442,20 +442,20 @@ export default function StudentProfilePage() {
             <button
               type="button"
               onClick={() => router.back()}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#4B5646] shadow-sm transition-all hover:border-[#C59B4C] hover:text-[#1A2B4C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-all hover:border-gold hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               aria-label="Go back"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
-            <div className="h-5 w-px bg-[#E5E7EB]" />
+            <div className="h-5 w-px bg-border" />
             <div className="flex items-center gap-1.5">
-              <GraduationCap className="h-3.5 w-3.5 text-[#C59B4C]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#6B7280]">
+              <GraduationCap className="h-3.5 w-3.5 text-gold" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
                 Student Directory
               </span>
             </div>
           </div>
-          <div className="hidden rounded-full bg-white px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-[#6B7280] sm:block">
+          <div className="hidden rounded-full bg-card px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-muted-foreground sm:block">
             PROFILE / {student.studentId.slice(0, 8)}
           </div>
         </div>
@@ -464,9 +464,9 @@ export default function StudentProfilePage() {
             HERO PROFILE CARD
         ====================================================== */}
 
-        <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
           <div className="grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-            <div className="relative min-h-[280px] bg-[#EEF1F5] sm:min-h-[360px] md:min-h-[400px]">
+            <div className="relative min-h-[280px] bg-muted sm:min-h-[360px] md:min-h-[400px]">
               {student.profileImage ? (
                 <Image
                   src={student.profileImage}
@@ -478,7 +478,7 @@ export default function StudentProfilePage() {
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center bg-[#E8EDF3]">
-                  <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#1A2B4C] shadow-lg ring-8 ring-white/70">
+                  <div className="flex h-24 w-24 items-center justify-center rounded-full bg-navy shadow-lg ring-8 ring-white/70">
                     <span className="font-mono text-2xl font-black text-white">
                       {initials}
                     </span>
@@ -490,7 +490,7 @@ export default function StudentProfilePage() {
                 <button
                   type="button"
                   onClick={() => setFullImageIndex(0)}
-                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-white/95 px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.08em] text-[#1A2B4C] shadow-sm transition-colors hover:border-[#C59B4C] hover:text-[#8A672C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C]"
+                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-border bg-white/95 px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.08em] text-foreground shadow-sm transition-colors hover:border-gold hover:text-[#8A672C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <Maximize2 className="h-3 w-3" />
                   View full image
@@ -500,8 +500,8 @@ export default function StudentProfilePage() {
               <div
                 className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] shadow-sm ${
                   student.isActive
-                    ? 'bg-white text-[#42604A]'
-                    : 'bg-white text-[#A4462F]'
+                    ? 'bg-card text-[#42604A]'
+                    : 'bg-card text-chart-5'
                 }`}
               >
                 {student.isActive ? (
@@ -517,7 +517,7 @@ export default function StudentProfilePage() {
               <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#9A7436]">
                 Public student profile
               </p>
-              <h1 className="mt-1.5 flex items-center gap-2 break-words text-2xl font-black leading-tight tracking-tight text-[#1A2B4C] sm:text-3xl lg:text-4xl">
+              <h1 className="mt-1.5 flex items-center gap-2 break-words text-2xl font-black leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
                 <span className="min-w-0">
                   {student.firstName} {student.lastName}
                 </span>
@@ -526,12 +526,12 @@ export default function StudentProfilePage() {
                 )}
               </h1>
               {student.bio && (
-                <p className="mt-2 whitespace-pre-line break-words text-[13px] leading-relaxed text-[#4B5646]">
+                <p className="mt-2 whitespace-pre-line break-words text-[13px] leading-relaxed text-muted-foreground">
                   {student.bio}
                 </p>
               )}
               <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                <span className="rounded-full bg-[#F3F4F6] px-2.5 py-1 text-[10px] font-semibold capitalize text-[#34445F]">
+                <span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-semibold capitalize text-[#34445F]">
                   {student.role === 'teacher'
                     ? 'Tutor'
                     : student.role === 'admin'
@@ -540,12 +540,12 @@ export default function StudentProfilePage() {
                         ? 'Director'
                         : student.role}
                 </span>
-                <span className="rounded-full bg-[#F3F4F6] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#34445F]">
+                <span className="rounded-full bg-muted px-2.5 py-1 font-mono text-[10px] font-semibold text-[#34445F]">
                   ID {student.studentId}
                 </span>
               </div>
 
-              <div className="mt-4 space-y-2 border-t border-[#E5E7EB] pt-3.5 text-[12px] text-[#4B5646]">
+              <div className="mt-4 space-y-2 border-t border-border pt-3.5 text-[12px] text-muted-foreground">
                 <div className="flex min-w-0 items-start gap-2.5">
                   <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A7436]" />
                   <span className="break-all">{student.email}</span>
@@ -568,7 +568,7 @@ export default function StudentProfilePage() {
               <button
                 type="button"
                 onClick={() => router.push(`/dashboard/messages?userId=${encodeURIComponent(student._id)}`)}
-                className="mt-5 inline-flex w-fit items-center justify-center gap-1.5 rounded-lg bg-[#1A2B4C] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.08em] text-white shadow-sm transition-colors hover:bg-[#263B60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C] focus-visible:ring-offset-2"
+                className="mt-5 inline-flex w-fit items-center justify-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-[10px] font-bold uppercase tracking-[0.08em] text-white shadow-sm transition-colors hover:bg-[#263B60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 Message student
@@ -581,8 +581,8 @@ export default function StudentProfilePage() {
             QUICK STATS
         ====================================================== */}
 
-        <section className="mt-3 grid grid-cols-2 overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm md:grid-cols-4">
-          <div className="border-b border-r border-[#E5E7EB] md:border-b-0">
+        <section className="mt-3 grid grid-cols-2 overflow-hidden rounded-xl border border-border bg-card shadow-sm md:grid-cols-4">
+          <div className="border-b border-r border-border md:border-b-0">
             <StatItem
               label="Course Units"
               value={student.studentCourses.length}
@@ -590,7 +590,7 @@ export default function StudentProfilePage() {
               accent="slate"
             />
           </div>
-          <div className="border-b border-[#E5E7EB] md:border-b-0 md:border-r">
+          <div className="border-b border-border md:border-b-0 md:border-r">
             <StatItem
               label="Total Credits"
               value={totalCredits}
@@ -598,7 +598,7 @@ export default function StudentProfilePage() {
               accent="brass"
             />
           </div>
-          <div className="border-r border-[#E5E7EB]">
+          <div className="border-r border-border">
             <StatItem
               label="Joined"
               value={new Date(student.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
@@ -611,11 +611,11 @@ export default function StudentProfilePage() {
               label="Religion"
               value={
                 student.takesReligion === null ? (
-                  <span className="text-base font-bold text-[#9CA3AF]">N/A</span>
+                  <span className="text-base font-bold text-muted-foreground">N/A</span>
                 ) : student.takesReligion ? (
-                  <span className="text-base font-bold text-[#55705B]">Yes</span>
+                  <span className="text-base font-bold text-chart-3">Yes</span>
                 ) : (
-                  <span className="text-base font-bold text-[#A4462F]">No</span>
+                  <span className="text-base font-bold text-chart-5">No</span>
                 )
               }
               detail="Academic record"
@@ -632,7 +632,7 @@ export default function StudentProfilePage() {
           {/* ACADEMIC */}
           <section className="mb-5">
             <SectionHeading number="01" title="Academic Information" icon={<GraduationCap className="h-4 w-4" />} />
-            <div className="rounded-xl border border-[#E5E7EB] bg-white px-3.5 shadow-sm md:px-4">
+            <div className="rounded-xl border border-border bg-card px-3.5 shadow-sm md:px-4">
               <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2">
                 <InfoRow label="General Degree Course" value={student.generalCourse || 'Not provided'} icon={<Book className="h-4 w-4" />} />
                 <InfoRow label="Tech Center" value={student.techCenter ? student.techCenter.name : 'Not assigned'} icon={<MapPin className="h-4 w-4" />} />
@@ -646,8 +646,8 @@ export default function StudentProfilePage() {
           <section className="mb-5">
             <SectionHeading number="02" title={`Course Units (${student.studentCourses.length})`} icon={<Book className="h-4 w-4" />} />
             {student.studentCourses.length > 0 ? (
-              <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm">
-                <div className="hidden grid-cols-[90px_1fr_80px_100px] gap-3 bg-[#1A2B4C] px-4 py-2.5 md:grid">
+              <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                <div className="hidden grid-cols-[90px_1fr_80px_100px] gap-3 bg-navy px-4 py-2.5 md:grid">
                   <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-white/70">Code</span>
                   <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-white/70">Course Unit</span>
                   <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-white/70">Credits</span>
@@ -655,12 +655,12 @@ export default function StudentProfilePage() {
                 </div>
 
                 {student.studentCourses.map((course) => (
-                  <div key={course.id} className="group border-b border-[#F3F4F6] last:border-b-0 hover:bg-[#F8F9FA]">
+                  <div key={course.id} className="group border-b border-border last:border-b-0 hover:bg-background">
                     <div className="hidden grid-cols-[90px_1fr_80px_100px] items-center gap-3 px-4 py-2.5 md:grid">
-                      <span className="font-mono text-[11px] font-bold text-[#C59B4C]">{course.code}</span>
-                      <span className="text-[13px] font-semibold text-[#1A2B4C]">{course.courseUnit}</span>
-                      <span className="text-[13px] font-medium text-[#4B5646]">{course.credits}</span>
-                      <span className="inline-flex w-fit rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[9px] font-semibold capitalize text-[#4B5646]">
+                      <span className="font-mono text-[11px] font-bold text-gold">{course.code}</span>
+                      <span className="text-[13px] font-semibold text-foreground">{course.courseUnit}</span>
+                      <span className="text-[13px] font-medium text-muted-foreground">{course.credits}</span>
+                      <span className="inline-flex w-fit rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold capitalize text-muted-foreground">
                         {course.status}
                       </span>
                     </div>
@@ -668,18 +668,18 @@ export default function StudentProfilePage() {
                     <div className="p-3.5 md:hidden">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <span className="font-mono text-[10px] font-bold text-[#C59B4C]">{course.code}</span>
-                          <p className="mt-0.5 break-words text-[13px] font-bold leading-5 text-[#1A2B4C]">
+                          <span className="font-mono text-[10px] font-bold text-gold">{course.code}</span>
+                          <p className="mt-0.5 break-words text-[13px] font-bold leading-5 text-foreground">
                             {course.courseUnit}
                           </p>
                         </div>
-                        <span className="whitespace-nowrap rounded-md bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-bold text-[#1A2B4C]">
+                        <span className="whitespace-nowrap rounded-md bg-muted px-2 py-0.5 text-[10px] font-bold text-foreground">
                           {course.credits} cr
                         </span>
                       </div>
                       <div className="mt-1.5 flex items-center gap-1.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#C59B4C]" />
-                        <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-[#6B7280]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                        <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                           {course.status}
                         </p>
                       </div>
@@ -687,13 +687,13 @@ export default function StudentProfilePage() {
                   </div>
                 ))}
 
-                <div className="flex items-center justify-between border-t border-[#E5E7EB] bg-[#F8F9FA] px-4 py-3">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#6B7280]">Total Credits</span>
-                  <span className="text-lg font-black text-[#C59B4C]">{totalCredits}</span>
+                <div className="flex items-center justify-between border-t border-border bg-background px-4 py-3">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-muted-foreground">Total Credits</span>
+                  <span className="text-lg font-black text-gold">{totalCredits}</span>
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 text-[12px] text-[#4B5646]">
+              <div className="rounded-xl border border-border bg-card p-5 text-[12px] text-muted-foreground">
                 No course units provided.
               </div>
             )}
@@ -702,7 +702,7 @@ export default function StudentProfilePage() {
           {/* PERSONAL + CONTACT */}
           <section className="mb-5">
             <SectionHeading number="03" title="Personal & Contact" icon={<User className="h-4 w-4" />} />
-            <div className="rounded-xl border border-[#E5E7EB] bg-white px-3.5 shadow-sm md:px-4">
+            <div className="rounded-xl border border-border bg-card px-3.5 shadow-sm md:px-4">
               <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2">
                 <InfoRow label="Email Address" value={student.email || 'Not provided'} icon={<Mail className="h-4 w-4" />} />
                 <InfoRow label="Phone Number" value={student.phoneNumber || 'Not provided'} icon={<Phone className="h-4 w-4" />} />
@@ -719,53 +719,53 @@ export default function StudentProfilePage() {
           <section className="mb-5">
             <SectionHeading number="04" title="Professional Links" icon={<Briefcase className="h-4 w-4" />} />
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm">
+              <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
                 <div className="flex items-start gap-2.5">
                   <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-[#EAF3F8]">
                     <LinkIcon className="h-3.5 w-3.5 text-[#0077B5]" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#6B7280]">LinkedIn</p>
+                    <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-muted-foreground">LinkedIn</p>
                     {student.linkedinUrl ? (
                       <>
-                        <p className="mt-1 truncate text-[12px] font-medium text-[#1A2B4C]">{student.linkedinUrl}</p>
+                        <p className="mt-1 truncate text-[12px] font-medium text-foreground">{student.linkedinUrl}</p>
                         <div className="mt-2 flex items-center gap-3">
-                          <button onClick={() => copyToClipboard(student.linkedinUrl!)} className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#1A2B4C] transition-colors hover:text-[#C59B4C]">
+                          <button onClick={() => copyToClipboard(student.linkedinUrl!)} className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-gold">
                             <Copy className="h-3 w-3" /> Copy
                           </button>
-                          <a href={student.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#1A2B4C] transition-colors hover:text-[#C59B4C]">
+                          <a href={student.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-gold">
                             <ExternalLink className="h-3 w-3" /> Open
                           </a>
                         </div>
                       </>
                     ) : (
-                      <p className="mt-1 text-[12px] text-[#9CA3AF]">Not provided</p>
+                      <p className="mt-1 text-[12px] text-muted-foreground">Not provided</p>
                     )}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm">
+              <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
                 <div className="flex items-start gap-2.5">
-                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-[#F3F4F6]">
-                    <GitFork className="h-3.5 w-3.5 text-[#1A2B4C]" />
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-muted">
+                    <GitFork className="h-3.5 w-3.5 text-foreground" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#6B7280]">GitHub</p>
+                    <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-muted-foreground">GitHub</p>
                     {student.githubUrl ? (
                       <>
-                        <p className="mt-1 truncate text-[12px] font-medium text-[#1A2B4C]">{student.githubUrl}</p>
+                        <p className="mt-1 truncate text-[12px] font-medium text-foreground">{student.githubUrl}</p>
                         <div className="mt-2 flex items-center gap-3">
-                          <button onClick={() => copyToClipboard(student.githubUrl!)} className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#1A2B4C] transition-colors hover:text-[#C59B4C]">
+                          <button onClick={() => copyToClipboard(student.githubUrl!)} className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-gold">
                             <Copy className="h-3 w-3" /> Copy
                           </button>
-                          <a href={student.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#1A2B4C] transition-colors hover:text-[#C59B4C]">
+                          <a href={student.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-gold">
                             <ExternalLink className="h-3 w-3" /> Open
                           </a>
                         </div>
                       </>
                     ) : (
-                      <p className="mt-1 text-[12px] text-[#9CA3AF]">Not provided</p>
+                      <p className="mt-1 text-[12px] text-muted-foreground">Not provided</p>
                     )}
                   </div>
                 </div>
@@ -777,26 +777,26 @@ export default function StudentProfilePage() {
           <section className="mb-5">
             <SectionHeading number="05" title="Student Projects" icon={<LinkIcon className="h-4 w-4" />} />
             {student.projectUrls && student.projectUrls.length > 0 ? (
-              <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm">
+              <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                 {student.projectUrls.map((url, index) => (
-                  <div key={index} className="flex items-center gap-2.5 border-b border-[#F3F4F6] px-3.5 py-2.5 last:border-b-0 hover:bg-[#F8F9FA] md:px-4">
-                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md bg-[#FBF7EE] font-mono text-[9px] font-bold text-[#8A6328]">
+                  <div key={index} className="flex items-center gap-2.5 border-b border-border px-3.5 py-2.5 last:border-b-0 hover:bg-background md:px-4">
+                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md bg-accent font-mono text-[9px] font-bold text-[#8A6328]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <LinkIcon className="h-3 w-3 flex-shrink-0 text-[#9CA3AF]" />
-                    <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[#1A2B4C]">{url}</span>
-                    <button onClick={() => copyToClipboard(url)} className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#1A2B4C]" title="Copy link">
+                    <LinkIcon className="h-3 w-3 flex-shrink-0 text-muted-foreground" />
+                    <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-foreground">{url}</span>
+                    <button onClick={() => copyToClipboard(url)} className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" title="Copy link">
                       <Copy className="h-3 w-3" />
                     </button>
-                    <a href={url} target="_blank" rel="noopener noreferrer" className="hidden h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-[#6B7280] transition-colors hover:bg-[#FBF7EE] hover:text-[#8A6328] sm:flex" title="Open project">
+                    <a href={url} target="_blank" rel="noopener noreferrer" className="hidden h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-[#8A6328] sm:flex" title="Open project">
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="rounded-xl border border-[#E5E7EB] bg-white p-5">
-                <p className="text-[12px] text-[#4B5646]">No projects provided.</p>
+              <div className="rounded-xl border border-border bg-card p-5">
+                <p className="text-[12px] text-muted-foreground">No projects provided.</p>
               </div>
             )}
           </section>
@@ -805,14 +805,14 @@ export default function StudentProfilePage() {
           {images.length > 0 && (
             <section className="mb-5">
               <SectionHeading number="06" title="Gallery" icon={<ImageIcon className="h-4 w-4" />} />
-              <div className="rounded-xl border border-[#E5E7EB] bg-white p-3.5 shadow-sm md:p-4">
+              <div className="rounded-xl border border-border bg-card p-3.5 shadow-sm md:p-4">
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                   {images.map((image, index) => (
                     <button
                       key={image.publicUrl}
                       type="button"
                       onClick={() => setFullImageIndex(index)}
-                      className="group relative aspect-video w-full overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] transition-all hover:border-[#C59B4C] hover:shadow-sm"
+                      className="group relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-background transition-all hover:border-gold hover:shadow-sm"
                     >
                       <Image
                         src={image.publicUrl}
@@ -822,7 +822,7 @@ export default function StudentProfilePage() {
                         className="object-contain p-1.5"
                       />
                       {image.publicUrl === student.profileImage && (
-                        <span className="absolute left-1.5 top-1.5 rounded-full bg-[#1A2B4C] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.08em] text-white">
+                        <span className="absolute left-1.5 top-1.5 rounded-full bg-navy px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.08em] text-white">
                           Profile Photo
                         </span>
                       )}
@@ -837,7 +837,7 @@ export default function StudentProfilePage() {
                     </button>
                   ))}
                 </div>
-                <p className="mt-2 text-[10px] text-[#6B7280]">
+                <p className="mt-2 text-[10px] text-muted-foreground">
                   Click any image to view it in full size{imageCount > 1 ? ' and swipe through the gallery' : ''}.
                 </p>
               </div>
@@ -847,7 +847,7 @@ export default function StudentProfilePage() {
           {/* ACCOUNT */}
           <section className="mb-5">
             <SectionHeading number={images.length > 0 ? '07' : '06'} title="Account Information" icon={<Calendar className="h-4 w-4" />} />
-            <div className="rounded-xl border border-[#E5E7EB] bg-white px-3.5 shadow-sm md:px-4">
+            <div className="rounded-xl border border-border bg-card px-3.5 shadow-sm md:px-4">
               <div className="grid grid-cols-1 gap-x-6 md:grid-cols-3">
                 <InfoRow label="Joined" value={new Date(student.createdAt).toLocaleDateString()} icon={<Calendar className="h-4 w-4" />} />
                 <InfoRow label="Profile Updated" value={new Date(student.updatedAt).toLocaleDateString()} icon={<Calendar className="h-4 w-4" />} />
@@ -857,10 +857,10 @@ export default function StudentProfilePage() {
           </section>
 
           {/* BACK */}
-          <div className="border-t border-[#E5E7EB] py-5">
+          <div className="border-t border-border py-5">
             <button
               onClick={() => router.back()}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#1A2B4C] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.11em] text-white shadow-sm transition-all hover:bg-[#C59B4C]"
+              className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.11em] text-white shadow-sm transition-all hover:bg-gold"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Student Directory
@@ -905,7 +905,7 @@ export default function StudentProfilePage() {
                     type="button"
                     onClick={() => setFullImageIndex((index) => index === null ? null : Math.max(0, index - 1))}
                     disabled={fullImageIndex === 0}
-                    className="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1A2B4C] shadow-lg transition-colors hover:bg-white disabled:opacity-40"
+                    className="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-foreground shadow-lg transition-colors hover:bg-card disabled:opacity-40"
                     aria-label="Previous image"
                   >
                     <ChevronLeft className="h-6 w-6" />
@@ -914,7 +914,7 @@ export default function StudentProfilePage() {
                     type="button"
                     onClick={() => setFullImageIndex((index) => index === null ? null : Math.min(imageCount - 1, index + 1))}
                     disabled={fullImageIndex === imageCount - 1}
-                    className="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1A2B4C] shadow-lg transition-colors hover:bg-white disabled:opacity-40"
+                    className="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-foreground shadow-lg transition-colors hover:bg-card disabled:opacity-40"
                     aria-label="Next image"
                   >
                     <ChevronRight className="h-6 w-6" />
@@ -928,7 +928,7 @@ export default function StudentProfilePage() {
                 ref={closeImageRef}
                 type="button"
                 onClick={() => setFullImageIndex(null)}
-                className="absolute right-2 top-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1A2B4C] shadow-lg transition-colors hover:bg-[#F3F4F6]"
+                className="absolute right-2 top-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-card text-foreground shadow-lg transition-colors hover:bg-muted"
                 aria-label="Close full image"
               >
                 <XCircle className="h-5 w-5" />

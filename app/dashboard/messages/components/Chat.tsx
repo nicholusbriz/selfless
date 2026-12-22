@@ -252,19 +252,19 @@ export function Chat({
         style={{ backgroundColor: themeStyles.canvasColor }}
       >
         <ChatBackground theme={theme} profileImageUrl={profileImageUrl} />
-        <div className="relative z-10 max-w-xs rounded-xl border border-red-100 bg-white p-5 shadow-sm">
+        <div className="relative z-10 max-w-xs rounded-xl border border-red-100 bg-card p-5 shadow-sm">
           <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600">
             <AlertCircle className="h-5 w-5" strokeWidth={2} />
           </div>
-          <p className="mt-3 text-sm font-semibold text-[#0f172a]">
+          <p className="mt-3 text-sm font-semibold text-foreground">
             Unable to load messages
           </p>
-          <p className="mt-1 text-xs leading-5 text-[#64748b]">
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">
             {error instanceof Error ? error.message : 'Something went wrong.'}
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 inline-flex h-9 w-full items-center justify-center rounded-lg bg-[#1a365d] px-3 text-xs font-semibold text-white transition hover:bg-[#14294a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30"
+            className="mt-4 inline-flex h-9 w-full items-center justify-center rounded-lg bg-navy px-3 text-xs font-semibold text-white transition hover:bg-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/30"
           >
             Try again
           </button>
@@ -286,14 +286,14 @@ export function Chat({
           {/* incoming */}
           <div className="flex justify-start">
             <div className="w-[62%] space-y-2 rounded-2xl rounded-bl-md bg-white/80 px-3.5 py-2.5 shadow-sm">
-              <div className="h-2.5 w-full animate-pulse rounded bg-[#e2e8f0]" />
-              <div className="h-2.5 w-2/3 animate-pulse rounded bg-[#e2e8f0]" />
+              <div className="h-2.5 w-full animate-pulse rounded bg-muted" />
+              <div className="h-2.5 w-2/3 animate-pulse rounded bg-muted" />
             </div>
           </div>
 
           {/* outgoing */}
           <div className="mt-4 flex justify-end">
-            <div className="w-[58%] space-y-2 rounded-2xl rounded-br-md bg-[#1a365d]/10 px-3.5 py-2.5">
+            <div className="w-[58%] space-y-2 rounded-2xl rounded-br-md bg-navy/10 px-3.5 py-2.5">
               <div className="h-2.5 w-full animate-pulse rounded bg-[#d5dfec]" />
               <div className="h-2.5 w-1/2 animate-pulse rounded bg-[#d5dfec]" />
             </div>
@@ -302,13 +302,13 @@ export function Chat({
           {/* incoming */}
           <div className="mt-4 flex justify-start">
             <div className="w-[48%] space-y-2 rounded-2xl rounded-bl-md bg-white/80 px-3.5 py-2.5 shadow-sm">
-              <div className="h-2.5 w-full animate-pulse rounded bg-[#e2e8f0]" />
+              <div className="h-2.5 w-full animate-pulse rounded bg-muted" />
             </div>
           </div>
         </div>
 
-        <div className="relative z-10 border-t border-[#e2e8f0] bg-white px-3 py-3">
-          <div className="h-10 w-full animate-pulse rounded-xl bg-[#f1f5f9]" />
+        <div className="relative z-10 border-t border-border bg-card px-3 py-3">
+          <div className="h-10 w-full animate-pulse rounded-xl bg-muted" />
         </div>
       </div>
     );
@@ -331,13 +331,13 @@ export function Chat({
         {uniqueMessages.length === 0 ? (
           /* Empty thread */
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#1a365d] shadow-sm">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm">
               <MessageSquare className="h-6 w-6" strokeWidth={1.8} />
             </div>
-            <p className="mt-3 text-sm font-semibold text-[#0f172a]">
+            <p className="mt-3 text-sm font-semibold text-foreground">
               Start the conversation
             </p>
-            <p className="mt-1 max-w-[220px] text-xs leading-5 text-[#64748b]">
+            <p className="mt-1 max-w-[220px] text-xs leading-5 text-muted-foreground">
               Send a message below to say hi.
             </p>
           </div>
@@ -345,7 +345,7 @@ export function Chat({
           <>
             {/* First date divider */}
             <div className="mb-4 flex justify-center">
-              <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748b] shadow-sm">
+              <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground shadow-sm">
                 {formatDate(uniqueMessages[0].createdAt)}
               </span>
             </div>
@@ -364,7 +364,7 @@ export function Chat({
                 <div key={message.id}>
                   {showDate && (
                     <div className="my-4 flex justify-center">
-                      <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748b] shadow-sm">
+                      <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground shadow-sm">
                         {formatDate(message.createdAt)}
                       </span>
                     </div>
@@ -415,7 +415,7 @@ export function Chat({
                             <div
                               role="menu"
                               aria-label="Message actions"
-                              className="absolute right-0 top-7 z-20 w-56 overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-1 text-[#0f172a] shadow-xl"
+                              className="absolute right-0 top-7 z-20 w-56 overflow-hidden rounded-lg border border-border bg-card p-1 text-foreground shadow-xl"
                             >
                               <button
                                 type="button"
@@ -442,7 +442,7 @@ export function Chat({
                       <div className="mt-0.5 flex items-center justify-end gap-1">
                         <span
                           className={`text-[10px] tabular-nums ${
-                            isOwn ? 'text-white/60' : 'text-[#94a3b8]'
+                            isOwn ? 'text-white/60' : 'text-muted-foreground'
                           }`}
                         >
                           {formatTime(message.createdAt)}
@@ -479,7 +479,7 @@ export function Chat({
       </div>
 
       {/* Composer */}
-      <div className="relative z-10 shrink-0 border-t border-[#e2e8f0] bg-white px-2.5 py-2.5 sm:px-3.5">
+      <div className="relative z-10 shrink-0 border-t border-border bg-card px-2.5 py-2.5 sm:px-3.5">
         <div className="flex w-full items-center gap-2">
           <input
             ref={inputRef}
@@ -491,7 +491,7 @@ export function Chat({
             placeholder="Type a message…"
             disabled={isSending}
             aria-label="Message"
-            className="min-w-0 flex-1 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0f172a] placeholder:text-[#94a3b8] outline-none transition focus:border-[#1a365d] focus:bg-white focus:ring-2 focus:ring-[#1a365d]/10 disabled:cursor-not-allowed disabled:bg-[#f8fafc] disabled:opacity-60"
+            className="min-w-0 flex-1 rounded-xl border border-border bg-muted px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-navy focus:bg-card focus:ring-2 focus:ring-navy/10 disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60"
           />
 
           <button
@@ -501,14 +501,14 @@ export function Chat({
             aria-label="Send message"
             title="Send message"
             aria-busy={isSending}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1a365d] text-white transition hover:bg-[#14294a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a365d]/30 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white transition hover:bg-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/30 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Send className="h-4 w-4" strokeWidth={2} />
           </button>
         </div>
 
-        <p className="mt-1.5 hidden select-none px-1 text-[10px] font-medium text-[#94a3b8] sm:block">
-          Press <kbd className="rounded border border-[#e2e8f0] bg-white px-1 py-0.5 font-mono text-[9px] text-[#64748b]">Enter</kbd> to send
+        <p className="mt-1.5 hidden select-none px-1 text-[10px] font-medium text-muted-foreground sm:block">
+          Press <kbd className="rounded border border-border bg-card px-1 py-0.5 font-mono text-[9px] text-muted-foreground">Enter</kbd> to send
         </p>
       </div>
     </div>

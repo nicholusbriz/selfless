@@ -66,15 +66,15 @@ export function CreateTripForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
       <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-[#1A365D]">
+        <h3 className="text-lg font-semibold text-foreground">
           {isEdit ? 'Edit Temple Trip' : 'Create Temple Trip'}
         </h3>
         <button
           type="button"
           onClick={onCancel}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#64748B] transition-all hover:border-[#CBD5E1] hover:bg-[#F8FAFC] hover:text-[#1A365D]"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:border-border hover:bg-muted hover:text-foreground"
         >
           <X className="h-4 w-4" />
         </button>
@@ -83,7 +83,7 @@ export function CreateTripForm({
       <div className="space-y-5">
         {/* Title */}
         <div>
-          <label htmlFor="title" className="mb-2 block text-sm font-medium text-[#1E293B]">
+          <label htmlFor="title" className="mb-2 block text-sm font-medium text-foreground">
             Trip Title *
           </label>
           <input
@@ -92,25 +92,25 @@ export function CreateTripForm({
             value={formData.title}
             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
             placeholder="e.g., Nairobi Kenya Temple Trip"
-            className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#1E293B] placeholder:text-[#94A3B8] focus:border-[#3182CE] focus:outline-none focus:ring-2 focus:ring-[#3182CE]/20 transition-all"
+            className="w-full rounded-lg border border-border bg-muted px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-chart-4 focus:outline-none focus:ring-2 focus:ring-chart-4/20 transition-all"
             required
           />
         </div>
 
         {/* Coordinator Name */}
         <div>
-          <label htmlFor="coordinatorName" className="mb-2 block text-sm font-medium text-[#1E293B]">
+          <label htmlFor="coordinatorName" className="mb-2 block text-sm font-medium text-foreground">
             Coordinator Name *
           </label>
           <div className="relative">
-            <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+            <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input
               id="coordinatorName"
               type="text"
               value={formData.coordinatorName}
               onChange={(e) => setFormData({ ...formData, coordinatorName: e.target.value })}
               placeholder="e.g., Kiwanuka Tonny"
-              className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] pl-10 pr-4 py-2.5 text-sm text-[#1E293B] placeholder:text-[#94A3B8] focus:border-[#3182CE] focus:outline-none focus:ring-2 focus:ring-[#3182CE]/20 transition-all"
+              className="w-full rounded-lg border border-border bg-muted pl-10 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-chart-4 focus:outline-none focus:ring-2 focus:ring-chart-4/20 transition-all"
               required
             />
           </div>
@@ -118,7 +118,7 @@ export function CreateTripForm({
 
         {/* Description */}
         <div>
-          <label htmlFor="description" className="mb-2 block text-sm font-medium text-[#1E293B]">
+          <label htmlFor="description" className="mb-2 block text-sm font-medium text-foreground">
             Description *
           </label>
           <textarea
@@ -127,14 +127,14 @@ export function CreateTripForm({
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
             placeholder="Describe the trip details... (Formatting and emojis supported)"
             rows={4}
-            className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#1E293B] placeholder:text-[#94A3B8] focus:border-[#3182CE] focus:outline-none focus:ring-2 focus:ring-[#3182CE]/20 transition-all resize-none whitespace-pre-wrap"
+            className="w-full rounded-lg border border-border bg-muted px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-chart-4 focus:outline-none focus:ring-2 focus:ring-chart-4/20 transition-all resize-none whitespace-pre-wrap"
             required
           />
         </div>
 
         {/* Requirements */}
         <div>
-          <label htmlFor="requirements" className="mb-2 block text-sm font-medium text-[#1E293B]">
+          <label htmlFor="requirements" className="mb-2 block text-sm font-medium text-foreground">
             Requirements *
           </label>
           <textarea
@@ -143,14 +143,14 @@ export function CreateTripForm({
             onChange={(e) => setFormData({ ...formData, requirements: e.target.value })}
             placeholder="Paste your requirements with formatting preserved (Formatting and emojis supported)"
             rows={8}
-            className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#1E293B] placeholder:text-[#94A3B8] focus:border-[#3182CE] focus:outline-none focus:ring-2 focus:ring-[#3182CE]/20 transition-all resize-none whitespace-pre-wrap"
+            className="w-full rounded-lg border border-border bg-muted px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-chart-4 focus:outline-none focus:ring-2 focus:ring-chart-4/20 transition-all resize-none whitespace-pre-wrap"
             required
           />
         </div>
 
         {/* Closing Text */}
         <div>
-          <label htmlFor="closingText" className="mb-2 block text-sm font-medium text-[#1E293B]">
+          <label htmlFor="closingText" className="mb-2 block text-sm font-medium text-foreground">
             Closing Text *
           </label>
           <textarea
@@ -159,7 +159,7 @@ export function CreateTripForm({
             onChange={(e) => setFormData({ ...formData, closingText: e.target.value })}
             placeholder="Any closing message (Required - Formatting and emojis supported)"
             rows={2}
-            className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#1E293B] placeholder:text-[#94A3B8] focus:border-[#3182CE] focus:outline-none focus:ring-2 focus:ring-[#3182CE]/20 transition-all resize-none whitespace-pre-wrap"
+            className="w-full rounded-lg border border-border bg-muted px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-chart-4 focus:outline-none focus:ring-2 focus:ring-chart-4/20 transition-all resize-none whitespace-pre-wrap"
             required
           />
         </div>
@@ -170,14 +170,14 @@ export function CreateTripForm({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-medium text-[#64748B] transition-all hover:border-[#CBD5E1] hover:bg-[#F8FAFC] hover:text-[#1A365D]"
+          className="rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-muted-foreground transition-all hover:border-border hover:bg-muted hover:text-foreground"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-[#1A365D] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#153475] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-navy disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isPending ? 'Creating...' : submitLabel}
         </button>

@@ -111,7 +111,7 @@ export function SupportContactCard({
     <section className="mx-3 mb-2 overflow-hidden rounded-lg border border-slate-700 bg-slate-900 text-slate-200 shadow-sm">
       <div className="flex items-center gap-2 px-3 pt-3">
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-slate-800">
-          <LifeBuoy className="h-3.5 w-3.5 text-[#B98A3E]" />
+          <LifeBuoy className="h-3.5 w-3.5 text-gold" />
         </span>
         <div className="min-w-0">
           <h2 className="truncate text-xs font-semibold text-white">Selfless Support</h2>
@@ -138,14 +138,14 @@ export function SupportContactCard({
           }
           aria-label="Message Selfless Support"
           disabled={!contactId || isSending}
-          className="h-8 min-w-0 flex-1 border border-slate-700 bg-slate-800 px-2 text-[11px] text-white placeholder:text-slate-400 focus:border-[#B98A3E] focus:outline-none disabled:opacity-60"
+          className="h-8 min-w-0 flex-1 border border-slate-700 bg-slate-800 px-2 text-[11px] text-white placeholder:text-slate-400 focus:border-gold focus:outline-none disabled:opacity-60"
         />
         <button
           type="submit"
           disabled={!message.trim() || !contactId || isSending}
           aria-label="Send message to Selfless Support"
           title="Send message"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-[#B98A3E] text-white transition-colors hover:bg-[#9F7430] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-gold text-white transition-colors hover:bg-[#9F7430] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Send className="h-3.5 w-3.5" />
         </button>
@@ -154,7 +154,7 @@ export function SupportContactCard({
       {sendStatus && (
         <p
           className={`px-3 pb-2 text-[10px] ${
-            sendStatus === 'error' ? 'text-[#FCA5A5]' : 'text-emerald-300'
+            sendStatus === 'error' ? 'text-destructive' : 'text-emerald-300'
           }`}
           aria-live="polite"
         >

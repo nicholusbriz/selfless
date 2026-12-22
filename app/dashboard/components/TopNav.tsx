@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, type Dispatch } from 'react';
+import { useTheme } from 'next-themes';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -14,6 +15,8 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   ChevronRight,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 import {
@@ -137,7 +140,7 @@ function NavBadge({ count, color }: { count: number; color: string }) {
           transition={{ type: 'spring', stiffness: 500, damping: 30 }}
           className={cn(
             'absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1',
-            'border-2 border-white text-[8px] font-semibold leading-none text-white tabular-nums',
+            'border-2 border-card text-[8px] font-semibold leading-none text-white tabular-nums',
             color,
           )}
         >
@@ -170,10 +173,10 @@ function NavIconButton({
         aria-label={label}
         className={cn(
           'relative flex h-9 w-9 items-center justify-center rounded-lg',
-          'text-[#4B5646]',
+          'text-muted-foreground',
           'transition-colors duration-150',
-          'hover:bg-[#F8F9FA] hover:text-[#1A2B4C]',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C]',
+          'hover:bg-muted hover:text-foreground',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
         )}
       >
         {children}
@@ -198,6 +201,10 @@ export default function TopNav({
   isLoadingOnlineUsers = false,
 }: TopNavProps) {
   const [scrolled, setScrolled] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   const { data: unreadCount = 0 } = useUnreadNotificationCount();
   const { data: announcementCount = 0 } = useAnnouncementCount();
@@ -223,8 +230,8 @@ export default function TopNav({
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
         'fixed right-0 top-0 z-30 h-14',
-        'bg-white/95 backdrop-blur-sm',
-        'border-b border-[#E5E7EB]',
+        'bg-card/95 backdrop-blur-sm',
+        'border-b border-border',
         'transition-all duration-300',
         isMobile
           ? 'left-0'
@@ -247,10 +254,10 @@ export default function TopNav({
             className={cn(
               'flex shrink-0 flex-col items-center justify-center gap-0.5 overflow-hidden lg:hidden',
               'h-11 w-11 rounded-lg',
-              'ring-1 ring-[#E5E7EB]',
+              'ring-1 ring-border',
               'transition-colors duration-150',
-              'hover:bg-[#F8F9FA] hover:ring-[#C59B4C]',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C]',
+              'hover:bg-muted hover:ring-gold',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
             )}
             aria-label="Open sidebar"
           >
@@ -261,7 +268,7 @@ export default function TopNav({
               height={36}
               className="h-7 w-7 rounded object-cover"
             />
-            <span className="text-[8px] font-semibold uppercase leading-none tracking-wide text-[#6B7280]">
+            <span className="text-[8px] font-semibold uppercase leading-none tracking-wide text-muted-foreground">
               Menu
             </span>
           </motion.button>
@@ -275,10 +282,10 @@ export default function TopNav({
             className={cn(
               'hidden shrink-0 items-center justify-center lg:flex',
               'h-8 w-8 rounded-md',
-              'text-[#6B7280]',
+              'text-muted-foreground',
               'transition-colors duration-150',
-              'hover:bg-[#F8F9FA] hover:text-[#1A2B4C]',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C]',
+              'hover:bg-muted hover:text-foreground',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
             )}
             aria-label="Toggle sidebar"
           >
@@ -290,17 +297,17 @@ export default function TopNav({
           </motion.button>
 
           {/* Divider */}
-          <div className="hidden h-5 w-px shrink-0 bg-[#E5E7EB] lg:block" />
+          <div className="hidden h-5 w-px shrink-0 bg-border lg:block" />
 
           {/* Breadcrumb */}
           {pageInfo.title && pageInfo.section !== pageInfo.title && (
             <div className="hidden min-w-0 items-center gap-1.5 sm:flex">
               {pageInfo.section && (
                 <>
-                  <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#C59B4C] sm:block">
+                  <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.1em] text-gold sm:block">
                     {pageInfo.section}
                   </span>
-                  <ChevronRight className="hidden h-3 w-3 shrink-0 text-[#D1D5DB] sm:block" />
+                  <ChevronRight className="hidden h-3 w-3 shrink-0 text-muted-foreground sm:block" />
                 </>
               )}
               <AnimatePresence mode="wait">
@@ -310,7 +317,7 @@ export default function TopNav({
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 6 }}
                   transition={{ duration: 0.18 }}
-                  className="truncate text-[13px] font-semibold text-[#1A2B4C]"
+                  className="truncate text-[13px] font-semibold text-foreground"
                 >
                   {pageInfo.title}
                 </motion.span>
@@ -321,11 +328,40 @@ export default function TopNav({
 
         {/* ── RIGHT ── */}
         <div className="flex shrink-0 items-center gap-0.5">
+          {/* Theme toggle */}
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.95 }}
+            onClick={() => {
+              const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
+              setTheme(nextTheme);
+              fetch('/api/user/activity', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ pagePath: `theme:${nextTheme}` }),
+              }).catch(() => {});
+            }}
+            aria-label={resolvedTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className={cn(
+              'relative flex h-9 w-9 items-center justify-center rounded-lg',
+              'text-muted-foreground',
+              'transition-colors duration-150',
+              'hover:bg-muted hover:text-foreground',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
+            )}
+          >
+            {mounted && resolvedTheme === 'dark' ? (
+              <Sun className="h-[18px] w-[18px]" />
+            ) : (
+              <Moon className="h-[18px] w-[18px]" />
+            )}
+          </motion.button>
+
           {/* Announcements */}
           <NavIconButton
             href="/dashboard/announcements"
             label="Announcements"
-            badge={<NavBadge count={announcementCount ?? 0} color="bg-[#C59B4C]" />}
+            badge={<NavBadge count={announcementCount ?? 0} color="bg-gold" />}
           >
             <Megaphone className="h-[18px] w-[18px]" />
           </NavIconButton>
@@ -334,7 +370,7 @@ export default function TopNav({
           <NavIconButton
             href="/dashboard/notifications"
             label="Notifications"
-            badge={<NavBadge count={unreadCount ?? 0} color="bg-[#DC2626]" />}
+            badge={<NavBadge count={unreadCount ?? 0} color="bg-destructive" />}
           >
             <Bell className="h-[18px] w-[18px]" />
           </NavIconButton>
@@ -343,13 +379,13 @@ export default function TopNav({
           <NavIconButton
             href="/dashboard/messages"
             label="Messages"
-            badge={<NavBadge count={unreadMessageCount ?? 0} color="bg-[#C59B4C]" />}
+            badge={<NavBadge count={unreadMessageCount ?? 0} color="bg-gold" />}
           >
             <MessageSquare className="h-[18px] w-[18px]" />
           </NavIconButton>
 
           {/* Divider */}
-          <div className="mx-1 h-5 w-px bg-[#E5E7EB]" />
+          <div className="mx-1 h-5 w-px bg-border" />
 
           {/* User chip */}
           <Link
@@ -358,8 +394,8 @@ export default function TopNav({
               'flex h-9 items-center gap-2 rounded-lg pl-1 pr-2.5',
               'ring-1 ring-transparent',
               'transition-colors duration-150',
-              'hover:bg-[#F8F9FA] hover:ring-[#E5E7EB]',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B4C]',
+              'hover:bg-muted hover:ring-border',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
             )}
           >
             {/* Avatar */}
@@ -371,29 +407,29 @@ export default function TopNav({
                   width={28}
                   height={28}
                   unoptimized
-                  className="h-7 w-7 rounded-full object-cover ring-1 ring-[#E5E7EB]"
+                  className="h-7 w-7 rounded-full object-cover ring-1 ring-border"
                 />
               ) : (
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#C59B4C] ring-1 ring-[#E5E7EB]">
-                  <span className="text-[10.5px] font-semibold tabular-nums text-white">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gold ring-1 ring-border">
+                  <span className="text-[10.5px] font-semibold tabular-nums text-gold-foreground">
                     {getInitials(user)}
                   </span>
                 </div>
               )}
-              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#22C55E]" />
+              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-card bg-gold" />
             </div>
 
             {/* Name + role */}
             <div className="hidden min-w-0 sm:block">
-              <p className="max-w-[120px] truncate text-[12px] font-semibold leading-tight text-[#1A2B4C]">
+              <p className="max-w-[120px] truncate text-[12px] font-semibold leading-tight text-foreground">
                 {userLabel}
               </p>
-              <p className="text-[9.5px] font-semibold uppercase leading-tight tracking-[0.06em] text-[#C59B4C]">
+              <p className="text-[9.5px] font-semibold uppercase leading-tight tracking-[0.06em] text-gold">
                 {formatRole(userRole)}
               </p>
             </div>
 
-            <ChevronDown className="hidden h-3.5 w-3.5 shrink-0 text-[#9CA3AF] sm:block" />
+            <ChevronDown className="hidden h-3.5 w-3.5 shrink-0 text-muted-foreground sm:block" />
           </Link>
         </div>
       </div>

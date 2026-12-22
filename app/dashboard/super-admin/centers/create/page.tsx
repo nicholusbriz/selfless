@@ -89,13 +89,13 @@ export default function CreateTechCenterPage() {
   };
 
   const inputClass =
-    'w-full rounded-lg border border-[#D9DEE7] bg-white px-4 py-2.5 text-sm text-[#172033] placeholder-[#8A93A3] outline-none transition-all duration-200 hover:border-[#C5CCD8] focus:border-[#1A365D] focus:ring-2 focus:ring-[#1A365D]/10 disabled:cursor-not-allowed disabled:bg-[#F5F7FA] disabled:opacity-70 sm:text-base';
+    'w-full rounded-lg border border-[#D9DEE7] bg-card px-4 py-2.5 text-sm text-foreground placeholder-[#8A93A3] outline-none transition-all duration-200 hover:border-[#C5CCD8] focus:border-navy focus:ring-2 focus:ring-navy/10 disabled:cursor-not-allowed disabled:bg-[#F5F7FA] disabled:opacity-70 sm:text-base';
 
   const labelClass =
-    'mb-1.5 block text-sm font-medium text-[#344054]';
+    'mb-1.5 block text-sm font-medium text-muted-foreground';
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#172033]">
+    <div className="min-h-screen bg-muted text-foreground">
       <div className="mx-auto w-full max-w-5xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
         {/* Header */}
         <div className="mb-6 flex items-center gap-3 sm:mb-8">
@@ -103,7 +103,7 @@ export default function CreateTechCenterPage() {
             type="button"
             onClick={handleCancel}
             aria-label="Back to tech centers"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D9DEE7] bg-white text-[#526071] shadow-sm transition-all duration-200 hover:border-[#C5CCD8] hover:bg-[#F8FAFC] hover:text-[#1A365D] focus:outline-none focus:ring-2 focus:ring-[#1A365D]/15"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D9DEE7] bg-card text-[#526071] shadow-sm transition-all duration-200 hover:border-[#C5CCD8] hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/15"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -112,18 +112,18 @@ export default function CreateTechCenterPage() {
 
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E5D5B8] bg-[#FBF7EF]">
-              <Plus className="h-5 w-5 text-[#A67A34]" />
+              <Plus className="h-5 w-5 text-gold" />
             </div>
 
             <div className="min-w-0">
               <h1
-                className="truncate text-xl font-semibold tracking-tight text-[#12203B] sm:text-2xl"
+                className="truncate text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Create Tech Center
               </h1>
 
-              <p className="mt-0.5 text-sm text-[#667085]">
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 Add a new tech center to the platform
               </p>
             </div>
@@ -135,14 +135,14 @@ export default function CreateTechCenterPage() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="overflow-hidden rounded-xl border border-[#DCE1E8] bg-white shadow-[0_1px_3px_rgba(16,24,40,0.05)]"
+          className="overflow-hidden rounded-xl border border-[#DCE1E8] bg-card shadow-[0_1px_3px_rgba(16,24,40,0.05)]"
         >
           {/* Card Header */}
           <div className="border-b border-[#E6E9EE] px-5 py-4 sm:px-6">
-            <h2 className="text-sm font-semibold text-[#172033]">
+            <h2 className="text-sm font-semibold text-foreground">
               Center Information
             </h2>
-            <p className="mt-0.5 text-xs text-[#7A8494]">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               Provide the basic information for this tech center.
             </p>
           </div>
@@ -152,7 +152,7 @@ export default function CreateTechCenterPage() {
             {error && (
               <div
                 role="alert"
-                className="mb-5 flex items-start gap-3 rounded-lg border border-[#E8C9C2] bg-[#FCF3F0] px-4 py-3 text-sm text-[#A4462F]"
+                className="mb-5 flex items-start gap-3 rounded-lg border border-[#E8C9C2] bg-[#FCF3F0] px-4 py-3 text-sm text-chart-5"
               >
                 <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
                 <span>{error}</span>
@@ -164,7 +164,7 @@ export default function CreateTechCenterPage() {
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className={labelClass}>
-                    Center Name <span className="text-[#A4462F]">*</span>
+                    Center Name <span className="text-chart-5">*</span>
                   </label>
 
                   <input
@@ -181,7 +181,7 @@ export default function CreateTechCenterPage() {
 
                 <div>
                   <label htmlFor="code" className={labelClass}>
-                    Center Code <span className="text-[#A4462F]">*</span>
+                    Center Code <span className="text-chart-5">*</span>
                   </label>
 
                   <input
@@ -239,7 +239,7 @@ export default function CreateTechCenterPage() {
                   </select>
 
                   {loadingCountries && (
-                    <p className="mt-1.5 text-xs text-[#7A8494]">
+                    <p className="mt-1.5 text-xs text-muted-foreground">
                       Loading countries...
                     </p>
                   )}
@@ -319,7 +319,7 @@ export default function CreateTechCenterPage() {
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="w-full rounded-lg border border-[#D5DAE2] bg-white px-5 py-2.5 text-sm font-medium text-[#475467] transition-all duration-200 hover:border-[#C5CCD8] hover:bg-[#F8FAFC] hover:text-[#172033] focus:outline-none focus:ring-2 focus:ring-[#1A365D]/10 sm:w-auto"
+                  className="w-full rounded-lg border border-[#D5DAE2] bg-card px-5 py-2.5 text-sm font-medium text-[#475467] transition-all duration-200 hover:border-[#C5CCD8] hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10 sm:w-auto"
                 >
                   Cancel
                 </button>
@@ -327,7 +327,7 @@ export default function CreateTechCenterPage() {
                 <button
                   type="submit"
                   disabled={createMutation.isPending}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#1A365D] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:bg-[#153475] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#1A365D]/20 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:bg-navy hover:shadow-md focus:outline-none focus:ring-2 focus:ring-navy/20 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
                   {createMutation.isPending ? (
                     <>

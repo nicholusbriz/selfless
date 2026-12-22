@@ -114,6 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`h-full antialiased ${inter.variable} ${jetbrainsMono.variable}`}
       data-scroll-behavior="smooth"
     >

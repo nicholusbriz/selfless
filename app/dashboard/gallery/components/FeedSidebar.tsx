@@ -37,10 +37,10 @@ export function FeedSidebar({
     <aside className="sticky top-20 h-fit space-y-4">
       {/* Trending Section */}
       {trendingPosts.length > 0 && (
-        <div className="rounded-lg border border-[#e2e8f0] bg-white p-4 shadow-sm">
+        <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
           <div className="mb-4 flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-[#1a365d]" />
-            <h2 className="font-semibold text-[#0f172a]">Trending Now</h2>
+            <TrendingUp className="h-5 w-5 text-foreground" />
+            <h2 className="font-semibold text-foreground">Trending Now</h2>
           </div>
 
           <div className="space-y-3">
@@ -48,12 +48,12 @@ export function FeedSidebar({
               <Link
                 key={post.id}
                 href={`#post-${post.id}`}
-                className="block rounded-lg border border-[#e2e8f0] p-3 transition hover:border-[#1a365d] hover:bg-[#f8fafc]"
+                className="block rounded-lg border border-border p-3 transition hover:border-navy hover:bg-muted"
               >
-                <p className="line-clamp-2 text-sm font-semibold text-[#0f172a]">
+                <p className="line-clamp-2 text-sm font-semibold text-foreground">
                   {post.title}
                 </p>
-                <p className="mt-1 text-xs text-[#64748b]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   {post.likeCount} likes · {post.commentCount} comments
                 </p>
               </Link>
@@ -64,10 +64,10 @@ export function FeedSidebar({
 
       {/* Suggested Users Section */}
       {suggestedUsers.length > 0 && (
-        <div className="rounded-lg border border-[#e2e8f0] bg-white p-4 shadow-sm">
+        <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
           <div className="mb-4 flex items-center gap-2">
-            <Users className="h-5 w-5 text-[#1a365d]" />
-            <h2 className="font-semibold text-[#0f172a]">Suggested</h2>
+            <Users className="h-5 w-5 text-foreground" />
+            <h2 className="font-semibold text-foreground">Suggested</h2>
           </div>
 
           <div className="space-y-3">
@@ -86,7 +86,7 @@ export function FeedSidebar({
                       className="h-9 w-9 rounded-full object-cover shrink-0"
                     />
                   ) : (
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1a365d] text-xs font-bold text-white shrink-0">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-xs font-bold text-white shrink-0">
                       {user.firstName[0]}
                       {user.lastName[0]}
                     </div>
@@ -94,18 +94,18 @@ export function FeedSidebar({
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/dashboard/students/${user.id}`}
-                      className="block truncate font-semibold text-sm text-[#0f172a] hover:underline"
+                      className="block truncate font-semibold text-sm text-foreground hover:underline"
                     >
                       {user.firstName} {user.lastName}
                     </Link>
                     {user.techCenter && (
-                      <p className="text-xs text-[#64748b]">{user.techCenter}</p>
+                      <p className="text-xs text-muted-foreground">{user.techCenter}</p>
                     )}
                   </div>
                 </div>
                 <button
                   onClick={() => onFollowClick?.(user.id)}
-                  className="whitespace-nowrap rounded-full bg-[#1a365d] px-3 py-1 text-xs font-semibold text-white transition hover:bg-[#14294a]"
+                  className="whitespace-nowrap rounded-full bg-navy px-3 py-1 text-xs font-semibold text-white transition hover:bg-navy"
                 >
                   Follow
                 </button>
@@ -116,7 +116,7 @@ export function FeedSidebar({
       )}
 
       {/* Footer */}
-      <div className="px-2 py-4 text-center text-xs text-[#64748b]">
+      <div className="px-2 py-4 text-center text-xs text-muted-foreground">
         <p>© 2024 Selfless Community</p>
       </div>
     </aside>

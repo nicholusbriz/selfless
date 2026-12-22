@@ -397,13 +397,13 @@ export default function MediaPostInteractions({
             className="h-7 w-7 shrink-0 rounded-full object-cover"
           />
         ) : (
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E8ECF3] text-[10px] font-semibold text-[#1A2B4C]">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E8ECF3] text-[10px] font-semibold text-foreground">
             {comment.author.firstName[0]}{comment.author.lastName[0]}
           </div>
         )}
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
-            <p className="min-w-0 truncate text-xs font-semibold text-[#172033]">
+            <p className="min-w-0 truncate text-xs font-semibold text-foreground">
               {comment.author.firstName} {comment.author.lastName}
               <span className="ml-2 font-normal text-[#9AA3B1]">
                 {new Date(comment.createdAt).toLocaleString('en-US', {
@@ -433,7 +433,7 @@ export default function MediaPostInteractions({
                 {openCommentMenuId === comment.id && (
                   <div
                     role="menu"
-                    className="absolute right-0 top-full z-10 mt-1 min-w-36 rounded-lg border border-[#E1E5EB] bg-white p-1 shadow-lg"
+                    className="absolute right-0 top-full z-10 mt-1 min-w-36 rounded-lg border border-[#E1E5EB] bg-card p-1 shadow-lg"
                   >
                     <button
                       type="button"
@@ -465,7 +465,7 @@ export default function MediaPostInteractions({
               setReplyingTo(comment);
               setCommentsOpen(true);
             }}
-            className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#526078] hover:text-[#1A2B4C]"
+            className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#526078] hover:text-foreground"
           >
             <Reply className="h-3 w-3" />
             Reply
@@ -626,7 +626,7 @@ export default function MediaPostInteractions({
                 className={`max-h-28 min-h-10 flex-1 resize-y rounded-xl border px-3 py-2.5 text-sm outline-none transition focus:ring-2 ${
                   showCommentInput
                     ? 'border-white/30 bg-black/35 text-white placeholder:text-white/70 focus:border-white/60 focus:ring-white/20'
-                    : 'border-[#E1E5EB] bg-white text-[#172033] placeholder:text-[#9AA3B1] focus:border-[#A9B6C8] focus:ring-[#1A2B4C]/10'
+                    : 'border-[#E1E5EB] bg-card text-foreground placeholder:text-[#9AA3B1] focus:border-[#A9B6C8] focus:ring-navy/10'
                 }`}
               />
               <button
@@ -635,8 +635,8 @@ export default function MediaPostInteractions({
                 aria-label={replyingTo ? 'Send reply' : 'Send comment'}
                 className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${
                   showCommentInput
-                    ? 'bg-[#B98A3E] hover:bg-[#A7792E]'
-                    : 'bg-[#1A2B4C] hover:bg-[#263D66]'
+                    ? 'bg-gold hover:bg-[#A7792E]'
+                    : 'bg-navy hover:bg-navy'
                 }`}
               >
                 {commentMutation.isPending ? (

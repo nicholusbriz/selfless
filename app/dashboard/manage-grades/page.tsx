@@ -59,20 +59,20 @@ function GradeMonitorSkeleton() {
       aria-label="Loading grade monitor"
       aria-busy="true"
     >
-      <div className="h-8 w-56 bg-[#E5E7EB]" />
-      <div className="h-10 w-full max-w-md bg-[#E5E7EB]" />
+      <div className="h-8 w-56 bg-border" />
+      <div className="h-10 w-full max-w-md bg-border" />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[0, 1, 2, 3].map((item) => (
-          <div key={item} className="h-16 bg-[#E5E7EB]" />
+          <div key={item} className="h-16 bg-border" />
         ))}
       </div>
       <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
         {[0, 1, 2, 3, 4, 5].map((item) => (
-          <div key={item} className="space-y-3 border-t border-[#D1D5DB] py-4">
-            <div className="h-5 w-2/3 bg-[#E5E7EB]" />
-            <div className="h-4 w-1/2 bg-[#E5E7EB]" />
-            <div className="h-4 w-full bg-[#E5E7EB]" />
-            <div className="h-4 w-4/5 bg-[#E5E7EB]" />
+          <div key={item} className="space-y-3 border-t border-border py-4">
+            <div className="h-5 w-2/3 bg-border" />
+            <div className="h-4 w-1/2 bg-border" />
+            <div className="h-4 w-full bg-border" />
+            <div className="h-4 w-4/5 bg-border" />
           </div>
         ))}
       </div>
@@ -248,7 +248,7 @@ export default function ManageGradesPage() {
 
   if (isAuthLoading) {
     return (
-      <main className="min-h-screen bg-[#F7F6F2] px-4 py-6 text-[#1A2B4C] sm:px-6">
+      <main className="min-h-screen bg-muted px-4 py-6 text-foreground sm:px-6">
         <GradeMonitorSkeleton />
       </main>
     );
@@ -256,23 +256,23 @@ export default function ManageGradesPage() {
 
   if (!canManageGrades) {
     return (
-      <main className="min-h-screen bg-[#F7F6F2] px-4 py-8 text-sm text-[#1A2B4C]">
+      <main className="min-h-screen bg-muted px-4 py-8 text-sm text-foreground">
         You do not have permission to monitor grades across tech centers.
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#F7F6F2] text-[#1A2B4C]">
+    <main className="min-h-screen overflow-x-hidden bg-muted text-foreground">
       <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
-        <header className="mb-6 border-b border-[#D1D5DB] pb-4">
+        <header className="mb-6 border-b border-border pb-4">
           <div className="flex items-center gap-2">
-            <Award className="h-5 w-5 shrink-0 text-[#B98A3E]" aria-hidden="true" />
+            <Award className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
             <h1 className="break-words text-xl font-bold sm:text-2xl">
               Manage Grades
             </h1>
           </div>
-          <p className="mt-1 text-sm leading-relaxed text-[#4B5646]">
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             Monitor student performance based on weekly grades. Filter by tech
             center, choose a week, and use GPA ranges to focus on students in
             that range.
@@ -289,7 +289,7 @@ export default function ManageGradesPage() {
             </label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                 aria-hidden="true"
               />
               <input
@@ -301,7 +301,7 @@ export default function ManageGradesPage() {
                   setPage(1);
                 }}
                 placeholder="Search by student or tech center"
-                className="h-10 w-full min-w-0 border border-[#D1D5DB] bg-white py-2 pl-9 pr-3 text-sm focus:border-[#1A2B4C] focus:outline-none focus:ring-2 focus:ring-[#B98A3E]"
+                className="h-10 w-full min-w-0 border border-border bg-card py-2 pl-9 pr-3 text-sm focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold"
               />
             </div>
           </div>
@@ -319,7 +319,7 @@ export default function ManageGradesPage() {
                 setSelectedTechCenter(event.target.value);
                 setPage(1);
               }}
-              className="h-10 w-full min-w-0 border border-[#D1D5DB] bg-white px-3 text-sm focus:border-[#1A2B4C] focus:outline-none focus:ring-2 focus:ring-[#B98A3E]"
+              className="h-10 w-full min-w-0 border border-border bg-card px-3 text-sm focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold"
             >
               <option value="all">All tech centers</option>
               {(data?.techCenters ?? []).map((center) => (
@@ -343,10 +343,10 @@ export default function ManageGradesPage() {
                   setSelectedWeek(week);
                   setPage(1);
                 }}
-                className={`min-h-10 min-w-16 border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E] ${
+                className={`min-h-10 min-w-16 border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                   selectedWeek === week
-                    ? 'border-[#1A2B4C] bg-[#1A2B4C] text-white'
-                    : 'border-[#D1D5DB] bg-white text-[#1A2B4C] hover:border-[#B98A3E]'
+                    ? 'border-navy bg-navy text-white'
+                    : 'border-border bg-card text-foreground hover:border-gold'
                 }`}
               >
                 Week {week}
@@ -379,10 +379,10 @@ export default function ManageGradesPage() {
                 type="button"
                 aria-pressed={gradePresenceFilter === option.id}
                 onClick={() => selectGradePresenceFilter(option.id)}
-                className={`inline-flex min-h-11 items-center justify-between gap-4 border px-4 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E] ${
+                className={`inline-flex min-h-11 items-center justify-between gap-4 border px-4 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                   gradePresenceFilter === option.id
-                    ? 'border-[#1A2B4C] bg-[#1A2B4C] text-white'
-                    : 'border-[#D1D5DB] bg-white text-[#1A2B4C] hover:border-[#B98A3E]'
+                    ? 'border-navy bg-navy text-white'
+                    : 'border-border bg-card text-foreground hover:border-gold'
                 }`}
               >
                 <span className="text-sm font-semibold">{option.label}</span>
@@ -390,7 +390,7 @@ export default function ManageGradesPage() {
                   className={`font-mono text-sm font-bold ${
                     gradePresenceFilter === option.id
                       ? 'text-[#F3D9A8]'
-                      : 'text-[#55705B]'
+                      : 'text-chart-3'
                   }`}
                 >
                   {option.count}
@@ -426,10 +426,10 @@ export default function ManageGradesPage() {
                 type="button"
                 aria-pressed={gpaFilter === option.id}
                 onClick={() => selectGpaFilter(option.id)}
-                className={`inline-flex min-h-11 items-center justify-between gap-4 border px-4 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E] ${
+                className={`inline-flex min-h-11 items-center justify-between gap-4 border px-4 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                   gpaFilter === option.id
-                    ? 'border-[#1A2B4C] bg-[#1A2B4C] text-white'
-                    : 'border-[#D1D5DB] bg-white text-[#1A2B4C] hover:border-[#B98A3E]'
+                    ? 'border-navy bg-navy text-white'
+                    : 'border-border bg-card text-foreground hover:border-gold'
                 }`}
               >
                 <span className="text-sm font-semibold">{option.label}</span>
@@ -437,7 +437,7 @@ export default function ManageGradesPage() {
                   className={`font-mono text-sm font-bold ${
                     gpaFilter === option.id
                       ? 'text-[#F3D9A8]'
-                      : 'text-[#55705B]'
+                      : 'text-chart-3'
                   }`}
                 >
                   {option.count}
@@ -451,26 +451,26 @@ export default function ManageGradesPage() {
           <GradeMonitorSkeleton />
         ) : error ? (
           <div className="py-6" role="alert">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#A4462F]">
+            <div className="flex items-center gap-2 text-sm font-semibold text-chart-5">
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               Could not load grades for monitoring.
             </div>
             <button
               type="button"
               onClick={() => void refetch()}
-              className="mt-3 text-sm font-semibold text-[#1A2B4C] underline underline-offset-2 hover:text-[#B98A3E]"
+              className="mt-3 text-sm font-semibold text-foreground underline underline-offset-2 hover:text-gold"
             >
               Try again
             </button>
           </div>
         ) : (
           <section aria-label="Student grades">
-            <p className="mb-3 text-sm text-[#4B5646]" aria-live="polite">
+            <p className="mb-3 text-sm text-muted-foreground" aria-live="polite">
               Showing {countFrom}–{countTo} of {filteredStudents.length}{' '}
               {filteredStudents.length === 1 ? 'student' : 'students'}
             </p>
             {filteredStudents.length === 0 ? (
-              <p className="py-6 text-sm text-[#4B5646]">
+              <p className="py-6 text-sm text-muted-foreground">
                 No students match the selected filters.
               </p>
             ) : (
@@ -478,22 +478,22 @@ export default function ManageGradesPage() {
                 {visibleStudents.map(({ student, weekGrades, gpa }) => (
                   <li
                     key={student.id}
-                    className="min-w-0 border-t border-[#D1D5DB] py-4"
+                    className="min-w-0 border-t border-border py-4"
                   >
                     <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <h2 className="min-w-0 break-words text-base font-bold">
                         {`${student.firstName} ${student.lastName}`.trim() ||
                           'Unnamed student'}
                       </h2>
-                      <p className="shrink-0 text-sm font-semibold text-[#55705B]">
+                      <p className="shrink-0 text-sm font-semibold text-chart-3">
                         GPA: {gpa === null ? '—' : gpa.toFixed(2)}
                       </p>
                     </div>
-                    <p className="mt-0.5 break-words text-xs text-[#6B7280]">
+                    <p className="mt-0.5 break-words text-xs text-muted-foreground">
                       {student.techCenter?.name ?? 'No tech center'}
                     </p>
                     {weekGrades.length === 0 ? (
-                      <p className="mt-3 text-sm text-[#6B7280]">
+                      <p className="mt-3 text-sm text-muted-foreground">
                         No course grades recorded for Week {selectedWeek}.
                       </p>
                     ) : (
@@ -506,20 +506,20 @@ export default function ManageGradesPage() {
                             >
                               <span className="min-w-0 break-words">
                                 {course.courseUnit || course.name}
-                                <span className="ml-1 text-xs text-[#6B7280]">
+                                <span className="ml-1 text-xs text-muted-foreground">
                                   ({course.credits} cr)
                                 </span>
                               </span>
-                              <span className="shrink-0 text-right font-semibold text-[#1A2B4C]">
+                              <span className="shrink-0 text-right font-semibold text-foreground">
                                 {grade.gradeLetter}{' '}
-                                <span className="font-normal text-[#6B7280]">
+                                <span className="font-normal text-muted-foreground">
                                   {grade.gradePoints.toFixed(1)} pts
                                 </span>
                               </span>
                             </li>
                           ))}
                         </ul>
-                        <p className="mt-3 text-xs text-[#6B7280]">
+                        <p className="mt-3 text-xs text-muted-foreground">
                           Assigned by:{' '}
                           {Array.from(
                             new Set(
@@ -540,9 +540,9 @@ export default function ManageGradesPage() {
             {filteredStudents.length > PAGE_SIZE && (
               <nav
                 aria-label="Grade monitor pagination"
-                className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#D1D5DB] pt-4"
+                className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
               >
-                <p className="text-sm text-[#4B5646]">
+                <p className="text-sm text-muted-foreground">
                   Showing {countFrom}–{countTo} of {filteredStudents.length}
                 </p>
                 <div className="flex items-center gap-2">
@@ -550,12 +550,12 @@ export default function ManageGradesPage() {
                     type="button"
                     onClick={() => setPage((current) => Math.max(1, current - 1))}
                     disabled={currentPage === 1}
-                    className="inline-flex min-h-10 items-center gap-1 border border-[#D1D5DB] bg-white px-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-10 items-center gap-1 border border-border bg-card px-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     Previous
                   </button>
-                  <span className="px-1 text-sm text-[#4B5646]" aria-live="polite">
+                  <span className="px-1 text-sm text-muted-foreground" aria-live="polite">
                     Page {currentPage} of {totalPages}
                   </span>
                   <button
@@ -564,7 +564,7 @@ export default function ManageGradesPage() {
                       setPage((current) => Math.min(totalPages, current + 1))
                     }
                     disabled={currentPage === totalPages}
-                    className="inline-flex min-h-10 items-center gap-1 border border-[#D1D5DB] bg-white px-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-10 items-center gap-1 border border-border bg-card px-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Next
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />

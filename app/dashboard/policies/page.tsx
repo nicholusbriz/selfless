@@ -159,19 +159,19 @@ function SectionHeader({
   return (
     <div
       id={id}
-      className="scroll-mt-24 border-b border-[#DADCD3] pb-5 lg:scroll-mt-8"
+      className="scroll-mt-24 border-b border-border pb-5 lg:scroll-mt-8"
     >
       <div className="flex items-start gap-3 sm:gap-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B98A3E]/25 bg-[#B98A3E]/10 text-[#B98A3E] sm:h-11 sm:w-11">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold/25 bg-gold/10 text-gold sm:h-11 sm:w-11">
           <Icon className="h-5 w-5" />
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#B98A3E] sm:text-xs sm:tracking-[0.18em]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold sm:text-xs sm:tracking-[0.18em]">
             Section {number}
           </p>
 
-          <h2 className="mt-1 break-words text-lg font-bold leading-tight tracking-tight text-[#12203B] sm:text-xl md:text-2xl">
+          <h2 className="mt-1 break-words text-lg font-bold leading-tight tracking-tight text-foreground sm:text-xl md:text-2xl">
             {title}
           </h2>
         </div>
@@ -209,7 +209,7 @@ function PolicySection({
   };
 
   return (
-    <section className="scroll-mt-24 border-t border-[#DADCD3] py-8 first:border-t-0 sm:py-10 md:py-12 lg:scroll-mt-8">
+    <section className="scroll-mt-24 border-t border-border py-8 first:border-t-0 sm:py-10 md:py-12 lg:scroll-mt-8">
       <SectionHeader
         number={number}
         title={title}
@@ -220,18 +220,18 @@ function PolicySection({
       <div className="mt-6 sm:mt-7">{children}</div>
 
       {nextSection && (
-        <div className="mt-8 flex justify-end border-t border-[#DADCD3] pt-5 sm:mt-10 sm:pt-6">
+        <div className="mt-8 flex justify-end border-t border-border pt-5 sm:mt-10 sm:pt-6">
           <a
             href={`#${nextSection.id}`}
             onClick={handleNext}
-            className="group flex w-full max-w-md items-center justify-end gap-3 text-right text-sm font-semibold text-[#55705B] transition-colors hover:text-[#B98A3E]"
+            className="group flex w-full max-w-md items-center justify-end gap-3 text-right text-sm font-semibold text-chart-3 transition-colors hover:text-gold"
           >
             <span className="min-w-0">
-              <span className="block text-[10px] font-bold uppercase tracking-[0.13em] text-[#8A9088] sm:text-xs sm:tracking-[0.14em]">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.13em] text-muted-foreground sm:text-xs sm:tracking-[0.14em]">
                 Next — Section {nextSection.number}
               </span>
 
-              <span className="mt-0.5 block break-words text-[#12203B] group-hover:text-[#B98A3E]">
+              <span className="mt-0.5 block break-words text-foreground group-hover:text-gold">
                 {nextSection.title}
               </span>
             </span>
@@ -253,11 +253,11 @@ function NumberedItem({
 }) {
   return (
     <div className="flex items-start gap-3 sm:gap-4">
-      <span className="flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full bg-[#F1F1EC] px-1 text-xs font-bold text-[#55705B]">
+      <span className="flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full bg-accent px-1 text-xs font-bold text-chart-3">
         {number}
       </span>
 
-      <div className="min-w-0 flex-1 text-sm leading-7 text-[#4B564C]">
+      <div className="min-w-0 flex-1 text-sm leading-7 text-muted-foreground">
         {children}
       </div>
     </div>
@@ -273,11 +273,11 @@ function LetterItem({
 }) {
   return (
     <div className="flex items-start gap-2.5 sm:gap-3">
-      <span className="w-5 shrink-0 font-semibold text-[#12203B]">
+      <span className="w-5 shrink-0 font-semibold text-foreground">
         {letter}.
       </span>
 
-      <div className="min-w-0 flex-1 text-sm leading-7 text-[#4B564C]">
+      <div className="min-w-0 flex-1 text-sm leading-7 text-muted-foreground">
         {children}
       </div>
     </div>
@@ -293,11 +293,11 @@ function RomanItem({
 }) {
   return (
     <div className="flex items-start gap-2.5 sm:gap-3">
-      <span className="w-7 shrink-0 text-sm font-semibold text-[#55705B]">
+      <span className="w-7 shrink-0 text-sm font-semibold text-chart-3">
         {number}.
       </span>
 
-      <div className="min-w-0 flex-1 text-sm leading-7 text-[#4B564C]">
+      <div className="min-w-0 flex-1 text-sm leading-7 text-muted-foreground">
         {children}
       </div>
     </div>
@@ -312,16 +312,16 @@ function PolicyNote({
   tone?: 'neutral' | 'warning' | 'positive';
 }) {
   const styles = {
-    neutral: 'border-[#DADCD3] bg-[#F7F6F2]',
-    warning: 'border-[#A4462F]/25 bg-[#A4462F]/5',
-    positive: 'border-[#55705B]/25 bg-[#55705B]/5',
+    neutral: 'border-border bg-muted',
+    warning: 'border-chart-5/25 bg-chart-5/5',
+    positive: 'border-chart-3/25 bg-chart-3/5',
   };
 
   return (
     <div
       className={`border-l-2 px-4 py-4 sm:px-5 ${styles[tone]}`}
     >
-      <div className="break-words text-sm leading-7 text-[#4B564C]">
+      <div className="break-words text-sm leading-7 text-muted-foreground">
         {children}
       </div>
     </div>
@@ -336,15 +336,15 @@ function DataTable({
   rows: string[][];
 }) {
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-[#DADCD3]">
+    <div className="w-full overflow-hidden rounded-xl border border-border">
       <div className="w-full overflow-x-auto">
         <table className="w-full min-w-[600px] border-collapse text-left text-sm">
-          <thead className="bg-[#F7F6F2]">
+          <thead className="bg-muted">
             <tr>
               {headers.map((header) => (
                 <th
                   key={header}
-                  className="border-b border-[#DADCD3] px-4 py-3 text-[10px] font-bold uppercase tracking-[0.11em] text-[#12203B] sm:px-5 sm:text-xs sm:tracking-[0.12em]"
+                  className="border-b border-border px-4 py-3 text-[10px] font-bold uppercase tracking-[0.11em] text-foreground sm:px-5 sm:text-xs sm:tracking-[0.12em]"
                 >
                   {header}
                 </th>
@@ -356,15 +356,15 @@ function DataTable({
             {rows.map((row, rowIndex) => (
               <tr
                 key={`${row[0]}-${rowIndex}`}
-                className="border-b border-[#DADCD3] last:border-b-0"
+                className="border-b border-border last:border-b-0"
               >
                 {row.map((cell, cellIndex) => (
                   <td
                     key={`${cell}-${cellIndex}`}
                     className={`px-4 py-3.5 align-top leading-6 sm:px-5 sm:py-4 ${
                       cellIndex === 0
-                        ? 'font-semibold text-[#12203B]'
-                        : 'text-[#4B564C]'
+                        ? 'font-semibold text-foreground'
+                        : 'text-muted-foreground'
                     }`}
                   >
                     {cell}
@@ -514,22 +514,22 @@ export default function PoliciesPage() {
   }, []);
 
   return (
-    <main className="min-h-screen overflow-x-hidden scroll-smooth bg-[#F1F1EC] text-[#12203B]">
+    <main className="min-h-screen overflow-x-hidden scroll-smooth bg-accent text-foreground">
       <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-5 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         {/* ============================================================
             HERO / DOCUMENT HEADER
         ============================================================ */}
-        <header className="overflow-hidden rounded-xl border border-[#DADCD3] bg-white shadow-sm sm:rounded-2xl">
-          <div className="border-b border-[#DADCD3] px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:px-10">
+        <header className="overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:rounded-2xl">
+          <div className="border-b border-border px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:px-10">
             <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
               <div className="min-w-0 max-w-4xl">
-                <div className="mb-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#B98A3E] sm:mb-5 sm:text-xs sm:tracking-[0.18em]">
+                <div className="mb-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-gold sm:mb-5 sm:text-xs sm:tracking-[0.18em]">
                   <BookOpen className="h-4 w-4 shrink-0" />
                   Official handbook
                 </div>
 
                 <h1
-                  className="break-words text-2xl font-bold leading-tight tracking-tight text-[#12203B] sm:text-3xl md:text-4xl lg:text-5xl"
+                  className="break-words text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl"
                   style={{
                     fontFamily: 'var(--font-display)',
                   }}
@@ -537,7 +537,7 @@ export default function PoliciesPage() {
                   SELFLESS CE Handbook Policies
                 </h1>
 
-                <p className="mt-4 max-w-3xl text-sm leading-6 text-[#4B564C] sm:mt-5 sm:text-base sm:leading-7 md:text-lg">
+                <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground sm:mt-5 sm:text-base sm:leading-7 md:text-lg">
                   Policies and guidelines governing the SELFLESS CE
                   educational program, technology centers, student
                   support, employment, financial assistance, conduct,
@@ -545,56 +545,56 @@ export default function PoliciesPage() {
                 </p>
               </div>
 
-              <div className="w-full border-l-2 border-[#B98A3E] pl-4 sm:pl-5 lg:w-auto lg:min-w-[170px]">
-                <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#8A9088] sm:text-xs sm:tracking-[0.14em]">
+              <div className="w-full border-l-2 border-gold pl-4 sm:pl-5 lg:w-auto lg:min-w-[170px]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-muted-foreground sm:text-xs sm:tracking-[0.14em]">
                   Handbook
                 </p>
 
-                <p className="mt-1 text-sm font-semibold text-[#12203B]">
+                <p className="mt-1 text-sm font-semibold text-foreground">
                   15 policy sections
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="grid divide-y border-[#DADCD3] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="grid divide-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <div className="flex items-center gap-3 px-4 py-4 sm:px-5 sm:py-5 md:px-6">
-              <Landmark className="h-5 w-5 shrink-0 text-[#B98A3E]" />
+              <Landmark className="h-5 w-5 shrink-0 text-gold" />
 
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-wider text-[#8A9088] sm:text-xs">
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground sm:text-xs">
                   Organization
                 </p>
 
-                <p className="mt-0.5 break-words text-sm font-semibold text-[#12203B]">
+                <p className="mt-0.5 break-words text-sm font-semibold text-foreground">
                   SELFLESS CE
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-3 px-4 py-4 sm:px-5 sm:py-5 md:px-6">
-              <GraduationCap className="h-5 w-5 shrink-0 text-[#55705B]" />
+              <GraduationCap className="h-5 w-5 shrink-0 text-chart-3" />
 
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-wider text-[#8A9088] sm:text-xs">
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground sm:text-xs">
                   Focus
                 </p>
 
-                <p className="mt-0.5 break-words text-sm font-semibold text-[#12203B]">
+                <p className="mt-0.5 break-words text-sm font-semibold text-foreground">
                   Education &amp; Self-Sufficiency
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-3 px-4 py-4 sm:px-5 sm:py-5 md:px-6">
-              <FileCheck2 className="h-5 w-5 shrink-0 text-[#55705B]" />
+              <FileCheck2 className="h-5 w-5 shrink-0 text-chart-3" />
 
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-wider text-[#8A9088] sm:text-xs">
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground sm:text-xs">
                   Document
                 </p>
 
-                <p className="mt-0.5 break-words text-sm font-semibold text-[#12203B]">
+                <p className="mt-0.5 break-words text-sm font-semibold text-foreground">
                   Handbook Policies
                 </p>
               </div>
@@ -605,14 +605,14 @@ export default function PoliciesPage() {
         {/* ============================================================
             MOBILE TABLE OF CONTENTS
         ============================================================ */}
-        <div className="mt-4 rounded-xl border border-[#DADCD3] bg-white p-4 shadow-sm lg:hidden sm:mt-6">
-          <div className="flex items-center gap-3 border-b border-[#DADCD3] px-1 pb-3">
-            <BookOpen className="h-5 w-5 text-[#B98A3E]" />
+        <div className="mt-4 rounded-xl border border-border bg-card p-4 shadow-sm lg:hidden sm:mt-6">
+          <div className="flex items-center gap-3 border-b border-border px-1 pb-3">
+            <BookOpen className="h-5 w-5 text-gold" />
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#B98A3E]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
                 Contents
               </p>
-              <p className="mt-1 text-sm text-[#6B7268]">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Tap a section to navigate
               </p>
             </div>
@@ -632,17 +632,17 @@ export default function PoliciesPage() {
                   aria-current={isActive ? 'true' : undefined}
                   className={`flex min-w-0 items-start gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
                     isActive
-                      ? 'bg-[#F7F1E4] text-[#12203B]'
-                      : 'text-[#4B564C] hover:bg-[#F7F6F2] hover:text-[#12203B]'
+                      ? 'bg-[#F7F1E4] text-foreground'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                   }`}
                 >
-                  <span className="w-6 shrink-0 font-bold text-[#B98A3E]">
+                  <span className="w-6 shrink-0 font-bold text-gold">
                     {section.number}
                   </span>
                   <span className="min-w-0 flex-1 leading-5">
                     {section.title}
                   </span>
-                  <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-[#8A9088]" />
+                  <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                 </a>
               );
             })}
@@ -652,17 +652,17 @@ export default function PoliciesPage() {
         {/* ============================================================
             DESKTOP TABLE OF CONTENTS
         ============================================================ */}
-        <div className="mt-5 hidden rounded-2xl border border-[#DADCD3] bg-white p-4 shadow-sm lg:sticky lg:top-6 lg:z-20 lg:block sm:mt-6 lg:mt-8">
-          <div className="flex items-center justify-between gap-4 border-b border-[#DADCD3] px-2 pb-3">
+        <div className="mt-5 hidden rounded-2xl border border-border bg-card p-4 shadow-sm lg:sticky lg:top-6 lg:z-20 lg:block sm:mt-6 lg:mt-8">
+          <div className="flex items-center justify-between gap-4 border-b border-border px-2 pb-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#B98A3E]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
                 Contents
               </p>
-              <p className="mt-1 text-sm text-[#6B7268]">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Navigate the handbook
               </p>
             </div>
-            <BookOpen className="h-5 w-5 text-[#B98A3E]" />
+            <BookOpen className="h-5 w-5 text-gold" />
           </div>
 
           <nav className="mt-3 flex flex-wrap gap-2" aria-label="Policy sections">
@@ -679,11 +679,11 @@ export default function PoliciesPage() {
                   aria-current={isActive ? 'true' : undefined}
                   className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                     isActive
-                      ? 'border-[#B98A3E]/40 bg-[#F7F1E4] text-[#12203B]'
-                      : 'border-[#DADCD3] text-[#4B564C] hover:border-[#B98A3E]/40 hover:bg-[#F7F6F2] hover:text-[#12203B]'
+                      ? 'border-gold/40 bg-[#F7F1E4] text-foreground'
+                      : 'border-border text-muted-foreground hover:border-gold/40 hover:bg-muted hover:text-foreground'
                   }`}
                 >
-                  <span className="font-bold text-[#B98A3E]">{section.number}</span>
+                  <span className="font-bold text-gold">{section.number}</span>
                   <span>{section.title}</span>
                 </a>
               );
@@ -695,7 +695,7 @@ export default function PoliciesPage() {
             HANDBOOK CONTENT
         ============================================================ */}
         <div className="mt-5 min-w-0 sm:mt-6 lg:mt-8">
-          <article className="min-w-0 overflow-hidden rounded-xl border border-[#DADCD3] bg-white px-4 shadow-sm sm:rounded-2xl sm:px-6 md:px-8 lg:px-10">
+          <article className="min-w-0 overflow-hidden rounded-xl border border-border bg-card px-4 shadow-sm sm:rounded-2xl sm:px-6 md:px-8 lg:px-10">
             {/* ========================================================
                 I. PURPOSE
             ======================================================== */}
@@ -712,7 +712,7 @@ export default function PoliciesPage() {
                 and Self-Sufficiency (SELFLESS).
               </PolicyNote>
 
-              <p className="mt-5 text-sm leading-7 text-[#4B564C] sm:mt-6">
+              <p className="mt-5 text-sm leading-7 text-muted-foreground sm:mt-6">
                 We aim to foster a safe and supportive learning
                 environment where young adults can access educational
                 opportunities that empower them to achieve
@@ -733,12 +733,12 @@ export default function PoliciesPage() {
               nextSection={nextSectionMap['board']}
             >
               <PolicyNote>
-                <strong className="font-semibold text-[#12203B]">
+                <strong className="font-semibold text-foreground">
                   As of 12/09/2025
                 </strong>
               </PolicyNote>
 
-              <p className="mt-5 text-sm leading-7 text-[#4B564C] sm:mt-6">
+              <p className="mt-5 text-sm leading-7 text-muted-foreground sm:mt-6">
                 The SELFLESS CE board member plays a critical role in
                 upholding the organization&apos;s integrity and ensuring
                 that the perspectives of both students and leaders are
@@ -747,7 +747,7 @@ export default function PoliciesPage() {
                 their role as a board member.
               </p>
 
-              <p className="mt-4 text-sm leading-7 text-[#4B564C]">
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">
                 Each SELFLESS CE board member holds one vote in all
                 organizational decisions. In the event of a tie, the
                 board advisors will cast the deciding vote. Initiatives
@@ -756,8 +756,8 @@ export default function PoliciesPage() {
               </p>
 
               <div className="mt-7 grid gap-4 md:grid-cols-3 md:gap-6">
-                <div className="border border-[#DADCD3] bg-[#F7F6F2] p-4 sm:p-5">
-                  <h3 className="font-semibold leading-6 text-[#12203B]">
+                <div className="border border-border bg-muted p-4 sm:p-5">
+                  <h3 className="font-semibold leading-6 text-foreground">
                     1. Current SELFLESS CE board members
                   </h3>
 
@@ -779,8 +779,8 @@ export default function PoliciesPage() {
                   </div>
                 </div>
 
-                <div className="border border-[#DADCD3] bg-[#F7F6F2] p-4 sm:p-5">
-                  <h3 className="font-semibold leading-6 text-[#12203B]">
+                <div className="border border-border bg-muted p-4 sm:p-5">
+                  <h3 className="font-semibold leading-6 text-foreground">
                     2. Board Advisors
                   </h3>
 
@@ -794,8 +794,8 @@ export default function PoliciesPage() {
                   </div>
                 </div>
 
-                <div className="border border-[#DADCD3] bg-[#F7F6F2] p-4 sm:p-5">
-                  <h3 className="font-semibold leading-6 text-[#12203B]">
+                <div className="border border-border bg-muted p-4 sm:p-5">
+                  <h3 className="font-semibold leading-6 text-foreground">
                     3. SELFLESS Board Members
                   </h3>
 
@@ -824,7 +824,7 @@ export default function PoliciesPage() {
               icon={UserCheck}
               nextSection={nextSectionMap['applicants']}
             >
-              <p className="text-sm leading-7 text-[#4B564C]">
+              <p className="text-sm leading-7 text-muted-foreground">
                 All new applicants must complete an application and
                 receive approval from the SELFLESS CE Board. All
                 applications must be prepared and submitted to the
@@ -904,7 +904,7 @@ export default function PoliciesPage() {
               icon={Building2}
               nextSection={nextSectionMap['expenditures']}
             >
-              <h3 className="text-lg font-bold text-[#12203B]">
+              <h3 className="text-lg font-bold text-foreground">
                 1. Rent
               </h3>
 
@@ -929,19 +929,19 @@ export default function PoliciesPage() {
                 {centers.map((center) => (
                   <div
                     key={center.name}
-                    className="min-w-0 border border-[#DADCD3] bg-[#F7F6F2] p-4 sm:p-5"
+                    className="min-w-0 border border-border bg-muted p-4 sm:p-5"
                   >
                     <div className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 shrink-0 text-[#B98A3E]" />
+                      <MapPin className="h-4 w-4 shrink-0 text-gold" />
 
-                      <h4 className="font-semibold text-[#12203B]">
+                      <h4 className="font-semibold text-foreground">
                         {center.name}
                       </h4>
                     </div>
 
-                    <div className="mt-4 space-y-1.5 break-words text-sm leading-6 text-[#4B564C]">
+                    <div className="mt-4 space-y-1.5 break-words text-sm leading-6 text-muted-foreground">
                       <p>
-                        <span className="font-semibold text-[#12203B]">
+                        <span className="font-semibold text-foreground">
                           Owner:
                         </span>{' '}
                         {center.owner}
@@ -949,7 +949,7 @@ export default function PoliciesPage() {
 
                       {center.address && (
                         <p>
-                          <span className="font-semibold text-[#12203B]">
+                          <span className="font-semibold text-foreground">
                             Address:
                           </span>{' '}
                           {center.address}
@@ -957,7 +957,7 @@ export default function PoliciesPage() {
                       )}
 
                       <p>
-                        <span className="font-semibold text-[#12203B]">
+                        <span className="font-semibold text-foreground">
                           Tel.:
                         </span>{' '}
                         {center.phone}
@@ -965,7 +965,7 @@ export default function PoliciesPage() {
 
                       {center.email && (
                         <p>
-                          <span className="font-semibold text-[#12203B]">
+                          <span className="font-semibold text-foreground">
                             Email:
                           </span>{' '}
                           <span className="break-all">
@@ -979,11 +979,11 @@ export default function PoliciesPage() {
               </div>
 
               <div className="mt-9">
-                <h3 className="text-lg font-bold text-[#12203B]">
+                <h3 className="text-lg font-bold text-foreground">
                   2. Food and Snack allocation per whole month
                 </h3>
 
-                <p className="mt-2 text-sm leading-7 text-[#6B7268]">
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">
                   As of 11/01/25, which is subject to change based on
                   the number of students attending the tech center.
                 </p>
@@ -1105,7 +1105,7 @@ export default function PoliciesPage() {
 
                   <div className="mt-4 space-y-5 pl-1">
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         a. Students with internships
                       </p>
 
@@ -1135,7 +1135,7 @@ export default function PoliciesPage() {
                     </div>
 
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         b. Students with no internships
                       </p>
 
@@ -1200,7 +1200,7 @@ export default function PoliciesPage() {
 
                   <div className="mt-5 space-y-6">
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         a. First-time Probation
                       </p>
 
@@ -1222,7 +1222,7 @@ export default function PoliciesPage() {
                     </div>
 
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         b. Second-time Suspension
                       </p>
 
@@ -1294,7 +1294,7 @@ export default function PoliciesPage() {
 
                   <div className="mt-4 space-y-5">
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         a. First-time Probation
                       </p>
 
@@ -1309,7 +1309,7 @@ export default function PoliciesPage() {
                     </div>
 
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         b. Second-time Suspension
                       </p>
 
@@ -1429,7 +1429,7 @@ export default function PoliciesPage() {
 
                   <div className="mt-5 space-y-6">
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         a. Dropping Classes Before the Tuition Deadline:
                       </p>
 
@@ -1449,7 +1449,7 @@ export default function PoliciesPage() {
                     </div>
 
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         b. Dropping Classes After the Tuition Deadline:
                       </p>
 
@@ -1479,7 +1479,7 @@ export default function PoliciesPage() {
 
                   <div className="mt-5 space-y-6">
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         a. Dropping Classes Before the Tuition Deadline
                       </p>
 
@@ -1501,7 +1501,7 @@ export default function PoliciesPage() {
                     </div>
 
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         b. Dropping Classes After the Tuition Deadline
                       </p>
 
@@ -1613,7 +1613,7 @@ export default function PoliciesPage() {
               icon={Scale}
               nextSection={nextSectionMap['honor-code']}
             >
-              <p className="text-sm leading-7 text-[#4B564C]">
+              <p className="text-sm leading-7 text-muted-foreground">
                 All violations will be categorized as serious or minor,
                 with specific definitions outlined below. In cases of
                 uncertainty, the SELFLESS CE Board will recommend to the
@@ -1622,12 +1622,12 @@ export default function PoliciesPage() {
               </p>
 
               <div className="mt-7 grid gap-4 md:grid-cols-2 md:gap-6">
-                <div className="border border-[#A4462F]/20 bg-[#A4462F]/5 p-5 sm:p-6">
-                  <h3 className="font-bold text-[#12203B]">
+                <div className="border border-chart-5/20 bg-chart-5/5 p-5 sm:p-6">
+                  <h3 className="font-bold text-foreground">
                     1. Serious Violations
                   </h3>
 
-                  <p className="mt-2 text-sm text-[#6B7268]">
+                  <p className="mt-2 text-sm text-muted-foreground">
                     Serious violations include, but are not limited
                     to:
                   </p>
@@ -1655,12 +1655,12 @@ export default function PoliciesPage() {
                   </div>
                 </div>
 
-                <div className="border border-[#DADCD3] bg-[#F7F6F2] p-5 sm:p-6">
-                  <h3 className="font-bold text-[#12203B]">
+                <div className="border border-border bg-muted p-5 sm:p-6">
+                  <h3 className="font-bold text-foreground">
                     2. Minor Violations
                   </h3>
 
-                  <p className="mt-2 text-sm text-[#6B7268]">
+                  <p className="mt-2 text-sm text-muted-foreground">
                     Minor violations include all infractions not
                     classified as serious, such as:
                   </p>
@@ -1695,13 +1695,13 @@ export default function PoliciesPage() {
               </div>
 
               <div className="mt-8">
-                <h3 className="text-lg font-bold text-[#12203B]">
+                <h3 className="text-lg font-bold text-foreground">
                   Consequences of violations
                 </h3>
 
                 <div className="mt-5 space-y-3">
                   <PolicyNote tone="warning">
-                    <strong className="font-semibold text-[#12203B]">
+                    <strong className="font-semibold text-foreground">
                       1. First Serious Violation (Lifetime)
                     </strong>{' '}
                     – Suspension from SELFLESS CE for the current block
@@ -1709,7 +1709,7 @@ export default function PoliciesPage() {
                   </PolicyNote>
 
                   <PolicyNote tone="warning">
-                    <strong className="font-semibold text-[#12203B]">
+                    <strong className="font-semibold text-foreground">
                       2. Second Serious Violation (Lifetime)
                     </strong>{' '}
                     – Termination from SELFLESS CE for 2 years and
@@ -1718,7 +1718,7 @@ export default function PoliciesPage() {
                   </PolicyNote>
 
                   <PolicyNote>
-                    <strong className="font-semibold text-[#12203B]">
+                    <strong className="font-semibold text-foreground">
                       3. First Minor Violation (12 months)
                     </strong>{' '}
                     – Probation for 4 weeks, which is defined as the
@@ -1727,7 +1727,7 @@ export default function PoliciesPage() {
                   </PolicyNote>
 
                   <PolicyNote>
-                    <strong className="font-semibold text-[#12203B]">
+                    <strong className="font-semibold text-foreground">
                       4. Second Minor Violation (12 months)
                     </strong>{' '}
                     – Probation for 8 weeks, which is defined as the
@@ -1736,7 +1736,7 @@ export default function PoliciesPage() {
                   </PolicyNote>
 
                   <PolicyNote>
-                    <strong className="font-semibold text-[#12203B]">
+                    <strong className="font-semibold text-foreground">
                       5. Third Minor Violation (12 Months)
                     </strong>{' '}
                     – Probation for the remainder of the block and the
@@ -1778,7 +1778,7 @@ export default function PoliciesPage() {
 
                   <div className="mt-4 space-y-4">
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         a. 3-5 Credit Students
                       </p>
 
@@ -1791,7 +1791,7 @@ export default function PoliciesPage() {
                     </div>
 
                     <div>
-                      <p className="font-semibold text-[#12203B]">
+                      <p className="font-semibold text-foreground">
                         b. Less than three credit hours
                       </p>
 
@@ -1842,11 +1842,11 @@ export default function PoliciesPage() {
               icon={Clock3}
               nextSection={nextSectionMap['employment']}
             >
-              <h3 className="text-lg font-bold text-[#12203B]">
+              <h3 className="text-lg font-bold text-foreground">
                 1. Length of Employment
               </h3>
 
-              <p className="mt-3 text-sm leading-7 text-[#4B564C]">
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
                 The following guidelines outline the length of
                 employment at SELFLESS CE. The primary purpose of
                 employment is to provide valuable experience for
@@ -1854,7 +1854,7 @@ export default function PoliciesPage() {
                 employment opportunities outside of SELFLESS CE.
               </p>
 
-              <p className="mt-4 text-sm leading-7 text-[#4B564C]">
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">
                 Employees may be terminated before their designated time
                 limit if their performance is unsatisfactory or if they
                 engage in immoral conduct that violates the BYU-Idaho
@@ -1873,11 +1873,11 @@ export default function PoliciesPage() {
               </div>
 
               <div className="mt-9">
-                <h3 className="text-lg font-bold text-[#12203B]">
+                <h3 className="text-lg font-bold text-foreground">
                   2. Bonus Benefits
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-[#4B564C]">
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">
                   Employees must provide proof of securing alternative
                   employment, demonstrate that they have fulfilled their
                   duties, and effectively train their replacements to
@@ -1971,7 +1971,7 @@ export default function PoliciesPage() {
               </PolicyNote>
 
               <div className="mt-8">
-                <h3 className="text-lg font-bold text-[#12203B]">
+                <h3 className="text-lg font-bold text-foreground">
                   1. Internet Rules
                 </h3>
 
@@ -2005,7 +2005,7 @@ export default function PoliciesPage() {
               </div>
 
               <div className="mt-9">
-                <h3 className="text-lg font-bold text-[#12203B]">
+                <h3 className="text-lg font-bold text-foreground">
                   2. Security
                 </h3>
 
@@ -2027,7 +2027,7 @@ export default function PoliciesPage() {
               </div>
 
               <div className="mt-9">
-                <h3 className="text-lg font-bold text-[#12203B]">
+                <h3 className="text-lg font-bold text-foreground">
                   3. SELFLESS CE Equipment Usage
                 </h3>
 
@@ -2052,18 +2052,18 @@ export default function PoliciesPage() {
             {/* ========================================================
                 DOCUMENT END
             ======================================================== */}
-            <div className="border-t border-[#DADCD3] py-8 sm:py-10">
-              <div className="flex flex-col gap-5 border-l-2 border-[#B98A3E] bg-[#F7F6F2] px-4 py-5 sm:px-5 md:flex-row md:items-start md:justify-between">
+            <div className="border-t border-border py-8 sm:py-10">
+              <div className="flex flex-col gap-5 border-l-2 border-gold bg-muted px-4 py-5 sm:px-5 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#B98A3E] sm:text-xs sm:tracking-[0.16em]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold sm:text-xs sm:tracking-[0.16em]">
                     SELFLESS CE Handbook
                   </p>
 
-                  <h2 className="mt-1 text-lg font-bold text-[#12203B]">
+                  <h2 className="mt-1 text-lg font-bold text-foreground">
                     End of policy document
                   </h2>
 
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6B7268]">
+                  <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
                     Please review the applicable policies carefully and
                     consult the appropriate SELFLESS CE leadership when
                     clarification is required.
@@ -2078,7 +2078,7 @@ export default function PoliciesPage() {
                       'purpose',
                     )
                   }
-                  className="inline-flex w-fit shrink-0 items-center gap-2 text-sm font-semibold text-[#55705B] transition-colors hover:text-[#B98A3E]"
+                  className="inline-flex w-fit shrink-0 items-center gap-2 text-sm font-semibold text-chart-3 transition-colors hover:text-gold"
                 >
                   Back to beginning
                   <ArrowRight className="h-4 w-4" />
@@ -2098,7 +2098,7 @@ export default function PoliciesPage() {
           onClick={handleBackToTop}
           aria-label="Back to top"
           title="Back to top"
-          className="fixed bottom-4 left-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[#DADCD3] bg-white text-[#55705B] shadow-[0_6px_18px_rgba(18,32,59,0.14)] transition-all hover:border-[#B98A3E] hover:bg-[#F7F1E4] hover:text-[#B98A3E] focus:outline-none focus:ring-2 focus:ring-[#B98A3E]/30 sm:bottom-5 sm:left-6 sm:h-11 sm:w-11"
+          className="fixed bottom-4 left-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-chart-3 shadow-[0_6px_18px_rgba(18,32,59,0.14)] transition-all hover:border-gold hover:bg-[#F7F1E4] hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold/30 sm:bottom-5 sm:left-6 sm:h-11 sm:w-11"
         >
           <ArrowUp className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>

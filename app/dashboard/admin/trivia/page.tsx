@@ -74,7 +74,7 @@ const UserAvatar = ({ user }: { user: TriviaSession['user'] }) => {
   const initials = `${user.firstName?.[0] ?? 'U'}${user.lastName?.[0] ?? ''}`;
 
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#F2EFEA] text-xs font-bold uppercase tracking-[0.08em] text-[#12203B]">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#F2EFEA] text-xs font-bold uppercase tracking-[0.08em] text-foreground">
       {imageUrl && !imageFailed ? (
         <Image
           src={imageUrl}
@@ -190,7 +190,7 @@ export default function TriviaTrackingPage() {
 
   if (isLoading && !data) {
     return (
-      <div className="min-h-screen bg-white p-6">
+      <div className="min-h-screen bg-card p-6">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 flex items-center gap-4">
             <div className="h-10 w-10 animate-pulse rounded-lg bg-gray-200" />
@@ -212,8 +212,8 @@ export default function TriviaTrackingPage() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white p-6">
-        <div className="w-full max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-lg">
+      <div className="flex min-h-screen items-center justify-center bg-card p-6">
+        <div className="w-full max-w-md rounded-2xl border border-red-100 bg-card p-8 text-center shadow-lg">
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-red-50">
             <Gamepad2 className="h-7 w-7 text-red-600" />
           </div>
@@ -242,31 +242,31 @@ export default function TriviaTrackingPage() {
   const totalPages = data?.pagination.totalPages ?? 0;
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-card">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <div className="mb-6 rounded-2xl border border-[#E7E6E1] bg-[#F8F7F3] p-4 shadow-[0_1px_3px_rgba(18,32,59,0.04)] sm:p-5">
+        <div className="mb-6 rounded-2xl border border-border bg-[#F8F7F3] p-4 shadow-[0_1px_3px_rgba(18,32,59,0.04)] sm:p-5">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-4">
               <button
                 onClick={() => router.back()}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DADCD3] bg-white text-[#3D4A61] transition hover:border-[#B98A3E] hover:text-[#12203B]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-[#3D4A61] transition hover:border-gold hover:text-foreground"
                 aria-label="Go back"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
 
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B7280]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   Game Tracking
                 </p>
-                <h1 className="text-xl font-bold text-[#12203B] sm:text-2xl">
+                <h1 className="text-xl font-bold text-foreground sm:text-2xl">
                   Trivia Game Sessions
                 </h1>
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#DADCD3] bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#12203B] xl:self-center">
-              <Gamepad2 className="h-3.5 w-3.5 text-[#B98A3E]" />
+            <div className="inline-flex items-center gap-2 self-start rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-foreground xl:self-center">
+              <Gamepad2 className="h-3.5 w-3.5 text-gold" />
               Game Analytics
             </div>
           </div>
@@ -274,41 +274,41 @@ export default function TriviaTrackingPage() {
 
         {stats && (
           <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
-            <div className="rounded-xl border border-[#E7E6E1] bg-white p-4 shadow-[0_1px_2px_rgba(18,32,59,0.03)]">
+            <div className="rounded-xl border border-border bg-card p-4 shadow-[0_1px_2px_rgba(18,32,59,0.03)]">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F3E5C3] text-[#B98A3E]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F3E5C3] text-gold">
                   <Gamepad2 className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-[#6B7280]">Total Games</p>
-                  <p className="text-lg font-bold text-[#12203B]">{stats.totalGames}</p>
+                  <p className="text-xs font-medium text-muted-foreground">Total Games</p>
+                  <p className="text-lg font-bold text-foreground">{stats.totalGames}</p>
                 </div>
               </div>
             </div>
 
 
-            <div className="rounded-xl border border-[#E7E6E1] bg-white p-4 shadow-[0_1px_2px_rgba(18,32,59,0.03)]">
+            <div className="rounded-xl border border-border bg-card p-4 shadow-[0_1px_2px_rgba(18,32,59,0.03)]">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FCE4EC] text-[#8B3A24]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FCE4EC] text-destructive">
                   <Trophy className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-[#6B7280]">Total Points</p>
-                  <p className="text-lg font-bold text-[#12203B]">{stats.totalPointsEarned}</p>
+                  <p className="text-xs font-medium text-muted-foreground">Total Points</p>
+                  <p className="text-lg font-bold text-foreground">{stats.totalPointsEarned}</p>
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        <div className="mb-5 rounded-2xl border border-[#E7E6E1] bg-white p-3 shadow-[0_1px_2px_rgba(18,32,59,0.03)] sm:p-4">
+        <div className="mb-5 rounded-2xl border border-border bg-card p-3 shadow-[0_1px_2px_rgba(18,32,59,0.03)] sm:p-4">
           <form
             role="search"
             className="flex min-w-0 gap-2"
             onSubmit={handleSearch}
           >
             <div className="relative min-w-0 flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
               <input
                 type="search"
@@ -316,13 +316,13 @@ export default function TriviaTrackingPage() {
                 placeholder="Search by user ID"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full rounded-xl border border-[#DADCD3] bg-[#F9F9F7] py-2.5 pl-9 pr-3 text-sm text-[#12203B] outline-none transition placeholder:text-[#6B7280] focus:border-[#B98A3E] focus:ring-2 focus:ring-[#F3E5C3]"
+                className="w-full rounded-xl border border-border bg-[#F9F9F7] py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-gold focus:ring-2 focus:ring-[#F3E5C3]"
               />
             </div>
             <button
               type="submit"
               disabled={isLoading}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#12203B] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#263653] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#B98A3E] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-75"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#263653] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 disabled:cursor-wait disabled:opacity-75"
             >
               {isLoading ? (
                 <>
@@ -362,7 +362,7 @@ export default function TriviaTrackingPage() {
                   setSubmittedSearchTerm('');
                   setPage(1);
                 }}
-                className="mt-5 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
+                className="mt-5 rounded-lg border border-gray-300 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
               >
                 Clear Search
               </button>
@@ -370,8 +370,8 @@ export default function TriviaTrackingPage() {
           </div>
         ) : (
           <>
-            <div className="rounded-2xl border border-[#E7E6E1] bg-white shadow-[0_1px_2px_rgba(18,32,59,0.03)]">
-              <ul className="divide-y divide-[#E7E6E1]">
+            <div className="rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(18,32,59,0.03)]">
+              <ul className="divide-y divide-border">
                 {sessions.map((row) => (
                   <li
                     key={row.id}
@@ -379,14 +379,14 @@ export default function TriviaTrackingPage() {
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                       <UserAvatar user={row.user} />
-                      <p className="text-sm font-semibold text-[#12203B]">
+                      <p className="text-sm font-semibold text-foreground">
                         {row.user.firstName} {row.user.lastName}
                       </p>
                     </div>
-                    <div className="flex shrink-0 flex-col items-end gap-0.5 text-xs text-[#6B7280]">
+                    <div className="flex shrink-0 flex-col items-end gap-0.5 text-xs text-muted-foreground">
                       <div className="flex items-center gap-3">
                         <span>{row.sessions} session{row.sessions === 1 ? '' : 's'}</span>
-                        <span className="font-semibold text-[#12203B]">{row.credits.toLocaleString()} credits</span>
+                        <span className="font-semibold text-foreground">{row.credits.toLocaleString()} credits</span>
                       </div>
                       <span>{row.lastPlayedAt ? formatDate(row.lastPlayedAt) : '—'}</span>
                     </div>
@@ -400,20 +400,20 @@ export default function TriviaTrackingPage() {
                 <button
                   onClick={() => handlePageChange(page - 1)}
                   disabled={page === 1}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#DADCD3] bg-white px-3 py-2 text-sm font-semibold text-[#12203B] transition hover:border-[#B98A3E] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-2 text-sm font-semibold text-foreground transition hover:border-gold disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   Previous
                 </button>
 
-                <span className="text-sm text-[#6B7280]">
+                <span className="text-sm text-muted-foreground">
                   Page {page} of {totalPages}
                 </span>
 
                 <button
                   onClick={() => handlePageChange(page + 1)}
                   disabled={page === totalPages}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#DADCD3] bg-white px-3 py-2 text-sm font-semibold text-[#12203B] transition hover:border-[#B98A3E] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-2 text-sm font-semibold text-foreground transition hover:border-gold disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Next
                   <ChevronRight className="h-4 w-4" />
@@ -425,7 +425,7 @@ export default function TriviaTrackingPage() {
 
         {gifts && gifts.activity && gifts.activity.length > 0 && (
           <div className="mt-8">
-            <h2 className="mb-3 text-lg font-bold text-[#12203B]">Gift Activity</h2>
+            <h2 className="mb-3 text-lg font-bold text-foreground">Gift Activity</h2>
             <ul>
               {gifts.activity.map((row) => (
                 <li
@@ -435,15 +435,15 @@ export default function TriviaTrackingPage() {
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <UserAvatar user={row.user as TriviaSession['user']} />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#12203B]">
+                      <p className="text-sm font-semibold text-foreground">
                         {row.user.firstName} {row.user.lastName}
                       </p>
-                      <p className="text-xs text-[#6B7280]">
+                      <p className="text-xs text-muted-foreground">
                         {row.purchases} gift{row.purchases === 1 ? '' : 's'} purchased
                         {row.creditsSpent > 0 && ` · ${row.creditsSpent.toLocaleString()} credits`}
                       </p>
                       {row.recipients.length > 0 && (
-                        <p className="mt-0.5 break-words text-xs text-[#6B7280]">
+                        <p className="mt-0.5 break-words text-xs text-muted-foreground">
                           Gifted to:{' '}
                           {row.recipients.map((name, i) => (
                             <span key={name} className="whitespace-nowrap">
@@ -454,7 +454,7 @@ export default function TriviaTrackingPage() {
                       )}
                     </div>
                   </div>
-                  <div className="flex shrink-0 flex-col items-end gap-0.5 text-xs text-[#6B7280]">
+                  <div className="flex shrink-0 flex-col items-end gap-0.5 text-xs text-muted-foreground">
                     <span>{row.sentCount} sent</span>
                     <span>{row.lastActivity ? formatDate(row.lastActivity) : '—'}</span>
                   </div>
