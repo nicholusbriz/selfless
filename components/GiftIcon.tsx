@@ -7,6 +7,7 @@ import TriviaModal from './TriviaModal';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { getApiErrorMessage, isJsonObject } from '@/lib/api-response';
 import { MAX_DAILY_HEARTS } from '@/lib/trivia/heart-sharing';
+import { getTriviaNewYearResumeAt } from '@/lib/trivia/daily-games';
 import type { TriviaQuestion } from './TriviaModal';
 
 const MAX_LEVEL = 10;
@@ -149,23 +150,7 @@ export default function GiftIcon() {
     }
   }, []);
 
-  // Refresh displayed credits after a gift purchase
-  useEffect(() => {
-    const refresh = () => { void fetchUserPoints(); };
-    window.addEventListener('trivia-credits-changed', refresh);
-    return () => window.removeEventListener('trivia-credits-changed', refresh);
-  }, [fetchUserPoints]);
-
-
-  // Allow other components (e.g. bottom nav) to open the trivia modal
-  useEffect(() => {
-    const open = () => { void handleOpen(); };
-    window.addEventListener('open-trivia-modal', open);
-    return () => window.removeEventListener('open-trivia-modal', open);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const handleOpen = async () => {
+  const handleOpen = useCallback(async () => {
     setStartNextLevelImmediately(false);
     setLevelUnlocked(false);
     setIsModalOpen(true);
@@ -182,7 +167,35 @@ export default function GiftIcon() {
     } else {
       setIsLoading(false);
     }
-  };
+  }, [currentLevel, fetchQuestions, fetchUserPoints]);
+
+  // Refresh displayed credits after a gift purchase
+  useEffect(() => {
+    const refresh = () => { void fetchUserPoints(); };
+    window.addEventListener('trivia-credits-changed', refresh);
+    return () => window.removeEventListener('trivia-credits-changed', refresh);
+  }, [fetchUserPoints]);
+
+
+  // Allow other components (e.g. bottom nav) to open the trivia modal
+  useEffect(() => {
+    const open = () => { void handleOpen(); };
+    window.addEventListener('open-trivia-modal', open);
+    return () => window.removeEventListener('open-trivia-modal', open);
+  }, [handleOpen]);
+
+  useEffect(() => {
+    if (!user?.id) return;
+
+    const resumeAt = getTriviaNewYearResumeAt();
+    if (!resumeAt) return;
+
+    const timeout = window.setTimeout(
+      () => window.dispatchEvent(new Event('open-trivia-modal')),
+      Math.max(0, resumeAt.getTime() - Date.now()),
+    );
+    return () => window.clearTimeout(timeout);
+  }, [user?.id]);
 
   const handleClose = () => {
     setIsModalOpen(false);

@@ -164,6 +164,15 @@ To replace the active database question bank with the attached 100-question set,
 archives older questions by marking them inactive, preserving their answer history, and
 upserts the new questions by stable reference ID so it can be rerun safely.
 
+To reset all players' trivia progress, run `npm run trivia:progress:reset`. This resets
+everyone to Level 1 with full hearts, clears heart locks and failure IDs, and removes game
+sessions and heart requests. Trivia points and the spent-credit ledger are reset to zero;
+the archived 2026 top three is kept.
+
+During December, the trivia start button remains disabled and counts down to New Year's
+Day. The quiz modal opens automatically for signed-in users who keep the dashboard open
+through midnight EAT, and is also opened when they visit on New Year's Day.
+
 ## Backward Compatibility
 
 - The old `lib/trivia-questions.ts` file still exists but is no longer used by the API

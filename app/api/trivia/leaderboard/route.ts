@@ -2,12 +2,13 @@ import { NextResponse } from 'next/server';
 import { getApiErrorMessage } from '@/lib/api-response';
 import { requireAuth } from '@/lib/auth/server';
 import { prisma } from '@/lib/prisma/client';
+import leaderboard2026 from '@/prisma/trivia-leaderboard-2026.json';
 
 export async function GET() {
   try {
     await requireAuth();
 
-    const scores = await prisma.triviaGameSession.groupBy({
+    const currentScores = await prisma.triviaGameSession.groupBy({
       by: ['userId'],
       _sum: { points: true },
       _count: { _all: true },
@@ -15,8 +16,17 @@ export async function GET() {
       take: 10,
     });
 
+    const scoreEntries = [
+      ...currentScores.map((score) => ({
+        userId: score.userId,
+      })),
+      ...leaderboard2026.map((score) => ({
+        userId: score.userId,
+      })),
+    ];
+
     const users = await prisma.user.findMany({
-      where: { id: { in: scores.map((score) => score.userId) } },
+      where: { id: { in: [...new Set(scoreEntries.map((score) => score.userId))] } },
       select: {
         id: true,
         firstName: true,
@@ -27,7 +37,7 @@ export async function GET() {
     });
     const usersById = new Map(users.map((user) => [user.id, user]));
 
-    const leaderboard = scores.flatMap((score, index) => {
+    const leaderboard = currentScores.flatMap((score, index) => {
       const user = usersById.get(score.userId);
       if (!user) return [];
 
@@ -39,7 +49,19 @@ export async function GET() {
       }];
     });
 
-    return NextResponse.json({ success: true, leaderboard });
+    const top2026 = leaderboard2026.flatMap((score) => {
+      const user = usersById.get(score.userId);
+      if (!user) return [];
+
+      return [{
+        rank: score.rank,
+        user,
+        points: score.points,
+        gamesPlayed: score.gamesPlayed,
+      }];
+    });
+
+    return NextResponse.json({ success: true, leaderboard, top2026 });
   } catch (error) {
     console.error('Error fetching trivia leaderboard:', error);
 
