@@ -1,7 +1,8 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Crown, LoaderCircle, RefreshCw, Trophy } from 'lucide-react';
+import { ArrowLeft, Crown, LoaderCircle, Play, RefreshCw, Trophy } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { isJsonObject } from '@/lib/api-response';
 
@@ -14,6 +15,11 @@ interface LeaderboardEntry {
   };
   points: number;
   gamesPlayed: number;
+}
+
+interface LeaderboardResponse {
+  leaderboard: LeaderboardEntry[];
+  top2026: LeaderboardEntry[];
 }
 
 function isLeaderboardEntry(value: unknown): value is LeaderboardEntry {
@@ -29,7 +35,7 @@ function isLeaderboardEntry(value: unknown): value is LeaderboardEntry {
   );
 }
 
-async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
+async function fetchLeaderboard(): Promise<LeaderboardResponse> {
   const response = await fetch('/api/trivia/leaderboard', {
     cache: 'no-store',
   });
@@ -40,7 +46,9 @@ async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
     !isJsonObject(data) ||
     data.success !== true ||
     !Array.isArray(data.leaderboard) ||
-    !data.leaderboard.every(isLeaderboardEntry)
+    !data.leaderboard.every(isLeaderboardEntry) ||
+    !Array.isArray(data.top2026) ||
+    !data.top2026.every(isLeaderboardEntry)
   ) {
     const message =
       isJsonObject(data) && typeof data.error === 'string'
@@ -49,12 +57,12 @@ async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
     throw new Error(message);
   }
 
-  return data.leaderboard;
+  return { leaderboard: data.leaderboard, top2026: data.top2026 };
 }
 
 export default function TriviaLeaderboardPage() {
   const {
-    data: leaderboard = [],
+    data,
     error,
     isLoading,
     refetch,
@@ -62,6 +70,16 @@ export default function TriviaLeaderboardPage() {
     queryKey: ['trivia-leaderboard'],
     queryFn: fetchLeaderboard,
   });
+  const leaderboard = data?.leaderboard ?? [];
+  const top2026 = data?.top2026 ?? [];
+
+  useEffect(() => {
+    window.dispatchEvent(new Event('open-trivia-modal'));
+  }, []);
+
+  const openQuiz = () => {
+    window.dispatchEvent(new Event('open-trivia-modal'));
+  };
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:py-12">
@@ -83,9 +101,14 @@ export default function TriviaLeaderboardPage() {
               <h1 className="truncate text-base font-bold tracking-tight sm:text-2xl">
                 Trivia Leaderboard
               </h1>
-              <p className="shrink-0 whitespace-nowrap text-[10px] text-slate-300 sm:text-sm">
-                Top 10 players by total points
-              </p>
+              <button
+                type="button"
+                onClick={openQuiz}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-400 px-3 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-300 sm:text-sm"
+              >
+                <Play className="h-4 w-4" fill="currentColor" />
+                Play quiz
+              </button>
             </div>
           </div>
         </div>
@@ -109,50 +132,67 @@ export default function TriviaLeaderboardPage() {
               Try again
             </button>
           </div>
-        ) : leaderboard.length === 0 ? (
-          <p className="px-6 py-16 text-center text-sm text-slate-500">
-            No trivia scores yet. Play a game to get on the leaderboard!
-          </p>
         ) : (
-          <ol className="divide-y divide-slate-100">
-            {leaderboard.map((entry) => (
-              <li
-                key={entry.user.id}
-                className="flex items-center gap-4 px-5 py-4 sm:px-8"
-              >
-                <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-bold ${
-                    entry.rank === 1
-                      ? 'bg-amber-100 text-amber-700'
-                      : entry.rank === 2
-                        ? 'bg-slate-200 text-slate-700'
-                        : entry.rank === 3
-                          ? 'bg-orange-100 text-orange-700'
-                          : 'bg-slate-100 text-slate-500'
-                  }`}
-                  aria-label={`Rank ${entry.rank}`}
-                >
-                  {entry.rank === 1 ? (
-                    <Crown className="h-5 w-5" />
-                  ) : (
-                    entry.rank
-                  )}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold text-slate-900">
-                    {entry.user.firstName} {entry.user.lastName}
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    {entry.gamesPlayed} {entry.gamesPlayed === 1 ? 'game' : 'games'}
-                  </p>
-                </div>
-                <p className="shrink-0 text-right font-bold tabular-nums text-slate-950">
-                  {entry.points.toLocaleString()}
-                  <span className="ml-1 text-xs font-medium text-slate-500">pts</span>
+          <div>
+            <section className="border-b border-slate-100">
+              <h2 className="px-5 pt-5 text-xs font-bold uppercase tracking-[0.16em] text-amber-700 sm:px-8">
+                Top 3 — 2026
+              </h2>
+              <ol className="divide-y divide-slate-100">
+                {top2026.map((entry) => (
+                  <li key={`2026-${entry.user.id}`} className="flex items-center gap-4 bg-amber-50/40 px-5 py-4 sm:px-8">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 font-bold text-amber-700" aria-label={`Rank ${entry.rank}`}>
+                      {entry.rank === 1 ? <Crown className="h-5 w-5" /> : entry.rank}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-semibold text-slate-900">
+                        {entry.user.firstName} {entry.user.lastName}
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        {entry.gamesPlayed} {entry.gamesPlayed === 1 ? 'game' : 'games'}
+                      </p>
+                    </div>
+                    <p className="shrink-0 text-right font-bold tabular-nums text-slate-950">
+                      {entry.points.toLocaleString()}
+                      <span className="ml-1 text-xs font-medium text-slate-500">pts</span>
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <section>
+              <h2 className="px-5 pt-5 text-xs font-bold uppercase tracking-[0.16em] text-slate-500 sm:px-8">
+                Current leaderboard
+              </h2>
+              {leaderboard.length === 0 ? (
+                <p className="px-6 py-12 text-center text-sm text-slate-500">
+                  No scores yet. Play a game to get on the leaderboard!
                 </p>
-              </li>
-            ))}
-          </ol>
+              ) : (
+                <ol className="divide-y divide-slate-100">
+                  {leaderboard.map((entry) => (
+                    <li key={entry.user.id} className="flex items-center gap-4 px-5 py-4 sm:px-8">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 font-bold text-slate-600" aria-label={`Rank ${entry.rank}`}>
+                        {entry.rank}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-semibold text-slate-900">
+                          {entry.user.firstName} {entry.user.lastName}
+                        </p>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {entry.gamesPlayed} {entry.gamesPlayed === 1 ? 'game' : 'games'}
+                        </p>
+                      </div>
+                      <p className="shrink-0 text-right font-bold tabular-nums text-slate-950">
+                        {entry.points.toLocaleString()}
+                        <span className="ml-1 text-xs font-medium text-slate-500">pts</span>
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
+          </div>
         )}
       </section>
     </main>

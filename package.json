@@ -11,6 +11,8 @@
     "start": "next start",
     "lint": "eslint",
     "trivia:replace": "node ./prisma/seed-replace-trivia.mjs",
+    "trivia:leaderboard:reset": "node ./prisma/reset-trivia-leaderboard.mjs",
+    "trivia:progress:reset": "tsx ./prisma/reset-trivia-progress.ts",
     "postinstall": "prisma generate",
     "test:db": "tsx test-db-connection.ts"
   },
