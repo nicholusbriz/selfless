@@ -47,8 +47,8 @@ function getCountdown(): Countdown {
   return {
     christmas: Math.ceil((christmas - todayUTC) / DAY_MS),
     newYear: Math.ceil((newYear - todayUTC) / DAY_MS),
-    // The *upcoming* year we're counting toward.
-    year: new Date(christmas).getUTCFullYear() + 1,
+    // The year of the New Year date we're counting toward.
+    year: new Date(newYear).getUTCFullYear(),
   };
 }
 
