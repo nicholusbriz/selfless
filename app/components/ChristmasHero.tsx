@@ -14,9 +14,27 @@ type Countdown = {
   christmas: number;
   newYear: number;
   year: number;
+  welcomeYear: number;
 };
 
 type Season = "christmas" | "newyear" | "newyear-eve";
+
+const NEW_YEAR_VIBES = [
+  "A brand-new year begins — fresh starts, bold dreams, and endless possibilities await the Selfless community. Here's to everything ahead.",
+  "Cheers to new beginnings! May this year bring you growth, good health, and goals worth chasing.",
+  "New year, new energy. Step into {year} ready to learn, lead, and achieve your best.",
+  "Grateful for the journey, excited for what's next. The Selfless community is ready to make {year} unforgettable.",
+  "Wishing you a year full of wins — big and small. Here's to brighter days ahead for every one of us.",
+  "Out with the old, in with the new! May {year} bring you everything you've been working toward.",
+  "Here's to fresh pages, new ambitions, and a year that rewards every effort you put in.",
+  "The best is yet to come. Welcome to {year} — a year of growth, connection, and countless possibilities.",
+];
+
+const CHRISTMAS_VIBES = [
+  "Celebrating the season of giving, gratitude and new beginnings. Wishing the entire Selfless community a blessed festive season.",
+  "May this season fill your heart with joy and your days with warmth. Happy holidays from the Selfless family.",
+  "Gratitude, togetherness, and good cheer — wishing every member of the Selfless community a wonderful Christmas.",
+];
 
 /* ---------------------------------- utils --------------------------------- */
 
@@ -193,6 +211,7 @@ export default function ChristmasHero() {
   const [todayLabel, setTodayLabel] = useState("");
   const [countdown, setCountdown] = useState<Countdown | null>(null);
   const [season, setSeason] = useState<Season>("christmas");
+  const [vibeIndex, setVibeIndex] = useState(0);
 
   const reducedMotion = useReducedMotion();
   const headerHeight = useHeaderHeight();
@@ -268,6 +287,18 @@ export default function ChristmasHero() {
     return () => window.clearInterval(interval);
   }, []);
 
+  /* ------------------------- rotating message vibes ------------------------ */
+
+  useEffect(() => {
+    if (season === "christmas") return;
+
+    const vibes = season === "newyear" ? NEW_YEAR_VIBES : CHRISTMAS_VIBES;
+    const interval = window.setInterval(() => {
+      setVibeIndex((i) => (i + 1) % vibes.length);
+    }, 4500);
+    return () => window.clearInterval(interval);
+  }, [season]);
+
   /* -------------------------------- derived -------------------------------- */
 
   const showTree = season === "christmas";
@@ -281,15 +312,16 @@ export default function ChristmasHero() {
 
   const headline =
     season === "newyear"
-      ? `Welcome to ${countdown?.year ?? new Date().getFullYear() + 1}`
+      ? `Welcome to ${countdown?.welcomeYear ?? new Date().getFullYear() + 1}`
       : countdown
         ? `Countdown to ${countdown.year}`
         : "A Season of Joy";
 
-  const subline =
-    season === "newyear"
-      ? "New Year. New Life. New Beginnings. — A fresh start, new dreams, and endless possibilities await the Selfless community."
-      : "Celebrating the season of giving, gratitude and new beginnings. Wishing the entire Selfless community a blessed festive season.";
+  const vibes = season === "newyear" ? NEW_YEAR_VIBES : CHRISTMAS_VIBES;
+  const subline = (vibes[vibeIndex % vibes.length] ?? vibes[0]).replaceAll(
+    "{year}",
+    String(countdown?.welcomeYear ?? countdown?.year ?? new Date().getFullYear() + 1),
+  );
 
   /* --------------------------------- render -------------------------------- */
 
@@ -435,9 +467,10 @@ export default function ChristmasHero() {
               </div>
 
               <h2
-                className="text-[clamp(1.65rem,3.6vw,2.65rem)] font-semibold leading-[1.12] tracking-[-0.045em] text-white"
+                className="text-[clamp(2rem,5vw,3.4rem)] font-bold leading-[1.08] tracking-[-0.045em] text-white"
                 style={{
-                  textShadow: "0 2px 20px rgba(0,0,0,0.3)",
+                  textShadow:
+                    "0 2px 24px rgba(0,0,0,0.55), 0 0 40px rgba(232,163,61,0.35)",
                   textWrap: "balance",
                 }}
               >
@@ -453,8 +486,10 @@ export default function ChristmasHero() {
                 </p>
               )}
 
-              <p className="mt-2 hidden max-w-[420px] text-[12px] leading-relaxed text-white/65 sm:block">
-                {subline}
+              <p className="mt-3 max-w-[480px] text-[13px] leading-relaxed text-white/90 sm:mt-4 sm:text-[15px]">
+                <span key={vibeIndex} className="vibe-text inline-block">
+                  {subline}
+                </span>
               </p>
 
               {/* COUNTDOWN PANEL */}
@@ -572,6 +607,15 @@ export default function ChristmasHero() {
           animation: light-glow ease-in-out infinite alternate;
         }
 
+        .vibe-text {
+          animation: vibe-fade 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        @keyframes vibe-fade {
+          from { opacity: 0; transform: translateY(8px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
         @keyframes enter {
           from { opacity: 0; transform: translateY(12px); }
           to   { opacity: 1; transform: translateY(0); }
@@ -607,7 +651,8 @@ export default function ChristmasHero() {
           .aurora,
           .christmas-star,
           .snowflake,
-          .christmas-light {
+          .christmas-light,
+          .vibe-text {
             animation: none !important;
           }
           .christmas-enter {
