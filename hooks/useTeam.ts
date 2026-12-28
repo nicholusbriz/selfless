@@ -56,7 +56,8 @@ export function useTeam(techCenterId: string | null, teamType: string) {
     refetchOnWindowFocus: false, // Don't refetch when window regains focus
     refetchOnMount: false, // Don't refetch on component mount if cached data exists
     refetchOnReconnect: false, // Don't refetch on network reconnect
-    placeholderData: (previousData) => previousData, // Keep previous data while fetching new data
+    placeholderData: (previousData, previousQuery) =>
+      previousQuery?.queryKey[1] === techCenterId ? previousData : undefined,
   });
 }
 
