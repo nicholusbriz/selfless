@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Pause, Play, Maximize2, Volume2, VolumeX, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, AnimatePresence, useDragControls } from 'framer-motion';
+import { Pause, Play, Maximize2, Move, Volume2, VolumeX, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const DISMISS_KEY = 'featured-video-dismissed-session';
 const REEL_AUDIO_FADE_DURATION_MS = 1800;
@@ -18,6 +18,9 @@ export function FeaturedVideoCard() {
   const pathname = usePathname();
   const videoRef = useRef<HTMLVideoElement>(null);
   const fsVideoRef = useRef<HTMLVideoElement>(null);
+  const dragBoundsRef = useRef<HTMLDivElement>(null);
+  const dragControls = useDragControls();
+  const suppressVideoClickRef = useRef(false);
   const activePostVideosRef = useRef(new Set<HTMLVideoElement>());
   const originalReelVolumeRef = useRef<number | null>(null);
   const volumeFadeFrameRef = useRef<number | null>(null);
@@ -327,17 +330,39 @@ export function FeaturedVideoCard() {
 
   return (
     <>
-      <motion.div
-        initial={{ opacity: 0, y: 24, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-        aria-hidden={!isVisible}
-        inert={!isVisible}
-        className={`fixed bottom-24 right-3 z-[90] w-[92vw] max-w-md touch-none select-none overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:bottom-28 sm:right-6 sm:w-[26rem] sm:max-w-none lg:w-[30rem] ${
-          isVisible ? '' : 'invisible pointer-events-none'
-        }`}
+      <div
+        ref={dragBoundsRef}
+        className={`pointer-events-none fixed inset-0 z-[90] ${isVisible ? '' : 'invisible'}`}
       >
-        <div className="relative aspect-video w-full bg-black">
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+          drag
+          dragControls={dragControls}
+          dragListener={false}
+          dragConstraints={dragBoundsRef}
+          dragMomentum={false}
+          onDragStart={() => {
+            suppressVideoClickRef.current = true;
+          }}
+          onDragEnd={() => {
+            window.setTimeout(() => {
+              suppressVideoClickRef.current = false;
+            }, 150);
+          }}
+          aria-hidden={!isVisible}
+          inert={!isVisible}
+          className="pointer-events-auto absolute bottom-24 right-3 w-[92vw] max-w-md touch-none select-none overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:bottom-28 sm:right-6 sm:w-[26rem] sm:max-w-none lg:w-[30rem]"
+        >
+        <div
+          onPointerDown={(event) => {
+            if (event.target instanceof Element && event.target.closest('button')) return;
+            dragControls.start(event);
+          }}
+          title="Drag anywhere on the video to move the reel"
+          className="relative aspect-video w-full cursor-grab bg-black active:cursor-grabbing"
+        >
           {!current ? (
             <div className="flex h-full w-full items-center justify-center">
               <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-white/80" />
@@ -352,7 +377,13 @@ export function FeaturedVideoCard() {
             muted={isMuted}
             playsInline
             className="h-full w-full object-cover"
-            onClick={togglePlay}
+            onClick={() => {
+              if (suppressVideoClickRef.current) {
+                suppressVideoClickRef.current = false;
+                return;
+              }
+              togglePlay();
+            }}
             onEnded={goNext}
             onCanPlay={() => setVideoReady(true)}
             onLoadedData={() => setVideoReady(true)}
@@ -367,12 +398,17 @@ export function FeaturedVideoCard() {
           {current && (
           <>
           <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 bg-gradient-to-b from-black/70 to-transparent px-2.5 pb-4 pt-2">
-            <p className="truncate text-[10px] font-semibold text-white/90">
-              {current.title || 'Featured video'}
-              <span className="ml-1.5 rounded-full bg-white/15 px-1.5 py-0.5 text-[8px] font-bold text-white/80">
-                {index + 1}/{videos.length}
-              </span>
-            </p>
+            <div
+              className="flex min-w-0 flex-1 cursor-grab touch-none items-center gap-1.5 active:cursor-grabbing"
+            >
+              <Move className="h-3 w-3 shrink-0 text-white/70" />
+              <p className="truncate text-[10px] font-semibold text-white/90">
+                {current.title || 'Featured video'}
+                <span className="ml-1.5 rounded-full bg-white/15 px-1.5 py-0.5 text-[8px] font-bold text-white/80">
+                  {index + 1}/{videos.length}
+                </span>
+              </p>
+            </div>
             <button
               type="button"
               onClick={dismiss}
@@ -435,7 +471,8 @@ export function FeaturedVideoCard() {
           </>
           )}
         </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
       <AnimatePresence>
         {isFullscreen && current && (
