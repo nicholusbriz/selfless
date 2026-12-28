@@ -14,6 +14,7 @@ import {
 import {
   useTeam, useRegisterForTeam, useLeaveTeam, useUpdateTeamMembership,
 } from "@/hooks/useTeam";
+import { useTechCenters } from "@/hooks/useTechCenters";
 import { useAuth } from "@/lib/hooks/useAuth";
 import { getResponseError, isRecord } from "../response-guards";
 
@@ -605,6 +606,7 @@ export default function FootballTeamPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [formationKey, setFormationKey] = useState<string>(defaultFormationKey.FOOTBALL);
+  const [selectedTechCenterId, setSelectedTechCenterId] = useState<string | null>(null);
 
   const teamContextQuery = useQuery<TeamContext>({
     queryKey: ["team-context", user?.id],
@@ -622,15 +624,25 @@ export default function FootballTeamPage() {
     enabled: Boolean(user?.id),
     staleTime: 5 * 60 * 1000,
   });
-  const techCenterId = teamContextQuery.data?.techCenterId ?? null;
+  const userTechCenterId = teamContextQuery.data?.techCenterId ?? null;
+  const techCenterId = selectedTechCenterId ?? userTechCenterId;
+  const techCentersQuery = useTechCenters();
+  const techCenters = techCentersQuery.data ?? [];
+  const canRegisterAtSelectedCenter = techCenterId === userTechCenterId;
 
   const { data, isLoading: teamLoading, error: teamError } = useTeam(techCenterId, selectedSport) as {
     data: TeamData | null | undefined;
     isLoading: boolean;
     error: Error | null;
   };
-  const isLoading = teamContextQuery.isLoading || (Boolean(techCenterId) && teamLoading);
-  const error = (teamContextQuery.error as Error | null) ?? teamError;
+  const isLoading =
+    teamContextQuery.isLoading ||
+    techCentersQuery.isLoading ||
+    (Boolean(techCenterId) && teamLoading);
+  const error =
+    (teamContextQuery.error as Error | null) ??
+    techCentersQuery.error ??
+    teamError;
 
   if (error) {
     console.error("Football team page error:", error);
@@ -660,7 +672,10 @@ export default function FootballTeamPage() {
   const totalMembers = data?.totalMembers ?? teamMembers.length;
   const sport = sports[selectedSport];
   const techCenterName =
-    teamMembers[0]?.techCenter?.name || teamContextQuery.data?.techCenter?.name || "Tech Center";
+    techCenters.find((center) => center.id === techCenterId)?.name ||
+    teamMembers[0]?.techCenter?.name ||
+    teamContextQuery.data?.techCenter?.name ||
+    "Tech Center";
 
   const players = useMemo(() => teamMembers.filter((m) => m.teamRole === "PLAYER"), [teamMembers]);
   const staff = useMemo(() => teamMembers.filter((m) => m.teamRole !== "PLAYER"), [teamMembers]);
@@ -978,6 +993,31 @@ export default function FootballTeamPage() {
               <p className="truncate text-[11px] text-slate-500">
                 {techCenterName} · {sport.name}
               </p>
+              <label className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold text-slate-500">
+                View teams at
+                <select
+                  aria-label="View teams from a tech center"
+                  value={techCenterId ?? ""}
+                  onChange={(event) => {
+                    const nextTechCenterId = event.target.value;
+                    setSelectedTechCenterId(
+                      nextTechCenterId === userTechCenterId ? null : nextTechCenterId,
+                    );
+                    setShowJoinForm(false);
+                    setIsEditing(false);
+                    setSelectedMember(null);
+                    setPositionFilter("All");
+                    setSearchTerm("");
+                  }}
+                  className="max-w-40 rounded-md border border-slate-200 bg-card px-1.5 py-1 text-[11px] font-semibold text-slate-700 outline-none focus:border-chart-3"
+                >
+                  {techCenters.map((center) => (
+                    <option key={center.id} value={center.id}>
+                      {center.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
           </div>
 
@@ -1091,7 +1131,7 @@ export default function FootballTeamPage() {
                   </div>
                 </div>
 
-                {!isEditing && (
+                {canRegisterAtSelectedCenter && !isEditing && (
                   <div className="flex items-center gap-2">
                     <button
                       onClick={handleEditMembership}
@@ -1117,7 +1157,13 @@ export default function FootballTeamPage() {
                 )}
               </div>
 
-              {isEditing && (
+              {!canRegisterAtSelectedCenter && (
+                <p className="mt-3 border-t border-slate-200 pt-3 text-[11px] text-slate-500">
+                  Membership details are view-only outside your tech center.
+                </p>
+              )}
+
+              {canRegisterAtSelectedCenter && isEditing && (
                 <div className="mt-3 grid gap-2 border-t border-slate-200 pt-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
                   <div>
                     <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
@@ -1169,7 +1215,7 @@ export default function FootballTeamPage() {
                 </div>
               )}
             </div>
-          ) : (
+          ) : canRegisterAtSelectedCenter ? (
             <button
               onClick={() => setShowJoinForm((v) => !v)}
               className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-card p-3.5 text-left transition hover:border-chart-3"
@@ -1189,12 +1235,16 @@ export default function FootballTeamPage() {
               </div>
               <ChevronRight className="h-4 w-4 text-chart-3" />
             </button>
+          ) : (
+            <div className="rounded-xl border border-slate-200 bg-card p-3.5 text-xs text-slate-600">
+              You can view this team, but can only register with your own tech center.
+            </div>
           )}
         </section>
 
         {/* Join form */}
         <AnimatePresence>
-          {showJoinForm && !currentUserMembership && (
+          {showJoinForm && !currentUserMembership && canRegisterAtSelectedCenter && (
             <motion.section
               initial={reduceMotion ? false : { opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
