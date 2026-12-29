@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
-import { Pause, Play, Maximize2, Move, Volume2, VolumeX, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Pause, Play, Maximize2, Move, Volume2, VolumeX, X } from 'lucide-react';
 
 const DISMISS_KEY = 'featured-video-dismissed-session';
 const REEL_AUDIO_FADE_DURATION_MS = 1800;
@@ -13,6 +13,12 @@ interface FeaturedVideo {
   publicUrl: string;
   title: string | null;
 }
+
+const ONE_TEAM_VIDEO: FeaturedVideo = {
+  id: 'one-team',
+  publicUrl: '/one-team.mp4',
+  title: 'One Team, One Vision',
+};
 
 export function FeaturedVideoCard() {
   const pathname = usePathname();
@@ -25,68 +31,20 @@ export function FeaturedVideoCard() {
   const originalReelVolumeRef = useRef<number | null>(null);
   const volumeFadeFrameRef = useRef<number | null>(null);
   const isReelDuckedRef = useRef(false);
-  const [videos, setVideos] = useState<FeaturedVideo[]>([]);
-  const [index, setIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [dismissed, setDismissed] = useState(true);
+  const [dismissed, setDismissed] = useState(() => pathname !== '/dashboard');
   const [modalOpen, setModalOpen] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [postVideoPlaying, setPostVideoPlaying] = useState(false);
-  const [loaded, setLoaded] = useState(false);
 
-  const current = videos[index % Math.max(videos.length, 1)];
+  const current = ONE_TEAM_VIDEO;
   const currentId = current?.id;
   const setVideoRef = useCallback((video: HTMLVideoElement | null) => {
     videoRef.current = video;
     if (video && isReelDuckedRef.current) video.volume = 0;
   }, []);
-
-  // Load featured videos (dashboard + gallery categories)
-  useEffect(() => {
-    if (pathname !== '/dashboard') return;
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const [dashRes, galRes] = await Promise.all([
-          fetch('/api/media/list?category=dashboard&featured=true', { cache: 'no-store' }),
-          fetch('/api/media/list?category=gallery&featured=true', { cache: 'no-store' }),
-        ]);
-        const dash: any = await dashRes.json();
-        const gal: any = await galRes.json();
-        const items: FeaturedVideo[] = [];
-        for (const data of [dash, gal]) {
-          if (data?.success && Array.isArray(data.items)) {
-            for (const item of data.items) {
-              if (
-                typeof item?.id === 'string' &&
-                typeof item?.publicUrl === 'string' &&
-                typeof item?.contentType === 'string' &&
-                item.contentType.startsWith('video/')
-              ) {
-                items.push({
-                  id: item.id,
-                  publicUrl: item.publicUrl,
-                  title: typeof item.title === 'string' ? item.title : null,
-                });
-              }
-            }
-          }
-        }
-        if (!cancelled) {
-          setVideos(items);
-          setLoaded(true);
-        }
-      } catch {
-        if (!cancelled) setLoaded(true);
-      }
-    };
-    void load();
-    return () => {
-      cancelled = true;
-    };
-  }, [pathname]);
 
   // Modal watcher
   useEffect(() => {
@@ -251,22 +209,15 @@ export function FeaturedVideoCard() {
   }, []);
 
   useEffect(() => {
-    if (modalOpen) videoRef.current?.pause();
-  }, [modalOpen]);
-
-  // Show the card when returning to the dashboard.
-  useEffect(() => {
     if (pathname === '/dashboard') {
       sessionStorage.removeItem(DISMISS_KEY);
-      setDismissed(false);
+      queueMicrotask(() => setDismissed(false));
     }
   }, [pathname]);
 
-  // Reset playback state when the video changes
   useEffect(() => {
-    setIsPlaying(true);
-    setVideoReady(false);
-  }, [current?.id]);
+    if (modalOpen) videoRef.current?.pause();
+  }, [modalOpen]);
 
   // Sync fullscreen position once when it opens
   useEffect(() => {
@@ -275,9 +226,6 @@ export function FeaturedVideoCard() {
       fsVideoRef.current.muted = videoRef.current.muted;
     }
   }, [isFullscreen]);
-
-  const goNext = () => setIndex((i) => i + 1);
-  const goPrev = () => setIndex((i) => (i - 1 + videos.length) % Math.max(videos.length, 1));
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -325,7 +273,6 @@ export function FeaturedVideoCard() {
     }
   };
 
-  if (loaded && videos.length === 0) return null;
   const isVisible = pathname === '/dashboard' && !dismissed && !modalOpen;
 
   return (
@@ -384,7 +331,7 @@ export function FeaturedVideoCard() {
               }
               togglePlay();
             }}
-            onEnded={goNext}
+            onEnded={() => setIsPlaying(false)}
             onCanPlay={() => setVideoReady(true)}
             onLoadedData={() => setVideoReady(true)}
           />
@@ -403,10 +350,7 @@ export function FeaturedVideoCard() {
             >
               <Move className="h-3 w-3 shrink-0 text-white/70" />
               <p className="truncate text-[10px] font-semibold text-white/90">
-                {current.title || 'Featured video'}
-                <span className="ml-1.5 rounded-full bg-white/15 px-1.5 py-0.5 text-[8px] font-bold text-white/80">
-                  {index + 1}/{videos.length}
-                </span>
+                {current.title || 'One Team, One Vision'}
               </p>
             </div>
             <button
@@ -428,26 +372,6 @@ export function FeaturedVideoCard() {
               >
                 {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               </button>
-              {videos.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={goPrev}
-                    aria-label="Previous video"
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/25"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goNext}
-                    aria-label="Next video"
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/25"
-                  >
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </button>
-                </>
-              )}
             </div>
             <div className="flex items-center gap-1.5">
               <button
@@ -492,7 +416,7 @@ export function FeaturedVideoCard() {
               playsInline
               className="max-h-full max-w-full object-contain"
               onClick={(e) => e.stopPropagation()}
-              onEnded={goNext}
+              onEnded={() => setIsPlaying(false)}
             />
             <button
               type="button"
