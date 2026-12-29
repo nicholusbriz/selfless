@@ -106,6 +106,7 @@ export default function MediaPostInteractions({
   isPostOwner = false,
   showViews = false,
   viewCount = 0,
+  showLikes = false,
   showCommentInput = false,
 }: {
   mediaId: string;
@@ -113,6 +114,7 @@ export default function MediaPostInteractions({
   isPostOwner?: boolean;
   showViews?: boolean;
   viewCount?: number;
+  showLikes?: boolean;
   showCommentInput?: boolean;
 }) {
   const queryClient = useQueryClient();
@@ -558,6 +560,36 @@ export default function MediaPostInteractions({
       </span>
     );
   };
+  const renderLikeControl = (compact = false) => (
+    <button
+      type="button"
+      onClick={() => likeMutation.mutate(!interactions?.isLiked)}
+      disabled={!interactions || likeMutation.isPending}
+      aria-pressed={interactions?.isLiked ?? false}
+      aria-label={interactions?.isLiked ? 'Unlike post' : 'Like post'}
+      className={`group inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 disabled:cursor-wait disabled:opacity-60 ${
+        compact
+          ? interactions?.isLiked
+            ? 'bg-rose-500/25 text-rose-100 hover:bg-rose-500/35'
+            : 'text-white hover:bg-white/15'
+          : interactions?.isLiked
+            ? 'bg-rose-50 text-rose-600'
+            : 'text-[#687386] hover:bg-rose-50 hover:text-rose-600'
+      }`}
+    >
+      {likeMutation.isPending ? (
+        <Loader2 className="h-4 w-4 animate-spin" />
+      ) : (
+        <Heart
+          className={`h-4 w-4 transition-transform duration-200 group-active:scale-125 ${
+            interactions?.isLiked ? 'fill-current' : ''
+          }`}
+        />
+      )}
+      <span className="tabular-nums">{interactions?.likeCount ?? '—'}</span>
+      <span className="sr-only">likes</span>
+    </button>
+  );
   const renderSaveControl = () => (
     <button
       type="button"
@@ -583,25 +615,7 @@ export default function MediaPostInteractions({
     <div className={showCommentInput ? '' : 'border-t border-[#EEF0F4]'}>
       {!showCommentInput && (
         <div className="flex items-center gap-1.5 px-3 py-2.5">
-          <button
-            type="button"
-            onClick={() => likeMutation.mutate(!interactions?.isLiked)}
-            disabled={!interactions || likeMutation.isPending}
-            aria-pressed={interactions?.isLiked ?? false}
-            className={`group inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 disabled:cursor-wait disabled:opacity-60 ${
-              interactions?.isLiked
-                ? 'bg-rose-50 text-rose-600'
-                : 'text-[#687386] hover:bg-rose-50 hover:text-rose-600'
-            }`}
-          >
-            {likeMutation.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Heart className={`h-4 w-4 transition-transform duration-200 group-active:scale-125 ${interactions?.isLiked ? 'fill-current' : ''}`} />
-            )}
-            <span className="tabular-nums">{interactions?.likeCount ?? '—'}</span>
-            <span className="sr-only">likes</span>
-          </button>
+          {renderLikeControl()}
           <button
             type="button"
             onClick={() => setCommentsOpen((open) => !open)}
@@ -623,9 +637,10 @@ export default function MediaPostInteractions({
         </div>
       )}
 
-      {showCommentInput && showViews && (
+      {showCommentInput && (showViews || showLikes) && (
         <div className="flex items-center justify-end gap-1 px-2 py-1">
-          {renderViewControl()}
+          {showViews && renderViewControl()}
+          {showLikes && renderLikeControl(true)}
         </div>
       )}
 

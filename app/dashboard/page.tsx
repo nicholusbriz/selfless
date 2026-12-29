@@ -862,6 +862,7 @@ function RecentPostsSection() {
                         <MediaPostInteractions
                           mediaId={post.id}
                           showCommentInput
+                          showLikes
                           currentUser={{
                             id: user.id,
                             firstName: user.firstName,
