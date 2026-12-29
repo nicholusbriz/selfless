@@ -928,10 +928,11 @@ export default function MyCoursesPage() {
                         <input
                           type="number"
                           value={credits}
-                          onChange={(e) => setCredits(parseInt(e.target.value, 10) || 0)}
+                          onChange={(e) => setCredits(parseFloat(e.target.value) || 0)}
                           className={`w-full rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[13px] text-[var(--ink)] outline-none placeholder:text-[var(--ink-4)] focus:border-[var(--brass)] ${focusRing}`}
                           placeholder="e.g. 3"
                           min="1"
+                          step="0.5"
                           required
                         />
                       </div>
