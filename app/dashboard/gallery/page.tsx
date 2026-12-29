@@ -40,6 +40,7 @@ import { useAuth } from '@/lib/hooks/useAuth';
 import AzureMediaUpload from '@/components/AzureMediaUpload';
 import MediaPostInteractions from './components/MediaPostInteractions';
 import { useMediaInteractionsPrefetch } from '@/lib/hooks/useMediaInteractionsPrefetch';
+import { useMediaVideoViews } from '@/lib/hooks/useMediaVideoViews';
 import VerifiedBadge from '@/components/VerifiedBadge';
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -56,6 +57,7 @@ interface MediaItem {
   description: string | null;
   category: string | null;
   approvalStatus: 'PENDING' | 'APPROVED' | 'REJECTED';
+  viewCount?: number;
   approvedAt: string | null;
   createdAt: string;
   user?: {
@@ -117,6 +119,7 @@ function isMediaItem(value: unknown): value is MediaItem {
     (value.approvalStatus === 'PENDING' ||
       value.approvalStatus === 'APPROVED' ||
       value.approvalStatus === 'REJECTED') &&
+    (value.viewCount === undefined || typeof value.viewCount === 'number') &&
     (typeof value.approvedAt === 'string' || value.approvedAt === null) &&
     typeof value.createdAt === 'string' &&
     (value.user === undefined ||
@@ -171,9 +174,11 @@ function StoriesSkeleton() {
 }
 
 function FullscreenVideo({
+  onVideoPlay,
   src,
   title,
 }: {
+  onVideoPlay: () => void;
   src: string;
   title: string;
 }) {
@@ -210,7 +215,10 @@ function FullscreenVideo({
         playsInline
         preload="auto"
         onClick={togglePlay}
-        onPlay={() => setIsPlaying(true)}
+        onPlay={() => {
+          setIsPlaying(true);
+          onVideoPlay();
+        }}
         onPause={() => setIsPlaying(false)}
         className="h-full w-full cursor-pointer object-contain"
       />
@@ -395,6 +403,7 @@ function PostFollowButton({
 export default function GalleryPage() {
   const { user: currentUser } = useAuth();
   const queryClient = useQueryClient();
+  const { viewCounts, recordVideoView } = useMediaVideoViews();
 
   const [activeFilter, setActiveFilter] = useState<
     'all' | 'photos' | 'videos' | 'mine' | 'saved'
@@ -1289,6 +1298,9 @@ export default function GalleryPage() {
                                   }
                                   onPlay={() => {
                                     handleVideoPlay(item.id);
+                                    if (item.approvalStatus === 'APPROVED') {
+                                      void recordVideoView(item.id);
+                                    }
                                     updateVideoControls(item.id, { isPlaying: true });
                                   }}
                                   onPause={() =>
@@ -1380,6 +1392,9 @@ export default function GalleryPage() {
                           {currentUser && item.approvalStatus === 'APPROVED' && (
                             <MediaPostInteractions
                               mediaId={item.id}
+                              showViews={item.contentType.startsWith('video/')}
+                              viewCount={viewCounts[item.id] ?? item.viewCount ?? 0}
+                              isPostOwner={item.user?.id === currentUser.id}
                               currentUser={{
                                 id: currentUser.id,
                                 firstName: currentUser.firstName,
@@ -1536,6 +1551,11 @@ export default function GalleryPage() {
                 key={fullscreenMedia.id}
                 src={fullscreenMedia.publicUrl}
                 title={fullscreenMedia.title || 'Video'}
+                onVideoPlay={() => {
+                  if (fullscreenMedia.approvalStatus === 'APPROVED') {
+                    void recordVideoView(fullscreenMedia.id);
+                  }
+                }}
               />
             ) : (
               <div className="relative h-full w-full">
