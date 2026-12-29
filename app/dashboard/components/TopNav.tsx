@@ -74,6 +74,8 @@ function formatRole(role: string) {
   const formatted = role
     .replace(/_/g, ' ')
     .replace(/\b\w/g, (l) => l.toUpperCase());
+
+  if (formatted.toLowerCase() === 'teacher') return 'Tutor';
   if (formatted === 'Admin') return 'Manager';
   if (formatted === 'Super Admin' || formatted === 'Superadmin') return 'Director';
   return formatted;

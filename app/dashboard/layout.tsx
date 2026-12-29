@@ -475,14 +475,14 @@ export default function DashboardLayout({
                 );
               })()}
 
-              {/* Courses — center pill */}
+              {/* Course Units — center pill */}
               {(() => {
                 const active =
-                  pathname === '/dashboard/courses' ||
-                  pathname.startsWith('/dashboard/courses/');
+                  pathname === '/dashboard/course-units' ||
+                  pathname.startsWith('/dashboard/course-units/');
                 return (
                   <Link
-                    href="/dashboard/courses"
+                    href="/dashboard/course-units"
                     aria-current={active ? 'page' : undefined}
                     className="group relative flex flex-1 flex-col items-center justify-center gap-0.5"
                   >
@@ -496,7 +496,7 @@ export default function DashboardLayout({
                         active ? 'text-gold' : 'text-white/70 group-hover:text-white',
                       )}
                     >
-                      Courses
+                      Course Units
                     </span>
                     {active && (
                       <motion.span

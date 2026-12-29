@@ -180,13 +180,6 @@ const sharedNavigation: NavSection[] = [
     label: 'Academics',
     items: [
       {
-        id: 'courses',
-        label: 'Courses',
-        path: '/dashboard/courses',
-        icon: <BookOpen className={iconClass} />,
-        roles: NON_SUPER_ADMIN_ROLES,
-      },
-      {
         id: 'grades',
         label: 'My Grades',
         path: '/dashboard/grades',
@@ -443,6 +436,7 @@ function formatRole(role: string) {
     .replace(/_/g, ' ')
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
+  if (formatted.toLowerCase() === 'teacher') return 'Tutor';
   if (formatted === 'Admin') return 'Manager';
   if (formatted === 'Super Admin' || formatted === 'Superadmin') return 'Director';
 

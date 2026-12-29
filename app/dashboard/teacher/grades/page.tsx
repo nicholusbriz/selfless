@@ -884,7 +884,7 @@ export default function AssignGradesPage() {
             </h3>
 
             <p className="mt-2 text-sm leading-6 text-[#6F7784]">
-              Only teachers and admins can access
+              Only tutors and admins can access
               the grading interface.
             </p>
 
