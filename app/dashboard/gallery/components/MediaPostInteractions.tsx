@@ -558,20 +558,16 @@ export default function MediaPostInteractions({
       </span>
     );
   };
-  const renderSaveControl = (compact = false) => (
+  const renderSaveControl = () => (
     <button
       type="button"
       onClick={() => saveMutation.mutate(!interactions?.isSaved)}
       disabled={!interactions || saveMutation.isPending}
       aria-pressed={interactions?.isSaved ?? false}
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 disabled:cursor-wait disabled:opacity-60 ${
-        compact
-          ? 'text-white hover:bg-white/15'
-          : `${
-              interactions?.isSaved
-                ? 'bg-indigo-50 text-indigo-600'
-                : 'text-[#687386] hover:bg-indigo-50 hover:text-indigo-600'
-            }`
+        interactions?.isSaved
+          ? 'bg-indigo-50 text-indigo-600'
+          : 'text-[#687386] hover:bg-indigo-50 hover:text-indigo-600'
       }`}
     >
       {saveMutation.isPending ? (
@@ -630,7 +626,6 @@ export default function MediaPostInteractions({
       {showCommentInput && showViews && (
         <div className="flex items-center justify-end gap-1 px-2 py-1">
           {renderViewControl()}
-          {renderSaveControl(true)}
         </div>
       )}
 
