@@ -67,6 +67,7 @@ function getCountdown(): Countdown {
     newYear: Math.ceil((newYear - todayUTC) / DAY_MS),
     // The year of the New Year date we're counting toward.
     year: new Date(newYear).getUTCFullYear(),
+    welcomeYear: new Date(newYear).getUTCFullYear(),
   };
 }
 
