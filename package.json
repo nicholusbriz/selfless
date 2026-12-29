@@ -10,6 +10,7 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
+    "migrate:course-credits": "node prisma/migrate-course-credits-to-float.mjs",
     "trivia:replace": "node ./prisma/seed-replace-trivia.mjs",
     "trivia:leaderboard:reset": "node ./prisma/reset-trivia-leaderboard.mjs",
     "trivia:progress:reset": "tsx ./prisma/reset-trivia-progress.ts",

@@ -32,7 +32,8 @@ const isCourseSubmissionArray: JsonGuard<CourseSubmission[]> = (
       isString(course.code) &&
       isString(course.courseUnit) &&
       isStringOrNumber(course.credits) &&
-      Number.isInteger(Number(course.credits)) &&
+      Number.isFinite(Number(course.credits)) &&
+      Number(course.credits) >= 1 &&
       (course.name === undefined || isString(course.name)),
   );
 
@@ -98,8 +99,8 @@ export async function POST(request: NextRequest) {
       select: { techCenterId: true }
     });
 
-    if (!user?.techCenterId) {
-      return NextResponse.json({ error: 'User must be assigned to a tech center to submit courses' }, { status: 400 });
+    if (!user) {
+      return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
     const techCenterId = user.techCenterId;
 
@@ -129,7 +130,7 @@ export async function POST(request: NextRequest) {
     // Log the course submission activity
     await logCourseSubmission(
       session.user.id,
-      user.techCenterId || undefined,
+      techCenterId ?? undefined,
       {
         courseCount: createdCourses.length,
         courseCodes: createdCourses.map(c => c.code),
