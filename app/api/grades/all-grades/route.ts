@@ -36,6 +36,9 @@ export async function GET(request: NextRequest) {
         select: { id: true }
       });
       studentIds = assignedStudents.map(s => s.id);
+      if (studentIds.length === 0) {
+        return NextResponse.json({ grades: [] });
+      }
     }
 
     // Fetch all grades for the tech center (or all grades if super admin, or assigned students if teacher)
