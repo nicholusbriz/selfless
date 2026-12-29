@@ -5,6 +5,7 @@ import Image from 'next/image';
 import {
   AlertCircle,
   Bookmark,
+  Eye,
   Heart,
   Loader2,
   MessageCircle,
@@ -36,6 +37,16 @@ interface MediaComment {
   createdAt: string;
   pending?: boolean;
   author: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    profileImageUrl: string | null;
+  };
+}
+
+interface MediaViewer {
+  viewedAt: string;
+  user: {
     id: string;
     firstName: string;
     lastName: string;
@@ -76,13 +87,32 @@ function isMediaComment(value: unknown): value is MediaComment {
   );
 }
 
+function isMediaViewer(value: unknown): value is MediaViewer {
+  return (
+    isJsonObject(value) &&
+    typeof value.viewedAt === 'string' &&
+    isJsonObject(value.user) &&
+    typeof value.user.id === 'string' &&
+    typeof value.user.firstName === 'string' &&
+    typeof value.user.lastName === 'string' &&
+    (typeof value.user.profileImageUrl === 'string' ||
+      value.user.profileImageUrl === null)
+  );
+}
+
 export default function MediaPostInteractions({
   mediaId,
   currentUser,
+  isPostOwner = false,
+  showViews = false,
+  viewCount = 0,
   showCommentInput = false,
 }: {
   mediaId: string;
   currentUser: MediaComment['author'];
+  isPostOwner?: boolean;
+  showViews?: boolean;
+  viewCount?: number;
   showCommentInput?: boolean;
 }) {
   const queryClient = useQueryClient();
@@ -90,6 +120,7 @@ export default function MediaPostInteractions({
   const [content, setContent] = useState('');
   const [replyingTo, setReplyingTo] = useState<MediaComment | null>(null);
   const [openCommentMenuId, setOpenCommentMenuId] = useState<string | null>(null);
+  const [viewerListOpen, setViewerListOpen] = useState(false);
   const commentMenuRef = useRef<HTMLDivElement | null>(null);
 
   // Close the comment options menu when clicking outside it
@@ -143,6 +174,25 @@ export default function MediaPostInteractions({
     },
     enabled: commentsOpen,
     staleTime: 120 * 1000,
+  });
+
+  const viewersQuery = useQuery<MediaViewer[]>({
+    queryKey: ['media-viewers', mediaId, currentUser.id],
+    enabled: showViews && isPostOwner && viewerListOpen,
+    queryFn: async () => {
+      const response = await fetch(`/api/media/${mediaId}/views`);
+      const result: unknown = await response.json();
+      const responseViewers = isJsonObject(result) ? result.viewers : null;
+      if (
+        !response.ok ||
+        !Array.isArray(responseViewers) ||
+        !responseViewers.every(isMediaViewer)
+      ) {
+        throw new Error(getApiErrorMessage(result, 'Could not load video viewers'));
+      }
+      return responseViewers;
+    },
+    staleTime: 60 * 1000,
   });
 
   const likeMutation = useMutation({
@@ -481,6 +531,57 @@ export default function MediaPostInteractions({
   );
 
   const interactions = interactionsQuery.data;
+  const renderViewControl = () => {
+    if (!showViews) return null;
+    const count = viewCount.toLocaleString();
+    const className = `inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold tabular-nums transition ${
+      showCommentInput
+        ? 'text-white hover:bg-white/15'
+        : 'text-[#687386] hover:bg-indigo-50 hover:text-indigo-600'
+    }`;
+
+    return isPostOwner ? (
+      <button
+        type="button"
+        onClick={() => setViewerListOpen(true)}
+        aria-label={`View ${count} video viewers`}
+        aria-expanded={viewerListOpen}
+        className={className}
+      >
+        <Eye className="h-4 w-4" />
+        {count}
+      </button>
+    ) : (
+      <span className={className} aria-label={`${count} video views`}>
+        <Eye className="h-4 w-4" />
+        {count}
+      </span>
+    );
+  };
+  const renderSaveControl = (compact = false) => (
+    <button
+      type="button"
+      onClick={() => saveMutation.mutate(!interactions?.isSaved)}
+      disabled={!interactions || saveMutation.isPending}
+      aria-pressed={interactions?.isSaved ?? false}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 disabled:cursor-wait disabled:opacity-60 ${
+        compact
+          ? 'text-white hover:bg-white/15'
+          : `${
+              interactions?.isSaved
+                ? 'bg-indigo-50 text-indigo-600'
+                : 'text-[#687386] hover:bg-indigo-50 hover:text-indigo-600'
+            }`
+      }`}
+    >
+      {saveMutation.isPending ? (
+        <Loader2 className="h-4 w-4 animate-spin" />
+      ) : (
+        <Bookmark className={`h-4 w-4 ${interactions?.isSaved ? 'fill-current' : ''}`} />
+      )}
+      {interactions?.isSaved ? 'Saved' : 'Save'}
+    </button>
+  );
 
   return (
     <div className={showCommentInput ? '' : 'border-t border-[#EEF0F4]'}>
@@ -519,24 +620,97 @@ export default function MediaPostInteractions({
             <span className="tabular-nums">{interactions?.commentCount ?? (commentsOpen ? comments.length : '—')}</span>
             <span>Comments</span>
           </button>
-          <button
-            type="button"
-            onClick={() => saveMutation.mutate(!interactions?.isSaved)}
-            disabled={!interactions || saveMutation.isPending}
-            aria-pressed={interactions?.isSaved ?? false}
-            className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 disabled:cursor-wait disabled:opacity-60 ${
-              interactions?.isSaved
-                ? 'bg-indigo-50 text-indigo-600'
-                : 'text-[#687386] hover:bg-indigo-50 hover:text-indigo-600'
-            }`}
-          >
-            {saveMutation.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Bookmark className={`h-4 w-4 ${interactions?.isSaved ? 'fill-current' : ''}`} />
-            )}
-            {interactions?.isSaved ? 'Saved' : 'Save'}
-          </button>
+          <div className="ml-auto flex items-center gap-1">
+            {renderViewControl()}
+            {renderSaveControl()}
+          </div>
+        </div>
+      )}
+
+      {showCommentInput && showViews && (
+        <div className="flex items-center justify-end gap-1 px-2 py-1">
+          {renderViewControl()}
+          {renderSaveControl(true)}
+        </div>
+      )}
+
+      {viewerListOpen && isPostOwner && showViews && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Video viewers"
+          className="fixed inset-0 z-[150] flex items-center justify-center bg-black/55 p-4"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setViewerListOpen(false);
+          }}
+        >
+          <section className="w-full max-w-sm overflow-hidden rounded-xl border border-border bg-card text-foreground shadow-2xl">
+            <header className="flex items-center justify-between border-b border-border px-4 py-3">
+              <div>
+                <h2 className="text-sm font-semibold">Video viewers</h2>
+                <p className="text-xs text-muted-foreground">
+                  {viewCount.toLocaleString()} total views
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewerListOpen(false)}
+                aria-label="Close viewers"
+                className="rounded-full p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </header>
+            <div className="max-h-[min(60vh,420px)] overflow-y-auto p-3">
+              {viewersQuery.isLoading ? (
+                <div className="flex items-center justify-center gap-2 py-8 text-sm text-muted-foreground">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Loading viewers...
+                </div>
+              ) : viewersQuery.error ? (
+                <p role="alert" className="py-6 text-center text-sm text-red-600">
+                  {viewersQuery.error.message}
+                </p>
+              ) : viewersQuery.data?.length ? (
+                <ul className="space-y-1">
+                  {viewersQuery.data.map((viewer) => (
+                    <li key={viewer.user.id} className="flex items-center gap-3 rounded-lg px-2 py-2">
+                      {viewer.user.profileImageUrl ? (
+                        <Image
+                          src={viewer.user.profileImageUrl}
+                          alt=""
+                          width={36}
+                          height={36}
+                          unoptimized
+                          className="h-9 w-9 shrink-0 rounded-full object-cover"
+                        />
+                      ) : (
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">
+                          {viewer.user.firstName[0]}{viewer.user.lastName[0]}
+                        </span>
+                      )}
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                        {viewer.user.firstName} {viewer.user.lastName}
+                      </span>
+                      <time
+                        dateTime={viewer.viewedAt}
+                        className="shrink-0 text-[11px] text-muted-foreground"
+                      >
+                        {new Date(viewer.viewedAt).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </time>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="py-8 text-center text-sm text-muted-foreground">
+                  No views yet.
+                </p>
+              )}
+            </div>
+          </section>
         </div>
       )}
 

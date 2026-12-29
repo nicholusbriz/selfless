@@ -63,6 +63,7 @@ import { SocialActions } from '@/components/social/SocialActions';
 import { getResponseError, isRecord } from './response-guards';
 import MediaPostInteractions from './gallery/components/MediaPostInteractions';
 import { useMediaInteractionsPrefetch } from '@/lib/hooks/useMediaInteractionsPrefetch';
+import { useMediaVideoViews } from '@/lib/hooks/useMediaVideoViews';
 
 /* ============================================================
    TYPES
@@ -126,6 +127,7 @@ interface MediaItem {
   description: string | null;
   category: string | null;
   approvalStatus: 'PENDING' | 'APPROVED' | 'REJECTED';
+  viewCount?: number;
   createdAt: string;
   loop?: boolean;
   user?: {
@@ -190,6 +192,7 @@ function isMediaItem(value: unknown): value is MediaItem {
     (value.approvalStatus === 'PENDING' ||
       value.approvalStatus === 'APPROVED' ||
       value.approvalStatus === 'REJECTED') &&
+    (value.viewCount === undefined || typeof value.viewCount === 'number') &&
     typeof value.createdAt === 'string' &&
     (value.user === undefined ||
       value.user === null ||
@@ -414,6 +417,7 @@ function RecentPostsSection() {
   const [playingVideoId, setPlayingVideoId] = useState<string | null>(null);
   const [videoActionErrorId, setVideoActionErrorId] = useState<string | null>(null);
   const postsCarouselRef = useRef<HTMLDivElement>(null);
+  const { viewCounts, recordVideoView } = useMediaVideoViews();
 
   const { data: posts = [], isLoading, error } = useQuery<MediaItem[]>({
     queryKey: ['dashboard-recent-posts'],
@@ -526,6 +530,7 @@ function RecentPostsSection() {
                       aria-label={post.title || 'Community video'}
                       className="absolute inset-0 h-full w-full object-cover"
                       onPlay={(event) => {
+                        void recordVideoView(post.id);
                         const currentVideo = event.currentTarget;
                         currentVideo
                           .closest('section')
@@ -669,11 +674,13 @@ function RecentPostsSection() {
                         )}
                       </div>
                     </div>
-
                     {user && (
                       <div className="absolute inset-x-0 bottom-0 z-10">
                         <MediaPostInteractions
                           mediaId={post.id}
+                          showViews
+                          viewCount={viewCounts[post.id] ?? post.viewCount ?? 0}
+                          isPostOwner={post.user?.id === user.id}
                           showCommentInput
                           currentUser={{
                             id: user.id,
@@ -945,6 +952,9 @@ function RecentPostsSection() {
               preload="auto"
               aria-label={selectedMedia.title || 'Community video'}
               className="h-full w-full object-contain"
+              onPlay={() => {
+                void recordVideoView(selectedMedia.id);
+              }}
             />
           ) : (
             <div className="relative h-full w-full">

@@ -78,6 +78,7 @@ export async function GET(request: NextRequest) {
       contentType: post.contentType,
       title: post.title,
       description: post.description,
+      viewCount: post.viewCount,
       author: {
         id: post.user?.id || '',
         firstName: post.user?.firstName || 'Unknown',

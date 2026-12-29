@@ -181,6 +181,7 @@ model User {
   mediaLikes            MediaLike[]           @relation("MediaLikeUser")
   mediaComments         MediaComment[]        @relation("MediaCommentAuthor")
   mediaSaves            MediaSave[]           @relation("MediaSaveUser")
+  mediaViews            MediaView[]           @relation("MediaViewUser")
   notifications         Notification[]
   activityLogs          ActivityLog[]
   pageVisitCounts       UserPageVisitCount[]
@@ -944,6 +945,7 @@ model Media {
   likes    MediaLike[]
   comments MediaComment[]
   saves    MediaSave[]
+  views    MediaView[]
 
   // Azure Blob Storage info
   blobName      String // e.g. "6a9814.../7a42dba3-...mp4"
@@ -1015,6 +1017,19 @@ model MediaSave {
   @@index([userId])
   @@index([createdAt])
   @@map("media_saves")
+}
+
+model MediaView {
+  id       String   @id @default(auto()) @map("_id") @db.ObjectId
+  mediaId  String   @db.ObjectId
+  media    Media    @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  userId   String   @db.ObjectId
+  user     User     @relation("MediaViewUser", fields: [userId], references: [id], onDelete: Cascade)
+  viewedAt DateTime @default(now())
+
+  @@unique([mediaId, userId], name: "mediaId_userId")
+  @@index([userId])
+  @@map("media_views")
 }
 
 model MediaComment {
