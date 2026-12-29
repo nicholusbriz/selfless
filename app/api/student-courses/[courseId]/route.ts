@@ -36,9 +36,9 @@ export async function PUT(
 
     if (
       parsedCredits !== undefined &&
-      (!Number.isInteger(parsedCredits) || !Number.isFinite(parsedCredits))
+      (!Number.isFinite(parsedCredits) || parsedCredits < 1)
     ) {
-      return NextResponse.json({ error: 'Credits must be a whole number' }, { status: 400 });
+      return NextResponse.json({ error: 'Credits must be at least 1' }, { status: 400 });
     }
 
     // Get the course to verify ownership

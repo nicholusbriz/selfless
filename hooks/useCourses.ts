@@ -1,4 +1,4 @@
-import { getApiErrorMessage } from '@/lib/api-response';
+import { getApiErrorMessage, isJsonObject } from '@/lib/api-response';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 export interface Course {
@@ -8,7 +8,7 @@ export interface Course {
   courseUnit: string;
   credits: number;
   studentId: string;
-  techCenterId: string;
+  techCenterId: string | null;
   status: string;
   submittedAt: string;
   updatedAt: string;
@@ -17,6 +17,22 @@ export interface Course {
 export interface CoursesData {
   courses: Course[];
   totalCredits: number;
+}
+
+function isCourse(value: unknown): value is Course {
+  return (
+    isJsonObject(value) &&
+    typeof value.id === 'string' &&
+    typeof value.name === 'string' &&
+    typeof value.code === 'string' &&
+    typeof value.courseUnit === 'string' &&
+    typeof value.credits === 'number' &&
+    typeof value.studentId === 'string' &&
+    (typeof value.techCenterId === 'string' || value.techCenterId === null) &&
+    typeof value.status === 'string' &&
+    typeof value.submittedAt === 'string' &&
+    typeof value.updatedAt === 'string'
+  );
 }
 
 // Hook to fetch student's courses
@@ -41,7 +57,11 @@ export function useSubmitCourses() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (data: { courses: any[]; tuitionAmount: string; takesReligion: boolean }) => {
+    mutationFn: async (data: {
+      courses: Array<{ code: string; courseUnit: string; credits: number }>;
+      tuitionAmount: string;
+      takesReligion: boolean;
+    }) => {
       const response = await fetch('/api/student-courses', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -51,47 +71,31 @@ export function useSubmitCourses() {
         const error = await response.json();
         throw new Error(getApiErrorMessage(error, 'Failed to submit courses'));
       }
-      return response.json();
+      const result: unknown = await response.json();
+      if (
+        !isJsonObject(result) ||
+        !Array.isArray(result.courses) ||
+        !result.courses.every(isCourse)
+      ) {
+        throw new Error('The saved course response was invalid.');
+      }
+      return { courses: result.courses };
     },
-    onMutate: async (variables) => {
+    onSuccess: async ({ courses }) => {
       await queryClient.cancelQueries({ queryKey: ['student-courses'] });
-      const previousData = queryClient.getQueryData(['student-courses']);
-
-      // Optimistically add the new courses to the cache so they appear
-      // instantly while the server processes the submission.
-      queryClient.setQueryData(['student-courses'], (old: any) => {
+      queryClient.setQueryData<CoursesData>(['student-courses'], (old) => {
         const existing = old ?? { courses: [], totalCredits: 0 };
-        const optimisticCourses = variables.courses.map((c, i) => ({
-          id: `optimistic-${Date.now()}-${i}`,
-          code: c.code,
-          courseUnit: c.courseUnit,
-          credits: c.credits,
-          tuition: variables.tuitionAmount ? parseFloat(variables.tuitionAmount) : null,
-          takesReligion: variables.takesReligion || false,
-          status: 'submitted',
-          submittedAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        }));
-        const addedCredits = optimisticCourses.reduce(
-          (sum: number, c: any) => sum + (c.credits || 0),
-          0,
+        const newCourses = courses.filter(
+          (savedCourse) =>
+            !existing.courses.some((existingCourse) => existingCourse.id === savedCourse.id),
         );
         return {
           ...existing,
-          courses: [...existing.courses, ...optimisticCourses],
-          totalCredits: (existing.totalCredits || 0) + addedCredits,
+          courses: [...existing.courses, ...newCourses],
+          totalCredits:
+            existing.totalCredits + newCourses.reduce((sum, course) => sum + course.credits, 0),
         };
       });
-
-      return { previousData };
-    },
-    onError: (err, variables, context) => {
-      if (context?.previousData) {
-        queryClient.setQueryData(['student-courses'], context.previousData);
-      }
-    },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['student-courses'] });
     },
   });
 }

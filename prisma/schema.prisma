@@ -394,7 +394,7 @@ model StudentCourse {
   name          String
   code          String
   courseUnit    String
-  credits       Int     @default(3)
+  credits       Float   @default(3)
   takesReligion Boolean @default(false)
   tuition       Float?
 
@@ -402,8 +402,8 @@ model StudentCourse {
   studentId String @db.ObjectId
   student   User   @relation(fields: [studentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
-  techCenterId String     @db.ObjectId
-  techCenter   TechCenter @relation(fields: [techCenterId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  techCenterId String?    @db.ObjectId
+  techCenter   TechCenter? @relation(fields: [techCenterId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   // Status
   status      EnrollmentStatus @default(ACTIVE)

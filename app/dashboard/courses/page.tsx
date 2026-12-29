@@ -134,6 +134,7 @@ export default function MyCoursesPage() {
   const [credits, setCredits] = useState(3);
   const [editingCourse, setEditingCourse] = useState<Course | null>(null);
   const [courseAdded, setCourseAdded] = useState(false);
+  const [courseSubmissionError, setCourseSubmissionError] = useState('');
 
   const [showReligionEdit, setShowReligionEdit] = useState(false);
   const [showTuitionEdit, setShowTuitionEdit] = useState(false);
@@ -292,14 +293,16 @@ export default function MyCoursesPage() {
     setCourseUnit('');
     setCredits(3);
     setCourseAdded(false);
+    setCourseSubmissionError('');
   };
 
   const handleAddCourse = async () => {
-    if (!courseCode.trim() || !courseUnit.trim() || !credits) {
+    if (!courseCode.trim() || !courseUnit.trim() || !Number.isFinite(credits) || credits < 1) {
       alert('Please fill in all fields (course code, course unit name, and credits)');
       return;
     }
 
+    setCourseSubmissionError('');
     try {
       await submitMutation.mutateAsync({
         courses: [
@@ -317,6 +320,9 @@ export default function MyCoursesPage() {
       setCourseAdded(true);
     } catch (error) {
       console.error('Failed to submit course:', error);
+      setCourseSubmissionError(
+        error instanceof Error ? error.message : 'Failed to submit course. Please try again.',
+      );
     }
   };
 
@@ -336,7 +342,8 @@ export default function MyCoursesPage() {
     if (
       !editingCourse.code.trim() ||
       !editingCourse.courseUnit.trim() ||
-      !editingCourse.credits
+      !Number.isFinite(editingCourse.credits) ||
+      editingCourse.credits < 1
     ) {
       alert('All fields (course code, course unit name, and credits) are required.');
       return;
@@ -938,6 +945,15 @@ export default function MyCoursesPage() {
                       </div>
                     </div>
 
+                    {courseSubmissionError && (
+                      <p
+                        role="alert"
+                        className="mt-3 rounded-md border border-[var(--bad)] bg-[var(--bad-soft)] px-3 py-2 text-[12px] text-[var(--bad)]"
+                      >
+                        {courseSubmissionError}
+                      </p>
+                    )}
+
                     {courseAdded ? (
                       <div className="mt-3 rounded-md border border-[var(--ok)] bg-[var(--ok-soft)] px-3 py-3 text-center">
                         <p className="text-[12.5px] font-semibold text-[var(--ok)]">
@@ -1077,11 +1093,12 @@ export default function MyCoursesPage() {
                         onChange={(e) =>
                           setEditingCourse({
                             ...editingCourse,
-                            credits: parseInt(e.target.value, 10) || 0,
+                            credits: parseFloat(e.target.value) || 0,
                           })
                         }
                         className={`w-full rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[13px] text-[var(--ink)] outline-none focus:border-[var(--brass)] ${focusRing}`}
                         min="1"
+                        step="0.5"
                         required
                       />
                     </div>
