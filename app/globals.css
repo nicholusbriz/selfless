@@ -477,6 +477,22 @@
   animation-play-state: paused;
 }
 
+/* New Year video banner — greeting ticker */
+.ny-marquee {
+  animation: marquee 22s linear infinite;
+}
+
+.ny-marquee-reverse {
+  animation: marquee 30s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-marquee,
+  .ny-marquee-reverse {
+    animation: none;
+  }
+}
+
 /* Christmas hero — stars & snow */
 @keyframes twinkle {
   0%, 100% { opacity: 0.15; transform: scale(0.8); }

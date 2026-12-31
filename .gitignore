@@ -45,3 +45,6 @@ yarn-error.log*
 next-env.d.ts
 
 /generated/prisma
+
+# Large local asset — served from disk, not committed
+public/NEW YEAR.mp4
