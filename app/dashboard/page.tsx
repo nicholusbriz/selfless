@@ -440,7 +440,7 @@ function NewYearVideo() {
     <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-2xl bg-navy shadow-sm">
       {!loaded && <div className="absolute inset-0 animate-pulse bg-navy" />}
       <video
-        src="/NEW%20YEAR.mp4"
+        src="/happy%20new%20year.mp4"
         autoPlay
         muted
         loop
