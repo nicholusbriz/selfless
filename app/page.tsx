@@ -367,6 +367,15 @@ export default function HomePage() {
                 </motion.div>
               </AnimatePresence>
 
+              <video
+                src="/happy%20new%20year.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+
               <div className="absolute inset-0 bg-navy-deep/30" />
               <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/20 via-navy-deep/10 to-navy-deep/35" />
               <div
