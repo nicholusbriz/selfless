@@ -430,6 +430,60 @@ function SectionHeader({
 }
 
 /* ============================================================
+   NEW YEAR VIDEO — slim banner under the header
+============================================================ */
+
+function NewYearVideo() {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-2xl bg-navy shadow-sm">
+      {!loaded && <div className="absolute inset-0 animate-pulse bg-navy" />}
+      <video
+        src="/NEW%20YEAR.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        onLoadedData={() => setLoaded(true)}
+        className={`h-28 w-full object-cover transition-opacity duration-500 sm:h-40 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+      />
+
+      {/* Scrolling New Year greeting */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 overflow-hidden bg-gradient-to-b from-black/60 via-black/20 to-transparent px-4 pb-10 pt-3">
+        <div className="ny-marquee flex w-max items-center gap-12 whitespace-nowrap">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              className="flex items-center gap-12 text-4xl font-black uppercase tracking-[0.15em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-6xl"
+              aria-hidden={copy === 1}
+            >
+              <span>Happy New Year</span>
+              <span className="text-brass-light">2027</span>
+              <span>Welcome to 2027</span>
+              <span className="text-brass-light">✦</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Small scrolling subtitle */}
+        <div className="ny-marquee-reverse mt-2 flex w-max items-center gap-8 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.3em] text-white/70 sm:text-xs">
+          {[0, 1].map((copy) => (
+            <span key={copy} aria-hidden={copy === 1}>
+              Welcome to Selfless <span className="text-brass-light">•</span> Learn • Grow • Lead{' '}
+              <span className="text-brass-light">•</span> Freedom City Tech Center{' '}
+              <span className="text-brass-light">•</span> Fresh starts, brighter futures{' '}
+              <span className="text-brass-light">•</span> Happy New Year 2027{' '}
+              <span className="text-brass-light">•</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
    POSTS MARQUEE — latest videos, slow auto-scroll, draggable
 ============================================================ */
 
@@ -1801,6 +1855,8 @@ export default function DashboardPage() {
             MAIN CONTENT
         ============================================================ */}
         <div className="mt-4 space-y-6 px-4 sm:px-6">
+          <NewYearVideo />
+
           <section>
             <SectionHeader
               label="Posts"
