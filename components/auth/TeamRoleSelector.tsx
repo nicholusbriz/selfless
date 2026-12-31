@@ -177,7 +177,7 @@ export default function TeamRoleSelector({
       {/* Team Types Section */}
       <div>
         <h3 className="text-lg font-semibold text-[#F5F0E8] mb-3 flex items-center gap-2">
-          <Activity className="w-5 h-5 text-[#E8A33D]" />
+          <Activity className="w-5 h-5 text-brass-light" />
           Select Your Team
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -195,14 +195,14 @@ export default function TeamRoleSelector({
                 className={`
                   relative p-4 rounded-xl border-2 transition-all duration-200
                   ${isSelected 
-                    ? `${team.borderColor} ${team.bgColor} border-[#E8A33D]` 
-                    : 'border-[#2A2438] bg-[#0B0912]/50 hover:border-[#E8A33D]/50'
+                    ? `${team.borderColor} ${team.bgColor} border-brass-light` 
+                    : 'border-[#2A2438] bg-[#0B0912]/50 hover:border-brass-light/50'
                   }
                 `}
               >
                 {isSelected && (
                   <div className="absolute top-2 right-2">
-                    <CheckCircle2 className="w-5 h-5 text-[#E8A33D]" />
+                    <CheckCircle2 className="w-5 h-5 text-brass-light" />
                   </div>
                 )}
                 <div className="flex items-start gap-3">
@@ -223,7 +223,7 @@ export default function TeamRoleSelector({
       {/* Team Roles Section */}
       <div>
         <h3 className="text-lg font-semibold text-[#F5F0E8] mb-3 flex items-center gap-2">
-          <Briefcase className="w-5 h-5 text-[#E8A33D]" />
+          <Briefcase className="w-5 h-5 text-brass-light" />
           Select Your Role
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -241,14 +241,14 @@ export default function TeamRoleSelector({
                 className={`
                   relative p-4 rounded-xl border-2 transition-all duration-200
                   ${isSelected 
-                    ? `${role.borderColor} ${role.bgColor} border-[#E8A33D]` 
-                    : 'border-[#2A2438] bg-[#0B0912]/50 hover:border-[#E8A33D]/50'
+                    ? `${role.borderColor} ${role.bgColor} border-brass-light` 
+                    : 'border-[#2A2438] bg-[#0B0912]/50 hover:border-brass-light/50'
                   }
                 `}
               >
                 {isSelected && (
                   <div className="absolute top-2 right-2">
-                    <CheckCircle2 className="w-5 h-5 text-[#E8A33D]" />
+                    <CheckCircle2 className="w-5 h-5 text-brass-light" />
                   </div>
                 )}
                 <div className="flex items-start gap-3">

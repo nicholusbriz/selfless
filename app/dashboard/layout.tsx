@@ -25,7 +25,6 @@ import TopNav from './components/TopNav';
 
 import Link from 'next/link';
 
-import { PageRefreshButton } from './components/PageRefreshButton';
 import { useOnlineUsers } from '@/lib/hooks/useOnlineUsers';
 import GiftIcon from '@/components/GiftIcon';
 import { GlobalOnlineUsersPopup } from '@/components/GlobalOnlineUsersPopup';
@@ -604,16 +603,6 @@ export default function DashboardLayout({
                 );
               })()}
 
-              {/* Refresh */}
-              <div className="relative flex flex-1 flex-col items-center justify-center gap-0.5">
-                <PageRefreshButton
-                  variant="icon"
-                  className="!h-[18px] !w-[18px] !rounded-none !p-0 text-white/70 hover:!bg-transparent hover:text-white"
-                />
-                <span className="text-[9px] font-semibold leading-none tracking-wide text-white/70">
-                  Refresh
-                </span>
-              </div>
             </div>
           </motion.nav>
         </div>

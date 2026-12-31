@@ -251,7 +251,7 @@ export default function ChristmasHero() {
         id: i,
         delay: `${round(seededRandom(i * 17 + 1) * 3)}s`,
         duration: `${round(2 + seededRandom(i * 17 + 2) * 2)}s`,
-        color: ["#E8A33D", "#F5E6C8", "#D8B66A", "#FFFFFF"][i % 4],
+        color: ["var(--brass-light)", "#F5E6C8", "#D8B66A", "var(--card)"][i % 4],
       })),
     [],
   );

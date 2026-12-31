@@ -27,21 +27,21 @@ import PendingApprovalMessage from './PendingApprovalMessage';
 // ============================================
 
 const COLORS = {
-  navy: '#12203B',
-  navyDeep: '#0D182C',
-  navSurface: '#1A2D49',
-  navBorder: '#304763',
+  navy: 'var(--deep-navy)',
+  navyDeep: 'var(--navy-deep)',
+  navSurface: 'var(--nav-surface)',
+  navBorder: 'var(--nav-border)',
 
-  brass: '#B98A3E',
-  brassLight: '#E8A33D',
-  brassBright: '#F0B85C',
+  brass: 'var(--brass)',
+  brassLight: 'var(--brass-light)',
+  brassBright: 'var(--brass-bright)',
 
-  white: '#FFFFFF',
-  softWhite: '#F7F6F2',
+  white: 'var(--card)',
+  softWhite: 'var(--background)',
   page: '#F1F1EC',
-  border: '#DADCD3',
-  muted: '#6B7268',
-  subtle: '#8A9088',
+  border: 'var(--line)',
+  muted: 'var(--muted-ink)',
+  subtle: 'var(--subtle)',
 };
 
 // ============================================
@@ -62,19 +62,19 @@ interface TechCenter {
 // ============================================
 
 const inputClassName =
-  'w-full px-4 py-3 bg-white border border-[#DADCD3] rounded-lg text-[#12203B] placeholder-[#8A9088] focus:outline-none focus:ring-2 focus:ring-[#E8A33D]/35 focus:border-[#E8A33D] transition-all duration-200';
+  'w-full px-4 py-3 bg-white border border-line rounded-lg text-foreground placeholder-[#8A9088] focus:outline-none focus:ring-2 focus:ring-brass-light/35 focus:border-brass-light transition-all duration-200';
 
 const labelClassName =
-  'text-sm font-semibold text-[#12203B] flex items-center gap-2';
+  'text-sm font-semibold text-foreground flex items-center gap-2';
 
 const primaryButtonClassName =
-  'w-full py-3 bg-[#E8A33D] hover:bg-[#F0B85C] rounded-lg font-bold text-[#12203B] transition-all duration-200 shadow-[0_4px_14px_rgba(232,163,61,0.25)] hover:shadow-[0_6px_20px_rgba(232,163,61,0.35)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2';
+  'w-full py-3 bg-brass-light hover:bg-brass-bright rounded-lg font-bold text-foreground transition-all duration-200 shadow-[0_4px_14px_rgba(232,163,61,0.25)] hover:shadow-[0_6px_20px_rgba(232,163,61,0.35)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2';
 
 const secondaryTextButtonClassName =
-  'text-[#B98A3E] hover:text-[#E8A33D] font-semibold transition-colors duration-200';
+  'text-brass hover:text-brass-light font-semibold transition-colors duration-200';
 
 const cardClassName =
-  'bg-[#F1F1EC] rounded-2xl border border-[#DADCD3] p-6 sm:p-8 max-h-[90vh] overflow-y-auto relative shadow-[0_24px_60px_rgba(13,24,44,0.35)]';
+  'bg-[#F1F1EC] rounded-2xl border border-line p-6 sm:p-8 max-h-[90vh] overflow-y-auto relative shadow-[0_24px_60px_rgba(13,24,44,0.35)]';
 
 // ============================================
 // PASSWORD INPUT WITH TOGGLE
@@ -115,7 +115,7 @@ function PasswordInput({
       <button
         type="button"
         onClick={() => setShowPassword(!showPassword)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A9088] hover:text-[#12203B] transition-colors duration-200"
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-subtle hover:text-foreground transition-colors duration-200"
         tabIndex={-1}
         aria-label={showPassword ? 'Hide password' : 'Show password'}
       >
@@ -142,8 +142,8 @@ function AuthHeader({ title, description }: AuthHeaderProps) {
   return (
     <div className="text-center mb-7">
       {/* Brand mark — brass ring + navy center, matching header brand block */}
-      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#E8A33D] to-[#B98A3E] p-[2px] shadow-[0_8px_24px_rgba(232,163,61,0.28)] mx-auto mb-4">
-        <div className="w-full h-full rounded-2xl bg-[#12203B] flex items-center justify-center overflow-hidden">
+      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brass-light to-brass p-[2px] shadow-[0_8px_24px_rgba(232,163,61,0.28)] mx-auto mb-4">
+        <div className="w-full h-full rounded-2xl bg-deep-navy flex items-center justify-center overflow-hidden">
           <img
             src="/freedom.png"
             alt="SELFLESS"
@@ -153,13 +153,13 @@ function AuthHeader({ title, description }: AuthHeaderProps) {
       </div>
 
       <h2
-        className="text-2xl font-bold text-[#12203B]"
+        className="text-2xl font-bold text-foreground"
         style={{ fontFamily: 'var(--font-display)' }}
       >
         {title}
       </h2>
 
-      <p className="text-[#4B564C] text-sm mt-1.5 leading-5">
+      <p className="text-foreground text-sm mt-1.5 leading-5">
         {description}
       </p>
     </div>
@@ -189,7 +189,7 @@ function FeedbackMessage({ type, children }: FeedbackMessageProps) {
     },
     info: {
       wrapper:
-        'text-[#8A6620] bg-[#E8A33D]/10 border-[#E8A33D]/30',
+        'text-[#8A6620] bg-brass-light/10 border-brass-light/30',
       icon: <Key className="w-4 h-4 flex-shrink-0" />,
     },
   };
@@ -213,18 +213,18 @@ function FeedbackMessage({ type, children }: FeedbackMessageProps) {
 
 function ResetCodeNote() {
   return (
-    <div className="rounded-lg border border-[#E8A33D]/25 bg-[#E8A33D]/6 p-4">
+    <div className="rounded-lg border border-brass-light/25 bg-brass-light/6 p-4">
       <div className="flex items-start gap-3">
-        <div className="w-9 h-9 rounded-lg bg-[#E8A33D]/12 flex items-center justify-center flex-shrink-0">
-          <Mail className="w-4 h-4 text-[#E8A33D]" />
+        <div className="w-9 h-9 rounded-lg bg-brass-light/12 flex items-center justify-center flex-shrink-0">
+          <Mail className="w-4 h-4 text-brass-light" />
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-[#12203B]">
+          <p className="text-sm font-semibold text-foreground">
             Reset code sent
           </p>
 
-          <p className="text-xs text-[#4B564C] leading-5 mt-1.5">
+          <p className="text-xs text-foreground leading-5 mt-1.5">
             Your reset code has been sent to your email inbox.
           </p>
         </div>
@@ -342,7 +342,7 @@ function LoginForm({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
             <label className={labelClassName}>
-              <Mail className="w-4 h-4 text-[#8A9088]" />
+              <Mail className="w-4 h-4 text-subtle" />
               Email Address
             </label>
 
@@ -359,7 +359,7 @@ function LoginForm({
 
           <div className="space-y-1.5">
             <label className={labelClassName}>
-              <Lock className="w-4 h-4 text-[#8A9088]" />
+              <Lock className="w-4 h-4 text-subtle" />
               Password
             </label>
 
@@ -376,7 +376,7 @@ function LoginForm({
               <button
                 type="button"
                 onClick={onSwitchToForgotPassword}
-                className="text-sm text-[#B98A3E] hover:text-[#E8A33D] transition-colors duration-200"
+                className="text-sm text-brass hover:text-brass-light transition-colors duration-200"
               >
                 Forgot Password?
               </button>
@@ -418,7 +418,7 @@ function LoginForm({
           </motion.button>
         </form>
 
-        <p className="text-center text-sm text-[#4B564C] mt-6">
+        <p className="text-center text-sm text-foreground mt-6">
           Don&apos;t have an account?{' '}
           <button
             type="button"
@@ -607,7 +607,7 @@ function RegisterForm({
           <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
             <label className={labelClassName}>
-              <User className="w-4 h-4 text-[#8A9088]" />
+              <User className="w-4 h-4 text-subtle" />
               First Name
             </label>
 
@@ -625,7 +625,7 @@ function RegisterForm({
 
           <div className="space-y-1.5">
             <label className={labelClassName}>
-              <User className="w-4 h-4 text-[#8A9088]" />
+              <User className="w-4 h-4 text-subtle" />
               Last Name
             </label>
 
@@ -643,7 +643,7 @@ function RegisterForm({
 
           <div className="space-y-1.5">
             <label className={labelClassName}>
-              <Mail className="w-4 h-4 text-[#8A9088]" />
+              <Mail className="w-4 h-4 text-subtle" />
               Email Address
             </label>
 
@@ -667,7 +667,7 @@ function RegisterForm({
 
           <div className="space-y-1.5">
             <label className={labelClassName}>
-              <Phone className="w-4 h-4 text-[#8A9088]" />
+              <Phone className="w-4 h-4 text-subtle" />
               Phone Number
             </label>
 
@@ -685,7 +685,7 @@ function RegisterForm({
 
           <div className="space-y-1.5">
             <label className={labelClassName}>
-              <Building2 className="w-4 h-4 text-[#8A9088]" />
+              <Building2 className="w-4 h-4 text-subtle" />
               Tech Center
             </label>
 
@@ -714,7 +714,7 @@ function RegisterForm({
 
           <div className="space-y-1.5">
             <label className={labelClassName}>
-              <User className="w-4 h-4 text-[#8A9088]" />
+              <User className="w-4 h-4 text-subtle" />
               Gender
             </label>
 
@@ -733,7 +733,7 @@ function RegisterForm({
 
           <div className="space-y-1.5">
             <label className={labelClassName}>
-              <Lock className="w-4 h-4 text-[#8A9088]" />
+              <Lock className="w-4 h-4 text-subtle" />
               Password
             </label>
 
@@ -756,7 +756,7 @@ function RegisterForm({
                 <button
                   type="button"
                   onClick={onSwitchToForgotPassword}
-                  className="text-sm text-[#B98A3E] hover:text-[#E8A33D] transition-colors duration-200"
+                  className="text-sm text-brass hover:text-brass-light transition-colors duration-200"
                 >
                   Forgot Password?
                 </button>
@@ -801,7 +801,7 @@ function RegisterForm({
           </motion.button>
         </form>
 
-        <p className="text-center text-sm text-[#4B564C] mt-6">
+        <p className="text-center text-sm text-foreground mt-6">
           Already have an account?{' '}
           <button
             type="button"
@@ -1188,11 +1188,11 @@ function ForgotPasswordForm({
         ======================================== */}
 
         <div className="mb-7">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-[#8A9088] mb-2">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-subtle mb-2">
             <span
               className={
                 step === 'request'
-                  ? 'text-[#B98A3E]'
+                  ? 'text-brass'
                   : ''
               }
             >
@@ -1202,7 +1202,7 @@ function ForgotPasswordForm({
             <span
               className={
                 step === 'verify'
-                  ? 'text-[#B98A3E]'
+                  ? 'text-brass'
                   : ''
               }
             >
@@ -1212,7 +1212,7 @@ function ForgotPasswordForm({
             <span
               className={
                 step === 'reset'
-                  ? 'text-[#B98A3E]'
+                  ? 'text-brass'
                   : ''
               }
             >
@@ -1226,8 +1226,8 @@ function ForgotPasswordForm({
                 step === 'request' ||
                 step === 'verify' ||
                 step === 'reset'
-                  ? 'bg-[#E8A33D]'
-                  : 'bg-[#DADCD3]'
+                  ? 'bg-brass-light'
+                  : 'bg-line'
               }`}
             />
 
@@ -1235,16 +1235,16 @@ function ForgotPasswordForm({
               className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
                 step === 'verify' ||
                 step === 'reset'
-                  ? 'bg-[#E8A33D]'
-                  : 'bg-[#DADCD3]'
+                  ? 'bg-brass-light'
+                  : 'bg-line'
               }`}
             />
 
             <div
               className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
                 step === 'reset'
-                  ? 'bg-[#E8A33D]'
-                  : 'bg-[#DADCD3]'
+                  ? 'bg-brass-light'
+                  : 'bg-line'
               }`}
             />
           </div>
@@ -1261,7 +1261,7 @@ function ForgotPasswordForm({
           >
             <div className="space-y-1.5">
               <label className={labelClassName}>
-                <Mail className="w-4 h-4 text-[#8A9088]" />
+                <Mail className="w-4 h-4 text-subtle" />
                 Email Address
               </label>
 
@@ -1315,7 +1315,7 @@ function ForgotPasswordForm({
                 onClick={() => setStep('verify')}
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full py-3 bg-[#E8A33D] hover:bg-[#F0B85C] rounded-lg font-bold text-[#12203B] transition-all duration-200 shadow-[0_4px_14px_rgba(232,163,61,0.25)] flex items-center justify-center gap-2"
+                className="w-full py-3 bg-brass-light hover:bg-brass-bright rounded-lg font-bold text-foreground transition-all duration-200 shadow-[0_4px_14px_rgba(232,163,61,0.25)] flex items-center justify-center gap-2"
               >
                 <Key className="w-5 h-5" />
                 <span>Enter Reset Code</span>
@@ -1363,7 +1363,7 @@ function ForgotPasswordForm({
           >
             <div className="space-y-1.5">
               <label className={labelClassName}>
-                <Mail className="w-4 h-4 text-[#8A9088]" />
+                <Mail className="w-4 h-4 text-subtle" />
                 Email Address
               </label>
 
@@ -1382,7 +1382,7 @@ function ForgotPasswordForm({
 
             <div className="space-y-1.5">
               <label className={labelClassName}>
-                <Key className="w-4 h-4 text-[#8A9088]" />
+                <Key className="w-4 h-4 text-subtle" />
                 Reset Code
               </label>
 
@@ -1408,7 +1408,7 @@ function ForgotPasswordForm({
                 ))}
               </div>
 
-              <p className="text-[11px] text-[#8A9088] text-center">
+              <p className="text-[11px] text-subtle text-center">
                 Enter the 6-digit code sent to your email. You can paste the full code.
               </p>
             </div>
@@ -1456,7 +1456,7 @@ function ForgotPasswordForm({
             <button
               type="button"
               onClick={() => setStep('request')}
-              className="w-full py-2 text-[#8A9088] hover:text-[#12203B] text-sm transition-colors"
+              className="w-full py-2 text-subtle hover:text-foreground text-sm transition-colors"
             >
               Back to Request
             </button>
@@ -1472,18 +1472,18 @@ function ForgotPasswordForm({
             onSubmit={handleResetPassword}
             className="space-y-4"
           >
-            <div className="rounded-lg border border-[#DADCD3] bg-white p-4">
+            <div className="rounded-lg border border-line bg-white p-4">
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#E8A33D]/15 flex items-center justify-center flex-shrink-0">
-                  <CheckCircle className="w-4 h-4 text-[#B98A3E]" />
+                <div className="w-9 h-9 rounded-lg bg-brass-light/15 flex items-center justify-center flex-shrink-0">
+                  <CheckCircle className="w-4 h-4 text-brass" />
                 </div>
 
                 <div>
-                  <p className="text-sm font-semibold text-[#12203B]">
+                  <p className="text-sm font-semibold text-foreground">
                     Reset code verified
                   </p>
 
-                  <p className="text-xs text-[#4B564C] leading-5 mt-1">
+                  <p className="text-xs text-foreground leading-5 mt-1">
                     Your reset code has been verified.
                     Create a new password below to
                     complete the process.
@@ -1494,7 +1494,7 @@ function ForgotPasswordForm({
 
             <div className="space-y-1.5">
               <label className={labelClassName}>
-                <Lock className="w-4 h-4 text-[#8A9088]" />
+                <Lock className="w-4 h-4 text-subtle" />
                 New Password
               </label>
 
@@ -1512,7 +1512,7 @@ function ForgotPasswordForm({
 
             <div className="space-y-1.5">
               <label className={labelClassName}>
-                <Lock className="w-4 h-4 text-[#8A9088]" />
+                <Lock className="w-4 h-4 text-subtle" />
                 Confirm Password
               </label>
 
@@ -1567,7 +1567,7 @@ function ForgotPasswordForm({
             <button
               type="button"
               onClick={() => setStep('verify')}
-              className="w-full py-2 text-[#8A9088] hover:text-[#12203B] text-sm transition-colors"
+              className="w-full py-2 text-subtle hover:text-foreground text-sm transition-colors"
             >
               Back to Verify
             </button>
@@ -1578,7 +1578,7 @@ function ForgotPasswordForm({
             FOOTER
         ======================================== */}
 
-        <p className="text-center text-sm text-[#4B564C] mt-6">
+        <p className="text-center text-sm text-foreground mt-6">
           Remember your password?{' '}
           <button
             type="button"
@@ -1730,7 +1730,7 @@ export default function AuthModal({
                   onClick={() => setType('login')}
                   className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 ${
                     type === 'login'
-                      ? 'bg-[#E8A33D] text-[#12203B] shadow-[0_4px_14px_rgba(232,163,61,0.35)]'
+                      ? 'bg-brass-light text-foreground shadow-[0_4px_14px_rgba(232,163,61,0.35)]'
                       : 'text-white/65 hover:text-white'
                   }`}
                 >
@@ -1742,7 +1742,7 @@ export default function AuthModal({
                   onClick={() => setType('register')}
                   className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 ${
                     type === 'register'
-                      ? 'bg-[#E8A33D] text-[#12203B] shadow-[0_4px_14px_rgba(232,163,61,0.35)]'
+                      ? 'bg-brass-light text-foreground shadow-[0_4px_14px_rgba(232,163,61,0.35)]'
                       : 'text-white/65 hover:text-white'
                   }`}
                 >

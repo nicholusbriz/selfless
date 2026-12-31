@@ -304,13 +304,13 @@ export default function ProfilePage() {
     w-full rounded-lg border border-[#D9E2EC]
     bg-card px-3 py-2
     text-sm text-foreground
-    placeholder:text-[#94A8BD]
+    placeholder:text-muted-foreground
     outline-none transition-all duration-200
     focus:border-chart-4
     focus:ring-2 focus:ring-chart-4/10
     disabled:cursor-not-allowed
     disabled:bg-[#F3F6F9]
-    disabled:text-[#64788A]
+    disabled:text-muted-foreground
   `;
   const labelClass = 'mb-1.5 block text-xs font-semibold text-[#34495E]';
 
@@ -322,7 +322,7 @@ export default function ProfilePage() {
         <div className="mb-4 flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <h1 className="text-lg font-bold text-foreground sm:text-xl">My Profile</h1>
-            <p className="text-xs text-[#64788A]">Manage your personal information</p>
+            <p className="text-xs text-muted-foreground">Manage your personal information</p>
           </div>
         </div>
 
@@ -402,12 +402,12 @@ export default function ProfilePage() {
                     </button>
                   )}
                 </div>
-                <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-[#64788A]">
+                <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-muted-foreground">
                   <Mail className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">{formData.email || 'No email'}</span>
                 </p>
                 {formData.bio && (
-                  <p className="mt-1 line-clamp-1 text-xs text-[#64788A]">{formData.bio}</p>
+                  <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">{formData.bio}</p>
                 )}
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   <button
@@ -457,7 +457,7 @@ export default function ProfilePage() {
                     <label htmlFor="lastName" className={labelClass}>Last Name</label>
                     <input id="lastName" type="text" name="lastName" value={formData.lastName}
                       disabled className={inputClass} />
-                    <p className="mt-1 text-[10px] text-[#94A8BD]">
+                    <p className="mt-1 text-[10px] text-muted-foreground">
                       Contact an administrator if your name needs to be changed.
                     </p>
                   </div>
@@ -468,7 +468,7 @@ export default function ProfilePage() {
                       </span>
                     </label>
                     <input id="email" type="email" name="email" value={formData.email} disabled className={inputClass} />
-                    <p className="mt-1 text-[10px] text-[#94A8BD]">Email cannot be changed.</p>
+                    <p className="mt-1 text-[10px] text-muted-foreground">Email cannot be changed.</p>
                   </div>
                   <div>
                     <label htmlFor="phoneNumber" className={labelClass}>
@@ -494,7 +494,7 @@ export default function ProfilePage() {
                     <textarea id="bio" name="bio" rows={3} maxLength={500} value={formData.bio}
                       onChange={handleInputChange} disabled={!isEditing}
                       placeholder="Tell others a little about yourself" className={inputClass} />
-                    <p className="mt-1 text-[10px] text-[#94A8BD]">{formData.bio.length}/500</p>
+                    <p className="mt-1 text-[10px] text-muted-foreground">{formData.bio.length}/500</p>
                   </div>
                 </div>
               </section>
@@ -571,7 +571,7 @@ export default function ProfilePage() {
                       value={formData.projectUrls.join(', ')}
                       onChange={handleProjectUrlsChange} disabled={!isEditing}
                       placeholder="https://project1.com, https://project2.com" className={inputClass} />
-                    <p className="mt-1 text-[10px] text-[#94A8BD]">Separate multiple URLs with commas.</p>
+                    <p className="mt-1 text-[10px] text-muted-foreground">Separate multiple URLs with commas.</p>
                   </div>
                 </div>
               </section>
@@ -583,7 +583,7 @@ export default function ProfilePage() {
                     <Lock className="h-4 w-4 text-foreground" />
                     <h3 className="text-sm font-bold text-foreground">Change Password</h3>
                   </div>
-                  <p className="mb-3 text-xs text-[#64788A]">Leave empty if you don't want to change it.</p>
+                  <p className="mb-3 text-xs text-muted-foreground">Leave empty if you don't want to change it.</p>
                   <div className="grid grid-cols-1 gap-x-4 gap-y-3 md:grid-cols-2">
                     <div>
                       <label htmlFor="currentPassword" className={labelClass}>Current Password</label>
@@ -593,7 +593,7 @@ export default function ProfilePage() {
                           onChange={handleInputChange} placeholder="Current password"
                           className={`${inputClass} pr-10`} />
                         <button type="button" onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A8BD] hover:text-foreground">
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                           {showCurrentPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
                       </div>
@@ -606,7 +606,7 @@ export default function ProfilePage() {
                           onChange={handleInputChange} placeholder="New password"
                           className={`${inputClass} pr-10`} />
                         <button type="button" onClick={() => setShowNewPassword(!showNewPassword)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A8BD] hover:text-foreground">
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                           {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
                       </div>
@@ -619,7 +619,7 @@ export default function ProfilePage() {
                           onChange={handleInputChange} placeholder="Confirm new password"
                           className={`${inputClass} pr-10`} />
                         <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A8BD] hover:text-foreground">
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                           {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
                       </div>
@@ -634,7 +634,7 @@ export default function ProfilePage() {
                   <button onClick={handleCancel} disabled={isLoading}
                     className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#C9D5E1]
                       bg-card px-4 py-2 text-sm font-semibold text-[#526678]
-                      transition-all hover:border-[#94A8BD] hover:bg-[#F4F7FA] disabled:opacity-50">
+                      transition-all hover:border-muted-foreground hover:bg-[#F4F7FA] disabled:opacity-50">
                     <X className="h-4 w-4" /> Cancel
                   </button>
                   <button onClick={handleSave} disabled={isLoading}
@@ -659,7 +659,7 @@ export default function ProfilePage() {
                 <h3 className="mb-3 text-sm font-bold text-foreground">Account</h3>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   <div className="rounded-lg border border-border bg-muted p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-[#94A8BD]">Role</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Role</p>
                     <p className="mt-1 text-sm font-semibold capitalize text-foreground">
                       {user?.role === 'teacher' ? 'Tutor'
                         : user?.role === 'admin' ? 'Manager'
@@ -668,7 +668,7 @@ export default function ProfilePage() {
                     </p>
                   </div>
                   <div className="rounded-lg border border-border bg-muted p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-[#94A8BD]">Student ID</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Student ID</p>
                     <p className="mt-1 truncate text-sm font-semibold text-foreground" title={user?.id || 'N/A'}>
                       {user?.id || 'N/A'}
                     </p>
@@ -692,7 +692,7 @@ export default function ProfilePage() {
             <ImageIcon className="h-4 w-4 text-foreground" />
             <h2 className="text-sm font-bold text-foreground">Profile Gallery</h2>
           </div>
-          <p className="mb-3 text-xs text-[#64788A]">
+          <p className="mb-3 text-xs text-muted-foreground">
             Upload photos to your gallery. Click "Set as Profile" on any photo to make it your profile image.
           </p>
 
@@ -769,7 +769,7 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        <p className="mt-4 text-center text-[10px] text-[#94A8BD]">
+        <p className="mt-4 text-center text-[10px] text-muted-foreground">
           Keep your profile information accurate so your community can identify you easily.
         </p>
       </div>

@@ -431,7 +431,7 @@ export default function AdminUsersPage() {
                       setPage(1);
                     }
                   }}
-                  className="w-full rounded-xl border border-border bg-[#F9F9F7] py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-gold focus:ring-2 focus:ring-[#F3E5C3]"
+                  className="w-full rounded-xl border border-border bg-soft py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-gold focus:ring-2 focus:ring-[#F3E5C3]"
                 />
 
                 {searchTerm && (
@@ -483,7 +483,7 @@ export default function AdminUsersPage() {
                     setFilters((prev) => ({ ...prev, role: e.target.value }));
                     setPage(1);
                   }}
-                  className="w-full appearance-none rounded-xl border border-border bg-[#F9F9F7] px-3 py-2.5 pr-9 text-sm text-foreground outline-none transition focus:border-gold focus:ring-2 focus:ring-[#F3E5C3] xl:min-w-[170px]"
+                  className="w-full appearance-none rounded-xl border border-border bg-soft px-3 py-2.5 pr-9 text-sm text-foreground outline-none transition focus:border-gold focus:ring-2 focus:ring-[#F3E5C3] xl:min-w-[170px]"
                 >
                   <option value="">All roles</option>
                   {manageableRoles.map((role) => (
@@ -502,7 +502,7 @@ export default function AdminUsersPage() {
                     setFilters((prev) => ({ ...prev, status: e.target.value }));
                     setPage(1);
                   }}
-                  className="w-full appearance-none rounded-xl border border-border bg-[#F9F9F7] px-3 py-2.5 pr-9 text-sm text-foreground outline-none transition focus:border-gold focus:ring-2 focus:ring-[#F3E5C3] xl:min-w-[170px]"
+                  className="w-full appearance-none rounded-xl border border-border bg-soft px-3 py-2.5 pr-9 text-sm text-foreground outline-none transition focus:border-gold focus:ring-2 focus:ring-[#F3E5C3] xl:min-w-[170px]"
                 >
                   <option value="">All statuses</option>
                   {usersData?.filters.statuses.map((status) => (
@@ -565,7 +565,7 @@ export default function AdminUsersPage() {
               <>
                 <div className="space-y-0">
                   {usersData.users.map((user) => (
-                    <div key={user.id} className="relative border-b border-border bg-card py-3.5 transition hover:bg-[#F9F9F7]">
+                    <div key={user.id} className="relative border-b border-border bg-card py-3.5 transition hover:bg-soft">
                       <div className="flex items-center gap-3">
                         <UserAvatar user={user} />
 
@@ -585,7 +585,7 @@ export default function AdminUsersPage() {
                         <div className="relative menu-container">
                           <button
                             onClick={() => setMenuOpen(menuOpen === user.id ? null : user.id)}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-[#F9F9F7] text-[#3D4A61] transition hover:border-gold hover:text-foreground"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-soft text-[#3D4A61] transition hover:border-gold hover:text-foreground"
                             aria-label="More options"
                           >
                             <MoreVertical className="h-4 w-4" />
@@ -659,7 +659,7 @@ export default function AdminUsersPage() {
                             animate={{ opacity: 1, height: 'auto' }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.25 }}
-                            className="overflow-hidden border-t border-border bg-[#F9F9F7]"
+                            className="overflow-hidden border-t border-border bg-soft"
                           >
                             <div className="p-5">
                               {/* Edit User */}

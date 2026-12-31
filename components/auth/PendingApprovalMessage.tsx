@@ -38,10 +38,10 @@ export default function PendingApprovalMessage({
 
   return (
     <div className="mx-auto w-full max-w-lg px-3 sm:px-0">
-      <div className="relative max-h-[90vh] overflow-y-auto rounded-2xl border border-[#DADCD3] bg-[#FFFFFF] shadow-[0_16px_45px_rgba(18,32,59,0.10)]">
+      <div className="relative max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-card shadow-[0_16px_45px_rgba(18,32,59,0.10)]">
 
         {/* Confirmation header */}
-        <div className="border-b border-[#DADCD3] bg-[#F7F6F2] px-6 py-8 text-center sm:px-8">
+        <div className="border-b border-line bg-background px-6 py-8 text-center sm:px-8">
           <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-[#B8DDC9] bg-[#EDF7F2]">
             <CheckCircle2
               className="h-8 w-8 text-[#17734B]"
@@ -55,11 +55,11 @@ export default function PendingApprovalMessage({
             </span>
           </div>
 
-          <h2 className="text-xl font-bold tracking-tight text-[#12203B] sm:text-2xl">
+          <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             Welcome, {user.firstName}!
           </h2>
 
-          <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#6B7268]">
+          <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-ink">
             Your account has been created successfully. It is now awaiting
             approval from your Tech Center administrator.
           </p>
@@ -72,26 +72,26 @@ export default function PendingApprovalMessage({
             <div className="mb-3 flex items-center justify-between">
               <h3
                 id="account-heading"
-                className="text-sm font-bold text-[#12203B]"
+                className="text-sm font-bold text-foreground"
               >
                 Account information
               </h3>
-              <span className="text-xs text-[#8A9088]">
+              <span className="text-xs text-subtle">
                 Registration details
               </span>
             </div>
 
-            <div className="rounded-xl border border-[#DADCD3] bg-white p-4">
+            <div className="rounded-xl border border-line bg-white p-4">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#12203B] text-base font-bold uppercase text-white">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-deep-navy text-base font-bold uppercase text-white">
                   {initials}
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-[#12203B]">
+                  <p className="truncate text-sm font-bold text-foreground">
                     {user.firstName} {user.lastName}
                   </p>
-                  <p className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-[#6B7268]">
+                  <p className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted-ink">
                     <Mail className="h-3.5 w-3.5 shrink-0" />
                     <span className="truncate">{user.email}</span>
                   </p>
@@ -102,10 +102,10 @@ export default function PendingApprovalMessage({
                 <div className="mt-4 space-y-3 border-t border-[#E8E9E3] pt-4">
                   {user.phoneNumber && (
                     <div className="flex items-start gap-3 text-sm">
-                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#8A9088]" />
+                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-subtle" />
                       <div className="min-w-0">
-                        <p className="text-xs text-[#8A9088]">Phone number</p>
-                        <p className="mt-0.5 break-words font-medium text-[#4B564C]">
+                        <p className="text-xs text-subtle">Phone number</p>
+                        <p className="mt-0.5 break-words font-medium text-foreground">
                           {user.phoneNumber}
                         </p>
                       </div>
@@ -114,14 +114,14 @@ export default function PendingApprovalMessage({
 
                   {user.techCenter && (
                     <div className="flex items-start gap-3 text-sm">
-                      <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8A9088]" />
+                      <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-subtle" />
                       <div className="min-w-0">
-                        <p className="text-xs text-[#8A9088]">Tech Center</p>
-                        <p className="mt-0.5 font-medium text-[#4B564C]">
+                        <p className="text-xs text-subtle">Tech Center</p>
+                        <p className="mt-0.5 font-medium text-foreground">
                           {user.techCenter.name}
                         </p>
                         {user.techCenter.code && (
-                          <p className="mt-0.5 text-xs text-[#8A9088]">
+                          <p className="mt-0.5 text-xs text-subtle">
                             Center code: {user.techCenter.code}
                           </p>
                         )}
@@ -131,10 +131,10 @@ export default function PendingApprovalMessage({
 
                   {location && (
                     <div className="flex items-start gap-3 text-sm">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8A9088]" />
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-subtle" />
                       <div className="min-w-0">
-                        <p className="text-xs text-[#8A9088]">Location</p>
-                        <p className="mt-0.5 font-medium text-[#4B564C]">
+                        <p className="text-xs text-subtle">Location</p>
+                        <p className="mt-0.5 font-medium text-foreground">
                           {location}
                         </p>
                       </div>
@@ -159,7 +159,7 @@ export default function PendingApprovalMessage({
                 <div className="flex flex-wrap items-center gap-2">
                   <h3
                     id="approval-heading"
-                    className="text-sm font-bold text-[#12203B]"
+                    className="text-sm font-bold text-foreground"
                   >
                     Awaiting administrator approval
                   </h3>
@@ -168,7 +168,7 @@ export default function PendingApprovalMessage({
                   </span>
                 </div>
 
-                <p className="mt-1.5 text-xs leading-5 text-[#6B7268]">
+                <p className="mt-1.5 text-xs leading-5 text-muted-ink">
                   Your registration is awaiting review. You will be able to
                   access your student dashboard once your account has been
                   approved.
@@ -181,11 +181,11 @@ export default function PendingApprovalMessage({
           <section aria-labelledby="next-steps-heading">
             <div className="mb-3 flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F1F1EC]">
-                <ShieldCheck className="h-4 w-4 text-[#55705B]" />
+                <ShieldCheck className="h-4 w-4 text-chart-3" />
               </div>
               <h3
                 id="next-steps-heading"
-                className="text-sm font-bold text-[#12203B]"
+                className="text-sm font-bold text-foreground"
               >
                 What happens next?
               </h3>
@@ -193,14 +193,14 @@ export default function PendingApprovalMessage({
 
             <ol className="space-y-4 pl-1">
               <li className="flex items-start gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8EEE7] text-xs font-bold text-[#55705B]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8EEE7] text-xs font-bold text-chart-3">
                   1
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-[#12203B]">
+                  <p className="text-sm font-semibold text-foreground">
                     Registration review
                   </p>
-                  <p className="mt-0.5 text-xs leading-5 text-[#6B7268]">
+                  <p className="mt-0.5 text-xs leading-5 text-muted-ink">
                     Your Tech Center administrator will review your
                     registration details.
                   </p>
@@ -208,14 +208,14 @@ export default function PendingApprovalMessage({
               </li>
 
               <li className="flex items-start gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8EEE7] text-xs font-bold text-[#55705B]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8EEE7] text-xs font-bold text-chart-3">
                   2
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-[#12203B]">
+                  <p className="text-sm font-semibold text-foreground">
                     Account approval
                   </p>
-                  <p className="mt-0.5 text-xs leading-5 text-[#6B7268]">
+                  <p className="mt-0.5 text-xs leading-5 text-muted-ink">
                     Contact your Tech Center administrator if you need
                     assistance with your approval.
                   </p>
@@ -223,14 +223,14 @@ export default function PendingApprovalMessage({
               </li>
 
               <li className="flex items-start gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8EEE7] text-xs font-bold text-[#55705B]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8EEE7] text-xs font-bold text-chart-3">
                   3
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-[#12203B]">
+                  <p className="text-sm font-semibold text-foreground">
                     Access your dashboard
                   </p>
-                  <p className="mt-0.5 text-xs leading-5 text-[#6B7268]">
+                  <p className="mt-0.5 text-xs leading-5 text-muted-ink">
                     Once approved, sign in to access your student portal
                     and its available features.
                   </p>
@@ -240,9 +240,9 @@ export default function PendingApprovalMessage({
           </section>
 
           {/* Processing note */}
-          <div className="flex items-start gap-2 border-t border-[#DADCD3] pt-4">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8A9088]" />
-            <p className="text-xs leading-5 text-[#6B7268]">
+          <div className="flex items-start gap-2 border-t border-line pt-4">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-subtle" />
+            <p className="text-xs leading-5 text-muted-ink">
               Approval times may vary. If your registration has not been
               reviewed within 24 hours, please contact your Tech Center
               administrator.
@@ -255,7 +255,7 @@ export default function PendingApprovalMessage({
             onClick={() => {
               window.location.href = '/';
             }}
-            className="group flex w-full items-center justify-center gap-2 rounded-lg bg-[#12203B] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#0D182C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E] focus-visible:ring-offset-2"
+            className="group flex w-full items-center justify-center gap-2 rounded-lg bg-deep-navy px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2"
           >
             Return to Home
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

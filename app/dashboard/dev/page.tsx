@@ -29,7 +29,7 @@ function isTechCenterOption(value: unknown): value is TechCenterOption {
 }
 
 const TOKENS = {
-  brand: '#1a365d',
+  brand: 'var(--deep-navy)',
   brandHover: '#14294a',
   brandLight: '#2c5282',
   brandSoft: '#eef2f8',
@@ -40,13 +40,13 @@ const TOKENS = {
   danger: '#a52121',
   dangerSoft: '#fdf0f0',
   border: '#dfe5ec',
-  borderStrong: '#cbd5e1',
-  surface: '#ffffff',
-  surfaceMuted: '#f8fafc',
+  borderStrong: 'var(--border)',
+  surface: 'var(--card)',
+  surfaceMuted: 'var(--muted)',
   page: '#f4f6f9',
-  text: '#172033',
-  textMuted: '#64748b',
-  textSoft: '#94a3b8',
+  text: 'var(--deep-navy)',
+  textMuted: 'var(--muted-foreground)',
+  textSoft: 'var(--muted-foreground)',
 };
 
 const focusRing =

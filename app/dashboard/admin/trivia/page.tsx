@@ -316,7 +316,7 @@ export default function TriviaTrackingPage() {
                 placeholder="Search by user ID"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full rounded-xl border border-border bg-[#F9F9F7] py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-gold focus:ring-2 focus:ring-[#F3E5C3]"
+                className="w-full rounded-xl border border-border bg-soft py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-gold focus:ring-2 focus:ring-[#F3E5C3]"
               />
             </div>
             <button
@@ -375,7 +375,7 @@ export default function TriviaTrackingPage() {
                 {sessions.map((row) => (
                   <li
                     key={row.id}
-                    className="flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-[#F9F9F7]"
+                    className="flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-soft"
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                       <UserAvatar user={row.user} />

@@ -5,7 +5,7 @@ import { BookOpen, Moon } from 'lucide-react';
 
 export function WhatsNewBanner() {
   return (
-    <div className="relative mb-3 overflow-hidden rounded-xl border border-gold/30 bg-gradient-to-r from-navy via-[#1d3a5f] to-navy px-4 py-3 text-white shadow-md sm:px-5">
+    <div className="relative mb-3 overflow-hidden rounded-xl border border-gold/30 bg-gradient-to-r from-navy via-nav-surface to-navy px-4 py-3 text-white shadow-md sm:px-5">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold/15 text-gold">

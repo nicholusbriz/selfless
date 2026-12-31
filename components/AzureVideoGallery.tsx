@@ -253,7 +253,7 @@ export default function AzureVideoGallery({
 
             <div className="p-4">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-sm font-semibold text-[#172033]">
+                <p className="text-sm font-semibold text-foreground">
                   {item.title}
                 </p>
                 <div className="flex shrink-0 items-center gap-1">
@@ -284,12 +284,12 @@ export default function AzureVideoGallery({
               </div>
 
               {item.description && (
-                <p className="mt-1 line-clamp-2 text-xs text-[#64748b]">
+                <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                   {item.description}
                 </p>
               )}
 
-              <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-[#94a3b8]">
+              <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
                 <span>{(item.size / 1024 / 1024).toFixed(2)} MB</span>
                 <span>
                   {new Date(item.createdAt).toLocaleDateString()}

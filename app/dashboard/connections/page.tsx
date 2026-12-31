@@ -207,10 +207,13 @@ function formatRole(role?: { name: string } | null) {
 
 const CardSkeleton = () => (
   <div
-    className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-border bg-muted"
+    className="flex w-full flex-col items-center rounded-2xl bg-card p-4 shadow-sm"
     aria-hidden="true"
   >
-    <div className="h-full w-full animate-pulse bg-border" />
+    <div className="h-28 w-28 animate-pulse rounded-full bg-muted" />
+    <div className="mt-3 h-4 w-32 animate-pulse rounded bg-muted" />
+    <div className="mt-2 h-3 w-24 animate-pulse rounded bg-muted" />
+    <div className="mt-2 h-3 w-28 animate-pulse rounded bg-muted" />
   </div>
 );
 
@@ -269,206 +272,191 @@ function ConnectionCard({
         ? 'bg-[#C0C0C0] text-foreground'
         : rank === 3
           ? 'bg-[#CD7F32] text-white'
-          : 'bg-black/50 text-white';
+          : 'bg-muted text-foreground';
+
+  const openProfile = () => router.push(`/dashboard/students/${user.id}`);
 
   return (
     <article
-      className="group row-enter relative w-full overflow-hidden rounded-lg border border-border bg-[#0F1115] shadow-sm transition-all hover:border-gold/50 hover:shadow-md"
+      className="group row-enter flex w-full flex-col items-center rounded-2xl bg-card p-4 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
       style={{ animationDelay: `${Math.min(rank * 25, 250)}ms` }}
     >
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-black">
-        {user.profileImageUrl ? (
-          <Image
-            src={user.profileImageUrl}
-            alt={fullName}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="h-full w-full object-cover object-center"
-            quality={90}
-            priority={rank === 1}
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[#18212F] text-3xl font-semibold text-white/70">
-            {initials}
-          </div>
+      {/* Circular avatar */}
+      <div className="relative">
+        <button
+          type="button"
+          onClick={openProfile}
+          className="relative block h-28 w-28 overflow-hidden rounded-full bg-muted transition-transform duration-300 group-hover:scale-105"
+          aria-label={`View ${fullName}'s profile`}
+        >
+          {user.profileImageUrl ? (
+            <Image
+              src={user.profileImageUrl}
+              alt={fullName}
+              fill
+              sizes="112px"
+              className="object-cover object-[center_30%]"
+              quality={90}
+              priority={rank === 1}
+            />
+          ) : (
+            <span className="flex h-full w-full items-center justify-center text-2xl font-bold text-muted-foreground">
+              {initials}
+            </span>
+          )}
+        </button>
+
+        {isTrending && (
+          <span
+            className={`absolute -left-1 -top-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold tabular-nums shadow ${rankBadgeStyles}`}
+            aria-label={`Rank ${rank}`}
+          >
+            {rank}
+          </span>
         )}
-
-        {/* Top badges */}
-        <div className="absolute left-2 top-2 flex items-center gap-1.5">
-          {isTrending && (
-            <span
-              className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold tabular-nums shadow-sm ${rankBadgeStyles}`}
-              aria-label={`Rank ${rank}`}
-            >
-              {rank}
-            </span>
-          )}
-          {isSelf && (
-            <span className="inline-flex items-center rounded-full border border-white/40 bg-black/50 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white backdrop-blur">
-              You
-            </span>
-          )}
-        </div>
-
-        {/* Text overlay */}
-        <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2.5">
-          <div className="flex flex-col gap-1">
-            {/* Name + Role */}
-            <div className="flex items-start justify-between gap-1.5">
-              <div className="flex min-w-0 items-center gap-1">
-                <h3 className="line-clamp-2 text-[13px] font-bold leading-tight text-white">
-                  {fullName}
-                </h3>
-                {user.hasVerifiedBadge && (
-                  <VerifiedBadge className="h-3.5 w-3.5 shrink-0" />
-                )}
-              </div>
-              <span className="shrink-0 rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white/90 backdrop-blur">
-                {roleLabel}
-              </span>
-            </div>
-
-            {/* Course */}
-            {user.generalCourse && (
-              <p className="line-clamp-1 text-[11px] font-medium text-white/85">
-                {user.generalCourse}
-              </p>
-            )}
-
-            {/* Tech Center */}
-            {user.techCenter?.name && (
-              <div className="flex items-center gap-1">
-                <MapPin className="h-2.5 w-2.5 shrink-0 text-gold" />
-                <span className="line-clamp-1 text-[10.5px] font-medium text-white/85">
-                  {user.techCenter.name}
-                </span>
-              </div>
-            )}
-
-            {/* Previous Tech Center */}
-            {user.previousTechCenter?.name && (
-              <div className="flex items-center gap-1">
-                <MapPin className="h-2.5 w-2.5 shrink-0 text-white/50" />
-                <span className="line-clamp-1 text-[10px] font-medium text-white/60">
-                  {user.previousTechCenter.name}
-                </span>
-              </div>
-            )}
-
-            {/* Date label */}
-            {!isTrending && dateLabel && (
-              <p className="line-clamp-1 text-[9.5px] font-medium text-white/65">
-                {dateLabel}
-              </p>
-            )}
-
-            {/* Stats */}
-            <div className="flex items-center gap-1.5 text-[10px] text-white/85">
-              <span className="font-semibold text-white tabular-nums">
-                {user.followersCount}
-              </span>
-              <span>followers</span>
-              <span className="text-white/50">·</span>
-              <span className="font-semibold text-white tabular-nums">
-                {Math.max(0, user.likesReceivedCount)}
-              </span>
-              <span>likes</span>
-              <span className="text-white/50">·</span>
-              <span className="font-semibold text-white tabular-nums">
-                {user.profileViewsCount}
-              </span>
-              <span>views</span>
-            </div>
-
-            {/* Actions */}
-            {!isSelf && (
-              <div className="mt-1.5 flex flex-wrap items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => router.push(`/dashboard/students/${user.id}`)}
-                  className="inline-flex items-center gap-1 rounded border border-white/30 bg-black/30 px-2 py-0.5 text-[10px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                >
-                  View
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    router.push(`/dashboard/messages?userId=${user.id}`)
-                  }
-                  className="inline-flex items-center gap-1 rounded border border-white/30 bg-black/30 px-2 py-0.5 text-[10px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                  aria-label={`Message ${fullName}`}
-                  title={`Message ${fullName}`}
-                >
-                  <MessageSquare className="h-2.5 w-2.5" />
-                  Message
-                </button>
-
-                {isTrending ? (
-                  <SocialActions
-                    userId={user.id}
-                    currentUserId={currentUserId}
-                    isFollowing={user.isFollowing}
-                    isLiked={user.isLiked}
-                    size="sm"
-                    variant="featured"
-                    allowUnfollow={true}
-                    allowUnlike={true}
-                  />
-                ) : (
-                  <>
-                    {activeTab === 'followers' &&
-                      (user.isFollowing ? (
-                        <span className="inline-flex items-center gap-1 rounded border border-chart-3 bg-chart-3 px-2 py-0.5 text-[10px] font-semibold text-white">
-                          <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
-                          Following
-                        </span>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => social.follow(user.id)}
-                          disabled={
-                            social.isFollowPending &&
-                            social.followTarget === user.id
-                          }
-                          className="inline-flex items-center gap-1 rounded bg-navy px-2 py-0.5 text-[10px] font-semibold text-white transition-colors hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                          {social.isFollowPending &&
-                          social.followTarget === user.id ? (
-                            <Loader2
-                              className="h-2.5 w-2.5 animate-spin"
-                              strokeWidth={2}
-                            />
-                          ) : (
-                            <UserPlus className="h-2.5 w-2.5" strokeWidth={2} />
-                          )}
-                          {social.isFollowPending &&
-                          social.followTarget === user.id
-                            ? 'Following…'
-                            : 'Follow'}
-                        </button>
-                      ))}
-
-                    {activeTab === 'following' && (
-                      <span className="inline-flex items-center gap-1 rounded border border-chart-3 bg-chart-3 px-2 py-0.5 text-[10px] font-semibold text-white">
-                        <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
-                        Following
-                      </span>
-                    )}
-
-                    {activeTab === 'likes' && likesView === 'sent' && (
-                      <span className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-chart-5">
-                        <Heart className="h-2.5 w-2.5 fill-red-500 text-red-500" strokeWidth={2} />
-                        Liked
-                      </span>
-                    )}
-                  </>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
+        {isSelf && (
+          <span className="absolute -right-1 -top-1 rounded-full bg-navy px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+            You
+          </span>
+        )}
       </div>
+
+      {/* Info */}
+      <button type="button" onClick={openProfile} className="mt-3">
+        <h3 className="flex items-center justify-center gap-1 text-[15px] font-bold leading-tight text-foreground">
+          <span className="break-words">{fullName}</span>
+          {user.hasVerifiedBadge && (
+            <VerifiedBadge className="h-3.5 w-3.5 shrink-0" />
+          )}
+        </h3>
+      </button>
+
+      <p className="mt-0.5 text-[12px] font-medium text-gold">
+        {roleLabel}
+        {user.generalCourse ? ` · ${user.generalCourse}` : ''}
+      </p>
+
+      {user.techCenter?.name && (
+        <p className="mt-1 flex items-center justify-center gap-1 text-[11.5px] font-medium text-muted-foreground">
+          <MapPin className="h-3 w-3 shrink-0 text-gold" />
+          <span className="break-words">{user.techCenter.name}</span>
+        </p>
+      )}
+
+      {user.previousTechCenter?.name && (
+        <p className="mt-0.5 flex items-center justify-center gap-1 text-[10.5px] font-medium text-muted-foreground/70">
+          <MapPin className="h-2.5 w-2.5 shrink-0" />
+          <span className="break-words">{user.previousTechCenter.name}</span>
+        </p>
+      )}
+
+      {!isTrending && dateLabel && (
+        <p className="mt-1 text-[10.5px] font-medium text-muted-foreground/70">
+          {dateLabel}
+        </p>
+      )}
+
+      {/* Stats */}
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
+        <span>
+          <span className="font-bold tabular-nums text-foreground">{user.followersCount}</span> followers
+        </span>
+        <span className="text-border">·</span>
+        <span>
+          <span className="font-bold tabular-nums text-foreground">{Math.max(0, user.likesReceivedCount)}</span> likes
+        </span>
+        <span className="text-border">·</span>
+        <span>
+          <span className="font-bold tabular-nums text-foreground">{user.profileViewsCount}</span> views
+        </span>
+      </div>
+
+      {/* Actions — plain text, matching the app standard */}
+      {!isSelf && (
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
+          <button
+            type="button"
+            onClick={openProfile}
+            className="text-[12px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+          >
+            View
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              router.push(`/dashboard/messages?userId=${user.id}`)
+            }
+            className="inline-flex items-center gap-1 text-[12px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+            aria-label={`Message ${fullName}`}
+            title={`Message ${fullName}`}
+          >
+            <MessageSquare className="h-3 w-3" />
+            Message
+          </button>
+
+          {isTrending ? (
+            <SocialActions
+              userId={user.id}
+              currentUserId={currentUserId}
+              isFollowing={user.isFollowing}
+              isLiked={user.isLiked}
+              size="sm"
+              variant="text"
+              allowUnfollow={true}
+              allowUnlike={true}
+            />
+          ) : (
+            <>
+              {activeTab === 'followers' &&
+                (user.isFollowing ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-chart-3/15 px-2 py-0.5 text-[10px] font-semibold text-chart-3">
+                    <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
+                    Following
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => social.follow(user.id)}
+                    disabled={
+                      social.isFollowPending &&
+                      social.followTarget === user.id
+                    }
+                    className="inline-flex items-center gap-1 text-[12px] font-semibold text-gold transition-colors hover:text-brass-dark disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {social.isFollowPending &&
+                    social.followTarget === user.id ? (
+                      <Loader2
+                        className="h-3 w-3 animate-spin"
+                        strokeWidth={2}
+                      />
+                    ) : (
+                      <UserPlus className="h-3 w-3" strokeWidth={2} />
+                    )}
+                    {social.isFollowPending &&
+                    social.followTarget === user.id
+                      ? 'Following…'
+                      : 'Follow'}
+                  </button>
+                ))}
+
+              {activeTab === 'following' && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-chart-3/15 px-2 py-0.5 text-[10px] font-semibold text-chart-3">
+                  <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
+                  Following
+                </span>
+              )}
+
+              {activeTab === 'likes' && likesView === 'sent' && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-600">
+                  <Heart className="h-2.5 w-2.5 fill-red-500 text-red-500" strokeWidth={2} />
+                  Liked
+                </span>
+              )}
+            </>
+          )}
+        </div>
+      )}
     </article>
   );
 }
@@ -913,7 +901,7 @@ export default function ConnectionsPage() {
                   type="button"
                   onClick={() => void activeQuery.fetchNextPage()}
                   disabled={activeQuery.isFetchingNextPage}
-                  className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-card px-4 text-center text-foreground transition-colors hover:border-gold hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-wait disabled:opacity-70"
+                  className="flex min-h-[300px] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-card px-4 text-center text-foreground transition-colors hover:border-gold hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-wait disabled:opacity-70"
                   aria-label={
                     activeQuery.isFetchNextPageError
                       ? 'Retry loading more connections'

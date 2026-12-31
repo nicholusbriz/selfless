@@ -428,7 +428,7 @@ export default function ManageTeachersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA]">
+    <div className="min-h-screen bg-muted">
       <div className="mx-auto w-full max-w-6xl px-3 py-4 sm:px-5 lg:px-6 md:py-6">
 
         {/* HEADER */}
@@ -438,28 +438,28 @@ export default function ManageTeachersPage() {
               <button
                 onClick={() => router.back()}
                 aria-label="Go back"
-                className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#1A2B4C] shadow-sm transition-colors hover:border-[#C59B4C] hover:text-[#8A672C] focus:outline-none focus:ring-2 focus:ring-[#C59B4C]/25"
+                className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-white text-foreground shadow-sm transition-colors hover:border-gold hover:text-[#8A672C] focus:outline-none focus:ring-2 focus:ring-gold/25"
               >
                 <ArrowLeft size={18} />
               </button>
 
               <div className="min-w-0">
-                <h1 className="text-xl font-bold tracking-tight text-[#1A2B4C] sm:text-2xl">
+                <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                   Tutors & Assigned Students
                 </h1>
-                <p className="mt-1 max-w-2xl text-[12px] leading-5 text-[#6B7280] sm:text-[13px]">
+                <p className="mt-1 max-w-2xl text-[12px] leading-5 text-muted-foreground sm:text-[13px]">
                   View tutors, assigned students, and manage learning support relationships.
                 </p>
               </div>
             </div>
 
             {techCenterData?.techCenter && (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-[12px] text-[#4B5646]">
-                <MapPin size={14} className="text-[#55705B]" />
-                <span className="font-medium text-[#1A2B4C]">
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-2.5 py-1.5 text-[12px] text-foreground">
+                <MapPin size={14} className="text-chart-3" />
+                <span className="font-medium text-foreground">
                   {techCenterData.techCenter.name}
                 </span>
-                <span className="text-[#9CA3AF]">
+                <span className="text-muted-foreground">
                   {techCenterData.techCenter.code}
                 </span>
               </div>
@@ -487,24 +487,24 @@ export default function ManageTeachersPage() {
         {/* LOADING */}
         {isLoading ? (
           <div
-            className="rounded-xl border border-[#E5E7EB] bg-white p-4"
+            className="rounded-xl border border-border bg-white p-4"
             aria-label="Loading tutors and students"
             aria-busy="true"
           >
             <div className="animate-pulse space-y-4">
-              <div className="h-4 w-64 rounded bg-[#F3F4F6]" />
-              <div className="rounded-lg border border-[#F3F4F6] p-4">
-                <div className="h-3 w-32 rounded bg-[#F3F4F6]" />
-                <div className="mt-3 h-9 w-full rounded-lg bg-[#F8F9FA]" />
+              <div className="h-4 w-64 rounded bg-muted" />
+              <div className="rounded-lg border border-muted p-4">
+                <div className="h-3 w-32 rounded bg-muted" />
+                <div className="mt-3 h-9 w-full rounded-lg bg-muted" />
               </div>
               <div className="space-y-3">
                 {Array.from({ length: 2 }).map((_, index) => (
-                  <div key={index} className="rounded-lg border border-[#F3F4F6] p-4">
+                  <div key={index} className="rounded-lg border border-muted p-4">
                     <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-full bg-[#F3F4F6]" />
+                      <div className="h-10 w-10 rounded-full bg-muted" />
                       <div className="flex-1 space-y-2">
-                        <div className="h-3.5 w-36 rounded bg-[#F3F4F6]" />
-                        <div className="h-2.5 w-52 rounded bg-[#F8F9FA]" />
+                        <div className="h-3.5 w-36 rounded bg-muted" />
+                        <div className="h-2.5 w-52 rounded bg-muted" />
                       </div>
                     </div>
                   </div>
@@ -517,15 +517,15 @@ export default function ManageTeachersPage() {
             <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-50">
               <XCircle className="text-red-600" size={20} />
             </div>
-            <h2 className="font-semibold text-[#1A2B4C]">
+            <h2 className="font-semibold text-foreground">
               Unable to load users
             </h2>
-            <p className="mt-1 text-[13px] text-[#6B7280]">
+            <p className="mt-1 text-[13px] text-muted-foreground">
               Something went wrong while loading the people in this tech center.
             </p>
             <button
               onClick={() => refetch()}
-              className="mt-4 rounded-lg bg-[#1A2B4C] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#8A672C]"
+              className="mt-4 rounded-lg bg-navy px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#8A672C]"
             >
               Try again
             </button>
@@ -534,40 +534,40 @@ export default function ManageTeachersPage() {
           <div className="space-y-4">
 
             {/* STATS — simple text strip */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-[13px]">
-              <span className="text-[#6B7280]">
-                Users <span className="font-semibold text-[#1A2B4C]">{allUsers.length}</span>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-xl border border-border bg-white px-4 py-3 text-[13px]">
+              <span className="text-muted-foreground">
+                Users <span className="font-semibold text-foreground">{allUsers.length}</span>
               </span>
-              <span className="h-3 w-px bg-[#E5E7EB]" />
-              <span className="text-[#6B7280]">
-                Tutors <span className="font-semibold text-[#1A2B4C]">{teachers.length}</span>
+              <span className="h-3 w-px bg-border" />
+              <span className="text-muted-foreground">
+                Tutors <span className="font-semibold text-foreground">{teachers.length}</span>
               </span>
-              <span className="h-3 w-px bg-[#E5E7EB]" />
-              <span className="text-[#6B7280]">
-                Admins <span className="font-semibold text-[#1A2B4C]">{admins.length}</span>
+              <span className="h-3 w-px bg-border" />
+              <span className="text-muted-foreground">
+                Admins <span className="font-semibold text-foreground">{admins.length}</span>
               </span>
-              <span className="h-3 w-px bg-[#E5E7EB]" />
-              <span className="text-[#6B7280]">
-                Students <span className="font-semibold text-[#1A2B4C]">{students.length}</span>
+              <span className="h-3 w-px bg-border" />
+              <span className="text-muted-foreground">
+                Students <span className="font-semibold text-foreground">{students.length}</span>
               </span>
-              <span className="h-3 w-px bg-[#E5E7EB]" />
-              <span className="text-[#6B7280]">
-                Assigned <span className="font-semibold text-[#1A2B4C]">{assignedStudents.length}</span>
+              <span className="h-3 w-px bg-border" />
+              <span className="text-muted-foreground">
+                Assigned <span className="font-semibold text-foreground">{assignedStudents.length}</span>
               </span>
-              <span className="h-3 w-px bg-[#E5E7EB]" />
-              <span className="text-[#6B7280]">
-                Available <span className="font-semibold text-[#1A2B4C]">{unassignedStudents.length}</span>
+              <span className="h-3 w-px bg-border" />
+              <span className="text-muted-foreground">
+                Available <span className="font-semibold text-foreground">{unassignedStudents.length}</span>
               </span>
             </div>
 
             {/* SEARCH */}
-            <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+            <div className="overflow-hidden rounded-xl border border-border bg-white">
               <div className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
                 <div className="min-w-0">
-                  <h2 className="text-[13px] font-semibold text-[#1A2B4C]">
+                  <h2 className="text-[13px] font-semibold text-foreground">
                     Find a person
                   </h2>
-                  <p className="mt-0.5 text-[11px] text-[#6B7280]">
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
                     Search by name or email address.
                   </p>
                 </div>
@@ -575,20 +575,20 @@ export default function ManageTeachersPage() {
                 <div className="w-full sm:max-w-md">
                   <div className="relative">
                     <Search
-                      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]"
+                      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                       size={16}
                     />
                     <input
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       placeholder="Search users by name or email..."
-                      className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] py-2 pl-9 pr-9 text-[13px] text-[#1A2B4C] outline-none transition-colors placeholder:text-[#9CA3AF] focus:border-[#C59B4C] focus:bg-white focus:ring-2 focus:ring-[#C59B4C]/15"
+                      className="w-full rounded-lg border border-border bg-muted py-2 pl-9 pr-9 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/15"
                     />
                     {searchTerm && (
                       <button
                         onClick={() => setSearchTerm('')}
                         aria-label="Clear search"
-                        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#9CA3AF] transition-colors hover:bg-[#F3F4F6] hover:text-[#4B5646]"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                       >
                         <X size={14} />
                       </button>
@@ -597,21 +597,21 @@ export default function ManageTeachersPage() {
                 </div>
               </div>
 
-              <div className="border-t border-[#F3F4F6] bg-[#F8F9FA] px-3 py-2 sm:px-4">
-                <p className="text-[11px] text-[#6B7280]">
+              <div className="border-t border-muted bg-muted px-3 py-2 sm:px-4">
+                <p className="text-[11px] text-muted-foreground">
                   Showing{' '}
-                  <span className="font-semibold text-[#1A2B4C]">
+                  <span className="font-semibold text-foreground">
                     {filteredUsers.length}
                   </span>{' '}
                   of{' '}
-                  <span className="font-semibold text-[#1A2B4C]">
+                  <span className="font-semibold text-foreground">
                     {allUsers.length}
                   </span>{' '}
                   users
                   {searchTerm && (
                     <>
                       {' '}matching{' '}
-                      <span className="font-medium text-[#1A2B4C]">
+                      <span className="font-medium text-foreground">
                         “{searchTerm}”
                       </span>
                     </>
@@ -621,34 +621,34 @@ export default function ManageTeachersPage() {
             </div>
 
             {/* TUTORS */}
-            <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
-              <div className="flex items-center justify-between border-b border-[#F3F4F6] px-3 py-2.5 sm:px-4">
+            <div className="overflow-hidden rounded-xl border border-border bg-white">
+              <div className="flex items-center justify-between border-b border-muted px-3 py-2.5 sm:px-4">
                 <div className="flex items-center gap-2">
-                  <GraduationCap size={18} className="text-[#55705B]" />
-                  <h2 className="text-[13px] font-semibold text-[#1A2B4C]">
+                  <GraduationCap size={18} className="text-chart-3" />
+                  <h2 className="text-[13px] font-semibold text-foreground">
                     Tutors
                   </h2>
-                  <span className="rounded-full bg-[#F3F4F6] px-1.5 py-0.5 text-[10px] font-semibold text-[#6B7280]">
+                  <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
                     {teachers.length}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#6B7280]">
+                <p className="text-[11px] text-muted-foreground">
                   {assignedStudents.length} students assigned
                 </p>
               </div>
 
               {teachers.length === 0 ? (
                 <div className="px-4 py-10 text-center">
-                  <GraduationCap size={20} className="mx-auto mb-2 text-[#9CA3AF]" />
-                  <p className="text-[13px] font-medium text-[#4B5646]">
+                  <GraduationCap size={20} className="mx-auto mb-2 text-muted-foreground" />
+                  <p className="text-[13px] font-medium text-foreground">
                     No tutors found
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#9CA3AF]">
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
                     Try changing your search.
                   </p>
                 </div>
               ) : (
-                <ul className="divide-y divide-[#F3F4F6]">
+                <ul className="divide-y divide-muted">
                   {teachers.map((teacher) => {
                     const teacherStudents = getTeacherAssignedStudents(teacher.id);
                     const isUnassigning = unassignModeTeacherId === teacher.id;
@@ -664,10 +664,10 @@ export default function ManageTeachersPage() {
                               width={36}
                               height={36}
                               unoptimized
-                              className="h-9 w-9 shrink-0 rounded-full border border-[#E5E7EB] object-cover"
+                              className="h-9 w-9 shrink-0 rounded-full border border-border object-cover"
                             />
                           ) : (
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1A2B4C] text-[11px] font-bold text-white">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-[11px] font-bold text-white">
                               {getInitials(teacher.firstName, teacher.lastName)}
                             </div>
                           )}
@@ -675,17 +675,17 @@ export default function ManageTeachersPage() {
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="min-w-0">
-                                <h3 className="text-[13px] font-semibold text-[#1A2B4C]">
+                                <h3 className="text-[13px] font-semibold text-foreground">
                                   {teacher.firstName} {teacher.lastName}
                                 </h3>
-                                <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#6B7280]">
+                                <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
                                   <span className="inline-flex items-center gap-1">
-                                    <Mail size={11} className="text-[#9CA3AF]" />
+                                    <Mail size={11} className="text-muted-foreground" />
                                     <span className="truncate">{teacher.email}</span>
                                   </span>
                                   {teacher.phoneNumber && (
                                     <span className="inline-flex items-center gap-1">
-                                      <Phone size={11} className="text-[#9CA3AF]" />
+                                      <Phone size={11} className="text-muted-foreground" />
                                       {teacher.phoneNumber}
                                     </span>
                                   )}
@@ -697,8 +697,8 @@ export default function ManageTeachersPage() {
                                   {teacher.isActive ? <CheckCircle size={11} /> : <XCircle size={11} />}
                                   {teacher.isActive ? 'Active' : 'Inactive'}
                                 </span>
-                                <span className="h-3 w-px bg-[#E5E7EB]" />
-                                <span className="font-medium text-[#6B7280]">
+                                <span className="h-3 w-px bg-border" />
+                                <span className="font-medium text-muted-foreground">
                                   {teacherStudents.length} student{teacherStudents.length === 1 ? '' : 's'}
                                 </span>
                               </div>
@@ -709,7 +709,7 @@ export default function ManageTeachersPage() {
                               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                                 <button
                                   onClick={() => openAssignModal(teacher)}
-                                  className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 py-1 text-[11px] font-medium text-[#1A2B4C] transition-colors hover:border-[#C59B4C] hover:bg-[#FBF7EE]"
+                                  className="inline-flex items-center gap-1 rounded-md border border-border bg-white px-2 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-gold hover:bg-[#FBF7EE]"
                                 >
                                   <UserPlus size={12} />
                                   Assign
@@ -728,7 +728,7 @@ export default function ManageTeachersPage() {
                                     className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
                                       isUnassigning
                                         ? 'border-amber-200 bg-amber-50 text-amber-800'
-                                        : 'border-[#E5E7EB] bg-white text-[#4B5646] hover:border-[#C59B4C] hover:bg-[#FBF7EE]'
+                                        : 'border-border bg-white text-foreground hover:border-gold hover:bg-[#FBF7EE]'
                                     }`}
                                   >
                                     <Trash2 size={12} />
@@ -742,7 +742,7 @@ export default function ManageTeachersPage() {
 
                         {/* Assigned students — plain text list */}
                         {teacherStudents.length > 0 && (
-                          <div className="mt-2.5 border-t border-[#F3F4F6] pt-2.5">
+                          <div className="mt-2.5 border-t border-muted pt-2.5">
                             {isUnassigning && selectedUsersForRemoval.size > 0 && (
                               <button
                                 onClick={() =>
@@ -771,10 +771,10 @@ export default function ManageTeachersPage() {
                                       type="checkbox"
                                       checked={selectedUsersForRemoval.has(user.id)}
                                       onChange={() => toggleUserRemovalSelection(user.id)}
-                                      className="h-3.5 w-3.5 shrink-0 rounded border-[#D1D5DB] text-[#1A2B4C] focus:ring-2 focus:ring-[#C59B4C]/20"
+                                      className="h-3.5 w-3.5 shrink-0 rounded border-border text-foreground focus:ring-2 focus:ring-gold/20"
                                     />
                                   )}
-                                  <span className="min-w-0 flex-1 truncate text-[#4B5646]">
+                                  <span className="min-w-0 flex-1 truncate text-foreground">
                                     {user.firstName} {user.lastName}
                                   </span>
                                   {isUnassigning && canManageAssignments && (
@@ -798,7 +798,7 @@ export default function ManageTeachersPage() {
                         )}
 
                         {teacherStudents.length === 0 && (
-                          <p className="mt-2.5 border-t border-[#F3F4F6] pt-2.5 text-[11px] italic text-[#9CA3AF]">
+                          <p className="mt-2.5 border-t border-muted pt-2.5 text-[11px] italic text-muted-foreground">
                             No students assigned.
                           </p>
                         )}
@@ -810,18 +810,18 @@ export default function ManageTeachersPage() {
             </div>
 
             {/* AVAILABLE USERS */}
-            <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
-              <div className="flex items-center justify-between border-b border-[#F3F4F6] px-3 py-2.5 sm:px-4">
+            <div className="overflow-hidden rounded-xl border border-border bg-white">
+              <div className="flex items-center justify-between border-b border-muted px-3 py-2.5 sm:px-4">
                 <div className="flex items-center gap-2">
-                  <Users size={18} className="text-[#55705B]" />
-                  <h2 className="text-[13px] font-semibold text-[#1A2B4C]">
+                  <Users size={18} className="text-chart-3" />
+                  <h2 className="text-[13px] font-semibold text-foreground">
                     Available Users
                   </h2>
-                  <span className="rounded-full bg-[#F3F4F6] px-1.5 py-0.5 text-[10px] font-semibold text-[#6B7280]">
+                  <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
                     {unassignedStudents.length}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#6B7280]">
+                <p className="text-[11px] text-muted-foreground">
                   Not yet assigned
                 </p>
               </div>
@@ -829,15 +829,15 @@ export default function ManageTeachersPage() {
               {unassignedStudents.length === 0 ? (
                 <div className="px-4 py-10 text-center">
                   <CheckCircle size={20} className="mx-auto mb-2 text-emerald-500" />
-                  <p className="text-[13px] font-medium text-[#4B5646]">
+                  <p className="text-[13px] font-medium text-foreground">
                     All students have tutors
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#9CA3AF]">
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
                     Every student in your tech center is assigned to a tutor.
                   </p>
                 </div>
               ) : (
-                <ul className="divide-y divide-[#F3F4F6]">
+                <ul className="divide-y divide-muted">
                   {unassignedStudents.map((user) => (
                     <li
                       key={user.id}
@@ -850,17 +850,17 @@ export default function ManageTeachersPage() {
                           width={28}
                           height={28}
                           unoptimized
-                          className="h-7 w-7 shrink-0 rounded-full border border-[#E5E7EB] object-cover"
+                          className="h-7 w-7 shrink-0 rounded-full border border-border object-cover"
                         />
                       ) : (
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E5E7EB] text-[10px] font-bold text-[#4B5646]">
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-border text-[10px] font-bold text-foreground">
                           {getInitials(user.firstName, user.lastName)}
                         </div>
                       )}
-                      <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[#1A2B4C]">
+                      <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-foreground">
                         {user.firstName} {user.lastName}
                       </span>
-                      <span className="hidden shrink-0 text-[11px] text-[#9CA3AF] sm:inline">
+                      <span className="hidden shrink-0 text-[11px] text-muted-foreground sm:inline">
                         {user.email}
                       </span>
                     </li>
@@ -879,23 +879,23 @@ export default function ManageTeachersPage() {
               if (e.target === e.currentTarget) closeAssignModal();
             }}
           >
-            <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-xl">
+            <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-border bg-white shadow-xl">
 
               {/* MODAL HEADER */}
-              <div className="shrink-0 border-b border-[#F3F4F6] px-4 py-3">
+              <div className="shrink-0 border-b border-muted px-4 py-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="text-[14px] font-semibold text-[#1A2B4C]">
+                    <h3 className="text-[14px] font-semibold text-foreground">
                       Assign students to {selectedTeacher.firstName} {selectedTeacher.lastName}
                     </h3>
-                    <p className="mt-0.5 text-[11px] text-[#6B7280]">
+                    <p className="mt-0.5 text-[11px] text-muted-foreground">
                       {unassignedStudents.length} students available
                     </p>
                   </div>
                   <button
                     onClick={closeAssignModal}
                     aria-label="Close assignment modal"
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#1A2B4C]"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   >
                     <X size={16} />
                   </button>
@@ -903,10 +903,10 @@ export default function ManageTeachersPage() {
               </div>
 
               {/* MODAL CONTROLS */}
-              <div className="shrink-0 border-b border-[#F3F4F6] bg-[#F8F9FA] px-4 py-2.5">
+              <div className="shrink-0 border-b border-muted bg-muted px-4 py-2.5">
                 <div className="relative">
                   <Search
-                    className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]"
+                    className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
                     size={14}
                   />
                   <input
@@ -914,7 +914,7 @@ export default function ManageTeachersPage() {
                     placeholder="Search by name or email..."
                     value={modalSearchTerm}
                     onChange={(e) => setModalSearchTerm(e.target.value)}
-                    className="w-full rounded-lg border border-[#E5E7EB] bg-white py-1.5 pl-8 pr-3 text-[12px] text-[#1A2B4C] placeholder:text-[#9CA3AF] focus:border-[#C59B4C] focus:outline-none focus:ring-2 focus:ring-[#C59B4C]/15"
+                    className="w-full rounded-lg border border-border bg-white py-1.5 pl-8 pr-3 text-[12px] text-foreground placeholder:text-muted-foreground focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/15"
                   />
                 </div>
 
@@ -922,19 +922,19 @@ export default function ManageTeachersPage() {
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={selectAllStudents}
-                      className="rounded-md border border-[#E5E7EB] bg-white px-2 py-1 text-[11px] font-medium text-[#1A2B4C] transition-colors hover:border-[#C59B4C]"
+                      className="rounded-md border border-border bg-white px-2 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-gold"
                     >
                       Select all
                     </button>
                     <button
                       onClick={clearSelection}
-                      className="rounded-md border border-[#E5E7EB] bg-white px-2 py-1 text-[11px] font-medium text-[#6B7280] transition-colors hover:border-[#C59B4C]"
+                      className="rounded-md border border-border bg-white px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-gold"
                     >
                       Clear
                     </button>
                   </div>
                   {selectedStudents.size > 0 && (
-                    <span className="text-[11px] font-medium text-[#1A2B4C]">
+                    <span className="text-[11px] font-medium text-foreground">
                       {selectedStudents.size} selected
                     </span>
                   )}
@@ -949,7 +949,7 @@ export default function ManageTeachersPage() {
                       )
                     }
                     disabled={assigning}
-                    className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#1A2B4C] px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#8A672C] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg bg-navy px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#8A672C] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {assigning && <Loader2 size={13} className="animate-spin" />}
                     Assign {selectedStudents.size} student
@@ -963,23 +963,23 @@ export default function ManageTeachersPage() {
                 {filteredUnassignedStudents.length === 0 ? (
                   <div className="py-10 text-center">
                     {modalSearchTerm.trim() ? (
-                      <SearchX size={18} className="mx-auto mb-2 text-[#9CA3AF]" />
+                      <SearchX size={18} className="mx-auto mb-2 text-muted-foreground" />
                     ) : (
                       <CheckCircle size={18} className="mx-auto mb-2 text-emerald-600" />
                     )}
-                    <p className="text-[13px] font-medium text-[#4B5646]">
+                    <p className="text-[13px] font-medium text-foreground">
                       {modalSearchTerm.trim()
                         ? 'No matching students found'
                         : 'No unassigned users'}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#9CA3AF]">
+                    <p className="mt-0.5 text-[11px] text-muted-foreground">
                       {modalSearchTerm.trim()
                         ? 'Try a different search term.'
                         : 'All available students already have a tutor.'}
                     </p>
                   </div>
                 ) : (
-                  <ul className="divide-y divide-[#F3F4F6]">
+                  <ul className="divide-y divide-muted">
                     {filteredUnassignedStudents.map((user) => (
                       <li
                         key={user.id}
@@ -989,16 +989,16 @@ export default function ManageTeachersPage() {
                           type="checkbox"
                           checked={selectedStudents.has(user.id)}
                           onChange={() => toggleStudentSelection(user.id)}
-                          className="h-3.5 w-3.5 shrink-0 rounded border-[#D1D5DB] text-[#1A2B4C] focus:ring-2 focus:ring-[#C59B4C]/20"
+                          className="h-3.5 w-3.5 shrink-0 rounded border-border text-foreground focus:ring-2 focus:ring-gold/20"
                         />
-                        <span className="min-w-0 flex-1 truncate text-[12px] text-[#1A2B4C]">
+                        <span className="min-w-0 flex-1 truncate text-[12px] text-foreground">
                           {user.firstName} {user.lastName}
                         </span>
                         {selectedStudents.size === 0 && (
                           <button
                             onClick={() => handleAssignUser(user.id, selectedTeacher.id)}
                             disabled={assigning}
-                            className="shrink-0 rounded-md border border-[#E5E7EB] bg-white px-2 py-0.5 text-[11px] font-medium text-[#1A2B4C] transition-colors hover:border-[#C59B4C] hover:bg-[#FBF7EE] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="shrink-0 rounded-md border border-border bg-white px-2 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-gold hover:bg-[#FBF7EE] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             Assign
                           </button>
@@ -1010,10 +1010,10 @@ export default function ManageTeachersPage() {
               </div>
 
               {/* MODAL FOOTER */}
-              <div className="shrink-0 border-t border-[#F3F4F6] px-4 py-2.5">
+              <div className="shrink-0 border-t border-muted px-4 py-2.5">
                 <button
                   onClick={closeAssignModal}
-                  className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#4B5646] transition-colors hover:bg-[#F8F9FA] sm:w-auto"
+                  className="w-full rounded-lg border border-border bg-white px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:bg-muted sm:w-auto"
                 >
                   Close
                 </button>

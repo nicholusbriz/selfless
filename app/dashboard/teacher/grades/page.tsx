@@ -282,7 +282,7 @@ function Skeleton({
 }) {
   return (
     <div
-      className={`animate-pulse rounded-md bg-[#E9ECEF] ${className}`}
+      className={`animate-pulse rounded-md bg-muted ${className}`}
       aria-hidden="true"
     />
   );
@@ -290,11 +290,11 @@ function Skeleton({
 
 function PageSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#12203B]">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="mb-6 flex items-center gap-3">
         <Skeleton className="h-9 w-9 rounded-lg" />
 
-        <div className="h-6 w-px bg-[#E3E6EA]" />
+        <div className="h-6 w-px bg-border" />
 
         <div className="space-y-2">
           <Skeleton className="h-3 w-32" />
@@ -327,7 +327,7 @@ function PageSkeleton() {
 
 function StudentCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-xl border border-[#DADDE3] bg-white">
+    <div className="overflow-hidden rounded-2xl bg-card shadow-sm">
       <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
           <Skeleton className="h-11 w-11 shrink-0 rounded-full" />
@@ -650,7 +650,7 @@ export default function AssignGradesPage() {
     if (
       ['B', 'B+', 'B-'].includes(grade)
     ) {
-      return 'bg-[#EEF3F8] text-[#315B7D] border-[#D2E0EC]';
+      return 'bg-muted text-[#315B7D] border-[#D2E0EC]';
     }
 
     if (
@@ -872,18 +872,18 @@ export default function AssignGradesPage() {
 
   if (studentsError) {
     return (
-      <div className="min-h-screen bg-[#F7F8FA] px-4 py-10 text-[#12203B]">
+      <div className="min-h-screen bg-background px-4 py-10 text-foreground">
         <div className="mx-auto flex min-h-[60vh] max-w-xl items-center justify-center">
-          <div className="w-full rounded-xl border border-[#DADDE3] bg-white p-8 text-center shadow-sm">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#EEF3F8]">
-              <BookOpenCheck className="h-6 w-6 text-[#1A365D]" />
+          <div className="w-full rounded-2xl bg-card shadow-sm p-8 text-center shadow-sm">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+              <BookOpenCheck className="h-6 w-6 text-foreground" />
             </div>
 
             <h3 className="text-lg font-semibold">
               Access Restricted
             </h3>
 
-            <p className="mt-2 text-sm leading-6 text-[#6F7784]">
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
               Only tutors and admins can access
               the grading interface.
             </p>
@@ -894,7 +894,7 @@ export default function AssignGradesPage() {
                   '/dashboard/grades'
                 )
               }
-              className="mt-5 inline-flex items-center rounded-lg px-3 py-2 text-sm font-medium text-[#1A365D] transition-colors hover:bg-[#F1F4F7]"
+              className="mt-5 inline-flex items-center rounded-full px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
             >
               View My Grades
             </button>
@@ -909,26 +909,26 @@ export default function AssignGradesPage() {
   /* ------------------------------------------------------------------------ */
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#12203B]">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Page Header */}
       <header className="mb-6">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.back()}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DADDE3] bg-white text-[#526075] transition hover:border-[#C9CDD4] hover:bg-[#F3F5F7] hover:text-[#12203B]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition hover:border-foreground/30 hover:bg-[#F3F5F7] hover:text-foreground"
             aria-label="Go back"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
 
-          <div className="h-6 w-px bg-[#DADDE3]" />
+          <div className="h-6 w-px bg-border" />
 
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7A8495]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
               Academic Management
             </p>
 
-            <h1 className="mt-0.5 text-xl font-semibold tracking-tight text-[#12203B] sm:text-2xl">
+            <h1 className="mt-0.5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               Assign Grades
             </h1>
           </div>
@@ -957,7 +957,7 @@ export default function AssignGradesPage() {
                   )
                 )
               }
-              className="h-10 w-full cursor-pointer appearance-none rounded-lg border border-[#DADDE3] bg-white px-3 pr-9 text-sm font-medium text-[#12203B] outline-none transition focus:border-[#1A365D] focus:ring-2 focus:ring-[#1A365D]/10"
+              className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-border bg-card px-3 pr-9 text-sm font-medium text-foreground outline-none transition focus:border-deep-navy focus:ring-2 focus:ring-deep-navy/10"
             >
               {weeks.map((week) => (
                 <option
@@ -969,11 +969,11 @@ export default function AssignGradesPage() {
               ))}
             </select>
 
-            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A8495]" />
+            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           </div>
 
           <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A8495]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
             <input
               type="search"
@@ -984,7 +984,7 @@ export default function AssignGradesPage() {
                   event.target.value
                 )
               }
-              className="h-10 w-full rounded-lg border border-[#DADDE3] bg-white pl-9 pr-4 text-sm text-[#12203B] outline-none transition placeholder:text-[#8A919C] focus:border-[#1A365D] focus:ring-2 focus:ring-[#1A365D]/10"
+              className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-4 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-deep-navy focus:ring-2 focus:ring-deep-navy/10"
             />
           </div>
         </div>
@@ -993,18 +993,18 @@ export default function AssignGradesPage() {
       {/* Statistics */}
       <section className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {/* Total Students */}
-        <div className="rounded-xl border border-[#DADDE3] bg-white p-4 shadow-[0_1px_2px_rgba(18,32,59,0.03)]">
+        <div className="rounded-2xl bg-card shadow-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EEF3F8]">
-              <UsersRound className="h-4 w-4 text-[#1A365D]" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted">
+              <UsersRound className="h-4 w-4 text-foreground" />
             </div>
 
             <div className="min-w-0">
-              <p className="text-[11px] font-medium uppercase tracking-wide leading-tight text-[#8A919C]">
+              <p className="text-[11px] font-medium uppercase tracking-wide leading-tight text-muted-foreground">
                 Total Students
               </p>
 
-              <p className="mt-0.5 text-lg font-semibold text-[#12203B]">
+              <p className="mt-0.5 text-lg font-semibold text-foreground">
                 {totalStudents}
               </p>
             </div>
@@ -1012,18 +1012,18 @@ export default function AssignGradesPage() {
         </div>
 
         {/* With Courses */}
-        <div className="rounded-xl border border-[#DADDE3] bg-white p-4 shadow-[0_1px_2px_rgba(18,32,59,0.03)]">
+        <div className="rounded-2xl bg-card shadow-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EEF7F0]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF7F0]">
               <CheckCircle2 className="h-4 w-4 text-[#4F7659]" />
             </div>
 
             <div className="min-w-0">
-              <p className="text-[11px] font-medium uppercase tracking-wide leading-tight text-[#8A919C]">
+              <p className="text-[11px] font-medium uppercase tracking-wide leading-tight text-muted-foreground">
                 With Courses
               </p>
 
-              <p className="mt-0.5 text-lg font-semibold text-[#12203B]">
+              <p className="mt-0.5 text-lg font-semibold text-foreground">
                 {totalStudentsWithCourses}
               </p>
             </div>
@@ -1031,18 +1031,18 @@ export default function AssignGradesPage() {
         </div>
 
         {/* Without Courses */}
-        <div className="rounded-xl border border-[#DADDE3] bg-white p-4 shadow-[0_1px_2px_rgba(18,32,59,0.03)]">
+        <div className="rounded-2xl bg-card shadow-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FBF5E9]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FBF5E9]">
               <BookOpenCheck className="h-4 w-4 text-[#A67A34]" />
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-medium uppercase tracking-wide leading-tight text-[#8A919C]">
+              <p className="text-[11px] font-medium uppercase tracking-wide leading-tight text-muted-foreground">
                 Without Courses
               </p>
 
-              <p className="mt-0.5 text-lg font-semibold text-[#12203B]">
+              <p className="mt-0.5 text-lg font-semibold text-foreground">
                 {totalStudentsWithoutCourses}
               </p>
             </div>
@@ -1055,7 +1055,7 @@ export default function AssignGradesPage() {
                     'students-without-courses'
                   )
                 }
-                className="flex shrink-0 items-center gap-1 text-xs font-medium text-[#1A365D] transition-colors hover:text-[#0A1F3D]"
+                className="flex shrink-0 items-center gap-1 text-xs font-medium text-foreground transition-colors hover:text-navy"
                 title="View students without courses"
                 aria-label="View students without courses"
               >
@@ -1067,18 +1067,18 @@ export default function AssignGradesPage() {
         </div>
 
         {/* Total Courses */}
-        <div className="rounded-xl border border-[#DADDE3] bg-white p-4 shadow-[0_1px_2px_rgba(18,32,59,0.03)]">
+        <div className="rounded-2xl bg-card shadow-sm p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EEF3F8]">
-              <BookOpenCheck className="h-4 w-4 text-[#1A365D]" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted">
+              <BookOpenCheck className="h-4 w-4 text-foreground" />
             </div>
 
             <div className="min-w-0">
-              <p className="text-[11px] font-medium uppercase tracking-wide leading-tight text-[#8A919C]">
+              <p className="text-[11px] font-medium uppercase tracking-wide leading-tight text-muted-foreground">
                 Total Courses
               </p>
 
-              <p className="mt-0.5 text-lg font-semibold text-[#12203B]">
+              <p className="mt-0.5 text-lg font-semibold text-foreground">
                 {totalCourses}
               </p>
             </div>
@@ -1088,7 +1088,7 @@ export default function AssignGradesPage() {
 
       {/* Small context line */}
       <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-xs text-[#7A8495]">
+        <p className="text-xs text-muted-foreground">
           {filteredStudents.length} student
           {filteredStudents.length !== 1
             ? 's'
@@ -1097,7 +1097,7 @@ export default function AssignGradesPage() {
           courses
         </p>
 
-        <p className="text-xs font-medium text-[#7A8495]">
+        <p className="text-xs font-medium text-muted-foreground">
           Week {selectedWeek}
         </p>
       </div>
@@ -1105,16 +1105,16 @@ export default function AssignGradesPage() {
       {/* Students with Courses */}
       <section className="space-y-3">
         {filteredStudents.length === 0 ? (
-          <div className="rounded-xl border border-[#DADDE3] bg-white px-6 py-12 text-center shadow-sm">
-            <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF3F8]">
-              <UsersRound className="h-5 w-5 text-[#1A365D]" />
+          <div className="rounded-2xl bg-card shadow-sm px-6 py-12 text-center shadow-sm">
+            <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-muted">
+              <UsersRound className="h-5 w-5 text-foreground" />
             </div>
 
-            <h3 className="text-sm font-semibold text-[#12203B]">
+            <h3 className="text-sm font-semibold text-foreground">
               No students with courses found
             </h3>
 
-            <p className="mt-1 text-sm text-[#7A8495]">
+            <p className="mt-1 text-sm text-muted-foreground">
               Try adjusting your search criteria.
             </p>
           </div>
@@ -1142,7 +1142,7 @@ export default function AssignGradesPage() {
             return (
               <article
                 key={student.id}
-                className="overflow-hidden rounded-xl border border-[#DADDE3] bg-white shadow-[0_1px_2px_rgba(18,32,59,0.04)] transition-shadow hover:shadow-[0_4px_16px_rgba(18,32,59,0.06)]"
+                className="overflow-hidden rounded-2xl bg-card shadow-sm transition-shadow hover:shadow-[0_4px_16px_rgba(18,32,59,0.06)]"
               >
                 {/* Student summary */}
                 <button
@@ -1152,12 +1152,12 @@ export default function AssignGradesPage() {
                       student.id
                     )
                   }
-                  className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left transition-colors hover:bg-[#FAFBFC] focus:outline-none focus-visible:bg-[#F6F8FA] sm:px-5"
+                  className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left transition-colors hover:bg-muted focus:outline-none focus-visible:bg-muted sm:px-5"
                   aria-expanded={isExpanded}
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     {student.profileImageUrl ? (
-                      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-[#EEF1F4] ring-1 ring-[#DDE2E7]">
+                      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-muted ring-1 ring-border">
                         <Image
                           src={
                             student.profileImageUrl
@@ -1169,23 +1169,23 @@ export default function AssignGradesPage() {
                         />
                       </div>
                     ) : (
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#EEF3F8] text-sm font-semibold text-[#1A365D] ring-1 ring-[#DDE5EC]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold text-foreground ring-1 ring-border">
                         {initials}
                       </div>
                     )}
 
                     <div className="min-w-0">
-                      <h2 className="truncate text-sm font-semibold text-[#12203B] sm:text-[15px]">
+                      <h2 className="truncate text-sm font-semibold text-foreground sm:text-[15px]">
                         {student.firstName}{' '}
                         {student.lastName}
                       </h2>
 
-                      <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#7A8495]">
-                        <span className="font-medium capitalize text-[#596372]">
+                      <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                        <span className="font-medium capitalize text-muted-foreground">
                           {student.role.name}
                         </span>
 
-                        <span className="text-[#C1C5CB]">
+                        <span className="text-muted-foreground">
                           •
                         </span>
 
@@ -1197,17 +1197,17 @@ export default function AssignGradesPage() {
                             : ''}
                         </span>
 
-                        <span className="text-[#C1C5CB]">
+                        <span className="text-muted-foreground">
                           •
                         </span>
 
-                        <span className="font-medium text-[#596372]">
+                        <span className="font-medium text-muted-foreground">
                           Week {selectedWeek}
                         </span>
 
                         {student.techCenter?.name && (
                           <>
-                            <span className="hidden text-[#C1C5CB] sm:inline">
+                            <span className="hidden text-muted-foreground sm:inline">
                               •
                             </span>
 
@@ -1228,11 +1228,11 @@ export default function AssignGradesPage() {
                     {/* Completion */}
                     <div className="flex items-center gap-2">
                       <div className="text-right">
-                        <p className="text-xs font-semibold text-[#1A365D]">
+                        <p className="text-xs font-semibold text-foreground">
                           {completion}%
                         </p>
 
-                        <p className="text-[10px] text-[#8A919C]">
+                        <p className="text-[10px] text-muted-foreground">
                           Complete
                         </p>
                       </div>
@@ -1246,7 +1246,7 @@ export default function AssignGradesPage() {
                             cx="18"
                             cy="18"
                             r="15"
-                            stroke="#E7E9EC"
+                            stroke="var(--border)"
                             strokeWidth="2.5"
                             fill="none"
                           />
@@ -1255,7 +1255,7 @@ export default function AssignGradesPage() {
                             cx="18"
                             cy="18"
                             r="15"
-                            stroke="#1A365D"
+                            stroke="var(--navy)"
                             strokeWidth="2.5"
                             fill="none"
                             strokeDasharray={`${completion * 0.942} 94.2`}
@@ -1265,11 +1265,11 @@ export default function AssignGradesPage() {
                       </div>
                     </div>
 
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E0E3E7] bg-[#FAFBFC]">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-muted">
                       {isExpanded ? (
-                        <ChevronUp className="h-4 w-4 text-[#667080]" />
+                        <ChevronUp className="h-4 w-4 text-muted-foreground" />
                       ) : (
-                        <ChevronDown className="h-4 w-4 text-[#667080]" />
+                        <ChevronDown className="h-4 w-4 text-muted-foreground" />
                       )}
                     </div>
                   </div>
@@ -1277,17 +1277,17 @@ export default function AssignGradesPage() {
 
                 {/* Expanded area */}
                 {isExpanded && (
-                  <div className="border-t border-[#E3E6EA] bg-[#FAFBFC]">
+                  <div className="border-t border-border bg-muted">
                     {courses.length === 0 ? (
                       <div className="px-6 py-10 text-center">
-                        <BookOpenCheck className="mx-auto h-7 w-7 text-[#8A919C]" />
+                        <BookOpenCheck className="mx-auto h-7 w-7 text-muted-foreground" />
 
-                        <p className="mt-2 text-sm font-medium text-[#596372]">
+                        <p className="mt-2 text-sm font-medium text-muted-foreground">
                           No courses enrolled
                         </p>
                       </div>
                     ) : (
-                      <div className="divide-y divide-[#E8EAED]">
+                      <div className="divide-y divide-border">
                         {courses.map((course) => {
                           const existingGrade =
                             studentGradesList.find(
@@ -1327,13 +1327,13 @@ export default function AssignGradesPage() {
                           return (
                             <div
                               key={course.id}
-                              className="px-4 py-4 transition-colors hover:bg-white sm:px-5"
+                              className="px-4 py-4 transition-colors hover:bg-muted sm:px-5"
                             >
                               <div className="flex flex-row items-center justify-between gap-3">
                                 {/* Course */}
                                 <div className="min-w-0 flex-1">
                                   <div className="flex min-w-0 items-center gap-2">
-                                    <h3 className="min-w-0 truncate text-sm font-semibold text-[#243044]">
+                                    <h3 className="min-w-0 truncate text-sm font-semibold text-foreground">
                                       {course.courseUnit ||
                                         course.name}
                                     </h3>
@@ -1344,12 +1344,12 @@ export default function AssignGradesPage() {
                                       )}
                                   </div>
 
-                                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#7A8495]">
-                                    <span className="font-medium text-[#657080]">
+                                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                                    <span className="font-medium text-muted-foreground">
                                       {course.code}
                                     </span>
 
-                                    <span className="text-[#C4C8CE]">
+                                    <span className="text-muted-foreground">
                                       •
                                     </span>
 
@@ -1369,7 +1369,7 @@ export default function AssignGradesPage() {
                                         <>
                                           {existingGrade.teacher && (
                                             <>
-                                              <span className="text-[#C4C8CE]">
+                                              <span className="text-muted-foreground">
                                                 •
                                               </span>
 
@@ -1400,7 +1400,7 @@ export default function AssignGradesPage() {
                                   existingGrade ? (
                                     <div className="flex items-center gap-2">
                                       <span
-                                        className={`inline-flex min-w-12 items-center justify-center rounded-lg border px-3 py-1.5 text-sm font-bold ${getGradeColor(
+                                        className={`inline-flex min-w-12 items-center justify-center rounded-full border px-3 py-1.5 text-sm font-bold ${getGradeColor(
                                           existingGrade.gradeLetter
                                         )}`}
                                       >
@@ -1409,7 +1409,7 @@ export default function AssignGradesPage() {
                                         }
                                       </span>
 
-                                      <span className="text-xs font-medium text-[#697382]">
+                                      <span className="text-xs font-medium text-muted-foreground">
                                         {
                                           existingGrade.gradePoints
                                         }{' '}
@@ -1428,7 +1428,7 @@ export default function AssignGradesPage() {
                                             course.id
                                           );
                                         }}
-                                        className="ml-1 flex h-8 w-8 items-center justify-center rounded-lg text-[#7A8495] transition hover:bg-[#F0F2F4] hover:text-[#12203B]"
+                                        className="ml-1 flex h-8 w-8 items-center justify-center rounded-xl text-muted-foreground transition hover:bg-muted hover:text-foreground"
                                         title="Change grade"
                                         aria-label="Change grade"
                                       >
@@ -1457,10 +1457,10 @@ export default function AssignGradesPage() {
                                           disabled={
                                             isSubmitting
                                           }
-                                          className={`h-10 w-32 cursor-pointer appearance-none rounded-lg border bg-white px-3 pr-8 text-sm font-medium text-[#12203B] outline-none transition focus:border-[#1A365D] focus:ring-2 focus:ring-[#1A365D]/10 disabled:cursor-wait disabled:opacity-70 sm:w-40 ${
+                                          className={`h-10 w-32 cursor-pointer appearance-none rounded-xl border bg-card px-3 pr-8 text-sm font-medium text-foreground outline-none transition focus:border-deep-navy focus:ring-2 focus:ring-deep-navy/10 disabled:cursor-wait disabled:opacity-70 sm:w-40 ${
                                             isSubmitting
-                                              ? 'border-[#B98A3E]/50'
-                                              : 'border-[#DADDE3]'
+                                              ? 'border-brass/50'
+                                              : 'border-border'
                                           }`}
                                         >
                                           <option
@@ -1495,12 +1495,12 @@ export default function AssignGradesPage() {
                                           )}
                                         </select>
 
-                                        <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A8495]" />
+                                        <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                                       </div>
 
                                       {isSubmitting && (
                                         <span
-                                          className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#B98A3E]"
+                                          className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-brass"
                                           title="Saving grade"
                                           aria-label="Saving grade"
                                         />
@@ -1519,7 +1519,7 @@ export default function AssignGradesPage() {
                                               course.id
                                             );
                                           }}
-                                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#7A8495] transition hover:bg-[#F0F2F4] hover:text-[#12203B]"
+                                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition hover:bg-muted hover:text-foreground"
                                           title="Cancel"
                                           aria-label="Cancel grade editing"
                                         >
@@ -1551,7 +1551,7 @@ export default function AssignGradesPage() {
             className="mt-6 scroll-mt-4 sm:scroll-mt-6"
           >
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="text-sm font-semibold text-[#12203B]">
+              <h2 className="text-sm font-semibold text-foreground">
                 Students Without Courses (
                 {
                   filteredStudentsWithoutCourses.length
@@ -1569,10 +1569,10 @@ export default function AssignGradesPage() {
                   return (
                     <div
                       key={student.id}
-                      className="flex items-center gap-3 rounded-xl border border-[#DADDE3] bg-white p-4 shadow-[0_1px_2px_rgba(18,32,59,0.04)]"
+                      className="flex items-center gap-3 rounded-2xl bg-card shadow-sm p-4"
                     >
                       {student.profileImageUrl ? (
-                        <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#EEF1F4] ring-1 ring-[#DDE2E7]">
+                        <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-muted ring-1 ring-border">
                           <Image
                             src={
                               student.profileImageUrl
@@ -1584,23 +1584,23 @@ export default function AssignGradesPage() {
                           />
                         </div>
                       ) : (
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EEF3F8] text-sm font-semibold text-[#1A365D] ring-1 ring-[#DDE5EC]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold text-foreground ring-1 ring-border">
                           {initials}
                         </div>
                       )}
 
                       <div className="min-w-0 flex-1">
-                        <h3 className="truncate text-sm font-semibold text-[#12203B]">
+                        <h3 className="truncate text-sm font-semibold text-foreground">
                           {student.firstName}{' '}
                           {student.lastName}
                         </h3>
 
-                        <p className="truncate text-xs text-[#7A8495]">
+                        <p className="truncate text-xs text-muted-foreground">
                           {student.email}
                         </p>
                       </div>
 
-                      <div className="text-xs font-medium text-[#8A919C]">
+                      <div className="text-xs font-medium text-muted-foreground">
                         No courses
                       </div>
                     </div>

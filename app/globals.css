@@ -62,6 +62,24 @@
     --sidebar-accent-foreground: #7A5C1E;
     --sidebar-border: #E4E1D8;
     --sidebar-ring: #C59B4C;
+
+    /* Brand palette — single source of truth (formerly lib/site-theme.ts) */
+    --deep-navy: #12203B;
+    --navy-deep: #0D182C;
+    --nav-surface: #1A2D49;
+    --nav-surface-hover: #223957;
+    --nav-border: #304763;
+    --brass: #B98A3E;
+    --brass-light: #E8A33D;
+    --brass-bright: #F0B85C;
+    --brass-dark: #B8932E;
+    --surface-alt: #FAFAF7;
+    --soft: #F5F4F0;
+    --line: #DADCD3;
+    --body-ink: #374151;
+    --muted-ink: #6B7268;
+    --subtle: #8A9088;
+    --moss: #4A6741;
 }
 
 .dark {

@@ -62,25 +62,25 @@ import { isRecord } from '../response-guards';
 
 const TOKENS = `
   [data-cleaning-scope] {
-    --ink: #1A2B4C;
-    --ink-2: #3D4A61;
-    --ink-3: #4B5646;
-    --ink-4: #6B7280;
+    --ink: var(--foreground);
+    --ink-2: var(--foreground);
+    --ink-3: var(--muted-foreground);
+    --ink-4: var(--muted-foreground);
 
-    --surface: #FFFFFF;
-    --surface-2: #F8F9FA;
-    --surface-3: #F3F4F6;
+    --surface: var(--card);
+    --surface-2: var(--background);
+    --surface-3: var(--muted);
 
-    --line: #E5E7EB;
-    --line-strong: #D1D5DB;
+    --line: var(--border);
+    --line-strong: var(--border);
 
-    --brand: #1A2B4C;
-    --brand-hover: #263D66;
-    --brand-soft: #EEF1F5;
+    --brand: var(--navy);
+    --brand-hover: var(--nav-surface);
+    --brand-soft: var(--muted);
 
-    --brass: #C59B4C;
-    --brass-hover: #B08A3F;
-    --brass-soft: #FBF7EE;
+    --brass: var(--gold);
+    --brass-hover: var(--brass-dark);
+    --brass-soft: var(--accent);
 
     --ok: #2F6B45;
     --ok-soft: #ECF6F0;
@@ -100,9 +100,9 @@ const focusRing =
   'outline-none focus-visible:ring-2 focus-visible:ring-[var(--brass)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]';
 
 const panel =
-  'border border-[var(--line)] bg-[var(--surface)] rounded-lg shadow-[0_1px_2px_rgba(26,43,76,0.04)]';
+  'bg-[var(--surface)] rounded-2xl shadow-sm';
 
-const btnBase = `inline-flex items-center justify-center gap-2 px-3 py-1.5 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 rounded-md ${focusRing}`;
+const btnBase = `inline-flex items-center justify-center gap-2 px-4 py-2 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 rounded-full ${focusRing}`;
 
 const btnPrimary = `${btnBase} bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)]`;
 const btnQuiet = `${btnBase} border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-2)] hover:border-[var(--brass)] hover:text-[var(--ink)]`;
@@ -306,9 +306,9 @@ function SwitchDropdown({
         onClick={() => setActiveMenu(isOpen ? null : (menuId as MenuType))}
         aria-label="Switch from registered day"
         aria-expanded={isOpen}
-        className={`w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-[11.5px] font-semibold rounded-md border transition-colors ${isOpen
-          ? 'border-[var(--brass)] bg-[var(--brass-soft)] text-[var(--brass)]'
-          : 'border-transparent bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)]'
+        className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold shadow-sm transition-all ${isOpen
+          ? 'border border-[var(--brass)] bg-[var(--brass-soft)] text-[var(--brass)]'
+          : 'border border-transparent bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)] hover:shadow'
           }`}
       >
         <ArrowRightLeft className="h-3 w-3" />
@@ -391,7 +391,7 @@ function Avatar({
           alt=""
           width={size}
           height={size}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-[center_30%]"
           loading="lazy"
           unoptimized
         />
@@ -753,7 +753,7 @@ function WeekFilterChips({
   };
 
   const chipBase =
-    'inline-flex items-center gap-1.5 px-2.5 py-1 text-[11.5px] font-semibold rounded-md border transition-colors';
+    'inline-flex items-center gap-1.5 px-2.5 py-1 text-[11.5px] font-semibold rounded-full border transition-colors';
   const chipOn = 'bg-[var(--brand)] border-[var(--brand)] text-white';
   const chipOff =
     'bg-[var(--surface)] border-[var(--line)] text-[var(--ink-2)] hover:border-[var(--brass)] hover:text-[var(--ink)]';
@@ -947,7 +947,7 @@ function DayCard({
                       lastName={reg.user.lastName}
                       src={reg.user.profileImageUrl}
                       isSelf={isMe}
-                      size={28}
+                      size={40}
                     />
                     <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-0.5">
                       <span className="flex min-w-0 items-center gap-1">
@@ -1041,7 +1041,7 @@ function DayCard({
                 type="button"
                 onClick={onRegister}
                 disabled={busy}
-                className="rounded-md bg-[var(--brass)] px-2 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-[var(--brass-hover)] disabled:opacity-50"
+                className="rounded-full bg-[var(--brass)] px-3 py-1.5 text-[11.5px] font-semibold text-white shadow-sm transition-all hover:bg-[var(--brass-hover)] hover:shadow disabled:opacity-50"
               >
                 {busy ? 'Registering…' : 'Register'}
               </button>
@@ -1054,14 +1054,16 @@ function DayCard({
               />
             </div>
           ) : registerable ? (
-            <button
-              type="button"
-              onClick={onRegister}
-              disabled={busy}
-              className="w-full rounded-md bg-[var(--brass)] px-2 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-[var(--brass-hover)] disabled:opacity-50"
-            >
-              {busy ? 'Registering…' : hasMultipleRegistrations ? 'Register another day' : 'Register'}
-            </button>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={onRegister}
+                disabled={busy}
+                className="rounded-full bg-[var(--brass)] px-4 py-1.5 text-[11.5px] font-semibold text-white shadow-sm transition-all hover:bg-[var(--brass-hover)] hover:shadow disabled:opacity-50"
+              >
+                {busy ? 'Registering…' : hasMultipleRegistrations ? 'Register another day' : 'Register'}
+              </button>
+            </div>
           ) : switchable ? (
             <div className="flex items-center justify-center">
               <SwitchDropdown
@@ -1306,7 +1308,7 @@ function ParticipantSearch({
                       firstName={result.firstName}
                       lastName={result.lastName}
                       src={result.profileImageUrl}
-                      size={28}
+                      size={40}
                     />
                     <span className="min-w-0 flex-1">
                       <span className="block break-words text-[12.5px] font-semibold text-[var(--brand)]">
@@ -1609,16 +1611,20 @@ export default function CleaningPage() {
     const openDays = allDays.filter((day) => day.status === 'OPEN').length;
     const fullDays = allDays.filter((day) => day.status === 'FULL').length;
     const closedDays = allDays.filter((day) => day.status === 'CLOSED').length;
+    const totalRegistrations = allDays.reduce(
+      (sum, day) => sum + (day.registrations?.length ?? 0),
+      0,
+    );
 
     return {
       weeks: weeks.length,
       days: allDays.length,
-      registered: registeredDays.length,
+      registered: totalRegistrations,
       open: openDays,
       full: fullDays,
       closed: closedDays,
     };
-  }, [allDays, weeks.length, registeredDays.length]);
+  }, [allDays, weeks.length]);
 
   const filteredDays = useMemo(() => {
     if (weekFilter.kind === 'all') {

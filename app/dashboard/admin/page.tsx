@@ -466,11 +466,11 @@ export default function AdminOverviewPage() {
                   >
                     <div className="flex-1 space-y-2">
                       <div className="h-3.5 w-40 rounded bg-[#E8E9E4]" />
-                      <div className="h-3 w-28 rounded bg-[#EEF0EB]" />
+                      <div className="h-3 w-28 rounded bg-soft" />
                     </div>
                     <div className="flex gap-3">
-                      <div className="h-3 w-14 rounded bg-[#EEF0EB]" />
-                      <div className="h-3 w-12 rounded bg-[#EEF0EB]" />
+                      <div className="h-3 w-14 rounded bg-soft" />
+                      <div className="h-3 w-12 rounded bg-soft" />
                     </div>
                   </div>
                 ))}
@@ -664,10 +664,10 @@ export default function AdminOverviewPage() {
                     <div className="flex-1">
                       <div className="h-3.5 w-40 rounded bg-[#E8E9E4]" />
 
-                      <div className="mt-2 h-3 w-56 rounded bg-[#EEF0EB]" />
+                      <div className="mt-2 h-3 w-56 rounded bg-soft" />
                     </div>
 
-                    <div className="hidden h-7 w-16 rounded bg-[#EEF0EB] sm:block" />
+                    <div className="hidden h-7 w-16 rounded bg-soft sm:block" />
                   </div>
                 ))}
               </div>
@@ -856,7 +856,7 @@ export default function AdminOverviewPage() {
                           </span>
                         </div>
 
-                        <div className="mt-4 space-y-2 border-t border-[#EEF0EB] pt-3">
+                        <div className="mt-4 space-y-2 border-t border-soft pt-3">
                           <div className="flex items-start gap-2 text-xs text-muted-foreground">
                             <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
 

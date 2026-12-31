@@ -5,7 +5,7 @@ import { useSocialActions } from '@/lib/hooks/useSocialActions';
 import type { PageCacheAdapter } from '@/lib/social/cacheKeys';
 
 type Size = 'xs' | 'sm' | 'md';
-type Variant = 'full' | 'compact' | 'featured';
+type Variant = 'full' | 'compact' | 'featured' | 'text';
 
 interface SocialActionsProps {
   userId: string;
@@ -24,7 +24,7 @@ interface SocialActionsProps {
 }
 
 const baseBtn =
-  'inline-flex items-center justify-center gap-1 font-semibold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E] focus-visible:ring-offset-1';
+  'inline-flex items-center justify-center gap-1 font-semibold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-1';
 
 const stopPropagation = (e: React.MouseEvent) => e.stopPropagation();
 
@@ -41,12 +41,18 @@ const iconSize: Record<Size, string> = {
 };
 
 const likeIdleOutlined =
-  'border border-[#E5E7EB] bg-white text-[#1A2B4C] hover:border-red-500 hover:bg-red-50 hover:text-red-600';
+  'border border-border bg-card text-foreground hover:border-red-500 hover:bg-red-50 hover:text-red-600';
 const likeIdleFeatured =
-  'border border-[#E5E7EB] bg-white/90 text-[#1A2B4C] backdrop-blur-sm hover:border-red-500 hover:bg-red-50 hover:text-red-600';
+  'border border-border bg-card/90 text-foreground backdrop-blur-sm hover:border-red-500 hover:bg-red-50 hover:text-red-600';
 const likeActive = 'border border-red-200 bg-red-50 text-red-600';
-const followIdle = 'bg-[#1A2B4C] text-white hover:bg-[#2C3E5A] hover:shadow-md';
-const followActive = 'border border-[#55705B] bg-[#55705B] text-white';
+const followIdle = 'bg-navy text-white hover:brightness-110 hover:shadow-md';
+const followActive = 'border border-chart-3 bg-chart-3 text-white';
+const likeIdleText =
+  'border-transparent bg-transparent text-muted-foreground hover:text-red-600';
+const likeActiveText = 'border-transparent bg-transparent text-red-600';
+const followIdleText =
+  'border-transparent bg-transparent text-muted-foreground hover:text-foreground';
+const followActiveText = 'border-transparent bg-transparent text-green-700';
 
 export function SocialActions({
   userId,
@@ -79,6 +85,7 @@ export function SocialActions({
   const iconCls = iconSize[size];
   const szCls = sizeClasses[size];
   const isFeatured = variant === 'featured';
+  const isText = variant === 'text';
   const wrap = `flex flex-wrap items-center gap-1.5 ${className ?? ''}`;
 
   /* ---------- SELF ---------- */
@@ -86,7 +93,7 @@ export function SocialActions({
     return (
       <div className={wrap}>
         <span
-          className={`${baseBtn} ${szCls} border border-[#E5E7EB] bg-white/60 text-[#9CA3AF] cursor-not-allowed`}
+          className={`${baseBtn} ${szCls} border border-border bg-card/60 text-muted-foreground cursor-not-allowed`}
           aria-disabled="true"
           title="You cannot like your own profile"
         >
@@ -94,7 +101,7 @@ export function SocialActions({
           Like
         </span>
         <span
-          className={`${baseBtn} ${szCls} border border-[#E5E7EB] bg-white/60 text-[#9CA3AF] cursor-not-allowed`}
+          className={`${baseBtn} ${szCls} border border-border bg-card/60 text-muted-foreground cursor-not-allowed`}
           aria-disabled="true"
           title="You cannot follow yourself"
         >
@@ -102,7 +109,7 @@ export function SocialActions({
           Follow
         </span>
         <span
-          className={`${baseBtn} ${szCls} border border-[#B98A3E]/40 bg-[#B98A3E]/10 text-[#8A6A2E]`}
+          className={`${baseBtn} ${szCls} border border-gold/40 bg-gold/10 text-accent-foreground`}
         >
           This is you
         </span>
@@ -113,7 +120,7 @@ export function SocialActions({
               stopPropagation(e);
               onViewProfile();
             }}
-            className={`${baseBtn} ${szCls} border border-transparent text-[#4B5646] hover:border-[#E5E7EB] hover:bg-white/70`}
+            className={`${baseBtn} ${szCls} border border-transparent text-muted-foreground hover:border-border hover:bg-card/70`}
           >
             View
           </button>
@@ -135,7 +142,7 @@ export function SocialActions({
               stopPropagation(e);
               social.toggleLike(userId);
             }}
-            className={`${baseBtn} ${szCls} ${likeActive}`}
+            className={`${baseBtn} ${szCls} ${isText ? likeActiveText : likeActive}`}
             aria-label="Unlike this profile"
             title="Unlike"
           >
@@ -144,7 +151,7 @@ export function SocialActions({
           </button>
         ) : (
           <span
-            className={`${baseBtn} ${szCls} ${likeActive} cursor-default`}
+            className={`${baseBtn} ${szCls} ${isText ? likeActiveText : likeActive} cursor-default`}
             aria-label="Already liked"
             title="You liked this profile"
           >
@@ -161,7 +168,11 @@ export function SocialActions({
             social.toggleLike(userId);
           }}
           className={`${baseBtn} ${szCls} ${
-            isFeatured ? likeIdleFeatured : likeIdleOutlined
+            isText
+              ? likeIdleText
+              : isFeatured
+                ? likeIdleFeatured
+                : likeIdleOutlined
           }`}
           aria-label="Like this profile"
           title="Like"
@@ -181,7 +192,7 @@ export function SocialActions({
               stopPropagation(e);
               social.unfollow(userId);
             }}
-            className={`${baseBtn} ${szCls} ${followActive}`}
+            className={`${baseBtn} ${szCls} ${isText ? followActiveText : followActive}`}
             aria-label="Unfollow this user"
             title="Unfollow"
           >
@@ -194,7 +205,7 @@ export function SocialActions({
           </button>
         ) : (
           <span
-            className={`${baseBtn} ${szCls} ${followActive} cursor-default`}
+            className={`${baseBtn} ${szCls} ${isText ? followActiveText : followActive} cursor-default`}
             aria-label="Already following"
             title="You are following this user"
           >
@@ -210,7 +221,7 @@ export function SocialActions({
             stopPropagation(e);
             social.follow(userId);
           }}
-          className={`${baseBtn} ${szCls} ${followIdle}`}
+          className={`${baseBtn} ${szCls} ${isText ? followIdleText : followIdle}`}
           aria-label="Follow this user"
           title="Follow"
         >
@@ -231,7 +242,7 @@ export function SocialActions({
             stopPropagation(e);
             onViewProfile();
           }}
-          className={`${baseBtn} ${szCls} border border-transparent text-[#4B5646] hover:border-[#E5E7EB] hover:bg-white/70`}
+          className={`${baseBtn} ${szCls} border border-transparent text-muted-foreground hover:border-border hover:bg-card/70`}
         >
           {variant === 'featured' ? (
             'View'

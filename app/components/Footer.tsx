@@ -21,7 +21,7 @@ const navLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0D182C] text-white">
+    <footer className="bg-navy-deep text-white">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* MAIN ROW */}
         <div className="flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
@@ -46,7 +46,7 @@ export default function Footer() {
                 <span className="text-[15px] font-bold tracking-[-0.02em] text-white">
                   Selfless
                 </span>
-                <span className="text-[15px] font-semibold text-[#E8A33D]">
+                <span className="text-[15px] font-semibold text-brass-light">
                   Portal
                 </span>
               </div>
@@ -127,7 +127,7 @@ function ContactIcon({
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
       aria-label={label}
-      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-[#E8A33D] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E8A33D] hover:text-[#12203B]"
+      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-brass-light transition-all duration-300 hover:-translate-y-0.5 hover:bg-brass-light hover:text-foreground"
     >
       {icon}
     </a>

@@ -23,7 +23,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowDownUp,
-  MessageSquare,
   MapPin,
   Pause,
   Play,
@@ -231,6 +230,7 @@ type SortOption =
   | 'popularity'
   | 'name'
   | 'newest'
+  | 'newestWithImage'
   | 'active'
   | 'mostFollowed'
   | 'mostLiked';
@@ -344,128 +344,99 @@ const StudentCard = ({
     student.studentCourses?.reduce((sum, course) => sum + (course.credits || 0), 0) || 0;
 
   return (
-    <article className="group w-[260px] shrink-0 snap-start overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-colors hover:border-gold/50 sm:w-[280px]">
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-navy">
-        <div className="absolute inset-x-2.5 top-2.5 z-10 flex items-center justify-between gap-2 text-white">
-          {!isSuperAdmin && (
-            <span className="inline-flex shrink-0 items-center rounded border border-white/30 bg-black/40 px-2 py-0.5 text-[9.5px] font-semibold">
-              {totalCredits >= 6 ? 'Full time' : 'Part time'}
-            </span>
-          )}
-          <Link
-            href={`/dashboard/students/${student.id}`}
-            className="ml-auto inline-flex shrink-0 items-center rounded border border-white/30 bg-black/40 px-2 py-0.5 text-[9.5px] font-semibold transition-colors hover:border-white/50 hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            aria-label={`View ${fullName}'s profile`}
-          >
-            View
-          </Link>
-        </div>
+    <article className="group flex w-[210px] shrink-0 snap-start flex-col items-center rounded-2xl bg-card px-4 pb-4 pt-5 text-center shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:w-[220px]">
+      {/* Photo — roughly a quarter of the card */}
+      <Link
+        href={`/dashboard/students/${student.id}`}
+        className="relative block h-24 w-24 overflow-hidden rounded-full bg-navy transition-transform duration-300 group-hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        aria-label={`View ${fullName}'s profile`}
+      >
         {student.profileImageUrl ? (
           <Image
             src={student.profileImageUrl}
             alt={fullName}
             fill
-            className="h-full w-full object-cover object-center"
-            sizes="280px"
+            className="object-cover object-[center_30%]"
+            sizes="96px"
             quality={95}
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
-            <span className="text-2xl font-bold text-white/90">
-              {initials}
-            </span>
+            <span className="text-lg font-bold text-white/90">{initials}</span>
           </div>
         )}
+      </Link>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-
+      {/* Name + verified */}
+      <h3 className="mt-3 flex items-center justify-center gap-1 text-[13px] font-bold leading-tight text-foreground">
         <Link
           href={`/dashboard/students/${student.id}`}
-          className="absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
+          className="rounded-sm text-center hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           aria-label={`View ${fullName}'s profile`}
-        />
+        >
+          {fullName}
+        </Link>
+        {student.hasVerifiedBadge && (
+          <VerifiedBadge className="h-3.5 w-3.5 shrink-0" />
+        )}
+      </h3>
 
-        <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-2.5">
-          {/* Name + Role */}
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="line-clamp-1 text-[13px] font-bold leading-tight text-white">
-              <Link
-                href={`/dashboard/students/${student.id}`}
-                className="rounded-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                aria-label={`View ${fullName}'s profile`}
-              >
-                {fullName}
-              </Link>
-              {student.hasVerifiedBadge && (
-                <VerifiedBadge className="ml-1 inline h-3 w-3 align-middle" />
-              )}
-            </h3>
-            {roleLabel && (
-              <span className="shrink-0 rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white/95">
-                {roleLabel}
-              </span>
-            )}
-          </div>
+      {/* Role + study load */}
+      <p className="mt-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-gold">
+        {roleLabel}
+        {!isSuperAdmin && ` · ${totalCredits >= 6 ? 'Full time' : 'Part time'}`}
+      </p>
 
-          {/* Course */}
-          {student.role?.name !== 'super_admin' && (
-            <p className="mt-0.5 line-clamp-1 text-[11px] font-medium text-white/95">
-              {student.generalCourse || 'Student'}
-            </p>
-          )}
+      {/* Course */}
+      {student.role?.name !== 'super_admin' && (
+        <p className="break-words text-[11.5px] font-medium leading-snug text-muted-foreground">
+          {student.generalCourse || 'Student'}
+        </p>
+      )}
 
-          {/* Tech Center */}
-          {student.techCenter?.name && (
-            <div className="mt-0.5 flex items-center gap-1">
-              <MapPin className="h-2.5 w-2.5 shrink-0 text-gold" />
-              <span className="line-clamp-1 text-[10.5px] font-medium text-white/90">
-                {student.techCenter.name}
-              </span>
-            </div>
-          )}
-
-          {/* Stats */}
-          <div className="mt-1 flex items-center gap-1.5 text-[9.5px] text-white/90">
-            <span className="font-semibold text-white tabular-nums">{student.followersCount}</span>
-            <span>followers</span>
-            <span className="text-white/50">·</span>
-            <span className="font-semibold text-white tabular-nums">{Math.max(0, student.likesReceivedCount)}</span>
-            <span>likes</span>
-            <span className="text-white/50">·</span>
-            <span className="font-semibold text-white tabular-nums">{student.profileViewsCount}</span>
-            <span>views</span>
-          </div>
-
-          {/* Actions */}
-          <div className="pointer-events-auto relative z-10 mt-1.5 flex items-center justify-end gap-1.5 overflow-hidden">
-            {!isCurrentUser && (
-              <div className="flex shrink-0 items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => router.push(`/dashboard/messages?userId=${student.id}`)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded border border-white/30 bg-black/25 px-2 py-0.5 text-[9.5px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-black/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                  aria-label={`Message ${fullName}`}
-                  title={`Message ${fullName}`}
-                >
-                  <MessageSquare className="h-2.5 w-2.5" />
-                  Message
-                </button>
-                <SocialActions
-                  userId={student.id}
-                  currentUserId={currentUserId}
-                  isFollowing={student.isFollowing}
-                  isLiked={student.isLiked}
-                  pageAdapters={STUDENT_DIRECTORY_ADAPTERS}
-                  size="sm"
-                  allowUnfollow={true}
-                  allowUnlike={true}
-                  className="flex items-center gap-1.5"
-                />
-              </div>
-            )}
-          </div>
+      {/* Tech Center */}
+      {student.techCenter?.name && (
+        <div className="mt-0.5 flex items-center justify-center gap-1">
+          <MapPin className="h-3 w-3 shrink-0 text-gold" />
+          <span className="break-words text-[10.5px] font-medium leading-snug text-muted-foreground">
+            {student.techCenter.name}
+          </span>
         </div>
-      </div>
+      )}
+
+      {/* Stats */}
+      <p className="mt-2 break-words text-[10px] leading-relaxed tabular-nums text-muted-foreground">
+        <span className="font-semibold text-foreground">{student.followersCount}</span> followers ·{' '}
+        <span className="font-semibold text-foreground">{Math.max(0, student.likesReceivedCount)}</span> likes ·{' '}
+        <span className="font-semibold text-foreground">{student.profileViewsCount}</span> views
+      </p>
+
+      {/* Actions */}
+      {!isCurrentUser && (
+        <div className="mt-3 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <button
+            type="button"
+            onClick={() => router.push(`/dashboard/messages?userId=${student.id}`)}
+            className="text-[10.5px] font-semibold text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            aria-label={`Message ${fullName}`}
+            title={`Message ${fullName}`}
+          >
+            Message
+          </button>
+          <SocialActions
+            userId={student.id}
+            currentUserId={currentUserId}
+            isFollowing={student.isFollowing}
+            isLiked={student.isLiked}
+            pageAdapters={STUDENT_DIRECTORY_ADAPTERS}
+            size="xs"
+            variant="text"
+            allowUnfollow={true}
+            allowUnlike={true}
+            className="!flex-nowrap shrink-0 justify-center gap-2"
+          />
+        </div>
+      )}
     </article>
   );
 };
@@ -513,6 +484,7 @@ function HorizontalRail({
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [rotateOffset, setRotateOffset] = useState(0);
   const {
     data,
     isLoading,
@@ -580,6 +552,27 @@ function HorizontalRail({
         .filter((student) => getStudentInitial(student) === selectedLetter)
         .sort(compareStudentNames)
     : uniqueStudents;
+
+  /* Rotate the display order so every student gets a turn at the
+     front of the rail. Disabled while a letter filter is active. */
+  useEffect(() => {
+    if (visibleStudents.length <= 1 || selectedLetter) {
+      setRotateOffset(0);
+      return;
+    }
+    const interval = window.setInterval(() => {
+      setRotateOffset((offset) => (offset + 1) % visibleStudents.length);
+    }, 10000);
+    return () => window.clearInterval(interval);
+  }, [visibleStudents.length, selectedLetter]);
+
+  const displayStudents = useMemo(() => {
+    if (rotateOffset === 0) return visibleStudents;
+    return [
+      ...visibleStudents.slice(rotateOffset),
+      ...visibleStudents.slice(0, rotateOffset),
+    ];
+  }, [visibleStudents, rotateOffset]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -745,7 +738,7 @@ function HorizontalRail({
           {[0, 1, 2].map((item) => (
             <div
               key={item}
-              className="aspect-[3/4] w-[260px] shrink-0 animate-pulse rounded-lg bg-muted sm:w-[280px]"
+              className="h-[300px] w-[210px] shrink-0 animate-pulse rounded-2xl bg-muted sm:w-[220px]"
             />
           ))}
         </div>
@@ -755,7 +748,7 @@ function HorizontalRail({
           className="flex gap-3 overflow-x-auto pb-1"
           style={{ scrollbarWidth: 'thin' }}
         >
-          {visibleStudents.map((student) => (
+          {displayStudents.map((student) => (
             <StudentCard
               key={student.id}
               student={student}
@@ -768,7 +761,7 @@ function HorizontalRail({
               type="button"
               onClick={loadMoreStudents}
               disabled={isFetchingNextPage}
-              className="flex aspect-[3/4] w-[260px] shrink-0 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-card px-4 text-center text-foreground transition-colors hover:border-gold hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-wait disabled:opacity-70 sm:w-[280px]"
+              className="flex h-[300px] w-[210px] shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-card px-4 text-center text-foreground transition-colors hover:border-gold hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-wait disabled:opacity-70 sm:w-[220px]"
             >
               {isFetchingNextPage ? (
                 <span
@@ -865,7 +858,7 @@ function StudentDirectorySkeleton() {
               <div
                 key={card}
                 aria-hidden="true"
-                className="aspect-[3/4] w-[260px] shrink-0 animate-pulse rounded-lg bg-muted sm:w-[280px]"
+                className="h-[300px] w-[210px] shrink-0 animate-pulse rounded-2xl bg-muted sm:w-[220px]"
               />
             ))}
           </div>
@@ -887,7 +880,7 @@ function TrendingSkeleton() {
           <div
             key={card}
             aria-hidden="true"
-            className="aspect-[3/4] w-[260px] shrink-0 animate-pulse rounded-lg bg-muted sm:w-[280px]"
+            className="h-[300px] w-[210px] shrink-0 animate-pulse rounded-2xl bg-muted sm:w-[220px]"
           />
         ))}
       </div>
@@ -1127,7 +1120,7 @@ function CommunityTicker({ students }: { students: Student[] }) {
                     className="h-1.5 w-1.5 shrink-0 rounded-sm"
                     style={{
                       backgroundColor:
-                        getTechCenterHue(selectedStudent.techCenter?.name) || '#D4A84B',
+                        getTechCenterHue(selectedStudent.techCenter?.name) || 'var(--gold)',
                     }}
                   />
                   <span className="truncate font-medium">
@@ -1181,7 +1174,7 @@ function CommunityTicker({ students }: { students: Student[] }) {
                   key={`${student.id}-${index}`}
                   type="button"
                   onClick={() => setSelectedStudent(student)}
-                  className="relative mr-2 h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-transparent bg-card transition-all hover:border-gold focus:border-gold focus:outline-none active:scale-95 touch-manipulation"
+                  className="relative mr-2 h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-transparent bg-card transition-all hover:border-gold focus:border-gold focus:outline-none active:scale-95 touch-manipulation"
                   title={`${student.firstName} ${student.lastName}`}
                   aria-label={`View ${student.firstName} ${student.lastName}'s info`}
                 >
@@ -1189,8 +1182,9 @@ function CommunityTicker({ students }: { students: Student[] }) {
                     src={student.profileImageUrl!}
                     alt={`${student.firstName} ${student.lastName}`}
                     fill
-                    sizes="56px"
-                    className="object-cover object-top"
+                    sizes="64px"
+                    className="object-cover object-[center_30%]"
+                    quality={95}
                   />
                 </button>
               ))}
@@ -1398,7 +1392,7 @@ export default function StudentsPage() {
                       onStudentsChange={handleStudentsChange}
                       label="All Students"
                       hue="#1A2B4C"
-                      sortBy={sortBy}
+                      sortBy="newestWithImage"
                       router={router}
                       currentUserId={currentUserId}
                       enableAlphabetNav

@@ -415,7 +415,7 @@ export default function AzureMediaUpload({
         className={[
           'group relative flex min-h-[180px] cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border-2 border-dashed p-7 text-center transition-all',
           dragging
-            ? 'border-[#1A2B4C] bg-[#F0F4FA] shadow-inner'
+            ? 'border-navy bg-[#F0F4FA] shadow-inner'
             : 'border-[#D9E0EA] bg-gradient-to-b from-[#FAFBFD] to-[#F4F6F9] hover:border-[#9AAAC0] hover:from-white hover:to-[#F3F6FA]',
           uploading ? 'pointer-events-none opacity-70' : '',
         ].join(' ')}
@@ -428,12 +428,12 @@ export default function AzureMediaUpload({
           onChange={handleInputChange}
           className="hidden"
         />
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1A2B4C] shadow-sm ring-1 ring-[#E5EAF1] transition-transform group-hover:-translate-y-0.5">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-foreground shadow-sm ring-1 ring-[#E5EAF1] transition-transform group-hover:-translate-y-0.5">
           <UploadCloud className="h-6 w-6" />
         </div>
         <div>
-          <p className="text-sm font-semibold text-[#172033]">{label}</p>
-          <p className="mt-1 text-xs text-[#687386]">
+          <p className="text-sm font-semibold text-foreground">{label}</p>
+          <p className="mt-1 text-xs text-muted-foreground">
             {allowVideo
               ? allowAudio
                 ? 'Photos, audio, or video'
@@ -443,7 +443,7 @@ export default function AzureMediaUpload({
             {allowMultiple ? ' · Multiple files allowed' : ' · One file per post'}
           </p>
         </div>
-        <div className="flex items-center gap-2 text-[11px] font-medium text-[#687386]">
+        <div className="flex items-center gap-2 text-[11px] font-medium text-muted-foreground">
           {!allowAudio && (
             <>
               <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 shadow-sm ring-1 ring-[#E5EAF1]">
@@ -468,14 +468,14 @@ export default function AzureMediaUpload({
       {(files.length > 0 || showFormWhenEmpty) && !uploading && !uploaded && (
         <div className="space-y-5 rounded-2xl border border-[#E5EAF1] bg-white p-5 shadow-sm sm:p-6">
           <div className="flex items-start gap-3 border-b border-[#EEF1F5] pb-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0F4FA] text-[#1A2B4C]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0F4FA] text-foreground">
               <FileVideo className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[#172033]">
+              <h3 className="text-sm font-semibold text-foreground">
                 {categoryLocked && defaultCategory === 'profile' ? 'Photo details' : 'Post details'}
               </h3>
-              <p className="mt-0.5 text-xs leading-5 text-[#687386]">
+              <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
                 {categoryLocked && defaultCategory === 'profile'
                   ? 'Add a title and description for your profile photos.'
                   : `Add a title and description, then attach ${allowMultiple ? 'your file(s)' : 'one photo or video'} to share with the community.`}
@@ -484,9 +484,9 @@ export default function AzureMediaUpload({
           </div>
           {files.length > 0 ? (
             <>
-              <div className="flex items-center gap-2 text-sm text-[#172033]">
+              <div className="flex items-center gap-2 text-sm text-foreground">
                 <span className="font-semibold">{files.length} file{files.length !== 1 ? 's' : ''} attached</span>
-                <span className="ml-auto text-xs text-[#687386]">
+                <span className="ml-auto text-xs text-muted-foreground">
                   {(files.reduce((acc, f) => acc + f.size, 0) / 1024 / 1024).toFixed(2)} MB total
                 </span>
               </div>
@@ -502,7 +502,7 @@ export default function AzureMediaUpload({
               </div>
             </>
           ) : (
-            <p className="rounded-xl bg-[#F7F8FA] px-4 py-3 text-sm text-[#687386]">
+            <p className="rounded-xl bg-[#F7F8FA] px-4 py-3 text-sm text-muted-foreground">
               Attach {allowMultiple ? 'at least one photo or video' : 'one photo or video'} above to enable posting.
             </p>
           )}
@@ -517,7 +517,7 @@ export default function AzureMediaUpload({
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Give your post a title"
               maxLength={120}
-              className="w-full rounded-xl border border-[#D9E0EA] bg-white px-3.5 py-2.5 text-sm text-[#172033] outline-none transition placeholder:text-[#9AA3B1] focus:border-[#1A2B4C] focus:ring-2 focus:ring-[#1A2B4C]/10"
+              className="w-full rounded-xl border border-[#D9E0EA] bg-white px-3.5 py-2.5 text-sm text-foreground outline-none transition placeholder:text-[#9AA3B1] focus:border-navy focus:ring-2 focus:ring-navy/10"
             />
           </div>
 
@@ -531,7 +531,7 @@ export default function AzureMediaUpload({
               placeholder="Talk about this post"
               rows={3}
               maxLength={200}
-              className="w-full resize-none rounded-xl border border-[#D9E0EA] bg-white px-3.5 py-2.5 text-sm text-[#172033] outline-none transition placeholder:text-[#9AA3B1] focus:border-[#1A2B4C] focus:ring-2 focus:ring-[#1A2B4C]/10"
+              className="w-full resize-none rounded-xl border border-[#D9E0EA] bg-white px-3.5 py-2.5 text-sm text-foreground outline-none transition placeholder:text-[#9AA3B1] focus:border-navy focus:ring-2 focus:ring-navy/10"
             />
             <p className="mt-1 text-right text-xs text-[#8A93A2]">
               {description.length}/200
@@ -547,7 +547,7 @@ export default function AzureMediaUpload({
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-xl border border-[#D9E0EA] bg-white px-3.5 py-2.5 text-sm text-[#172033] outline-none transition focus:border-[#1A2B4C] focus:ring-2 focus:ring-[#1A2B4C]/10"
+                  className="w-full rounded-xl border border-[#D9E0EA] bg-white px-3.5 py-2.5 text-sm text-foreground outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/10"
                 >
                   <option value="">Select a category...</option>
                   <option value="dashboard">Dashboard (Video Player)</option>
@@ -577,7 +577,7 @@ export default function AzureMediaUpload({
               type="button"
               onClick={handleUpload}
               disabled={files.length === 0 || !title.trim() || (user?.role === 'dev' && !category)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A2B4C] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#263D66] disabled:cursor-not-allowed disabled:opacity-45 sm:ml-auto"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#263D66] disabled:cursor-not-allowed disabled:opacity-45 sm:ml-auto"
             >
               {submitLabel}
             </button>

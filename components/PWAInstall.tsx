@@ -125,7 +125,7 @@ export default function PWAInstall() {
         >
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_50px_-18px_rgba(15,23,42,0.45)]">
             <div className="flex items-start gap-3 border-b border-slate-100 bg-slate-50 px-4 py-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1A365D] text-white shadow-sm">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-deep-navy text-white shadow-sm">
                 {isIOS ? <Apple className="h-5 w-5" /> : <Download className="h-5 w-5" />}
               </div>
               <div className="min-w-0 flex-1">
@@ -150,7 +150,7 @@ export default function PWAInstall() {
                 <button
                   type="button"
                   onClick={handleInstall}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1A365D] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475] focus:outline-none focus:ring-2 focus:ring-[#3182CE]/40 focus:ring-offset-2"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-deep-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#153475] focus:outline-none focus:ring-2 focus:ring-[#3182CE]/40 focus:ring-offset-2"
                 >
                   <Download className="h-4 w-4" />
                   Install App

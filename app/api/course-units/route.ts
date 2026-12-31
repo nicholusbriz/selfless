@@ -49,6 +49,7 @@ export async function GET() {
           id: true,
           firstName: true,
           lastName: true,
+          profileImageUrl: true,
           role: { select: { name: true } },
           techCenter: { select: { id: true, name: true } },
           submittedCourses: {

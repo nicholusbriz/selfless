@@ -222,9 +222,9 @@ export function WelcomeGamePanel({
               return (
                 <div
                   key={entry.user.id}
-                  className="group relative aspect-[3/4] w-[140px] shrink-0 snap-start overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm transition-colors hover:border-[#C59B4C]/50 sm:w-[160px]"
+                  className="group relative aspect-[3/4] w-[140px] shrink-0 snap-start overflow-hidden rounded-lg border border-border bg-white shadow-sm transition-colors hover:border-gold/50 sm:w-[160px]"
                 >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1A2B4C]">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-navy">
                     {entry.user.profileImageUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img

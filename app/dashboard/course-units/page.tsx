@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   AlertCircle,
@@ -25,6 +26,7 @@ interface Student {
   id: string;
   firstName: string;
   lastName: string;
+  profileImageUrl?: string | null;
   role?: {
     name: string;
   } | null;
@@ -84,15 +86,24 @@ function CourseUnitsSkeleton() {
         <div className="h-11 w-32 bg-border" />
         <div className="h-11 w-32 bg-border" />
       </div>
-      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {[0, 1, 2, 3, 4, 5].map((item) => (
-          <div key={item} className="border-t border-border py-4">
-            <div className="h-5 w-2/3 bg-border" />
-            <div className="mt-2 h-3 w-1/2 bg-border" />
+          <div
+            key={item}
+            className="rounded-2xl bg-card p-4 shadow-sm"
+          >
+            <div className="flex items-center gap-3">
+              <div className="h-12 w-12 shrink-0 animate-pulse rounded-full bg-muted" />
+              <div className="min-w-0 flex-1">
+                <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
+                <div className="mt-1.5 h-3 w-1/2 animate-pulse rounded bg-muted" />
+              </div>
+              <div className="h-6 w-16 animate-pulse rounded-full bg-muted" />
+            </div>
             <div className="mt-4 space-y-2">
-              <div className="h-4 w-full bg-border" />
-              <div className="h-4 w-4/5 bg-border" />
-              <div className="h-4 w-3/4 bg-border" />
+              <div className="h-4 w-full animate-pulse rounded bg-muted" />
+              <div className="h-4 w-4/5 animate-pulse rounded bg-muted" />
+              <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
             </div>
           </div>
         ))}
@@ -451,53 +462,75 @@ export default function CourseUnitsPage() {
                     student.studentCourses[0]?.takesReligion ?? false;
                   const hasCourses = student.studentCourses.length > 0;
 
+                  const initials = fullName
+                    .split(' ')
+                    .map((part) => part.charAt(0))
+                    .join('')
+                    .slice(0, 2)
+                    .toUpperCase();
+
                   return (
                     <li
                       key={student.id}
-                      className="min-w-0 border-t border-border py-3"
+                      className="min-w-0 rounded-2xl bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
                     >
-                      <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <h2 className="min-w-0 break-words text-base font-bold text-foreground">
-                          {fullName || 'Unnamed student'}
-                        </h2>
-                        <p className="shrink-0 text-sm font-semibold text-chart-3">
-                          Total: {totalCredits} {totalCredits === 1 ? 'credit' : 'credits'}
-                        </p>
-                      </div>
-                      <div className="mt-0.5 flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 text-xs text-muted-foreground">
-                        <span className="min-w-0 break-words">
-                          {student.techCenter?.name ?? 'No tech center'}
+                      <div className="flex min-w-0 items-center gap-3">
+                        <Link
+                          href={`/dashboard/students/${student.id}`}
+                          className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-full bg-muted transition-transform hover:scale-105"
+                          aria-label={`View ${fullName || 'student'} profile`}
+                        >
+                          {student.profileImageUrl ? (
+                            <Image
+                              src={student.profileImageUrl}
+                              alt={fullName || 'Student'}
+                              fill
+                              sizes="48px"
+                              className="object-cover object-[center_30%]"
+                            />
+                          ) : (
+                            <span className="flex h-full w-full items-center justify-center text-sm font-bold text-muted-foreground">
+                              {initials || '?'}
+                            </span>
+                          )}
+                        </Link>
+                        <div className="min-w-0 flex-1">
+                          <h2 className="break-words text-[15px] font-bold leading-tight text-foreground">
+                            {fullName || 'Unnamed student'}
+                          </h2>
+                          <p className="mt-0.5 break-words text-[11.5px] text-muted-foreground">
+                            {student.techCenter?.name ?? 'No tech center'}
+                            {hasCourses &&
+                              ` · Religion: ${takesReligion ? 'Yes' : 'No'}`}
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-gold/10 px-2.5 py-1 text-[11px] font-bold tabular-nums text-gold">
+                          {totalCredits}{' '}
+                          {totalCredits === 1 ? 'credit' : 'credits'}
                         </span>
-                        {hasCourses && (
-                          <span
-                            className={`shrink-0 font-semibold ${
-                              takesReligion
-                                ? 'text-chart-4'
-                                : 'text-muted-foreground'
-                            }`}
-                          >
-                            Religion: {takesReligion ? 'Yes' : 'No'}
-                          </span>
-                        )}
                       </div>
                       {student.studentCourses.length > 0 ? (
-                        <ul className="mt-2 min-w-0 space-y-1">
+                        <ul className="mt-3 min-w-0 space-y-1.5 border-t border-border/60 pt-3">
                           {student.studentCourses.map((course) => (
                             <li
                               key={course.id}
-                              className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 text-sm"
+                              className="flex min-w-0 items-baseline justify-between gap-x-4 gap-y-0.5 text-sm"
                             >
-                              <span className="min-w-0 break-words">
-                                {course.courseUnit}
+                              <span className="flex min-w-0 items-baseline gap-1.5">
+                                <span className="h-1 w-1 shrink-0 translate-y-[-2px] rounded-full bg-gold" />
+                                <span className="break-words text-foreground">
+                                  {course.courseUnit}
+                                </span>
                               </span>
-                              <span className="shrink-0 text-muted-foreground">
-                                {course.credits} {course.credits === 1 ? 'credit' : 'credits'}
+                              <span className="shrink-0 font-medium tabular-nums text-muted-foreground">
+                                {course.credits}{' '}
+                                {course.credits === 1 ? 'credit' : 'credits'}
                               </span>
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="mt-2 text-sm text-muted-foreground">
+                        <p className="mt-3 border-t border-border/60 pt-3 text-sm text-muted-foreground">
                           No courses listed
                         </p>
                       )}

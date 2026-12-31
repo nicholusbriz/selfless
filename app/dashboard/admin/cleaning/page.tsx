@@ -64,25 +64,25 @@ function ClientPortal({ children }: { children: React.ReactNode }) {
 
 const TOKENS = `
   [data-cleaning-scope] {
-    --ink: #12203B;
-    --ink-2: #3D4A61;
-    --ink-3: #4B5646;
-    --ink-4: #6B7280;
+    --ink: var(--foreground);
+    --ink-2: var(--foreground);
+    --ink-3: var(--muted-foreground);
+    --ink-4: var(--muted-foreground);
 
-    --surface: #FFFFFF;
-    --surface-2: #F7F6F2;
-    --surface-3: #EDECE6;
+    --surface: var(--card);
+    --surface-2: var(--background);
+    --surface-3: var(--muted);
 
-    --line: #DADCD3;
-    --line-strong: #C8CABF;
+    --line: var(--border);
+    --line-strong: var(--border);
 
-    --brand: #12203B;
-    --brand-hover: #1C2E4E;
-    --brand-soft: #F0F0EB;
+    --brand: var(--navy);
+    --brand-hover: var(--nav-surface);
+    --brand-soft: var(--muted);
 
-    --brass: #B98A3E;
-    --brass-hover: #A67A34;
-    --brass-soft: #F8F3E8;
+    --brass: var(--gold);
+    --brass-hover: var(--brass-dark);
+    --brass-soft: var(--accent);
 
     --ok: #2F6B45;
     --ok-soft: #E6F1EA;
@@ -134,7 +134,7 @@ function Avatar({
             alt=""
             width={size}
             height={size}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-[center_30%]"
             loading="lazy"
             unoptimized
           />
@@ -259,7 +259,7 @@ function StudentsByRegistrationList({
             key={option.key}
             type="button"
             onClick={() => setFilter(option.key)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11.5px] font-semibold rounded-md border transition-colors ${filter === option.key
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11.5px] font-semibold rounded-full border transition-colors ${filter === option.key
               ? 'bg-[var(--brand)] border-[var(--brand)] text-white'
               : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink-2)] hover:border-[var(--brass)] hover:text-[var(--ink)]'
               } ${focusRing}`}
@@ -422,7 +422,7 @@ function ParticipantSearch({
                       firstName={result.firstName}
                       lastName={result.lastName}
                       src={result.profileImageUrl}
-                      size={36}
+                      size={40}
                     />
                     <div className="min-w-0 flex-1">
                       <span className="block break-words text-[13.5px] font-semibold text-blue-600">
@@ -493,7 +493,7 @@ function WeekFilterChips({
   };
 
   const chipBase =
-    'inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold rounded-md border transition-colors';
+    'inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold rounded-full border transition-colors';
   const chipOn = 'bg-[var(--ink)] border-[var(--ink)] text-white';
   const chipOff =
     'bg-[var(--surface)] border-[var(--line)] text-[var(--ink-2)] hover:border-[var(--brass)] hover:text-[var(--ink)]';
@@ -700,8 +700,8 @@ function ActionMenu({
         aria-label="Open actions"
         aria-expanded={isOpen}
         className={`relative z-20 flex h-9 w-9 items-center justify-center rounded-lg border transition ${isOpen
-            ? 'border-slate-300 bg-slate-100 text-slate-900'
-            : 'border-slate-200 bg-card text-slate-500 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800'
+            ? 'border-border bg-slate-100 text-foreground'
+            : 'border-slate-200 bg-card text-slate-500 hover:border-border hover:bg-slate-50 hover:text-slate-800'
           }`}
       >
         <MoreVertical className="h-4 w-4" />
@@ -770,7 +770,7 @@ function MenuItem({
           ? 'cursor-not-allowed opacity-50'
           : danger
             ? 'text-red-700 hover:bg-red-50'
-            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950'
+            : 'text-foreground hover:bg-slate-50 hover:text-slate-950'
         }`}
     >
       <span
@@ -1674,13 +1674,13 @@ export default function AdminCleaningManagement() {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-dashed border-slate-300 bg-card px-6 py-12 text-center shadow-sm"
+            className="rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center shadow-sm"
           >
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
               <Calendar className="h-7 w-7 text-slate-500" />
             </div>
 
-            <h3 className="mt-4 text-lg font-semibold text-slate-900">
+            <h3 className="mt-4 text-lg font-semibold text-foreground">
               No cleaning days available
             </h3>
 
@@ -1714,8 +1714,8 @@ export default function AdminCleaningManagement() {
                   <div className="flex flex-col gap-2">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
-                          <h4 className="text-base font-semibold text-slate-900">
+                        <div className="flex flex-wrap items-center gap-2 text-sm text-foreground">
+                          <h4 className="text-base font-semibold text-foreground">
                             {day.dayOfWeek}
                           </h4>
                           <span className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
@@ -1840,7 +1840,7 @@ export default function AdminCleaningManagement() {
                                     firstName={reg.user.firstName}
                                     lastName={reg.user.lastName}
                                     src={reg.user.profileImageUrl}
-                                    size={28}
+                                    size={40}
                                   />
                                   <div className="min-w-0 flex-1 flex items-center gap-1.5">
                                     <span className="truncate text-[12.5px] font-medium text-[var(--ink)]">
@@ -1977,7 +1977,7 @@ export default function AdminCleaningManagement() {
                 }
               >
                 <div className="mb-5">
-                  <h3 className="text-xl font-bold text-slate-900">
+                  <h3 className="text-xl font-bold text-foreground">
                     Create New Week
                   </h3>
 
@@ -2098,7 +2098,7 @@ export default function AdminCleaningManagement() {
                   className="space-y-4"
                 >
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                    <label className="mb-1.5 block text-sm font-medium text-foreground">
                       Start Date
                     </label>
 
@@ -2107,7 +2107,7 @@ export default function AdminCleaningManagement() {
                       name="startDate"
                       required
                       defaultValue={getNextMonday()}
-                      className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                     />
 
                     <p className="mt-1 text-xs text-slate-400">
@@ -2116,7 +2116,7 @@ export default function AdminCleaningManagement() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                    <label className="mb-1.5 block text-sm font-medium text-foreground">
                       Week Label
                     </label>
 
@@ -2124,12 +2124,12 @@ export default function AdminCleaningManagement() {
                       type="text"
                       name="weekLabel"
                       placeholder="e.g. Week 1"
-                      className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-slate-400 focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                    <label className="mb-1.5 block text-sm font-medium text-foreground">
                       Capacity Per Day
                     </label>
 
@@ -2139,7 +2139,7 @@ export default function AdminCleaningManagement() {
                       defaultValue={5}
                       min={1}
                       required
-                      className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                     />
 
                     <p className="mt-1 text-xs text-slate-400">
@@ -2149,7 +2149,7 @@ export default function AdminCleaningManagement() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                    <label className="mb-1.5 block text-sm font-medium text-foreground">
                       Registration Deadline
                     </label>
 
@@ -2158,7 +2158,7 @@ export default function AdminCleaningManagement() {
                       name="registrationDeadline"
                       required
                       defaultValue={defaultRegistrationDeadline}
-                      className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                     />
                   </div>
 
@@ -2170,7 +2170,7 @@ export default function AdminCleaningManagement() {
                           false
                         )
                       }
-                      className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                      className="flex-1 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-slate-50"
                     >
                       Cancel
                     </button>
@@ -2208,20 +2208,20 @@ export default function AdminCleaningManagement() {
                 className="w-full max-w-md rounded-2xl border border-slate-200 bg-card p-6 shadow-2xl"
                 onClick={(event) => event.stopPropagation()}
               >
-                <h3 className="text-xl font-bold text-slate-900">
+                <h3 className="text-xl font-bold text-foreground">
                   Update registration deadline
                 </h3>
                 <p className="mt-1 text-sm text-slate-500">
                   Choose the new date and time when registration should close.
                 </p>
 
-                <label className="mt-5 block text-sm font-medium text-slate-700">
+                <label className="mt-5 block text-sm font-medium text-foreground">
                   Registration deadline
                   <input
                     type="datetime-local"
                     value={newDeadline}
                     onChange={(event) => setNewDeadline(event.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
+                    className="mt-1.5 w-full rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                   />
                 </label>
 
@@ -2229,7 +2229,7 @@ export default function AdminCleaningManagement() {
                   <button
                     type="button"
                     onClick={() => setDeadlineWeekId(null)}
-                    className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    className="flex-1 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-slate-50"
                   >
                     Cancel
                   </button>
@@ -2283,7 +2283,7 @@ export default function AdminCleaningManagement() {
                     e.stopPropagation()
                   }
                 >
-                  <h3 id="assign-student-title" className="text-xl font-bold text-slate-900">
+                  <h3 id="assign-student-title" className="text-xl font-bold text-foreground">
                     Assign Student
                   </h3>
 
@@ -2303,7 +2303,7 @@ export default function AdminCleaningManagement() {
 
                   <div className="mt-5 space-y-4">
                     <div>
-                      <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                      <label className="mb-1.5 block text-sm font-medium text-foreground">
                         Select eligible student ({availableStudents.length} available)
                       </label>
 
@@ -2316,7 +2316,7 @@ export default function AdminCleaningManagement() {
                             e.target.value
                           )
                         }
-                        className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
+                        className="w-full rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                       >
                         <option value="">
                           Choose a student...
@@ -2342,7 +2342,7 @@ export default function AdminCleaningManagement() {
                           setSelectedDayForAssignment(null);
                           setSelectedStudentForAssignment('');
                         }}
-                        className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        className="flex-1 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-slate-50"
                       >
                         Cancel
                       </button>
@@ -2403,7 +2403,7 @@ export default function AdminCleaningManagement() {
                     e.stopPropagation()
                   }
                 >
-                  <h3 className="text-xl font-bold text-slate-900">
+                  <h3 className="text-xl font-bold text-foreground">
                     Update Capacity
                   </h3>
 
@@ -2423,7 +2423,7 @@ export default function AdminCleaningManagement() {
 
                   <div className="mt-5 space-y-4">
                     <div>
-                      <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                      <label className="mb-1.5 block text-sm font-medium text-foreground">
                         New Capacity Limit
                       </label>
 
@@ -2440,7 +2440,7 @@ export default function AdminCleaningManagement() {
                           )
                         }
                         min={1}
-                        className="w-full rounded-lg border border-slate-300 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
+                        className="w-full rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none focus:border-chart-4 focus:ring-2 focus:ring-blue-100"
                       />
 
                       <div className="mt-2 space-y-1">
@@ -2468,7 +2468,7 @@ export default function AdminCleaningManagement() {
                             false
                           )
                         }
-                        className="flex-1 rounded-lg border border-slate-300 bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        className="flex-1 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-slate-50"
                       >
                         Cancel
                       </button>

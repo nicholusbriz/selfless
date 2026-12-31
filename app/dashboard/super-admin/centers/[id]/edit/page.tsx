@@ -146,7 +146,7 @@ export default function EditTechCenterPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-[#E1E5EA] bg-card shadow-sm">
+          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
             <div className="space-y-3 border-b border-border p-5 sm:p-6">
               <div className="h-6 w-56 animate-pulse rounded bg-muted" />
               <div className="h-4 w-72 animate-pulse rounded bg-muted" />
@@ -183,7 +183,7 @@ export default function EditTechCenterPage() {
     return (
       <div className="min-h-screen bg-muted px-4 py-10 sm:px-6">
         <div className="flex min-h-[70vh] items-center justify-center">
-          <div className="w-full max-w-md rounded-xl border border-[#E1E5EA] bg-card p-7 text-center shadow-sm">
+          <div className="w-full max-w-md rounded-xl border border-border bg-card p-7 text-center shadow-sm">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#FEF1EF]">
               <span className="text-xl">⚠️</span>
             </div>
@@ -271,7 +271,7 @@ export default function EditTechCenterPage() {
     'w-full rounded-lg border bg-card px-3.5 py-2.5 text-sm text-muted-foreground outline-none transition-colors placeholder:text-[#98A2B3] focus:ring-2 focus:ring-navy/10';
 
   const normalInput =
-    `${inputBase} border-[#DCE1E7] focus:border-navy`;
+    `${inputBase} border-border focus:border-navy`;
 
   const errorInput =
     `${inputBase} border-[#D16B55] focus:border-destructive focus:ring-destructive/10`;
@@ -294,7 +294,7 @@ export default function EditTechCenterPage() {
             <button
               onClick={() => router.back()}
               aria-label="Go back"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE1E7] bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -306,12 +306,12 @@ export default function EditTechCenterPage() {
                 )
               }
               aria-label="View tech center"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE1E7] bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
             >
               <Building2 className="h-4 w-4" />
             </button>
 
-            <div className="mx-1 hidden h-7 w-px bg-[#DCE1E7] sm:block" />
+            <div className="mx-1 hidden h-7 w-px bg-border sm:block" />
 
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D9DEE5] bg-card">
@@ -344,7 +344,7 @@ export default function EditTechCenterPage() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="overflow-hidden rounded-xl border border-[#E1E5EA] bg-card shadow-sm"
+          className="overflow-hidden rounded-xl border border-border bg-card shadow-sm"
         >
           <form onSubmit={handleSubmit}>
 
@@ -633,7 +633,7 @@ export default function EditTechCenterPage() {
 
                 <label
                   htmlFor="isActive"
-                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-[#E1E5EA] bg-[#FAFBFC] px-4 py-3 transition-colors hover:bg-muted"
+                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-muted px-4 py-3 transition-colors hover:bg-muted"
                 >
                   <input
                     id="isActive"
@@ -671,13 +671,13 @@ export default function EditTechCenterPage() {
             {/* Footer                                                           */}
             {/* ---------------------------------------------------------------- */}
 
-            <div className="flex flex-col-reverse gap-2.5 border-t border-border bg-[#FAFBFC] px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+            <div className="flex flex-col-reverse gap-2.5 border-t border-border bg-muted px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
 
               <button
                 type="button"
                 onClick={() => router.back()}
                 disabled={updateMutation.isPending}
-                className="rounded-lg border border-[#DCE1E7] bg-card px-4 py-2.5 text-sm font-medium text-[#475467] transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-[#475467] transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>
