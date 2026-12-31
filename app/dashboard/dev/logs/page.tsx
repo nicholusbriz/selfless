@@ -1051,9 +1051,9 @@ export default function ActivityLogsPage() {
                     >
                       <div className="h-3 w-48 bg-[#E6E7E1]" />
 
-                      <div className="mt-2 h-2.5 w-72 bg-[#EEF0EB]" />
+                      <div className="mt-2 h-2.5 w-72 bg-soft" />
 
-                      <div className="mt-3 h-2.5 w-full bg-[#EEF0EB]" />
+                      <div className="mt-3 h-2.5 w-full bg-soft" />
                     </div>
                   ))}
 
@@ -1346,7 +1346,7 @@ export default function ActivityLogsPage() {
 
                           <div className="h-3 w-1/4 rounded bg-[#E6E7E1]" />
 
-                          <div className="h-2.5 w-1/3 rounded bg-[#EEF0EB]" />
+                          <div className="h-2.5 w-1/3 rounded bg-soft" />
 
                         </div>
 

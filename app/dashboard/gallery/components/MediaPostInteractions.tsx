@@ -539,7 +539,7 @@ export default function MediaPostInteractions({
     const className = `inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold tabular-nums transition ${
       showCommentInput
         ? 'text-white hover:bg-white/15'
-        : 'text-[#687386] hover:bg-indigo-50 hover:text-indigo-600'
+        : 'text-muted-foreground hover:bg-indigo-50 hover:text-indigo-600'
     }`;
 
     return isPostOwner ? (
@@ -574,7 +574,7 @@ export default function MediaPostInteractions({
             : 'text-white hover:bg-white/15'
           : interactions?.isLiked
             ? 'bg-rose-50 text-rose-600'
-            : 'text-[#687386] hover:bg-rose-50 hover:text-rose-600'
+            : 'text-muted-foreground hover:bg-rose-50 hover:text-rose-600'
       }`}
     >
       {likeMutation.isPending ? (
@@ -599,7 +599,7 @@ export default function MediaPostInteractions({
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 disabled:cursor-wait disabled:opacity-60 ${
         interactions?.isSaved
           ? 'bg-indigo-50 text-indigo-600'
-          : 'text-[#687386] hover:bg-indigo-50 hover:text-indigo-600'
+          : 'text-muted-foreground hover:bg-indigo-50 hover:text-indigo-600'
       }`}
     >
       {saveMutation.isPending ? (
@@ -623,7 +623,7 @@ export default function MediaPostInteractions({
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 ${
               commentsOpen
                 ? 'bg-indigo-50 text-indigo-600'
-                : 'text-[#687386] hover:bg-indigo-50 hover:text-indigo-600'
+                : 'text-muted-foreground hover:bg-indigo-50 hover:text-indigo-600'
             }`}
           >
             <MessageCircle className="h-4 w-4" />
@@ -735,11 +735,11 @@ export default function MediaPostInteractions({
       )}
 
       {(commentsOpen || showCommentInput) && (
-        <div className={`${showCommentInput ? 'bg-gradient-to-t from-black/75 via-black/55 to-transparent px-2 pb-2 pt-5' : 'border-t border-[#EEF0F4] bg-[#FAFBFC] px-3 py-3'} space-y-4`}>
+        <div className={`${showCommentInput ? 'bg-gradient-to-t from-black/75 via-black/55 to-transparent px-2 pb-2 pt-5' : 'border-t border-[#EEF0F4] bg-muted px-3 py-3'} space-y-4`}>
           {commentsOpen && !showCommentInput && (
             <>
               {commentsQuery.isLoading ? (
-                <div className="flex items-center gap-2 py-2 text-xs text-[#687386]">
+                <div className="flex items-center gap-2 py-2 text-xs text-muted-foreground">
                   <Loader2 className="h-4 w-4 animate-spin" />
                   Loading comments...
                 </div>
@@ -782,7 +782,7 @@ export default function MediaPostInteractions({
             className="space-y-2"
           >
             {replyingTo && (
-              <div className="flex items-center justify-between text-xs text-[#687386]">
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span>Replying to {replyingTo.author.firstName}</span>
                 <button
                   type="button"

@@ -27,7 +27,7 @@ const StatsCard = ({ title, value, icon, color, subtitle }: StatsCardProps) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
-    className="bg-[#150F20] border border-navy rounded-xl p-6 hover:border-gold/30 transition-all duration-300"
+    className="bg-navy-deep border border-navy rounded-xl p-6 hover:border-gold/30 transition-all duration-300"
   >
     <div className="flex items-center justify-between">
       <div className="flex-1 min-w-0">
@@ -60,7 +60,7 @@ export default function TechCenterStats() {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="bg-[#150F20] border border-navy rounded-xl p-6 animate-pulse">
+          <div key={i} className="bg-navy-deep border border-navy rounded-xl p-6 animate-pulse">
             <div className="h-4 bg-navy rounded w-20 mb-2"></div>
             <div className="h-8 bg-navy rounded w-12"></div>
           </div>
@@ -71,7 +71,7 @@ export default function TechCenterStats() {
 
   if (error) {
     return (
-      <div className="bg-[#150F20] border border-destructive/30 rounded-xl p-6 text-center">
+      <div className="bg-navy-deep border border-destructive/30 rounded-xl p-6 text-center">
         <p className="text-destructive">Failed to load statistics</p>
         <p className="text-muted-foreground text-sm mt-1">{(error as Error)?.message || 'Please try again later'}</p>
       </div>

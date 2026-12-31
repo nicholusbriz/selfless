@@ -88,12 +88,12 @@ export default function FeaturesPage() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#111827]">
+    <div className="min-h-screen bg-background text-[#111827]">
       <main>
       {/* =====================================================
           SINGLE SECTION
       ====================================================== */}
-      <section className="bg-[#F7F6F2] px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:px-12 lg:pb-24">
+      <section className="bg-background px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:px-12 lg:pb-24">
         <motion.div
           initial={shouldReduceMotion ? false : "hidden"}
           animate="visible"

@@ -50,7 +50,7 @@ export default function LoadingScreen({ onComplete, delay = 2000 }: LoadingScree
   if (!isVisible) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-[#0F172A] overflow-hidden">
+    <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-navy-deep overflow-hidden">
       
       {/* Subtle Background Texture for Depth */}
       <div 
@@ -66,13 +66,13 @@ export default function LoadingScreen({ onComplete, delay = 2000 }: LoadingScree
         <div className="relative flex justify-center">
           <div className="relative w-28 h-28 sm:w-32 sm:h-32">
             {/* Outer subtle ring */}
-            <div className="absolute inset-0 rounded-full border border-[#B98A3E]/20 animate-[spin_8s_linear_infinite]" />
+            <div className="absolute inset-0 rounded-full border border-brass/20 animate-[spin_8s_linear_infinite]" />
             
             {/* Mid pulsing ring */}
-            <div className="absolute inset-2 rounded-full border-2 border-[#B98A3E]/30 animate-pulse" />
+            <div className="absolute inset-2 rounded-full border-2 border-brass/30 animate-pulse" />
             
             {/* Inner glowing ring */}
-            <div className="absolute inset-4 rounded-full border-2 border-[#B98A3E]/60 animate-[ping_3s_ease-in-out_infinite]" />
+            <div className="absolute inset-4 rounded-full border-2 border-brass/60 animate-[ping_3s_ease-in-out_infinite]" />
             
             {/* Logo */}
             <div className="absolute inset-6 flex items-center justify-center">
@@ -105,7 +105,7 @@ export default function LoadingScreen({ onComplete, delay = 2000 }: LoadingScree
           </h1>
           
           <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-6 bg-[#B98A3E]/50" />
+            <span className="h-px w-6 bg-brass/50" />
             <p 
               className="text-[13px] font-semibold uppercase tracking-[0.2em] text-white/70"
               style={{
@@ -116,11 +116,11 @@ export default function LoadingScreen({ onComplete, delay = 2000 }: LoadingScree
             >
               Student Portal
             </p>
-            <span className="h-px w-6 bg-[#B98A3E]/50" />
+            <span className="h-px w-6 bg-brass/50" />
           </div>
 
           <p 
-            className="text-sm text-[#B98A3E] italic tracking-wide"
+            className="text-sm text-brass italic tracking-wide"
             style={{
               animation: 'slideUpFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards',
               animationDelay: '0.5s',
@@ -144,7 +144,7 @@ export default function LoadingScreen({ onComplete, delay = 2000 }: LoadingScree
           <div className="h-[3px] bg-white/5 rounded-full overflow-hidden relative">
             {/* Glowing Progress Fill */}
             <div
-              className="absolute top-0 left-0 h-full bg-[#B98A3E] rounded-full shadow-[0_0_12px_rgba(185,138,62,0.6)] transition-all duration-100 ease-out"
+              className="absolute top-0 left-0 h-full bg-brass rounded-full shadow-[0_0_12px_rgba(185,138,62,0.6)] transition-all duration-100 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -160,7 +160,7 @@ export default function LoadingScreen({ onComplete, delay = 2000 }: LoadingScree
             >
               {loadingMessages[currentMessage]}
             </p>
-            <p className="text-[11px] font-bold text-[#B98A3E] tabular-nums tracking-wider">
+            <p className="text-[11px] font-bold text-brass tabular-nums tracking-wider">
               {Math.round(progress)}%
             </p>
           </div>

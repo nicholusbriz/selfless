@@ -239,7 +239,7 @@ export function VideoPlayer({
   return (
     <div
       ref={containerRef}
-      className={`flex flex-col bg-black rounded-xl overflow-hidden ${className}`}
+      className={`flex flex-col overflow-hidden rounded-2xl bg-black shadow-xl ring-1 ring-white/10 ${className}`}
     >
       {/* ══════════════════════════════════════════════
           VIDEO — completely clean, no gradient overlay
@@ -267,7 +267,7 @@ export function VideoPlayer({
           <div className="absolute inset-0 flex items-center justify-center">
             <button
               onClick={togglePlay}
-              className="w-16 h-16 bg-white/90 hover:bg-card rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 shadow-2xl"
+              className="w-16 h-16 bg-gold hover:brightness-110 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 shadow-2xl"
               aria-label="Play"
             >
               <Play className="w-8 h-8 text-black ml-1" fill="black" />
@@ -279,7 +279,7 @@ export function VideoPlayer({
       {/* ══════════════════════════════════════════════
           FOOTER — lives below the video, not on top
       ══════════════════════════════════════════════ */}
-      <div className="shrink-0 bg-[#0F1923]">
+      <div className="shrink-0 bg-navy">
 
         {/* Progress bar */}
         <div
@@ -290,7 +290,7 @@ export function VideoPlayer({
           onTouchMove={handleTouchSeek}
         >
           <div
-            className="absolute left-0 top-0 h-full bg-gold transition-colors group-hover/progress:bg-[#D4A84F]"
+            className="absolute left-0 top-0 h-full bg-gold transition-all group-hover/progress:brightness-125"
             style={{ width: `${progressPercent}%` }}
           >
             <div

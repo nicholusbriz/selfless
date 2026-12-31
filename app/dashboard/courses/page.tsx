@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Plus,
   X,
   Check,
+  ArrowLeft,
   BookOpen,
   AlertCircle,
   Loader2,
@@ -30,25 +32,25 @@ import { getApiErrorMessage, isJsonObject } from '@/lib/api-response';
 
 const TOKENS = `
   [data-courses-scope] {
-    --ink:        #1A2B4C;
-    --ink-2:      #3D4A61;
-    --ink-3:      #4B5646;
-    --ink-4:      #6B7280;
+    --ink:        var(--foreground);
+    --ink-2:      var(--foreground);
+    --ink-3:      var(--muted-foreground);
+    --ink-4:      var(--muted-foreground);
 
-    --surface:    #FFFFFF;
-    --surface-2:  #F8F9FA;
-    --surface-3:  #F3F4F6;
+    --surface:    var(--card);
+    --surface-2:  var(--background);
+    --surface-3:  var(--muted);
 
-    --line:       #E5E7EB;
-    --line-strong:#D1D5DB;
+    --line:       var(--border);
+    --line-strong:var(--border);
 
-    --brand:      #1A2B4C;
-    --brand-hover:#263D66;
-    --brand-soft: #EEF1F5;
+    --brand:      var(--navy);
+    --brand-hover:var(--nav-surface);
+    --brand-soft: var(--muted);
 
-    --brass:      #C59B4C;
-    --brass-hover:#B08A3F;
-    --brass-soft: #FBF7EE;
+    --brass:      var(--gold);
+    --brass-hover:var(--brass-dark);
+    --brass-soft: var(--accent);
 
     --ok:         #2F6B45;
     --ok-soft:    #ECF6F0;
@@ -81,9 +83,9 @@ const focusRing =
   'outline-none focus-visible:ring-2 focus-visible:ring-[var(--brass)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface)]';
 
 const panel =
-  'rounded-lg border border-[var(--line)] bg-[var(--surface)] shadow-[0_1px_2px_rgba(26,43,76,0.04)]';
+  'rounded-2xl bg-[var(--surface)] shadow-sm';
 
-const btnBase = `inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${focusRing}`;
+const btnBase = `inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${focusRing}`;
 
 const btnPrimary = `${btnBase} bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)]`;
 
@@ -444,6 +446,13 @@ export default function MyCoursesPage() {
       <header className="border-b border-[var(--line)] bg-[var(--surface)]">
         <div className="mx-auto max-w-6xl px-3 sm:px-5">
           <div className="flex min-h-[64px] flex-col justify-center py-3 sm:min-h-[80px]">
+            <Link
+              href="/dashboard/course-units"
+              className="mb-2 inline-flex w-fit items-center gap-1.5 text-[12px] font-semibold text-[var(--ink-3)] transition-colors hover:text-[var(--brass)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Course Units
+            </Link>
             <div className="mt-1 flex items-center gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--a1-soft)] text-[var(--a1)]">
                 <GraduationCap className="h-5 w-5" />
@@ -501,7 +510,7 @@ export default function MyCoursesPage() {
           ).map(({ label, value, icon: Icon, accent }) => (
             <div key={label} className={`${panel} flex items-center gap-3 p-3.5`}>
               <span
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
                 style={{ backgroundColor: accent.bg, color: accent.fg }}
               >
                 <Icon className="h-4 w-4" />
@@ -552,7 +561,7 @@ export default function MyCoursesPage() {
         <section>
           <div className="mb-3">
             <h2 className="flex items-center gap-1.5 text-[14px] font-semibold tracking-tight text-[var(--ink)]">
-              <span className="h-2 w-2 rounded-sm bg-[var(--a2)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--a2)]" />
               Academic Information
             </h2>
             <p className="mt-0.5 text-[12px] text-[var(--ink-3)]">
@@ -566,7 +575,7 @@ export default function MyCoursesPage() {
               <div className="flex flex-row items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
-                    <span className="h-1.5 w-1.5 rounded-sm bg-[var(--a2)]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--a2)]" />
                     General Degree Programme
                   </p>
 
@@ -649,7 +658,7 @@ export default function MyCoursesPage() {
               <div className="flex flex-row items-start justify-between gap-3">
                 <div>
                   <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
-                    <span className="h-1.5 w-1.5 rounded-sm bg-[var(--a6)]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--a6)]" />
                     Religion Status
                   </p>
                   {!showReligionEdit && (
@@ -738,7 +747,7 @@ export default function MyCoursesPage() {
               <div className="flex flex-row items-start justify-between gap-3">
                 <div>
                   <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-4)]">
-                    <span className="h-1.5 w-1.5 rounded-sm bg-[var(--a5)]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--a5)]" />
                     Tuition Amount
                   </p>
                   {!showTuitionEdit && (
@@ -817,7 +826,7 @@ export default function MyCoursesPage() {
           <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="flex items-center gap-1.5 text-[14px] font-semibold tracking-tight text-[var(--ink)]">
-                <span className="h-2 w-2 rounded-sm bg-[var(--a1)]" />
+                <span className="h-2 w-2 rounded-full bg-[var(--a1)]" />
                 Course Units
               </h2>
               <p className="mt-0.5 text-[12px] text-[var(--ink-3)]">

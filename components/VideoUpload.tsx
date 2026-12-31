@@ -142,8 +142,8 @@ export default function VideoUpload({ onUploadComplete, onError }: VideoUploadPr
           className={`
             relative border-2 border-dashed rounded-xl p-8
             transition-all duration-200
-            ${isDragging ? 'border-[#1A365D] bg-[#EEF5FB]' : 'border-[#D9E2EC] bg-white'}
-            ${isUploading ? 'pointer-events-none opacity-60' : 'cursor-pointer hover:border-[#1A365D] hover:bg-[#F8FAFC]'}
+            ${isDragging ? 'border-deep-navy bg-[#EEF5FB]' : 'border-[#D9E2EC] bg-white'}
+            ${isUploading ? 'pointer-events-none opacity-60' : 'cursor-pointer hover:border-deep-navy hover:bg-muted'}
           `}
         >
           <input
@@ -159,11 +159,11 @@ export default function VideoUpload({ onUploadComplete, onError }: VideoUploadPr
               className={`
                 flex h-16 w-16 items-center justify-center rounded-full
                 transition-colors
-                ${isDragging ? 'bg-[#1A365D] text-white' : 'bg-[#EEF5FB] text-[#1A365D]'}
+                ${isDragging ? 'bg-deep-navy text-white' : 'bg-[#EEF5FB] text-foreground'}
               `}
             >
               {isUploading ? (
-                <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#1A365D] border-t-transparent" />
+                <div className="h-6 w-6 animate-spin rounded-full border-2 border-deep-navy border-t-transparent" />
               ) : (
                 <Upload className="h-8 w-8" />
               )}
@@ -173,7 +173,7 @@ export default function VideoUpload({ onUploadComplete, onError }: VideoUploadPr
               <p className="text-sm font-semibold text-[#0F2440]">
                 {isUploading ? 'Uploading video...' : 'Drag and drop your video here'}
               </p>
-              <p className="mt-1 text-xs text-[#64788A]">
+              <p className="mt-1 text-xs text-muted-foreground">
                 or click to browse • MP4, WebM, OGG • Max 100MB
               </p>
             </div>
@@ -182,11 +182,11 @@ export default function VideoUpload({ onUploadComplete, onError }: VideoUploadPr
               <div className="w-full max-w-xs">
                 <div className="h-2 w-full overflow-hidden rounded-full bg-[#E7EDF3]">
                   <div
-                    className="h-full bg-[#1A365D] transition-all duration-300"
+                    className="h-full bg-deep-navy transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
-                <p className="mt-2 text-xs text-[#64788A]">{uploadProgress}%</p>
+                <p className="mt-2 text-xs text-muted-foreground">{uploadProgress}%</p>
               </div>
             )}
           </div>
@@ -195,7 +195,7 @@ export default function VideoUpload({ onUploadComplete, onError }: VideoUploadPr
         <div className="relative rounded-xl border border-[#D9E2EC] bg-white p-4">
           <button
             onClick={handleReset}
-            className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#F6F8FB] text-[#64788A] transition-colors hover:bg-[#E7EDF3] hover:text-[#0F2440]"
+            className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#F6F8FB] text-muted-foreground transition-colors hover:bg-[#E7EDF3] hover:text-[#0F2440]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -207,14 +207,14 @@ export default function VideoUpload({ onUploadComplete, onError }: VideoUploadPr
 
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-[#0F2440]">Video uploaded successfully!</p>
-              <p className="mt-1 text-xs text-[#64788A]">Your video is ready to be displayed on the dashboard.</p>
+              <p className="mt-1 text-xs text-muted-foreground">Your video is ready to be displayed on the dashboard.</p>
               
-              <div className="mt-3 rounded-lg border border-[#E7EDF3] bg-[#F8FAFC] p-3">
+              <div className="mt-3 rounded-lg border border-[#E7EDF3] bg-muted p-3">
                 <div className="flex items-center gap-2">
-                  <VideoIcon className="h-4 w-4 text-[#1A365D]" />
+                  <VideoIcon className="h-4 w-4 text-foreground" />
                   <p className="text-xs font-medium text-[#0F2440]">Video URL:</p>
                 </div>
-                <p className="mt-1 text-xs text-[#64788A] break-all">{uploadedVideoUrl}</p>
+                <p className="mt-1 text-xs text-muted-foreground break-all">{uploadedVideoUrl}</p>
               </div>
             </div>
           </div>

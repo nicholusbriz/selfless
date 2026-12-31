@@ -29,12 +29,7 @@ import {
   Eye,
   X,
   ChevronLeft,
-  Maximize2,
-  Music2,
-  Pause,
-  Play,
   Plus,
-  Image as ImageIcon,
 } from 'lucide-react';
 
 import { useRouter } from 'next/navigation';
@@ -51,9 +46,7 @@ import {
 } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { DiscoverStudents, type DiscoverStudent } from './components/DiscoverStudents';
-import { WhatsNewBanner } from './components/WhatsNewBanner';
 import { VideoPlayer } from './components/VideoPlayer';
-import SpinningGlobe from '@/components/SpinningGlobe';
 import VerifiedBadge from '@/components/VerifiedBadge';
 import type { PageCacheAdapter } from '@/lib/social/cacheKeys';
 import {
@@ -61,9 +54,6 @@ import {
 } from '@/lib/social/patchHelpers';
 import { SocialActions } from '@/components/social/SocialActions';
 import { getResponseError, isRecord } from './response-guards';
-import MediaPostInteractions from './gallery/components/MediaPostInteractions';
-import { useMediaInteractionsPrefetch } from '@/lib/hooks/useMediaInteractionsPrefetch';
-import { useMediaVideoViews } from '@/lib/hooks/useMediaVideoViews';
 
 /* ============================================================
    TYPES
@@ -402,576 +392,8 @@ function DirectorsDisplay({
       trending={directors}
       isLoading={isLoading}
       showVerified
+      circular
     />
-  );
-}
-
-/* ============================================================
-   RECENT POSTS
-============================================================ */
-
-function RecentPostsSection() {
-  const router = useRouter();
-  const { user } = useAuth();
-  const [selectedMedia, setSelectedMedia] = useState<MediaItem | null>(null);
-  const [playingVideoId, setPlayingVideoId] = useState<string | null>(null);
-  const [videoActionErrorId, setVideoActionErrorId] = useState<string | null>(null);
-  const postsCarouselRef = useRef<HTMLDivElement>(null);
-  const { viewCounts, recordVideoView } = useMediaVideoViews();
-
-  const { data: posts = [], isLoading, error } = useQuery<MediaItem[]>({
-    queryKey: ['dashboard-recent-posts'],
-    queryFn: async () => {
-      const response = await fetch('/api/media/list?category=gallery&limit=10');
-      if (!response.ok) throw new Error('Failed to fetch posts');
-      const data: unknown = await response.json();
-      if (!isRecord(data) || data.success !== true || !Array.isArray(data.items)) {
-        throw new Error('Invalid posts response');
-      }
-      return data.items
-        .filter(isMediaItem)
-        .filter(
-          (item) =>
-            item.approvalStatus === 'APPROVED' &&
-            (item.contentType.startsWith('image/') ||
-              item.contentType.startsWith('video/') ||
-              item.contentType.startsWith('audio/')),
-        )
-        .slice(0, 10);
-    },
-    staleTime: 1 * 60 * 1000,
-    gcTime: 5 * 60 * 1000,
-  });
-
-  useMediaInteractionsPrefetch(posts.map((p) => p.id));
-
-  useEffect(() => {
-    if (!selectedMedia) return;
-    const previousOverflow = document.body.style.overflow;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedMedia(null);
-    };
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [selectedMedia]);
-
-  return (
-    <section>
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div>
-          <p className="mt-0.5 text-[11.5px] text-muted-foreground">
-            Discover community stories, videos, and updates
-          </p>
-        </div>
-        <span className="shrink-0 rounded-md border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-          {posts.length > 9 ? '9+ posts' : `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}
-        </span>
-      </div>
-
-      {isLoading ? (
-        <div className="flex snap-x gap-3 overflow-x-auto pb-2">
-          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((item) => (
-            <div key={item} className="w-[240px] shrink-0 animate-pulse sm:w-[260px]">
-              <div className="aspect-[3/4] w-full rounded-lg bg-muted" />
-            </div>
-          ))}
-        </div>
-      ) : error ? (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-center">
-          <p role="status" className="text-[12px] font-medium text-red-700">
-            Posts could not be loaded. Please try again.
-          </p>
-        </div>
-      ) : posts.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center">
-          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-border">
-            <ImageIcon className="h-5 w-5 text-muted-foreground" />
-          </div>
-          <p className="text-[13px] font-semibold text-foreground">
-            No recent posts yet
-          </p>
-          <p className="mt-0.5 text-[11.5px] text-muted-foreground">
-            Be the first to share with the community
-          </p>
-        </div>
-      ) : (
-        <div
-          ref={postsCarouselRef}
-          aria-label="Recent posts"
-          className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 scroll-smooth"
-        >
-          {posts.map((post, index) => {
-            const isVideo = post.contentType.startsWith('video/');
-            const isAudio = post.contentType.startsWith('audio/');
-
-            return (
-              <article
-                key={post.id}
-                className="w-[240px] shrink-0 snap-start overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-md animate-slide-up sm:w-[260px]"
-                style={{
-                  animationDelay: `${Math.min(index, 8) * 70}ms`,
-                  animationFillMode: 'both',
-                }}
-              >
-                {isVideo ? (
-                  <div
-                    data-recent-video-card
-                    className="group relative aspect-[3/4] overflow-hidden bg-black"
-                  >
-                    <video
-                      data-post-video="true"
-                      src={post.publicUrl}
-                      playsInline
-                      preload="metadata"
-                      aria-label={post.title || 'Community video'}
-                      className="absolute inset-0 h-full w-full object-cover"
-                      onPlay={(event) => {
-                        void recordVideoView(post.id);
-                        const currentVideo = event.currentTarget;
-                        currentVideo
-                          .closest('section')
-                          ?.querySelectorAll('video')
-                          .forEach((video) => {
-                            if (video !== currentVideo) video.pause();
-                          });
-                        setPlayingVideoId(post.id);
-                        setVideoActionErrorId(null);
-                      }}
-                      onPause={() => {
-                        setPlayingVideoId((current) =>
-                          current === post.id ? null : current,
-                        );
-                      }}
-                      onEnded={() => {
-                        setPlayingVideoId((current) =>
-                          current === post.id ? null : current,
-                        );
-                      }}
-                    />
-                    <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/85" />
-
-                    <div className="pointer-events-none absolute inset-x-2 top-2 flex items-center justify-between gap-2">
-                      {post.user?.id ? (
-                        <Link
-                          href={`/dashboard/students/${post.user.id}`}
-                          aria-label={`View ${post.user.firstName} ${post.user.lastName}'s profile`}
-                          className="pointer-events-auto flex min-w-0 items-center gap-1.5 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        >
-                          {post.user.profileImageUrl ? (
-                            <Image
-                              src={post.user.profileImageUrl}
-                              alt=""
-                              width={24}
-                              height={24}
-                              className="h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-white/70"
-                            />
-                          ) : (
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/20 text-[9px] font-bold">
-                              {post.user.firstName[0]}
-                              {post.user.lastName[0]}
-                            </span>
-                          )}
-                          <span className="flex min-w-0 items-center gap-1">
-                            <span className="truncate text-[10.5px] font-semibold drop-shadow">
-                              {post.user.firstName} {post.user.lastName}
-                            </span>
-                            {post.user.hasVerifiedBadge && (
-                              <VerifiedBadge className="h-3 w-3 shrink-0" />
-                            )}
-                          </span>
-                        </Link>
-                      ) : (
-                        <span className="min-w-0 truncate text-[10.5px] font-semibold text-white drop-shadow">
-                          Selfless community
-                        </span>
-                      )}
-                      <div className="pointer-events-auto flex shrink-0 items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={(event) => {
-                            const video = event.currentTarget
-                              .closest('[data-recent-video-card]')
-                              ?.querySelector('video');
-                            if (!video) return;
-                            if (video.paused) {
-                              void video.play().catch(() => {
-                                setVideoActionErrorId(post.id);
-                              });
-                            } else {
-                              video.pause();
-                            }
-                          }}
-                          aria-label={playingVideoId === post.id ? 'Pause video' : 'Play video'}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/50 bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        >
-                          {playingVideoId === post.id ? (
-                            <Pause className="h-3.5 w-3.5" />
-                          ) : (
-                            <Play className="h-3.5 w-3.5 fill-current" />
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(event) => {
-                            const card = event.currentTarget.closest(
-                              '[data-recent-video-card]',
-                            );
-                            if (!card) return;
-                            card.querySelector('video')?.pause();
-                            setSelectedMedia(post);
-                          }}
-                          aria-label={`Watch ${post.title || 'video'} fullscreen`}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/50 bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        >
-                          <Maximize2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-
-                    {videoActionErrorId === post.id && (
-                      <p
-                        role="status"
-                        className="absolute inset-x-3 top-11 rounded-md bg-black/70 px-2 py-1 text-[10px] text-white"
-                      >
-                        Video playback or fullscreen is unavailable.
-                      </p>
-                    )}
-
-                    <div
-                      className={`pointer-events-none absolute inset-x-2.5 ${
-                        user ? 'bottom-14' : 'bottom-2.5'
-                      } text-white`}
-                    >
-                      {post.title && (
-                        <h3 className="line-clamp-2 text-[12px] font-bold leading-4 drop-shadow">
-                          {post.title}
-                        </h3>
-                      )}
-                      {post.description && (
-                        <p className="mt-1 line-clamp-2 text-[9.5px] leading-3.5 text-white/85 drop-shadow">
-                          {post.description}
-                        </p>
-                      )}
-                      <div className="mt-1.5 flex items-center gap-1.5">
-                        <p className="text-[8.5px] font-medium text-white/75">
-                          {new Date(post.createdAt).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric',
-                          })}
-                        </p>
-                        {post.category && (
-                          <>
-                            <span className="h-0.5 w-0.5 rounded-full bg-white/50" />
-                            <span className="text-[8.5px] font-medium capitalize text-white/75">
-                              {post.category}
-                            </span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                    {user && (
-                      <div className="absolute inset-x-0 bottom-0 z-10">
-                        <MediaPostInteractions
-                          mediaId={post.id}
-                          showViews
-                          viewCount={viewCounts[post.id] ?? post.viewCount ?? 0}
-                          isPostOwner={post.user?.id === user.id}
-                          showCommentInput
-                          currentUser={{
-                            id: user.id,
-                            firstName: user.firstName,
-                            lastName: user.lastName,
-                            profileImageUrl: user.profileImageUrl ?? null,
-                          }}
-                        />
-                      </div>
-                    )}
-                  </div>
-                ) : isAudio ? (
-                  <>
-                    <div className="flex aspect-video flex-col items-center justify-center gap-3 bg-navy p-3 text-white">
-                      <Music2 className="h-9 w-9 text-white/85" />
-                      <audio
-                        src={post.publicUrl}
-                        controls
-                        preload="metadata"
-                        aria-label={post.title || 'Community audio'}
-                        className="w-full"
-                      />
-                    </div>
-                    <div className="space-y-2 p-3">
-                      {post.user && (
-                        <div className="flex items-center gap-1.5">
-                          {post.user.profileImageUrl ? (
-                            <Image
-                              src={post.user.profileImageUrl}
-                              alt=""
-                              width={20}
-                              height={20}
-                              className="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-border"
-                            />
-                          ) : (
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-border text-[9px] font-bold text-foreground">
-                              {post.user.firstName[0]}
-                              {post.user.lastName[0]}
-                            </span>
-                          )}
-                          <p className="flex min-w-0 items-center gap-1 text-[11px] font-semibold text-foreground">
-                            <span className="truncate">
-                              {post.user.firstName} {post.user.lastName}
-                            </span>
-                            {post.user.hasVerifiedBadge && (
-                              <VerifiedBadge className="h-3 w-3 shrink-0" />
-                            )}
-                          </p>
-                        </div>
-                      )}
-                      {post.title && (
-                        <h3 className="line-clamp-2 text-[12.5px] font-bold leading-5 text-foreground">
-                          {post.title}
-                        </h3>
-                      )}
-                      {post.description && (
-                        <p className="line-clamp-2 text-[11px] leading-4 text-muted-foreground">
-                          {post.description}
-                        </p>
-                      )}
-                      <div className="flex items-center gap-1.5 text-[9.5px] text-muted-foreground">
-                        <time dateTime={post.createdAt}>
-                          {new Date(post.createdAt).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric',
-                          })}
-                        </time>
-                        {post.category && (
-                          <>
-                            <span className="h-0.5 w-0.5 rounded-full bg-muted" />
-                            <span className="capitalize">{post.category}</span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                    {user && (
-                      <MediaPostInteractions
-                        mediaId={post.id}
-                        showCommentInput
-                        currentUser={{
-                          id: user.id,
-                          firstName: user.firstName,
-                          lastName: user.lastName,
-                          profileImageUrl: user.profileImageUrl ?? null,
-                        }}
-                      />
-                    )}
-                  </>
-                ) : (
-                  <div className="group relative aspect-[3/4] overflow-hidden bg-[#E9EDF3]">
-                    <div className="absolute inset-0">
-                      <Image
-                        src={post.publicUrl}
-                        alt={post.title || 'Community photo'}
-                        fill
-                        sizes="(max-width: 640px) 240px, 260px"
-                        className="object-cover transition duration-300 group-hover:scale-105"
-                      />
-                      <span className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/75" />
-                    </div>
-
-                    <div className="pointer-events-none absolute inset-x-2 top-2 flex items-center justify-between gap-2">
-                      {post.user?.id ? (
-                        <Link
-                          href={`/dashboard/students/${post.user.id}`}
-                          aria-label={`View ${post.user.firstName} ${post.user.lastName}'s profile`}
-                          className="pointer-events-auto flex min-w-0 items-center gap-1.5 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        >
-                          {post.user.profileImageUrl ? (
-                            <Image
-                              src={post.user.profileImageUrl}
-                              alt=""
-                              width={24}
-                              height={24}
-                              className="h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-white/70"
-                            />
-                          ) : (
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/20 text-[9px] font-bold">
-                              {post.user.firstName[0]}
-                              {post.user.lastName[0]}
-                            </span>
-                          )}
-                          <span className="truncate text-[10.5px] font-semibold drop-shadow">
-                            {post.user.firstName} {post.user.lastName}
-                          </span>
-                        </Link>
-                      ) : (
-                        <span className="min-w-0 truncate text-[10.5px] font-semibold text-white drop-shadow">
-                          Selfless community
-                        </span>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => setSelectedMedia(post)}
-                        aria-label={`View ${post.title || 'photo'} fullscreen`}
-                        className="pointer-events-auto inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/50 bg-black/35 text-white backdrop-blur-sm transition-colors hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                      >
-                        <Maximize2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-
-                    <div
-                      className={`pointer-events-none absolute inset-x-2.5 ${
-                        user ? 'bottom-14' : 'bottom-2.5'
-                      } text-white`}
-                    >
-                      {post.title && (
-                        <h3 className="line-clamp-2 text-[12px] font-bold leading-4 drop-shadow">
-                          {post.title}
-                        </h3>
-                      )}
-                      {post.description && (
-                        <p className="mt-1 line-clamp-2 text-[9.5px] leading-3.5 text-white/85 drop-shadow">
-                          {post.description}
-                        </p>
-                      )}
-                      <div className="mt-1.5 flex items-center gap-1.5">
-                        <p className="text-[8.5px] font-medium text-white/75">
-                          {new Date(post.createdAt).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric',
-                          })}
-                        </p>
-                        {post.category && (
-                          <>
-                            <span className="h-0.5 w-0.5 rounded-full bg-white/50" />
-                            <span className="text-[8.5px] font-medium capitalize text-white/75">
-                              {post.category}
-                            </span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-
-                    {user && (
-                      <div className="absolute inset-x-0 bottom-0 z-10">
-                        <MediaPostInteractions
-                          mediaId={post.id}
-                          showCommentInput
-                          showLikes
-                          currentUser={{
-                            id: user.id,
-                            firstName: user.firstName,
-                            lastName: user.lastName,
-                            profileImageUrl: user.profileImageUrl ?? null,
-                          }}
-                        />
-                      </div>
-                    )}
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      )}
-
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
-          <Link
-            href="/dashboard/gallery"
-            className="inline-flex items-center gap-1 rounded-md bg-navy px-3 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-navy"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Create post
-          </Link>
-          {posts.length > 1 && (
-            <button
-              type="button"
-              onClick={() =>
-                postsCarouselRef.current?.scrollBy({ left: -252, behavior: 'smooth' })
-              }
-              aria-label="Show previous posts"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
-            >
-              <ChevronLeft className="h-3.5 w-3.5" />
-            </button>
-          )}
-          {posts.length > 1 && (
-            <button
-              type="button"
-              onClick={() =>
-                postsCarouselRef.current?.scrollBy({ left: 252, behavior: 'smooth' })
-              }
-              aria-label="Show next posts"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
-            >
-              <ChevronRight className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
-        <button
-          type="button"
-          onClick={() => router.push('/dashboard/gallery')}
-          className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
-        >
-          View all posts
-          <ChevronRight className="h-3.5 w-3.5" />
-        </button>
-      </div>
-
-      {selectedMedia && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedMedia.title || 'Fullscreen community media'}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-3 sm:p-6"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setSelectedMedia(null);
-          }}
-        >
-          <button
-            type="button"
-            onClick={() => setSelectedMedia(null)}
-            aria-label="Close fullscreen media"
-            className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/65 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          {selectedMedia.contentType.startsWith('video/') ? (
-            <video
-              data-post-video="true"
-              key={selectedMedia.id}
-              src={selectedMedia.publicUrl}
-              autoPlay
-              controls
-              playsInline
-              preload="auto"
-              aria-label={selectedMedia.title || 'Community video'}
-              className="h-full w-full object-contain"
-              onPlay={() => {
-                void recordVideoView(selectedMedia.id);
-              }}
-            />
-          ) : (
-            <div className="relative h-full w-full">
-              <Image
-                src={selectedMedia.publicUrl}
-                alt={selectedMedia.title || 'Community photo'}
-                fill
-                priority
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
-          )}
-        </div>
-      )}
-    </section>
   );
 }
 
@@ -1003,6 +425,208 @@ function SectionHeader({
         )}
       </div>
       {action}
+    </div>
+  );
+}
+
+/* ============================================================
+   POSTS MARQUEE — latest videos, slow auto-scroll, draggable
+============================================================ */
+
+const MARQUEE_SPEED = 0.4; // px per frame (~24px/s — slow drift)
+
+function PostsMarquee() {
+  const { data: posts = [], isLoading } = useQuery<MediaItem[]>({
+    queryKey: ['dashboard-posts-marquee'],
+    queryFn: async () => {
+      const response = await fetch('/api/media/list?limit=10');
+      if (!response.ok) throw new Error('Failed to fetch posts');
+      const data: unknown = await response.json();
+      if (!isRecord(data) || data.success !== true || !Array.isArray(data.items)) {
+        throw new Error(getResponseError(data, 'Failed'));
+      }
+      return data.items
+        .filter(isMediaItem)
+        .filter(
+          (item) =>
+            item.approvalStatus === 'APPROVED' &&
+            item.contentType.startsWith('video/'),
+        )
+        .slice(0, 10);
+    },
+    staleTime: 60 * 1000,
+    gcTime: 5 * 60 * 1000,
+  });
+
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const thumbRef = useRef<HTMLDivElement | null>(null);
+  const offsetRef = useRef(0);
+  const progressRef = useRef(0);
+  const scrollLengthRef = useRef(0);
+  const draggingRef = useRef(false);
+  const dragStartRef = useRef({ x: 0, offset: 0 });
+
+  /* Auto-scroll loop — transform-based for a seamless -50% wrap */
+  useEffect(() => {
+    let raf = 0;
+    const step = () => {
+      const track = trackRef.current;
+      if (track) {
+        if (!draggingRef.current) offsetRef.current -= MARQUEE_SPEED;
+
+        const half = track.scrollWidth / 2;
+        if (half > 0) {
+          // Normalize into [-half, 0) so the duplicated list loops seamlessly.
+          let o = offsetRef.current % half;
+          if (o > 0) o -= half;
+          if (o === 0 && offsetRef.current < 0) o = -half;
+          offsetRef.current = o;
+          track.style.transform = `translateX(${o}px)`;
+
+          // Sync the scrollbar thumb.
+          scrollLengthRef.current = half;
+          const p = Math.min(1, Math.max(0, -o / half));
+          progressRef.current = p;
+          const thumb = thumbRef.current;
+          const viewport = containerRef.current?.clientWidth ?? 0;
+          if (thumb && viewport > 0) {
+            const thumbWidth = Math.max(32, (viewport / half) * viewport);
+            thumb.style.width = `${thumbWidth}px`;
+            thumb.style.transform = `translateY(-50%) translateX(${p * (viewport - thumbWidth)}px)`;
+          }
+        }
+      }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  /* Mouse wheel scrolls the marquee horizontally */
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      offsetRef.current -= e.deltaY;
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    draggingRef.current = true;
+    dragStartRef.current = { x: e.clientX, offset: offsetRef.current };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!draggingRef.current) return;
+    offsetRef.current =
+      dragStartRef.current.offset + (e.clientX - dragStartRef.current.x);
+  };
+
+  const stopDragging = () => {
+    draggingRef.current = false;
+  };
+
+  /* Drag the scrollbar thumb to scrub through the marquee */
+  const handleThumbPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const bar = e.currentTarget.parentElement;
+    if (!bar) return;
+    const rect = bar.getBoundingClientRect();
+    const thumbWidth = e.currentTarget.offsetWidth;
+    const startX = e.clientX;
+    const startProgress = progressRef.current;
+
+    const onMove = (ev: PointerEvent) => {
+      const p = Math.min(
+        1,
+        Math.max(0, startProgress + (ev.clientX - startX) / (rect.width - thumbWidth)),
+      );
+      progressRef.current = p;
+      offsetRef.current = -p * scrollLengthRef.current;
+    };
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="overflow-hidden rounded-2xl bg-card py-3 shadow-sm">
+        <div className="flex gap-4 px-4">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div
+              key={i}
+              className="w-60 shrink-0 animate-pulse overflow-hidden rounded-xl bg-muted sm:w-64"
+            >
+              <div className="h-36 w-full bg-border sm:h-40" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (posts.length === 0) return null;
+
+  // Duplicate the list so the -50% loop is seamless.
+  const items = [...posts, ...posts];
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative cursor-grab select-none overflow-hidden rounded-2xl bg-card pb-5 pt-3 shadow-sm active:cursor-grabbing"
+      style={{ touchAction: 'pan-y' }}
+    >
+      <div
+        ref={trackRef}
+        className="flex w-max gap-4 px-4"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={stopDragging}
+        onPointerCancel={stopDragging}
+        onPointerLeave={stopDragging}
+      >
+        {items.map((post, index) => (
+          <div
+            key={`${post.id}-${index}`}
+            className="w-60 shrink-0 overflow-hidden rounded-xl bg-black sm:w-64"
+          >
+            <video
+              src={post.publicUrl}
+              muted
+              autoPlay
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={post.title || 'Community video'}
+              className="h-36 w-full object-cover sm:h-40"
+              draggable={false}
+            />
+          </div>
+        ))}
+      </div>
+      {/* Scrollbar */}
+      <div className="pointer-events-none absolute inset-x-8 bottom-2 h-3">
+        <div className="relative h-full">
+          <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-border" />
+          <div
+            ref={thumbRef}
+            role="scrollbar"
+            aria-label="Posts scroll position"
+            onPointerDown={handleThumbPointerDown}
+            className="pointer-events-auto absolute left-0 top-1/2 h-[3px] w-16 cursor-pointer rounded-full bg-gold/80 transition-colors hover:bg-gold"
+          />
+        </div>
+      </div>
     </div>
   );
 }
@@ -1049,7 +673,7 @@ function MediaLibrary() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center gap-2 rounded-lg border border-border bg-card py-12 text-[12.5px] text-muted-foreground">
+      <div className="flex items-center justify-center gap-2 rounded-2xl bg-card py-12 text-[12.5px] text-muted-foreground shadow-sm">
         <Loader2 className="h-3.5 w-3.5 animate-spin" />
         Loading reels…
       </div>
@@ -1079,7 +703,7 @@ function MediaLibrary() {
   }
 
   return (
-    <div className="mx-auto w-full overflow-hidden rounded-lg border border-border bg-card">
+    <div className="mx-auto w-full overflow-hidden rounded-2xl bg-card shadow-sm">
       <div className="mx-auto w-full bg-black">
         {current && (
           <VideoPlayer
@@ -1114,7 +738,7 @@ function MediaLibrary() {
                 }}
                 className={`flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12px] transition-colors ${
                   isCurrentVideo
-                    ? 'bg-accent font-semibold text-[#8A6328]'
+                    ? 'bg-accent font-semibold text-accent-foreground'
                     : 'text-muted-foreground hover:bg-background'
                 }`}
               >
@@ -1147,7 +771,7 @@ function DashboardLoadingSkeleton() {
     >
       <div className="w-full min-w-0 py-3 sm:py-5">
         <header className="relative overflow-hidden bg-navy text-white">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0F1B33]/92 via-navy/82 to-[#0F1B33]/95" />
+          <div className="absolute inset-0 bg-gradient-to-b from-navy/95 via-navy/80 to-navy/95" />
           <div className="relative px-4 py-5 sm:px-6 sm:py-6">
             <div className="flex items-start justify-between gap-5">
               <div className="min-w-0 flex-1 space-y-2.5">
@@ -1205,10 +829,12 @@ function SuggestedStudents({
   trending = [],
   isLoading,
   showVerified = false,
+  circular = false,
 }: {
   trending?: SocialUser[];
   isLoading?: boolean;
   showVerified?: boolean;
+  circular?: boolean;
 }) {
   const router = useRouter();
   const { data: session } = useSession();
@@ -1250,6 +876,106 @@ function SuggestedStudents({
         {sortedTrending.map((user) => {
           const initials = `${user.firstName[0] ?? ''}${user.lastName[0] ?? ''}`.toUpperCase();
           const isSelf = user.id === currentUserId;
+          const centerName =
+            (user.role === 'super_admin'
+              ? user.previousTechCenter ?? user.techCenter
+              : user.techCenter)?.name ?? null;
+          const roleLabel = getTrendingRoleLabel(user.role);
+
+          if (circular) {
+            return (
+              <article
+                key={user.id}
+                className="flex w-[190px] shrink-0 flex-col items-center rounded-lg border border-border bg-card px-4 pb-4 pt-5 text-center shadow-sm transition-colors hover:border-gold/50 sm:w-[210px]"
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    router.push(`/dashboard/students/${user.id}`)
+                  }
+                  className="group relative"
+                  aria-label={`View ${user.firstName} ${user.lastName}'s profile`}
+                >
+                  <div className="h-40 w-40 overflow-hidden rounded-full bg-navy transition-transform duration-300 group-hover:scale-105 sm:h-44 sm:w-44">
+                    {user.profileImageUrl ? (
+                      <Image
+                        src={user.profileImageUrl}
+                        alt={`${user.firstName} ${user.lastName}`}
+                        width={176}
+                        height={176}
+                        sizes="176px"
+                        className="h-full w-full object-cover object-[center_20%]"
+                        quality={95}
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center">
+                        <span className="text-2xl font-bold text-white/90">
+                          {initials}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </button>
+
+                <div className="mt-3 flex items-center justify-center gap-1">
+                  <p className="truncate text-[13px] font-bold leading-tight text-foreground">
+                    {user.firstName} {user.lastName}
+                  </p>
+                  {(showVerified || user.hasVerifiedBadge) && (
+                    <VerifiedBadge className="h-3.5 w-3.5 shrink-0" />
+                  )}
+                </div>
+
+                <p className="mt-0.5 flex items-center justify-center gap-1 truncate text-[10.5px] text-muted-foreground">
+                  {centerName && <span className="truncate">{centerName}</span>}
+                  {centerName && roleLabel && (
+                    <span className="shrink-0 text-muted-foreground/60">•</span>
+                  )}
+                  {roleLabel && <span className="shrink-0">{roleLabel}</span>}
+                </p>
+
+                <p className="mt-2 text-[10px] tabular-nums text-muted-foreground">
+                  <span className="font-semibold text-foreground">
+                    {user.followersCount}
+                  </span>{' '}
+                  followers ·{' '}
+                  <span className="font-semibold text-foreground">
+                    {user.likesReceivedCount}
+                  </span>{' '}
+                  likes
+                </p>
+
+                <div className="mt-3 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                  {!isSelf && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        router.push(`/dashboard/messages?userId=${user.id}`)
+                      }
+                      className="text-[10.5px] font-semibold text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline"
+                      aria-label={`Message ${user.firstName} ${user.lastName}`}
+                    >
+                      Message
+                    </button>
+                  )}
+                  {!isSelf && (
+                    <SocialActions
+                      userId={user.id}
+                      currentUserId={currentUserId}
+                      isFollowing={user.isFollowing}
+                      isLiked={user.isLiked}
+                      pageAdapters={DASHBOARD_TRENDING_ADAPTERS}
+                      size="xs"
+                      variant="text"
+                      allowUnfollow={false}
+                      allowUnlike={true}
+                      className="!flex-nowrap shrink-0 justify-center gap-2"
+                    />
+                  )}
+                </div>
+              </article>
+            );
+          }
 
           return (
             <article
@@ -1376,12 +1102,6 @@ function SuggestedStudents({
         })}
       </div>
 
-      {sortedTrending.length > 3 && (
-        <div className="mt-2 flex items-center justify-center gap-1.5 text-[10.5px] text-muted-foreground">
-          <span className="uppercase tracking-wide">Scroll to discover more</span>
-          <ChevronRight className="h-3 w-3" />
-        </div>
-      )}
     </div>
   );
 }
@@ -1456,7 +1176,7 @@ function RecentSocialActivity({
   }
 
   return (
-    <ul className="max-h-[328px] divide-y divide-border overflow-y-auto rounded-lg border border-border bg-card">
+    <ul className="max-h-[328px] divide-y divide-border overflow-y-auto rounded-xl bg-card shadow-sm">
       {events.map((event) => {
         const initials = `${event.user.firstName[0] ?? ''}${event.user.lastName[0] ?? ''}`.toUpperCase();
         const isLike = event.kind === 'like';
@@ -1602,7 +1322,7 @@ function TechCenterActivity({
 
   if (isLoading) {
     return (
-      <div className="rounded-lg border border-border bg-card p-3">
+      <div className="rounded-xl bg-card p-3 shadow-sm">
         <div className="space-y-1.5">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="flex items-center gap-2.5">
@@ -1633,7 +1353,7 @@ function TechCenterActivity({
   }
 
   return (
-    <ul className="max-h-[400px] divide-y divide-border overflow-y-auto rounded-lg border border-border bg-card">
+    <ul className="max-h-[400px] divide-y divide-border overflow-y-auto rounded-xl bg-card shadow-sm">
       {activities.map((activity) => {
         const initials = `${activity.user.firstName[0] ?? ''}${activity.user.lastName[0] ?? ''}`.toUpperCase();
 
@@ -1866,8 +1586,8 @@ export default function DashboardPage() {
     const isChristmas = month === 11 && day >= 1 && day <= 25;
     const isNewYear =
       (month === 11 && day >= 26) || (month === 0 && day <= 15);
-    if (isNewYear) return '🎉 Happy New Year Season! 🎉';
-    if (isChristmas) return '🎄 Happy Christmas Season! 🎄';
+    if (isNewYear) return 'Happy New Year — fresh starts ahead';
+    if (isChristmas) return 'Happy Christmas — season greetings';
     return null;
   })();
 
@@ -1929,115 +1649,21 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen w-full min-w-0 bg-background text-foreground">
       <div className="w-full min-w-0 py-2 sm:py-3">
-        <WhatsNewBanner />
         {/* ============================================================
             HERO — full featured with globe, status bar, clock, stats
         ============================================================ */}
         <header className="relative overflow-hidden text-white" style={{
-          background: 'linear-gradient(135deg, #0a1f1a 0%, #1a4d3a 15%, #2d6b52 30%, #0f2b1f 45%, #1a3a2e 60%, #0d2416 75%, #1b4a35 90%, #0a1f1a 100%)'
+          background: 'linear-gradient(135deg, #0D182C 0%, #12203B 45%, #1A2D49 80%, #0D182C 100%)'
         }}>
-          {/* Vibrant Christmas ornament pattern background */}
-          <div className="absolute inset-0 opacity-35" style={{
-            backgroundImage: `
-              radial-gradient(circle at 15% 20%, rgba(220, 20, 60, 0.5) 3px, transparent 3px),
-              radial-gradient(circle at 85% 15%, rgba(255, 215, 0, 0.5) 3px, transparent 3px),
-              radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.5) 3px, transparent 3px),
-              radial-gradient(circle at 90% 70%, rgba(220, 20, 60, 0.5) 3px, transparent 3px),
-              radial-gradient(circle at 50% 30%, rgba(192, 192, 192, 0.4) 2px, transparent 2px),
-              radial-gradient(circle at 30% 50%, rgba(255, 215, 0, 0.5) 3px, transparent 3px),
-              radial-gradient(circle at 70% 90%, rgba(220, 20, 60, 0.5) 3px, transparent 3px),
-              radial-gradient(circle at 10% 60%, rgba(192, 192, 192, 0.4) 2px, transparent 2px),
-              radial-gradient(circle at 75% 45%, rgba(255, 215, 0, 0.5) 3px, transparent 3px),
-              radial-gradient(circle at 40% 70%, rgba(220, 20, 60, 0.5) 3px, transparent 3px)
-            `,
-            backgroundSize: '200px 150px, 250px 180px, 220px 160px, 240px 170px, 180px 140px, 210px 155px, 230px 165px, 190px 150px, 260px 190px, 200px 160px'
-          }} />
-
-          {/* Holly and festive elements scattered background */}
-          <div className="absolute inset-0 opacity-25" style={{
-            backgroundImage: `
-              repeating-linear-gradient(
-                90deg,
-                transparent 0px,
-                transparent 100px,
-                rgba(220, 20, 60, 0.3) 100px,
-                rgba(220, 20, 60, 0.3) 101px
-              ),
-              repeating-linear-gradient(
-                0deg,
-                transparent 0px,
-                transparent 80px,
-                rgba(34, 139, 34, 0.3) 80px,
-                rgba(34, 139, 34, 0.3) 81px
-              )
-            `
-          }} />
-
-          {/* Snowfall effect */}
-          <div className="absolute top-0 left-0 w-full h-full opacity-15">
-            <div className="absolute w-2 h-2 bg-card rounded-full" style={{ top: '10%', left: '5%', animation: 'fall 8s infinite' }}></div>
-            <div className="absolute w-1.5 h-1.5 bg-card rounded-full" style={{ top: '15%', left: '15%', animation: 'fall 10s infinite 2s' }}></div>
-            <div className="absolute w-2 h-2 bg-card rounded-full" style={{ top: '20%', left: '25%', animation: 'fall 12s infinite 1s' }}></div>
-            <div className="absolute w-1.5 h-1.5 bg-card rounded-full" style={{ top: '10%', left: '35%', animation: 'fall 11s infinite 3s' }}></div>
-            <div className="absolute w-2 h-2 bg-card rounded-full" style={{ top: '15%', left: '45%', animation: 'fall 9s infinite 1.5s' }}></div>
-            <div className="absolute w-1.5 h-1.5 bg-card rounded-full" style={{ top: '20%', left: '55%', animation: 'fall 13s infinite 2.5s' }}></div>
-            <div className="absolute w-2 h-2 bg-card rounded-full" style={{ top: '10%', left: '65%', animation: 'fall 10s infinite' }}></div>
-            <div className="absolute w-1.5 h-1.5 bg-card rounded-full" style={{ top: '15%', left: '75%', animation: 'fall 11s infinite 1.5s' }}></div>
-            <div className="absolute w-2 h-2 bg-card rounded-full" style={{ top: '20%', left: '85%', animation: 'fall 12s infinite 2s' }}></div>
-            <div className="absolute w-1.5 h-1.5 bg-card rounded-full" style={{ top: '10%', left: '95%', animation: 'fall 9s infinite 3s' }}></div>
+          {/* Premium navy backdrop */}
+          <div aria-hidden="true" className="absolute inset-0">
+            <div className="absolute inset-0" style={{
+              background: 'radial-gradient(ellipse 55% 50% at 78% 12%, rgba(232,163,61,0.18), transparent 70%)',
+            }} />
+            <div className="absolute inset-0" style={{
+              background: 'radial-gradient(ellipse 45% 45% at 12% 85%, rgba(26,45,73,0.55), transparent 70%)',
+            }} />
           </div>
-
-          {/* Large festive Christmas Trees - Multiple positioned around */}
-          <div className="absolute top-8 left-12 text-7xl opacity-30 animate-bounce" style={{ animationDuration: '3s' }}>🎄</div>
-          <div className="absolute top-6 left-56 text-6xl opacity-25 animate-bounce" style={{ animationDuration: '3.5s' }}>🎄</div>
-          <div className="absolute top-20 right-32 text-7xl opacity-28 animate-bounce" style={{ animationDuration: '2.8s' }}>🎄</div>
-          <div className="absolute top-12 right-56 text-5xl opacity-20 animate-bounce" style={{ animationDuration: '3.2s' }}>🎄</div>
-          <div className="absolute bottom-16 left-20 text-7xl opacity-30 animate-bounce" style={{ animationDuration: '3.3s' }}>🎄</div>
-          <div className="absolute bottom-20 left-1/3 text-6xl opacity-25 animate-bounce" style={{ animationDuration: '2.9s' }}>🎄</div>
-          <div className="absolute bottom-20 right-16 text-7xl opacity-28 animate-bounce" style={{ animationDuration: '2.5s' }}>🎄</div>
-          <div className="absolute bottom-10 right-1/3 text-6xl opacity-22 animate-bounce" style={{ animationDuration: '3.4s' }}>🎄</div>
-
-          {/* Snowmen and Santa - positioned around */}
-          <div className="absolute top-20 left-1/4 text-6xl opacity-25" style={{ animation: 'pulse 4s infinite' }}>⛄</div>
-          <div className="absolute bottom-24 left-1/2 text-6xl opacity-28" style={{ animation: 'pulse 4.5s infinite' }}>⛄</div>
-          <div className="absolute top-24 right-1/4 text-6xl opacity-26" style={{ animation: 'bounce 2.5s infinite' }}>🎅</div>
-
-          {/* Stars and other decorations */}
-          <div className="absolute top-12 right-20 text-5xl opacity-25" style={{ animation: 'pulse 3s infinite' }}>⭐</div>
-          <div className="absolute top-1/3 left-1/4 text-5xl opacity-20">🎁</div>
-          <div className="absolute top-1/4 right-1/4 text-4xl opacity-18">🔔</div>
-          <div className="absolute bottom-1/3 right-1/3 text-4xl opacity-18">❄️</div>
-          <div className="absolute top-2/3 left-1/5 text-4xl opacity-15">🔴</div>
-          <div className="absolute top-1/2 right-1/5 text-4xl opacity-15">🟢</div>
-
-          {/* Spinning globe accents — kept, subtler */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[5] overflow-hidden"
-          >
-            <div className="absolute -right-28 -top-28 h-[520px] w-[520px] opacity-35">
-              <SpinningGlobe />
-            </div>
-            <div className="absolute -bottom-32 -left-24 h-[460px] w-[460px] opacity-20">
-              <SpinningGlobe />
-            </div>
-          </div>
-
-          <style>{`
-            @keyframes fall {
-              0% {
-                transform: translateY(-100vh) translateX(0);
-                opacity: 0.8;
-              }
-              90% {
-                opacity: 0.8;
-              }
-              100% {
-                transform: translateY(100vh) translateX(100px);
-                opacity: 0;
-              }
-            }
-          `}</style>
 
           <div className="relative z-10">
             {/* Status Bar — kept, tightened */}
@@ -2074,7 +1700,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Profile + Stats */}
-            <div className="px-4 py-3 sm:px-6 sm:py-4">
+            <div className="px-4 pb-4 pt-2 sm:px-6 sm:pb-5">
               <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.7fr)] md:items-start md:gap-6">
                 <div className="min-w-0">
                   <div className="flex items-start gap-3">
@@ -2106,14 +1732,14 @@ export default function DashboardPage() {
                       <h1 className="mt-0.5 flex animate-slide-up items-center gap-1.5 text-[18px] font-bold leading-tight tracking-tight text-white sm:text-[21px] [animation-delay:180ms] [animation-fill-mode:both]">
                         <span>
                           {userName}
-                          <span className="text-[#E6C779]">.</span>
+                          <span className="text-gold">.</span>
                         </span>
                         {user?.hasVerifiedBadge && (
                           <VerifiedBadge className="h-4 w-4 shrink-0" />
                         )}
                       </h1>
                       {festiveMessage && (
-                        <p className="mt-1 animate-fade-in text-[12px] font-semibold tracking-wide text-[#E6C779] [animation-delay:280ms] [animation-fill-mode:both] [text-shadow:0_0_14px_rgba(230,199,121,0.4)]">
+                        <p className="mt-1 animate-fade-in text-[12px] font-semibold tracking-wide text-gold [animation-delay:280ms] [animation-fill-mode:both] [text-shadow:0_0_14px_rgba(230,199,121,0.4)]">
                           {festiveMessage}
                         </p>
                       )}
@@ -2159,7 +1785,7 @@ export default function DashboardPage() {
                             {label}
                           </span>
                         </div>
-                        <span className="text-[13px] font-bold tabular-nums text-[#E6C779] sm:text-[14px]">
+                        <span className="text-[13px] font-bold tabular-nums text-gold sm:text-[14px]">
                           {value}
                         </span>
                       </div>
@@ -2175,7 +1801,21 @@ export default function DashboardPage() {
             MAIN CONTENT
         ============================================================ */}
         <div className="mt-4 space-y-6 px-4 sm:px-6">
-          <RecentPostsSection />
+          <section>
+            <SectionHeader
+              label="Posts"
+              action={
+                <Link
+                  href="/dashboard/gallery"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  9+ posts
+                  <ChevronRight className="h-3 w-3" />
+                </Link>
+              }
+            />
+            <PostsMarquee />
+          </section>
 
           {(!socialSummary || directorProfiles.length > 0) && (
             <section>
@@ -2188,7 +1828,7 @@ export default function DashboardPage() {
           )}
 
           {discoverStudents.length > 0 && (
-            <section>
+            <section className="relative z-10 -mt-8">
               <SectionHeader label="Discover students" />
               <DiscoverStudents
                 students={discoverStudents}
@@ -2214,6 +1854,7 @@ export default function DashboardPage() {
             <SuggestedStudents
               trending={trendingProfiles}
               isLoading={!socialSummary}
+              circular
             />
           </section>
 
@@ -2259,9 +1900,9 @@ export default function DashboardPage() {
                   key={`${link.label}-${link.path}`}
                   type="button"
                   onClick={() => router.push(link.path)}
-                  className="group flex flex-col items-center gap-1.5 rounded-lg border border-border bg-card p-3 text-center transition-colors hover:border-gold hover:bg-accent"
+                  className="group flex flex-col items-center gap-1.5 rounded-xl bg-card p-3 text-center shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:shadow-md"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-md bg-navy text-white transition-colors group-hover:bg-gold">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white transition-colors group-hover:bg-gold">
                     {link.icon}
                   </span>
                   <span className="text-[12px] font-semibold leading-tight text-foreground">
@@ -2278,9 +1919,9 @@ export default function DashboardPage() {
           {/* Action Needed */}
           {user?.role === 'admin' && (
             <section>
-              <div className="flex flex-col gap-3 rounded-lg border border-border border-l-2 border-l-gold bg-accent p-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-xl border-l-[3px] border-l-gold bg-accent p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#8A6328]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-accent-foreground">
                     Action needed
                   </p>
                   <h3 className="mt-0.5 text-[13px] font-semibold text-foreground">
@@ -2324,7 +1965,7 @@ export default function DashboardPage() {
                     {centerAdmins.map((admin) => (
                       <div
                         key={admin.id}
-                        className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5"
+                        className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1.5 shadow-sm transition-shadow hover:shadow-md"
                       >
                         {admin.profileImageUrl ? (
                           <Image
@@ -2372,7 +2013,7 @@ export default function DashboardPage() {
                     {tutors.map((tutor: Tutor) => (
                       <div
                         key={tutor.id}
-                        className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5"
+                        className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1.5 shadow-sm transition-shadow hover:shadow-md"
                       >
                         {tutor.profileImageUrl ? (
                           <Image
@@ -2403,19 +2044,19 @@ export default function DashboardPage() {
             <section>
               <SectionHeader label={isTeacher ? 'Your students' : 'Your tutor(s)'} />
               {loadingAssignment ? (
-                <div className="rounded-lg border border-border bg-card p-3.5">
+                <div className="rounded-xl bg-card p-3.5 shadow-sm">
                   <div className="h-3.5 w-40 animate-pulse rounded bg-muted" />
                 </div>
               ) : isTeacher ? (
                 studentCount > 0 ? (
-                  <div className="rounded-lg border border-border bg-card p-3.5">
+                  <div className="rounded-xl bg-card p-3.5 shadow-sm">
                     <p className="text-[13px] font-semibold text-foreground">
                       {studentCount} student{studentCount > 1 ? 's' : ''} under
                       your mentorship
                     </p>
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-border bg-card p-3.5">
+                  <div className="rounded-xl bg-card p-3.5 shadow-sm">
                     <p className="text-[13px] font-semibold text-foreground">
                       No students assigned yet
                     </p>
@@ -2425,7 +2066,7 @@ export default function DashboardPage() {
                   </div>
                 )
               ) : tutorInfo ? (
-                <div className="rounded-lg border border-border bg-card p-3.5">
+                <div className="rounded-xl bg-card p-3.5 shadow-sm">
                   <div className="flex items-center gap-2.5">
                     {tutorInfo.profileImageUrl ? (
                       <Image
@@ -2452,7 +2093,7 @@ export default function DashboardPage() {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-lg border border-border bg-card p-3.5">
+                <div className="rounded-xl bg-card p-3.5 shadow-sm">
                   <p className="text-[13px] font-semibold text-foreground">
                     Not assigned to a tutor yet
                   </p>

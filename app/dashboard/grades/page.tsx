@@ -277,9 +277,9 @@ export default function MyGradesPage() {
       A: 'border-[#BFD9C7] bg-[#EEF7F0] text-[#2F6840]',
       'A-': 'border-[#BFD9C7] bg-[#EEF7F0] text-[#2F6840]',
 
-      'B+': 'border-[#C7D5E5] bg-[#EEF3F8] text-[#315A82]',
-      B: 'border-[#C7D5E5] bg-[#EEF3F8] text-[#315A82]',
-      'B-': 'border-[#C7D5E5] bg-[#EEF3F8] text-[#315A82]',
+      'B+': 'border-[#C7D5E5] bg-muted text-[#315A82]',
+      B: 'border-[#C7D5E5] bg-muted text-[#315A82]',
+      'B-': 'border-[#C7D5E5] bg-muted text-[#315A82]',
 
       'C+': 'border-[#E4D7AE] bg-[#FBF7E9] text-[#806322]',
       C: 'border-[#E4D7AE] bg-[#FBF7E9] text-[#806322]',
@@ -295,7 +295,7 @@ export default function MyGradesPage() {
 
     return (
       colors[gradeLetter] ||
-      'border-border bg-[#F5F6F7] text-[#526075]'
+      'border-border bg-[#F5F6F7] text-muted-foreground'
     );
   };
 
@@ -383,7 +383,7 @@ export default function MyGradesPage() {
             <button
               type="button"
               onClick={() => router.back()}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-[#526075] shadow-sm transition-all hover:border-[#C7CCD4] hover:bg-[#F3F5F7] hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-all hover:border-[#C7CCD4] hover:bg-[#F3F5F7] hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
               aria-label="Go back"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -433,7 +433,7 @@ export default function MyGradesPage() {
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF3F8]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-muted">
                 <Award className="h-5 w-5 text-[#315A82]" />
               </div>
             </div>
@@ -479,7 +479,7 @@ export default function MyGradesPage() {
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF3F8]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-muted">
                 <TrendingUp className="h-5 w-5 text-[#315A82]" />
               </div>
             </div>
@@ -492,7 +492,7 @@ export default function MyGradesPage() {
         <section className="mb-6 rounded-2xl border border-border bg-card p-4 shadow-[0_6px_24px_rgba(18,32,59,0.035)] sm:mb-7 sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-4">
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF3F8]">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted">
                 <Calendar className="h-4 w-4 text-[#315A82]" />
               </div>
 
@@ -506,7 +506,7 @@ export default function MyGradesPage() {
               </div>
             </div>
 
-            <div className="shrink-0 rounded-full bg-[#F3F5F7] px-3 py-1.5 text-xs font-semibold text-[#526075]">
+            <div className="shrink-0 rounded-full bg-[#F3F5F7] px-3 py-1.5 text-xs font-semibold text-muted-foreground">
               Week {selectedWeek}
             </div>
           </div>
@@ -528,7 +528,7 @@ export default function MyGradesPage() {
                   className={`relative inline-flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-2 py-2.5 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-navy/10 sm:flex-row sm:gap-1.5 sm:px-3.5 ${
                     isActive
                       ? 'border-navy bg-navy text-white shadow-sm'
-                      : 'border-border bg-card text-[#526075] hover:border-[#B8BEC7] hover:bg-background hover:text-foreground'
+                      : 'border-border bg-card text-muted-foreground hover:border-[#B8BEC7] hover:bg-background hover:text-foreground'
                   }`}
                 >
                   <span className="whitespace-nowrap">W{week}</span>
@@ -717,7 +717,7 @@ export default function MyGradesPage() {
                 </p>
               </div>
 
-              <div className="shrink-0 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-[#526075]">
+              <div className="shrink-0 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground">
                 {filteredGrades.length}{' '}
                 {filteredGrades.length === 1 ? 'grade' : 'grades'}
               </div>
@@ -781,7 +781,7 @@ export default function MyGradesPage() {
 
                         <span>
                           Graded by{' '}
-                          <span className="font-medium text-[#526075]">
+                          <span className="font-medium text-muted-foreground">
                             {grade.teacher.firstName}{' '}
                             {grade.teacher.lastName}
                           </span>
@@ -860,7 +860,7 @@ export default function MyGradesPage() {
             <div className="px-5 py-12 text-center">
               <BookOpen className="mx-auto h-8 w-8 text-muted-foreground" />
 
-              <p className="mt-3 text-sm font-medium text-[#526075]">
+              <p className="mt-3 text-sm font-medium text-muted-foreground">
                 No courses available
               </p>
             </div>

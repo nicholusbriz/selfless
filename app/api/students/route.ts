@@ -189,6 +189,14 @@ export async function GET(request: Request) {
       });
     }
 
+    // Newest students who have a profile image
+    if (sortBy === 'newestWithImage') {
+      filters.push(
+        { profileImageUrl: { not: null } },
+        { profileImageUrl: { not: '' } },
+      );
+    }
+
     if (category === 'trending') {
       filters.push(
         { profileImageUrl: { not: null } },
@@ -198,7 +206,7 @@ export async function GET(request: Request) {
     }
 
     const orderBy: Prisma.UserOrderByWithRelationInput[] =
-      sortBy === 'newest'
+      sortBy === 'newest' || sortBy === 'newestWithImage'
         ? [{ createdAt: 'desc' }, { id: 'asc' }]
         : sortBy === 'active'
           ? [{ isActive: 'desc' }, { lastName: 'asc' }, { firstName: 'asc' }, { id: 'asc' }]
@@ -316,7 +324,13 @@ export async function GET(request: Request) {
           isLiked: stats.isLiked,
         };
       })
-      .sort(popularityComparator);
+      // Newest sorts keep the DB order (createdAt desc); everything else
+      // is re-ranked by the popularity comparator below.
+      .sort((a, b) =>
+        sortBy === 'newest' || sortBy === 'newestWithImage'
+          ? new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          : popularityComparator(a, b),
+      );
 
     // -------- 5. Group the ranked directory by tech center --------
     // Verified users always rank first inside each group; each section

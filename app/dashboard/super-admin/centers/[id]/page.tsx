@@ -75,7 +75,7 @@ export default function TechCenterDetailPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-[#E1E5EA] bg-card shadow-sm">
+          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
             <div className="border-b border-border p-5 sm:p-6">
               <div className="animate-pulse space-y-3">
                 <div className="h-6 w-64 rounded bg-muted" />
@@ -126,7 +126,7 @@ export default function TechCenterDetailPage() {
     return (
       <div className="min-h-screen bg-muted px-4 py-10 sm:px-6">
         <div className="flex min-h-[70vh] items-center justify-center">
-          <div className="w-full max-w-md rounded-xl border border-[#E1E5EA] bg-card p-7 text-center shadow-sm">
+          <div className="w-full max-w-md rounded-xl border border-border bg-card p-7 text-center shadow-sm">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#FEF2F0]">
               <AlertTriangle className="h-7 w-7 text-destructive" />
             </div>
@@ -159,7 +159,7 @@ export default function TechCenterDetailPage() {
     return (
       <div className="min-h-screen bg-muted px-4 py-10 sm:px-6">
         <div className="flex min-h-[70vh] items-center justify-center">
-          <div className="w-full max-w-md rounded-xl border border-[#E1E5EA] bg-card p-7 text-center shadow-sm">
+          <div className="w-full max-w-md rounded-xl border border-border bg-card p-7 text-center shadow-sm">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#F4F6F8]">
               <Building2 className="h-7 w-7 text-muted-foreground" />
             </div>
@@ -204,12 +204,12 @@ export default function TechCenterDetailPage() {
             <button
               onClick={() => router.back()}
               aria-label="Go back"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE1E7] bg-card text-muted-foreground shadow-sm transition-colors hover:border-[#C8CFD8] hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:border-[#C8CFD8] hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
 
-            <div className="mx-1 hidden h-7 w-px bg-[#DCE1E7] sm:block" />
+            <div className="mx-1 hidden h-7 w-px bg-border sm:block" />
 
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D9DEE5] bg-card">
@@ -240,7 +240,7 @@ export default function TechCenterDetailPage() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="overflow-hidden rounded-xl border border-[#E1E5EA] bg-card shadow-sm"
+          className="overflow-hidden rounded-xl border border-border bg-card shadow-sm"
         >
           {/* Card header */}
 
@@ -289,7 +289,7 @@ export default function TechCenterDetailPage() {
                       `/dashboard/super-admin/centers/${techCenter.id}/edit`
                     )
                   }
-                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#DCE1E7] bg-card px-3 text-sm font-medium text-[#475467] transition-colors hover:border-[#C8CFD8] hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-medium text-[#475467] transition-colors hover:border-[#C8CFD8] hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-navy/10"
                   title="Edit tech center"
                 >
                   <Edit className="h-4 w-4" />
@@ -437,7 +437,7 @@ export default function TechCenterDetailPage() {
 
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
 
-                <div className="rounded-lg border border-border bg-[#FAFBFC] p-4">
+                <div className="rounded-lg border border-border bg-muted p-4">
                   <div className="mb-3 flex items-center gap-2">
                     <Users className="h-4 w-4 text-foreground" />
                     <p className="text-xs font-medium text-muted-foreground">
@@ -452,7 +452,7 @@ export default function TechCenterDetailPage() {
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-border bg-[#FAFBFC] p-4">
+                <div className="rounded-lg border border-border bg-muted p-4">
                   <div className="mb-3 flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-foreground" />
                     <p className="text-xs font-medium text-muted-foreground">
@@ -467,7 +467,7 @@ export default function TechCenterDetailPage() {
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-border bg-[#FAFBFC] p-4">
+                <div className="rounded-lg border border-border bg-muted p-4">
                   <div className="mb-3 flex items-center gap-2">
                     <Check className="h-4 w-4 text-chart-3" />
                     <p className="text-xs font-medium text-muted-foreground">
@@ -486,7 +486,7 @@ export default function TechCenterDetailPage() {
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-border bg-[#FAFBFC] p-4">
+                <div className="rounded-lg border border-border bg-muted p-4">
                   <div className="mb-3 flex items-center gap-2">
                     <Building2 className="h-4 w-4 text-foreground" />
                     <p className="text-xs font-medium text-muted-foreground">
@@ -540,7 +540,7 @@ export default function TechCenterDetailPage() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
               transition={{ duration: 0.18 }}
-              className="w-full max-w-md overflow-hidden rounded-xl border border-[#E1E5EA] bg-card shadow-xl"
+              className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="p-5 sm:p-6">
@@ -576,7 +576,7 @@ export default function TechCenterDetailPage() {
 
                   <button
                     onClick={() => setShowDeleteDialog(false)}
-                    className="rounded-lg border border-[#DCE1E7] bg-card px-4 py-2.5 text-sm font-medium text-[#475467] transition-colors hover:bg-muted focus:outline-none focus:ring-2 focus:ring-navy/10"
+                    className="rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-[#475467] transition-colors hover:bg-muted focus:outline-none focus:ring-2 focus:ring-navy/10"
                   >
                     Cancel
                   </button>

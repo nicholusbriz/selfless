@@ -104,7 +104,7 @@ export default function HelpPage() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#111827]">
+    <div className="min-h-screen bg-background text-[#111827]">
       <main>
         {/* =====================================================
             SINGLE SECTION

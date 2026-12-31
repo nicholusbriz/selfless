@@ -42,7 +42,7 @@ const BODY = "#111827";
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#111827]">
+    <div className="min-h-screen bg-background text-[#111827]">
       <main>
         {/* =====================================================
             SINGLE SECTION
@@ -116,7 +116,7 @@ export default function TermsPage() {
               <Link
                 href="/help"
                 className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-lg px-5 py-3 text-[13px] font-bold transition-opacity hover:opacity-80"
-                style={{ backgroundColor: INK, color: "#F7F6F2" }}
+                style={{ backgroundColor: INK, color: "var(--background)" }}
               >
                 Visit Help
 

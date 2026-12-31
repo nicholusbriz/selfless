@@ -375,7 +375,7 @@ function TickerStrip({
                             {initials}
                           </span>
                         )}
-                        <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border border-[#0D182C] bg-[#22C55E]" />
+                        <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border border-navy-deep bg-[#22C55E]" />
                       </span>
 
                       <span className="flex min-w-0 flex-col leading-tight">
@@ -441,7 +441,7 @@ function NavLink({ item, active }: { item: { label: string; href: string }; acti
     <Link
       href={item.href}
       aria-current={active ? "page" : undefined}
-      className="group relative shrink-0 whitespace-nowrap px-2.5 py-1.5 text-[12.5px] font-semibold outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#E8A33D] motion-reduce:transition-none lg:py-2.5 xl:px-4 xl:text-[14px]"
+      className="group relative shrink-0 whitespace-nowrap px-2.5 py-1.5 text-[12.5px] font-semibold outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brass-light motion-reduce:transition-none lg:py-2.5 xl:px-4 xl:text-[14px]"
       style={{ color: active ? COLORS.brassLight : "rgba(255,255,255,0.95)" }}
     >
       <span className="relative group-hover:text-white group-hover:transition-colors">{item.label}</span>
@@ -546,7 +546,7 @@ function StatusIcons({
         style={{ color: "rgba(255,255,255,0.78)" }}
       >
         <MessageSquare size={size} strokeWidth={2.2} />
-        {renderBadge(unreadMessageCount || 0, "#55705B")}
+        {renderBadge(unreadMessageCount || 0, "var(--chart-3)")}
       </Link>
 
       {/* Announcements */}
@@ -639,7 +639,7 @@ function DashboardDropdown({ user, variant = "desktop" }: { user: any; variant?:
                       key={`${link.href}-${link.label}`}
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="truncate rounded-md px-2 py-1.5 text-[12.5px] font-medium transition-colors hover:bg-[#12203B]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E]"
+                      className="truncate rounded-md px-2 py-1.5 text-[12.5px] font-medium transition-colors hover:bg-deep-navy/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
                       style={{ color: COLORS.navy }}
                     >
                       {link.label}
@@ -711,7 +711,7 @@ function DashboardDropdown({ user, variant = "desktop" }: { user: any; variant?:
                     key={`${link.href}-${link.label}`}
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="truncate rounded-md px-2 py-1.5 text-[12.5px] font-medium transition-colors hover:bg-[#12203B]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B98A3E]"
+                    className="truncate rounded-md px-2 py-1.5 text-[12.5px] font-medium transition-colors hover:bg-deep-navy/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
                     style={{ color: COLORS.navy }}
                   >
                     {link.label}

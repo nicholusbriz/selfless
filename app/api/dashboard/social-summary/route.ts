@@ -142,6 +142,20 @@ export async function GET(request: Request) {
       });
 
       const userIds = users.map((u) => u.id);
+
+      // Students who have submitted their enrolled course units
+      // (any non-dropped StudentCourse enrollment).
+      const enrollments = await prisma.studentCourse.findMany({
+        where: {
+          studentId: { in: userIds },
+          status: { not: 'DROPPED' },
+        },
+        select: { studentId: true },
+      });
+      const enrolledStudentIds = new Set(
+        enrollments.map((e) => e.studentId),
+      );
+
       const previousTechCenterIds = Array.from(
         new Set(
           users
@@ -173,35 +187,43 @@ export async function GET(request: Request) {
             ...stats,
           };
         })
-        .filter((u) =>
-          u.followersCount > 0 ||
-          u.likesReceivedCount > 0 ||
-          (u.role?.name === 'super_admin' || u.role?.name === 'admin' || u.role?.name === 'teacher')
-        )
-        .sort((a, b) => {
-          // Tier 0: verified WITH a real profile image — always first
-          // Tier 1: anyone else with a profile image
-          // Tier 2: no profile image — always at the back
-          const aHasImg = Boolean(a.profileImageUrl?.trim());
-          const bHasImg = Boolean(b.profileImageUrl?.trim());
-          const aTier = a.hasVerifiedBadge && aHasImg ? 0 : aHasImg ? 1 : 2;
-          const bTier = b.hasVerifiedBadge && bHasImg ? 0 : bHasImg ? 1 : 2;
-          if (aTier !== bTier) return aTier - bTier;
+        // Only students who have submitted their enrolled course units.
+        // Super admins are kept so the directors section still has data;
+        // the client splits them out of the student profiles list.
+        .filter(
+          (u) =>
+            u.role?.name === 'super_admin' ||
+            (u.role?.name === 'student' && enrolledStudentIds.has(u.id)),
+        );
+
+      /* Original trending sort disabled — ordering now follows
+         enrollment/query order instead of followers/likes ranking.
+
+      .sort((a, b) => {
+        // Tier 0: verified WITH a real profile image — always first
+        // Tier 1: anyone else with a profile image
+        // Tier 2: no profile image — always at the back
+        const aHasImg = Boolean(a.profileImageUrl?.trim());
+        const bHasImg = Boolean(b.profileImageUrl?.trim());
+        const aTier = a.hasVerifiedBadge && aHasImg ? 0 : aHasImg ? 1 : 2;
+        const bTier = b.hasVerifiedBadge && bHasImg ? 0 : bHasImg ? 1 : 2;
+        if (aTier !== bTier) return aTier - bTier;
 
 
-          // Priority 3: Followers count (highest to lowest)
-          if (b.followersCount !== a.followersCount)
-            return b.followersCount - a.followersCount;
+        // Priority 3: Followers count (highest to lowest)
+        if (b.followersCount !== a.followersCount)
+          return b.followersCount - a.followersCount;
 
-          // Priority 4: Likes count (highest to lowest)
-          if (b.likesReceivedCount !== a.likesReceivedCount)
-            return b.likesReceivedCount - a.likesReceivedCount;
+        // Priority 4: Likes count (highest to lowest)
+        if (b.likesReceivedCount !== a.likesReceivedCount)
+          return b.likesReceivedCount - a.likesReceivedCount;
 
-          // Priority 5: Name for stability
-          return `${a.firstName} ${a.lastName}`.localeCompare(
-            `${b.firstName} ${b.lastName}`,
-          );
-        });
+        // Priority 5: Name for stability
+        return `${a.firstName} ${a.lastName}`.localeCompare(
+          `${b.firstName} ${b.lastName}`,
+        );
+      });
+      */
 
       // Order is already decided by the sort above:
       // verified+image first, then followers/likes — no role favors.

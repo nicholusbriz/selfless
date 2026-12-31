@@ -13,8 +13,11 @@ import {
 } from "framer-motion";
 import {
   ArrowRight,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
+  MapPin,
+  Users,
 } from "lucide-react";
 
 import Footer from "@/app/components/Footer";
@@ -125,6 +128,30 @@ const stagger = {
     },
   },
 };
+
+const features = [
+  {
+    icon: BookOpen,
+    title: "Courses & grades",
+    description:
+      "Track your enrollments, course units, and academic progress — all organized in one place.",
+    href: "/features",
+  },
+  {
+    icon: Users,
+    title: "Community & tutors",
+    description:
+      "Connect with fellow students and tutors, share updates, and grow together.",
+    href: "/about",
+  },
+  {
+    icon: MapPin,
+    title: "Tech centers",
+    description:
+      "Find your tech center, see activities, and stay connected to your local community.",
+    href: "/tech-centers",
+  },
+];
 
 export default function HomePage() {
   const { user } = useAuth();
@@ -297,7 +324,7 @@ export default function HomePage() {
         />
       )}
 
-      <div className="min-h-screen flex flex-col bg-[#F7F6F2]">
+      <div className="min-h-screen flex flex-col bg-background">
 
         <main className="flex-1">
 
@@ -311,7 +338,7 @@ export default function HomePage() {
               HERO
           ====================================================== */}
 
-          <section className="relative overflow-hidden bg-[#12203B]">
+          <section className="relative overflow-hidden bg-deep-navy">
             {/* BACKGROUND SLIDESHOW */}
             <div aria-hidden="true" className="absolute inset-0">
               <AnimatePresence
@@ -340,14 +367,22 @@ export default function HomePage() {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="absolute inset-0 bg-[#0D182C]/30" />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#0D182C]/20 via-[#0D182C]/10 to-[#0D182C]/35" />
+              <div className="absolute inset-0 bg-navy-deep/30" />
+              <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/20 via-navy-deep/10 to-navy-deep/35" />
               <div
                 aria-hidden="true"
                 className="absolute inset-0"
                 style={{
                   background:
                     "radial-gradient(ellipse 65% 55% at 50% 45%, rgba(13,24,44,0.3), transparent 75%)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 45% 40% at 72% 18%, rgba(232,163,61,0.16), transparent 70%)",
                 }}
               />
             </div>
@@ -374,7 +409,7 @@ export default function HomePage() {
 
                 <motion.h1
                   variants={slideInLeft}
-                  className="text-[clamp(2.5rem,5.5vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white"
+                  className="text-[clamp(2.5rem,5.5vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.04em] text-white"
                   style={{ textShadow: "0 2px 14px rgba(0,0,0,0.6), 0 1px 6px rgba(0,0,0,0.4)" }}
                 >
                   {activeHero.title}
@@ -398,7 +433,7 @@ export default function HomePage() {
                   {user ? (
                     <Link
                       href="/dashboard"
-                      className="group inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                      className="group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                       style={{
                         backgroundColor: COLORS.brassLight,
                         color: COLORS.ink,
@@ -416,7 +451,7 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => openAuth("register")}
-                      className="group inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none"
+                      className="group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none"
                       style={{
                         backgroundColor: COLORS.brassLight,
                         color: COLORS.ink,
@@ -434,7 +469,7 @@ export default function HomePage() {
 
                   <Link
                     href="/about"
-                    className="group inline-flex items-center gap-2.5 rounded-lg border px-6 py-3.5 text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10"
+                    className="group inline-flex items-center gap-2.5 rounded-full border px-7 py-3.5 text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10"
                     style={{
                       color: "rgba(255,255,255,0.95)",
                       borderColor: "rgba(255,255,255,0.5)",
@@ -514,6 +549,74 @@ export default function HomePage() {
                 </div>
               </div>
             )}
+          </section>
+
+          {/* =====================================================
+              WHY SELFLESS — feature band
+          ====================================================== */}
+
+          <section className="bg-background">
+            <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
+                className="mx-auto max-w-[640px] text-center"
+              >
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass">
+                  Why Selfless
+                </span>
+                <h2 className="mt-3 text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight text-foreground">
+                  Everything your student life needs, in one place
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                  Built around how students actually learn — simple, connected,
+                  and always within reach.
+                </p>
+              </motion.div>
+
+              <div className="mt-10 grid gap-5 sm:grid-cols-3">
+                {features.map((feature, i) => {
+                  const Icon = feature.icon;
+                  return (
+                    <motion.div
+                      key={feature.title}
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-60px" }}
+                      transition={{
+                        duration: 0.55,
+                        delay: i * 0.08,
+                        ease: [0.22, 1, 0.36, 1] as const,
+                      }}
+                    >
+                      <Link
+                        href={feature.href}
+                        className="group flex h-full flex-col rounded-2xl bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                      >
+                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brass/10 text-brass transition-colors duration-300 group-hover:bg-brass group-hover:text-white">
+                          <Icon size={20} strokeWidth={1.9} />
+                        </span>
+                        <h3 className="mt-4 text-[16px] font-semibold text-foreground">
+                          {feature.title}
+                        </h3>
+                        <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-muted-foreground">
+                          {feature.description}
+                        </p>
+                        <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brass">
+                          Learn more
+                          <ArrowRight
+                            size={14}
+                            className="transition-transform duration-300 group-hover:translate-x-1"
+                          />
+                        </span>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
           </section>
         </main>
 

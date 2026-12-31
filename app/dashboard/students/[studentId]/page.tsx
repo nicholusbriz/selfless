@@ -780,7 +780,7 @@ export default function StudentProfilePage() {
               <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                 {student.projectUrls.map((url, index) => (
                   <div key={index} className="flex items-center gap-2.5 border-b border-border px-3.5 py-2.5 last:border-b-0 hover:bg-background md:px-4">
-                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md bg-accent font-mono text-[9px] font-bold text-[#8A6328]">
+                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md bg-accent font-mono text-[9px] font-bold text-brass-dark">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <LinkIcon className="h-3 w-3 flex-shrink-0 text-muted-foreground" />
@@ -788,7 +788,7 @@ export default function StudentProfilePage() {
                     <button onClick={() => copyToClipboard(url)} className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" title="Copy link">
                       <Copy className="h-3 w-3" />
                     </button>
-                    <a href={url} target="_blank" rel="noopener noreferrer" className="hidden h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-[#8A6328] sm:flex" title="Open project">
+                    <a href={url} target="_blank" rel="noopener noreferrer" className="hidden h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-brass-dark sm:flex" title="Open project">
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>

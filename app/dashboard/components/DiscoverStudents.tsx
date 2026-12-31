@@ -77,14 +77,6 @@ function formatRole(roleName?: string | null) {
    THEME
 ============================================================ */
 
-const GOLD = "#B98A3E";
-const GOLD_BRIGHT = "#C59B4C";
-const WHITE = "#FFFFFF";
-const WHITE_85 = "rgba(255, 255, 255, 0.85)";
-const WHITE_70 = "rgba(255, 255, 255, 0.70)";
-const PANEL_BG = "#1A2B4C";
-const PANEL_BORDER = "rgba(185, 138, 62, 0.30)";
-
 /* ============================================================
    HOOKS
 ============================================================ */
@@ -320,7 +312,7 @@ function PauseButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-sm transition-all hover:border-[#C8D0DB] hover:bg-[#F3F5F8] disabled:opacity-40"
+      className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-sm transition-all hover:border-border hover:bg-muted disabled:opacity-40"
       aria-label={isPaused ? "Play autoplay" : "Pause autoplay"}
     >
       {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
@@ -342,7 +334,7 @@ function NavButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-sm transition-all hover:border-[#C8D0DB] hover:bg-[#F3F5F8] disabled:opacity-40"
+      className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-sm transition-all hover:border-border hover:bg-muted disabled:opacity-40"
       aria-label={direction === "up" ? "Previous student" : "Next student"}
     >
       {direction === "up" ? (
@@ -510,10 +502,10 @@ export function DiscoverStudents({
   if (isLoading || !currentStudent) {
     return (
       <section className="mx-auto w-full max-w-[520px]">
-        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-md">
+        <div className="overflow-hidden rounded-2xl bg-card shadow-md">
           <div className="relative mx-auto mt-2 w-full px-2 sm:px-3">
             <div
-              className="relative mx-auto flex w-full max-w-[460px] flex-col overflow-hidden rounded-2xl border border-border bg-background"
+              className="relative mx-auto flex w-full max-w-[460px] flex-col overflow-hidden rounded-2xl bg-background"
               style={{ aspectRatio: CARD_ASPECT }}
             >
               {isLoading ? (
@@ -536,7 +528,9 @@ export function DiscoverStudents({
   }
 
   // ---- DERIVED VALUES ----
-  const { width: cardWidth, height: cardHeight } = size;
+  const { width: cardWidth } = size;
+  const displayHeight = Math.round(cardWidth * 1.28);
+  const circleSize = Math.round(cardWidth * 0.72);
   const firstName = currentStudent.firstName?.trim() || "Student";
   const lastName = currentStudent.lastName?.trim() || "";
   const fullName = `${firstName} ${lastName}`.trim();
@@ -552,7 +546,7 @@ export function DiscoverStudents({
   return (
     <section className="mx-auto w-full max-w-[520px]">
       <div
-        className="overflow-hidden rounded-2xl border border-border bg-card shadow-md"
+        className="overflow-hidden rounded-2xl bg-card shadow-md"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -560,31 +554,34 @@ export function DiscoverStudents({
         <div
           ref={stageContainerRef}
           className="relative mx-auto w-full px-2 pt-2 sm:px-3"
-          style={{ height: `${cardHeight + 16}px` }}
+          style={{ height: `${displayHeight + 16}px` }}
         >
           <div
             className="absolute left-1/2 top-1/2"
             style={{
               width: cardWidth,
-              height: cardHeight,
+              height: displayHeight,
               marginLeft: -cardWidth / 2,
-              marginTop: -cardHeight / 2,
+              marginTop: -displayHeight / 2,
             }}
           >
             <div
               key={currentStudent.id}
-              className="absolute inset-0 flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-lg"
+              className="absolute inset-0 flex h-full w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-3xl bg-card px-6 py-8 text-center shadow-lg"
             >
-              {/* IMAGE */}
-              <div className="relative h-full w-full overflow-hidden bg-[#E9EDF3]">
+              {/* CIRCULAR IMAGE */}
+              <div
+                className="relative shrink-0 overflow-hidden rounded-full bg-muted"
+                style={{ width: circleSize, height: circleSize }}
+              >
                 {imageSrc ? (
                   <Image
                     key={imageSrc}
                     src={imageSrc}
                     alt={fullName}
                     fill
-                    sizes={`${cardWidth}px`}
-                    className="h-full w-full object-cover object-[center_40%]"
+                    sizes={`${circleSize}px`}
+                    className="h-full w-full object-cover object-[center_35%]"
                     quality={95}
                     priority
                   />
@@ -593,48 +590,45 @@ export function DiscoverStudents({
                     {initials}
                   </div>
                 )}
+              </div>
 
-                {/* INFO OVERLAY */}
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5 sm:p-6">
-                  <div className="flex flex-col gap-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="flex items-center gap-1.5 text-lg font-bold leading-tight text-white drop-shadow sm:text-xl">
-                        <span className="truncate">{fullName}</span>
-                        {currentStudent.hasVerifiedBadge && (
-                          <VerifiedBadge className="h-4 w-4 shrink-0" />
-                        )}
-                      </h3>
-                      {roleLabel && (
-                        <span className="rounded-full border border-white/30 bg-black/40 px-2.5 py-1 text-[10px] font-semibold text-white/95 backdrop-blur-sm">
-                          {roleLabel}
-                        </span>
-                      )}
-                    </div>
+              {/* INFO */}
+              <div className="flex flex-col items-center gap-1.5">
+                <h3 className="flex max-w-full items-center justify-center gap-1.5 text-lg font-bold leading-tight text-foreground sm:text-xl">
+                  <span className="truncate">{fullName}</span>
+                  {currentStudent.hasVerifiedBadge && (
+                    <VerifiedBadge className="h-4 w-4 shrink-0" />
+                  )}
+                </h3>
 
-                    {!isSuperAdmin && (
-                      <p className="text-sm font-medium text-white/95">
-                        {courseName || "Student"}
-                      </p>
-                    )}
+                {roleLabel && (
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-gold">
+                    {roleLabel}
+                  </span>
+                )}
 
-                    {!isSuperAdmin && techCenterName && (
-                      <div className="flex items-center gap-1.5">
-                        <MapPin className="h-[12px] w-[12px] shrink-0 text-gold" />
-                        <span className="text-xs font-medium text-white/90">
-                          {techCenterName}
-                        </span>
-                      </div>
-                    )}
+                {!isSuperAdmin && (
+                  <p className="text-sm font-medium text-muted-foreground">
+                    {courseName || "Student"}
+                  </p>
+                )}
+
+                {!isSuperAdmin && techCenterName && (
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="h-[12px] w-[12px] shrink-0 text-gold" />
+                    <span className="text-xs font-medium text-muted-foreground">
+                      {techCenterName}
+                    </span>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           </div>
         </div>
 
         {/* FOOTER CONTROLS */}
-        <div className="mx-auto flex w-full items-center justify-between border-t border-border bg-background px-4 py-3 sm:px-6 sm:py-4">
-          <span className="text-xs font-medium tracking-wide text-[#687386]">
+        <div className="mx-auto flex w-full items-center justify-between bg-background px-4 py-3 sm:px-6 sm:py-4">
+          <span className="text-xs font-medium tracking-wide text-muted-foreground">
             {normalizedCurrentIndex + 1}{" "}
             <span className="text-gold">/</span> {visibleStudents.length}
           </span>

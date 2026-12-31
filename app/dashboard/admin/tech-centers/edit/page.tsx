@@ -280,7 +280,7 @@ export default function EditTechCenterPage() {
           "
         >
           {/* Card Header */}
-          <div className="px-5 sm:px-7 py-5 border-b border-border bg-[#FFFFFF]">
+          <div className="px-5 sm:px-7 py-5 border-b border-border bg-card">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-lg bg-navy/10 flex items-center justify-center flex-shrink-0">
                 <Building2 className="w-4 h-4 text-foreground" />

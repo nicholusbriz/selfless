@@ -57,8 +57,8 @@ export default function SupportGroupsPage() {
 
             {/* Feature preview */}
             <div className="mx-auto mt-8 grid max-w-lg grid-cols-1 gap-3 text-left sm:grid-cols-2">
-              <div className="rounded-xl border border-[#E1E4E8] bg-[#FAFBFC] p-4">
-                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#EEF3F8]">
+              <div className="rounded-xl border border-[#E1E4E8] bg-muted p-4">
+                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-muted">
                   <UsersRound className="h-4 w-4 text-foreground" />
                 </div>
 
@@ -71,8 +71,8 @@ export default function SupportGroupsPage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E1E4E8] bg-[#FAFBFC] p-4">
-                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#EEF3F8]">
+              <div className="rounded-xl border border-[#E1E4E8] bg-muted p-4">
+                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-muted">
                   <UserRoundCheck className="h-4 w-4 text-foreground" />
                 </div>
 

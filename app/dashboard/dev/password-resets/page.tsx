@@ -110,7 +110,7 @@ const StatsCard = ({ title, value, icon, color }: any) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
-    className="bg-[#150F20] border border-navy rounded-xl p-6 hover:border-gold/30 transition-all duration-300"
+    className="bg-navy-deep border border-navy rounded-xl p-6 hover:border-gold/30 transition-all duration-300"
   >
     <div className="flex items-center justify-between">
       <div className="flex-1 min-w-0">
@@ -138,7 +138,7 @@ const AvatarSkeleton = ({ size = 40 }: { size?: number }) => (
 const StatsSkeleton = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
     {Array.from({ length: 4 }).map((_, index) => (
-      <div key={index} className="bg-[#150F20] border border-navy rounded-xl p-6">
+      <div key={index} className="bg-navy-deep border border-navy rounded-xl p-6">
         <div className="flex items-center justify-between">
           <div className="flex-1 min-w-0">
             <div className="h-4 w-20 bg-navy rounded animate-pulse" />
@@ -152,7 +152,7 @@ const StatsSkeleton = () => (
 );
 
 const TableSkeleton = () => (
-  <div className="bg-[#150F20] border border-navy rounded-2xl overflow-hidden">
+  <div className="bg-navy-deep border border-navy rounded-2xl overflow-hidden">
     {Array.from({ length: 5 }).map((_, index) => (
       <div key={index} className="p-4 border-b border-navy last:border-b-0">
         <div className="flex items-center justify-between">
@@ -436,7 +436,7 @@ export default function PasswordResetsPage() {
 
       {/* Users Table */}
       {users.length === 0 ? (
-        <div className="bg-[#150F20] border border-navy rounded-2xl p-12 text-center">
+        <div className="bg-navy-deep border border-navy rounded-2xl p-12 text-center">
           <div className="w-16 h-16 rounded-full bg-navy flex items-center justify-center mx-auto mb-4">
             <Key className="w-8 h-8 text-muted-foreground" />
           </div>
@@ -444,7 +444,7 @@ export default function PasswordResetsPage() {
           <p className="text-muted-foreground">There are currently no users waiting for password reset codes.</p>
         </div>
       ) : (
-        <div className="bg-[#150F20] border border-navy rounded-2xl overflow-hidden">
+        <div className="bg-navy-deep border border-navy rounded-2xl overflow-hidden">
           <div className="hidden lg:block">
             {/* Desktop Table */}
             <table className="w-full">
@@ -556,7 +556,7 @@ export default function PasswordResetsPage() {
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Reset Token</span>
                     <div className="flex items-center gap-2">
-                      <code className="px-2 py-1 bg-[#150F20] rounded text-gold font-mono text-sm">
+                      <code className="px-2 py-1 bg-navy-deep rounded text-gold font-mono text-sm">
                         {user.resetToken}
                       </code>
                       <button
