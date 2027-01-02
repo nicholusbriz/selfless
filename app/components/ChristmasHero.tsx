@@ -61,13 +61,17 @@ function getCountdown(): Countdown {
   const thisNewYear = Date.UTC(year + 1, 0, 1);
   const newYear =
     todayUTC > thisNewYear ? Date.UTC(year + 2, 0, 1) : thisNewYear;
+  const welcomeYear =
+    now.getMonth() === 0 && now.getDate() <= 7
+      ? year
+      : new Date(newYear).getUTCFullYear();
 
   return {
     christmas: Math.ceil((christmas - todayUTC) / DAY_MS),
     newYear: Math.ceil((newYear - todayUTC) / DAY_MS),
     // The year of the New Year date we're counting toward.
     year: new Date(newYear).getUTCFullYear(),
-    welcomeYear: new Date(newYear).getUTCFullYear(),
+    welcomeYear,
   };
 }
 
