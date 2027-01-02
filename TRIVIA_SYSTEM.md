@@ -169,9 +169,8 @@ everyone to Level 1 with full hearts, clears heart locks and failure IDs, and re
 sessions and heart requests. Trivia points and the spent-credit ledger are reset to zero;
 the archived 2026 top three is kept.
 
-During December, the trivia start button remains disabled and counts down to New Year's
-Day. The quiz modal opens automatically for signed-in users who keep the dashboard open
-through midnight EAT, and is also opened when they visit on New Year's Day.
+Trivia is available year-round, subject to the existing daily heart and game limits.
+Correct and incorrect answers play distinct feedback tones.
 
 ## Backward Compatibility
 

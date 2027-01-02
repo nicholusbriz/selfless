@@ -257,7 +257,135 @@ export default function TriviaModal({
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const isOpenRef = useRef(isOpen);
   const medleyRef = useRef<HTMLAudioElement>(null);
+  const answerSoundContextRef = useRef<AudioContext | null>(null);
+  const levelCompleteAudioRef = useRef<HTMLAudioElement | null>(null);
+  const levelCompleteTimeoutRef = useRef<number | null>(null);
   const queryClient = useQueryClient();
+
+  const playAnswerSound = useCallback((isCorrect: boolean) => {
+    if (typeof window.AudioContext === 'undefined') return;
+
+    try {
+      const context =
+        answerSoundContextRef.current ??
+        (answerSoundContextRef.current = new window.AudioContext());
+      if (context.state === 'suspended') {
+        void context.resume().catch((error: unknown) => {
+          console.error('Could not resume trivia answer sound:', error);
+        });
+      }
+
+      const startAt = context.currentTime;
+      const playTone = (
+        fromFrequency: number,
+        toFrequency: number,
+        offset: number,
+        duration: number,
+        volume: number,
+      ) => {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        const toneStart = startAt + offset;
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(fromFrequency, toneStart);
+        oscillator.frequency.exponentialRampToValueAtTime(
+          toFrequency,
+          toneStart + duration,
+        );
+        gain.gain.setValueAtTime(0.0001, toneStart);
+        gain.gain.exponentialRampToValueAtTime(volume, toneStart + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, toneStart + duration);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(toneStart);
+        oscillator.stop(toneStart + duration + 0.01);
+      };
+
+      if (isCorrect) {
+        playTone(523, 784, 0, 0.55, 0.2);
+        playTone(659, 988, 0.04, 0.5, 0.2);
+        playTone(784, 1175, 0.08, 0.45, 0.2);
+
+        const clapBuffer = context.createBuffer(
+          1,
+          Math.floor(context.sampleRate * 0.6),
+          context.sampleRate,
+        );
+        const samples = clapBuffer.getChannelData(0);
+        for (let index = 0; index < samples.length; index += 1) {
+          const time = index / context.sampleRate;
+          const clapPulse = Math.max(0, Math.sin(time * Math.PI * 2 * 6)) ** 6;
+          samples[index] = (Math.random() * 2 - 1) * clapPulse;
+        }
+
+        const claps = context.createBufferSource();
+        const highPass = context.createBiquadFilter();
+        const clapGain = context.createGain();
+        claps.buffer = clapBuffer;
+        highPass.type = 'highpass';
+        highPass.frequency.value = 800;
+        clapGain.gain.setValueAtTime(0.0001, startAt);
+        clapGain.gain.exponentialRampToValueAtTime(0.2, startAt + 0.04);
+        clapGain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.6);
+        claps.connect(highPass);
+        highPass.connect(clapGain);
+        clapGain.connect(context.destination);
+        claps.start(startAt);
+      } else {
+        playTone(330, 247, 0, 0.28, 0.28);
+        playTone(247, 165, 0.24, 0.38, 0.28);
+      }
+    } catch (error) {
+      console.error('Could not play trivia answer sound:', error);
+    }
+  }, []);
+
+  useEffect(() => () => {
+    const context = answerSoundContextRef.current;
+    answerSoundContextRef.current = null;
+    if (context && context.state !== 'closed') {
+      void context.close();
+    }
+  }, []);
+
+  useEffect(() => {
+    const audio = new Audio('/cheer.wav');
+    audio.preload = 'auto';
+    levelCompleteAudioRef.current = audio;
+
+    return () => {
+      if (levelCompleteTimeoutRef.current !== null) {
+        window.clearTimeout(levelCompleteTimeoutRef.current);
+        levelCompleteTimeoutRef.current = null;
+      }
+      audio.pause();
+      audio.currentTime = 0;
+      levelCompleteAudioRef.current = null;
+    };
+  }, []);
+
+  const playLevelCompleteSound = useCallback(() => {
+    const audio = levelCompleteAudioRef.current;
+    if (!audio) return;
+
+    if (levelCompleteTimeoutRef.current !== null) {
+      window.clearTimeout(levelCompleteTimeoutRef.current);
+      levelCompleteTimeoutRef.current = null;
+    }
+
+    audio.pause();
+    audio.currentTime = 0;
+    audio.volume = 1;
+    void audio.play().then(() => {
+      levelCompleteTimeoutRef.current = window.setTimeout(() => {
+        audio.pause();
+        audio.currentTime = 0;
+        levelCompleteTimeoutRef.current = null;
+      }, 5000);
+    }).catch((error: unknown) => {
+      console.error('Could not play the level completion cheer:', error);
+    });
+  }, []);
 
   useEffect(() => {
     const medley = medleyRef.current;
@@ -498,6 +626,7 @@ export default function TriviaModal({
       if (!currentQuestion) return;
 
       const isCorrect = answerIndex === currentQuestion.correctAnswer;
+      playAnswerSound(isCorrect);
       const newAttempts = gameState.attempts + 1;
       const attemptsLeftNow = MAX_ATTEMPTS - newAttempts;
 
@@ -586,6 +715,7 @@ export default function TriviaModal({
       gameState.correct,
       gameState.maxStreak,
       handleQuestionFailure,
+      playAnswerSound,
     ],
   );
 
@@ -672,6 +802,7 @@ export default function TriviaModal({
       };
 
       setGameState((prev) => ({ ...prev, showResult: true }));
+      playLevelCompleteSound();
       void saveGameResult(result);
     } else {
       setGameState((prev) => ({
@@ -696,6 +827,7 @@ export default function TriviaModal({
     totalQuestions,
     currentLevel,
     saveGameResult,
+    playLevelCompleteSound,
   ]);
 
   const retryGameResult = useCallback(() => {
