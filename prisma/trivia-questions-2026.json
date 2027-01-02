@@ -1,691 +1,283 @@
 [
   {
     "number": 1,
-    "question": "What is the plural of tooth?",
+    "question": "What is the plural of woman?",
     "options": [
-      "Teeth",
-      "Tooths",
-      "Toothes",
-      "Teethe"
-    ],
-    "correctAnswer": 0,
-    "level": 1
-  },
-  {
-    "number": 2,
-    "question": "Which word means the same as silent?",
-    "options": [
-      "Noisy",
-      "Quiet",
-      "Loud",
-      "Busy"
+      "Womans",
+      "Women",
+      "Womanses",
+      "Womens"
     ],
     "correctAnswer": 1,
     "level": 1
   },
   {
-    "number": 3,
-    "question": "Choose the correct spelling.",
+    "number": 2,
+    "question": "Which word means the opposite of empty?",
     "options": [
-      "Tommorow",
-      "Tomorow",
-      "Tomorrow",
-      "Tommorrow"
+      "Hollow",
+      "Vacant",
+      "Full",
+      "Blank"
     ],
     "correctAnswer": 2,
     "level": 1
   },
   {
-    "number": 4,
-    "question": "Which word is a verb?",
+    "number": 3,
+    "question": "Choose the correctly spelled word.",
     "options": [
-      "Courage",
-      "Gentle",
-      "Mountain",
-      "Discover"
+      "February",
+      "Febuary",
+      "Febraury",
+      "Feburary"
+    ],
+    "correctAnswer": 0,
+    "level": 1
+  },
+  {
+    "number": 4,
+    "question": "Which of these is a conjunction?",
+    "options": [
+      "Chair",
+      "Quickly",
+      "Beautiful",
+      "Because"
     ],
     "correctAnswer": 3,
     "level": 1
   },
   {
     "number": 5,
-    "question": "What is the opposite of accept?",
+    "question": "What is the past tense of write?",
     "options": [
-      "Receive",
-      "Reject",
-      "Welcome",
-      "Agree"
-    ],
-    "correctAnswer": 1,
-    "level": 1
-  },
-  {
-    "number": 6,
-    "question": "Complete the sentence: “The sun ___ in the east.”",
-    "options": [
-      "Rise",
-      "Rising",
-      "Rises",
-      "Risen"
+      "Writed",
+      "Written",
+      "Wrote",
+      "Writing"
     ],
     "correctAnswer": 2,
     "level": 1
   },
   {
-    "number": 7,
-    "question": "Which word describes someone who tells the truth?",
+    "number": 6,
+    "question": "Which word means the same as angry?",
     "options": [
-      "Honest",
-      "Rude",
-      "Proud",
-      "Nervous"
+      "Furious",
+      "Peaceful",
+      "Cheerful",
+      "Gentle"
     ],
     "correctAnswer": 0,
     "level": 1
   },
   {
-    "number": 8,
-    "question": "What is the past tense of bring?",
+    "number": 7,
+    "question": "Complete the sentence: “We ___ watching a movie.”",
     "options": [
-      "Bringed",
-      "Brang",
-      "Bringing",
-      "Brought"
+      "Is",
+      "Are",
+      "Was",
+      "Be"
+    ],
+    "correctAnswer": 1,
+    "level": 1
+  },
+  {
+    "number": 8,
+    "question": "Which word is a pronoun?",
+    "options": [
+      "Teacher",
+      "School",
+      "Carefully",
+      "Someone"
     ],
     "correctAnswer": 3,
     "level": 1
   },
   {
     "number": 9,
-    "question": "Which word is a preposition?",
+    "question": "What does the idiom “hit the road” mean?",
     "options": [
-      "Laugh",
-      "Beneath",
-      "Happy",
-      "Slowly"
+      "To repair a road",
+      "To fall down",
+      "To begin a journey",
+      "To get into an argument"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "level": 1
   },
   {
     "number": 10,
-    "question": "What does the phrase “keep an eye on” mean?",
+    "question": "Which punctuation mark separates items in a list?",
     "options": [
-      "Close your eyes",
-      "Look away",
-      "Watch carefully",
-      "Become sleepy"
+      "Comma",
+      "Question mark",
+      "Apostrophe",
+      "Hyphen"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 0,
     "level": 1
   },
   {
     "number": 11,
-    "question": "Which word is the opposite of polite?",
+    "question": "Which word is the opposite of victory?",
     "options": [
-      "Respectful",
-      "Courteous",
-      "Impolite",
-      "Considerate"
+      "Achievement",
+      "Success",
+      "Triumph",
+      "Loss"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 3,
     "level": 2
   },
   {
     "number": 12,
-    "question": "Choose the correct word: “There are ___ apples in the basket.”",
+    "question": "Choose the correct article: “She is ___ honest person.”",
     "options": [
-      "Much",
-      "Many",
-      "Little",
-      "Any of much"
+      "A",
+      "An",
+      "The",
+      "No article"
     ],
     "correctAnswer": 1,
     "level": 2
   },
   {
     "number": 13,
-    "question": "What does delicious mean?",
+    "question": "What does enormous mean?",
     "options": [
-      "Tasting very good",
-      "Smelling unpleasant",
-      "Looking unusual",
-      "Feeling uncomfortable"
+      "Extremely small",
+      "Very old",
+      "Extremely large",
+      "Very light"
+    ],
+    "correctAnswer": 2,
+    "level": 2
+  },
+  {
+    "number": 14,
+    "question": "Which word is an adjective?",
+    "options": [
+      "Narrow",
+      "Carefully",
+      "Sing",
+      "Happiness"
     ],
     "correctAnswer": 0,
     "level": 2
   },
   {
-    "number": 14,
-    "question": "Which sentence is in the future tense?",
-    "options": [
-      "They played football.",
-      "They play football.",
-      "They are playing football.",
-      "They will play football."
-    ],
-    "correctAnswer": 3,
-    "level": 2
-  },
-  {
     "number": 15,
-    "question": "What is the plural of leaf?",
+    "question": "Choose the correct sentence.",
     "options": [
-      "Leafs",
-      "Leaves",
-      "Leafes",
-      "Leavs"
+      "They has arrived.",
+      "They have arrived.",
+      "They is arrived.",
+      "They having arrived."
     ],
     "correctAnswer": 1,
     "level": 2
   },
   {
     "number": 16,
-    "question": "Which word completes the sentence? “The baby slept ___.”",
+    "question": "What is the plural of knife?",
     "options": [
-      "Peaceful",
-      "Peace",
-      "Peacefully",
-      "Peacely"
+      "Knifes",
+      "Knives",
+      "Knifees",
+      "Knivs"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "level": 2
   },
   {
     "number": 17,
-    "question": "What does “lend a hand” mean?",
+    "question": "What does “cost an arm and a leg” mean?",
     "options": [
-      "Ask for money",
-      "Wave at someone",
-      "Give something away",
-      "Help someone"
+      "Something is very cheap",
+      "Something is free",
+      "Something is difficult to carry",
+      "Something is very expensive"
     ],
     "correctAnswer": 3,
     "level": 2
   },
   {
     "number": 18,
-    "question": "Which word is a proper noun?",
+    "question": "Which word is closest in meaning to assist?",
     "options": [
-      "Uganda",
-      "Country",
-      "River",
-      "Village"
+      "Help",
+      "Ignore",
+      "Prevent",
+      "Refuse"
     ],
     "correctAnswer": 0,
     "level": 2
   },
   {
     "number": 19,
-    "question": "Choose the correct sentence.",
+    "question": "Complete the sentence: “She has been waiting ___ two hours.”",
     "options": [
-      "He have two sisters.",
-      "He has two sisters.",
-      "He having two sisters.",
-      "He haves two sisters."
+      "Since",
+      "During",
+      "For",
+      "From"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "level": 2
   },
   {
     "number": 20,
-    "question": "Which word means “to move from one place to another”?",
+    "question": "Which of these is an interjection?",
     "options": [
-      "Remain",
-      "Stay",
-      "Travel",
-      "Rest"
+      "Under",
+      "Wow!",
+      "Quickly",
+      "Garden"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "level": 2
   },
   {
     "number": 21,
-    "question": "What is the opposite of include?",
+    "question": "What is the opposite of victorious?",
     "options": [
-      "Contain",
-      "Add",
-      "Exclude",
-      "Involve"
+      "Successful",
+      "Defeated",
+      "Powerful",
+      "Proud"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "level": 3
   },
   {
     "number": 22,
-    "question": "Which word means “a person who repairs vehicles”?",
+    "question": "Which word means a place where books are kept for reading or borrowing?",
     "options": [
-      "Mechanic",
-      "Pilot",
-      "Architect",
-      "Pharmacist"
+      "Laboratory",
+      "Pharmacy",
+      "Library",
+      "Bakery"
     ],
-    "correctAnswer": 0,
+    "correctAnswer": 2,
     "level": 3
   },
   {
     "number": 23,
-    "question": "Choose the correct word: “I am interested ___ learning English.”",
+    "question": "Choose the correct spelling.",
     "options": [
-      "On",
-      "At",
-      "With",
-      "In"
+      "Separate",
+      "Seperate",
+      "Sepparate",
+      "Seperete"
     ],
-    "correctAnswer": 3,
+    "correctAnswer": 0,
     "level": 3
   },
   {
     "number": 24,
-    "question": "What is the meaning of enormous?",
-    "options": [
-      "Very narrow",
-      "Extremely large",
-      "Quite ordinary",
-      "Slightly damaged"
-    ],
-    "correctAnswer": 1,
-    "level": 3
-  },
-  {
-    "number": 25,
-    "question": "Which sentence is correctly written?",
-    "options": [
-      "The children was hungry.",
-      "The children is hungry.",
-      "The children were hungry.",
-      "The children be hungry."
-    ],
-    "correctAnswer": 2,
-    "level": 3
-  },
-  {
-    "number": 26,
-    "question": "What does “under the weather” mean?",
-    "options": [
-      "Feeling unwell",
-      "Being outdoors",
-      "Feeling excited",
-      "Working hard"
-    ],
-    "correctAnswer": 0,
-    "level": 3
-  },
-  {
-    "number": 27,
-    "question": "Which word is an antonym of permit?",
-    "options": [
-      "Allow",
-      "Approve",
-      "Authorize",
-      "Forbid"
-    ],
-    "correctAnswer": 3,
-    "level": 3
-  },
-  {
-    "number": 28,
-    "question": "What is the correct spelling?",
-    "options": [
-      "Enviroment",
-      "Environment",
-      "Environement",
-      "Envirnoment"
-    ],
-    "correctAnswer": 1,
-    "level": 3
-  },
-  {
-    "number": 29,
-    "question": "Which word completes the sentence? “She is taller ___ her brother.”",
-    "options": [
-      "Then",
-      "As",
-      "Than",
-      "That"
-    ],
-    "correctAnswer": 2,
-    "level": 3
-  },
-  {
-    "number": 30,
-    "question": "What is a group of words that expresses a complete thought called?",
-    "options": [
-      "Sentence",
-      "Phrase",
-      "Syllable",
-      "Letter"
-    ],
-    "correctAnswer": 0,
-    "level": 3
-  },
-  {
-    "number": 31,
-    "question": "What does frequent mean?",
-    "options": [
-      "Unusual",
-      "Happening often",
-      "Happening once",
-      "Very difficult"
-    ],
-    "correctAnswer": 1,
-    "level": 4
-  },
-  {
-    "number": 32,
-    "question": "Which word is the opposite of borrow?",
-    "options": [
-      "Keep",
-      "Take",
-      "Lend",
-      "Receive"
-    ],
-    "correctAnswer": 2,
-    "level": 4
-  },
-  {
-    "number": 33,
-    "question": "Choose the correct sentence.",
-    "options": [
-      "I have never seen that movie.",
-      "I never have saw that movie.",
-      "I has never seen that movie.",
-      "I have never saw that movie."
-    ],
-    "correctAnswer": 0,
-    "level": 4
-  },
-  {
-    "number": 34,
-    "question": "What is the meaning of confident?",
-    "options": [
-      "Afraid of everything",
-      "Unsure of oneself",
-      "Easily discouraged",
-      "Believing in one's abilities"
-    ],
-    "correctAnswer": 3,
-    "level": 4
-  },
-  {
-    "number": 35,
-    "question": "Which word completes the sentence? “The train arrived ___ time.”",
-    "options": [
-      "In",
-      "On",
-      "At",
-      "By"
-    ],
-    "correctAnswer": 1,
-    "level": 4
-  },
-  {
-    "number": 36,
-    "question": "What does “spill the beans” mean?",
-    "options": [
-      "Cook a meal",
-      "Waste food",
-      "Reveal a secret",
-      "Make a mistake"
-    ],
-    "correctAnswer": 2,
-    "level": 4
-  },
-  {
-    "number": 37,
-    "question": "Which word is a collective noun?",
-    "options": [
-      "Team",
-      "Player",
-      "Running",
-      "Quickly"
-    ],
-    "correctAnswer": 0,
-    "level": 4
-  },
-  {
-    "number": 38,
-    "question": "What is the opposite of temporary?",
-    "options": [
-      "Brief",
-      "Short",
-      "Limited",
-      "Permanent"
-    ],
-    "correctAnswer": 3,
-    "level": 4
-  },
-  {
-    "number": 39,
-    "question": "Choose the correct spelling.",
-    "options": [
-      "Recieve",
-      "Receive",
-      "Receeve",
-      "Receve"
-    ],
-    "correctAnswer": 1,
-    "level": 4
-  },
-  {
-    "number": 40,
-    "question": "Which sentence uses the correct possessive pronoun?",
-    "options": [
-      "This book is her's.",
-      "This book is hers.",
-      "This book is she's.",
-      "This book is her."
-    ],
-    "correctAnswer": 1,
-    "level": 4
-  },
-  {
-    "number": 41,
-    "question": "What does formidable mean?",
-    "options": [
-      "Weak and harmless",
-      "Easy to overcome",
-      "Inspiring fear or respect because of strength",
-      "Unimportant"
-    ],
-    "correctAnswer": 2,
-    "level": 5
-  },
-  {
-    "number": 42,
-    "question": "Which word is closest in meaning to impartial?",
-    "options": [
-      "Biased",
-      "Fair",
-      "Uncertain",
-      "Emotional"
-    ],
-    "correctAnswer": 1,
-    "level": 5
-  },
-  {
-    "number": 43,
-    "question": "Identify the figure of speech: “I have told you a million times.”",
-    "options": [
-      "Hyperbole",
-      "Simile",
-      "Metaphor",
-      "Personification"
-    ],
-    "correctAnswer": 0,
-    "level": 5
-  },
-  {
-    "number": 44,
-    "question": "Choose the correct sentence.",
-    "options": [
-      "The news are surprising.",
-      "The news were surprising.",
-      "The news have surprising.",
-      "The news is surprising."
-    ],
-    "correctAnswer": 3,
-    "level": 5
-  },
-  {
-    "number": 45,
-    "question": "What does scrutinize mean?",
-    "options": [
-      "To overlook",
-      "To examine closely",
-      "To destroy completely",
-      "To explain briefly"
-    ],
-    "correctAnswer": 1,
-    "level": 5
-  },
-  {
-    "number": 46,
-    "question": "Which word means “a person who cannot read or write”?",
-    "options": [
-      "Illiterate",
-      "Inexperienced",
-      "Uneducated",
-      "Ignorant"
-    ],
-    "correctAnswer": 0,
-    "level": 5
-  },
-  {
-    "number": 47,
-    "question": "What is the meaning of resilient?",
-    "options": [
-      "Easily defeated",
-      "Frequently confused",
-      "Able to recover from difficulties",
-      "Unwilling to work"
-    ],
-    "correctAnswer": 2,
-    "level": 5
-  },
-  {
-    "number": 48,
-    "question": "Which sentence contains a simile?",
-    "options": [
-      "The moon smiled at us.",
-      "Time is a thief.",
-      "The wind shouted angrily.",
-      "He fought like a lion."
-    ],
-    "correctAnswer": 3,
-    "level": 5
-  },
-  {
-    "number": 49,
-    "question": "What does deteriorate mean?",
-    "options": [
-      "To improve gradually",
-      "To become worse",
-      "To remain unchanged",
-      "To become famous"
-    ],
-    "correctAnswer": 1,
-    "level": 5
-  },
-  {
-    "number": 50,
-    "question": "Which word completes the sentence? “The manager insisted ___ seeing the report.”",
-    "options": [
-      "On",
-      "At",
-      "For",
-      "By"
-    ],
-    "correctAnswer": 0,
-    "level": 5
-  },
-  {
-    "number": 51,
-    "question": "What does eloquent mean?",
-    "options": [
-      "Unable to speak clearly",
-      "Speaking in a confusing way",
-      "Expressing ideas fluently and persuasively",
-      "Speaking very rarely"
-    ],
-    "correctAnswer": 2,
-    "level": 6
-  },
-  {
-    "number": 52,
-    "question": "Which word is an antonym of hostile?",
-    "options": [
-      "Aggressive",
-      "Friendly",
-      "Unkind",
-      "Dangerous"
-    ],
-    "correctAnswer": 1,
-    "level": 6
-  },
-  {
-    "number": 53,
-    "question": "What is the meaning of plausible?",
-    "options": [
-      "Seemingly reasonable or believable",
-      "Completely impossible",
-      "Obviously dishonest",
-      "Extremely unusual"
-    ],
-    "correctAnswer": 0,
-    "level": 6
-  },
-  {
-    "number": 54,
-    "question": "Which sentence uses the correct tense?",
-    "options": [
-      "By next year, I complete my course.",
-      "By next year, I completed my course.",
-      "By next year, I have completing my course.",
-      "By next year, I will have completed my course."
-    ],
-    "correctAnswer": 3,
-    "level": 6
-  },
-  {
-    "number": 55,
-    "question": "What does vindicate mean?",
-    "options": [
-      "To accuse someone falsely",
-      "To prove someone right or justified",
-      "To punish someone",
-      "To conceal evidence"
-    ],
-    "correctAnswer": 1,
-    "level": 6
-  },
-  {
-    "number": 56,
-    "question": "Which literary device repeats the same initial consonant sound?",
-    "options": [
-      "Alliteration",
-      "Assonance",
-      "Irony",
-      "Imagery"
-    ],
-    "correctAnswer": 0,
-    "level": 6
-  },
-  {
-    "number": 57,
-    "question": "What is the meaning of transient?",
-    "options": [
-      "Permanent",
-      "Unchanging",
-      "Temporary",
-      "Immovable"
-    ],
-    "correctAnswer": 2,
-    "level": 6
-  },
-  {
-    "number": 58,
-    "question": "Choose the correct word: “The principal, together with the teachers, ___ attending the meeting.”",
+    "question": "Which word completes the sentence? “Neither John nor Peter ___ coming.”",
     "options": [
       "Are",
       "Were",
@@ -693,339 +285,747 @@
       "Is"
     ],
     "correctAnswer": 3,
+    "level": 3
+  },
+  {
+    "number": 25,
+    "question": "What does the idiom “burn the midnight oil” mean?",
+    "options": [
+      "To waste electricity",
+      "To work or study late at night",
+      "To start a fire",
+      "To sleep early"
+    ],
+    "correctAnswer": 1,
+    "level": 3
+  },
+  {
+    "number": 26,
+    "question": "Which word is a synonym for rapid?",
+    "options": [
+      "Slow",
+      "Weak",
+      "Swift",
+      "Late"
+    ],
+    "correctAnswer": 2,
+    "level": 3
+  },
+  {
+    "number": 27,
+    "question": "What is the past tense of choose?",
+    "options": [
+      "Chose",
+      "Choosed",
+      "Chosen",
+      "Choosing"
+    ],
+    "correctAnswer": 0,
+    "level": 3
+  },
+  {
+    "number": 28,
+    "question": "Which sentence is a command?",
+    "options": [
+      "Where are you going?",
+      "I like reading books.",
+      "What a beautiful day!",
+      "Please close the door."
+    ],
+    "correctAnswer": 3,
+    "level": 3
+  },
+  {
+    "number": 29,
+    "question": "What is the opposite of maximum?",
+    "options": [
+      "Greatest",
+      "Minimum",
+      "Highest",
+      "Largest"
+    ],
+    "correctAnswer": 1,
+    "level": 3
+  },
+  {
+    "number": 30,
+    "question": "Which word is a possessive pronoun?",
+    "options": [
+      "Me",
+      "Mine",
+      "I",
+      "Myself"
+    ],
+    "correctAnswer": 1,
+    "level": 3
+  },
+  {
+    "number": 31,
+    "question": "What does exhausted mean?",
+    "options": [
+      "Very tired",
+      "Very excited",
+      "Very hungry",
+      "Very confused"
+    ],
+    "correctAnswer": 0,
+    "level": 4
+  },
+  {
+    "number": 32,
+    "question": "Which word is the opposite of increase?",
+    "options": [
+      "Expand",
+      "Grow",
+      "Decrease",
+      "Multiply"
+    ],
+    "correctAnswer": 2,
+    "level": 4
+  },
+  {
+    "number": 33,
+    "question": "Choose the correctly punctuated sentence.",
+    "options": [
+      "Its raining outside.",
+      "It's raining outside.",
+      "Its' raining outside.",
+      "Its raining, outside."
+    ],
+    "correctAnswer": 1,
+    "level": 4
+  },
+  {
+    "number": 34,
+    "question": "Which word is a synonym for purchase?",
+    "options": [
+      "Sell",
+      "Borrow",
+      "Return",
+      "Buy"
+    ],
+    "correctAnswer": 3,
+    "level": 4
+  },
+  {
+    "number": 35,
+    "question": "Complete the sentence: “If it rains, we ___ indoors.”",
+    "options": [
+      "Stay",
+      "Stayed",
+      "Will stay",
+      "Staying"
+    ],
+    "correctAnswer": 2,
+    "level": 4
+  },
+  {
+    "number": 36,
+    "question": "What does “get cold feet” mean?",
+    "options": [
+      "To feel physically cold",
+      "To become nervous and hesitate",
+      "To go outside barefoot",
+      "To become ill"
+    ],
+    "correctAnswer": 1,
+    "level": 4
+  },
+  {
+    "number": 37,
+    "question": "Which of these is a compound word?",
+    "options": [
+      "Friendship",
+      "Beautiful",
+      "Toothbrush",
+      "Quickly"
+    ],
+    "correctAnswer": 2,
+    "level": 4
+  },
+  {
+    "number": 38,
+    "question": "What is the opposite of visible?",
+    "options": [
+      "Clear",
+      "Noticeable",
+      "Obvious",
+      "Invisible"
+    ],
+    "correctAnswer": 3,
+    "level": 4
+  },
+  {
+    "number": 39,
+    "question": "Which word completes the sentence? “The book belongs ___ Sarah.”",
+    "options": [
+      "To",
+      "At",
+      "For",
+      "With"
+    ],
+    "correctAnswer": 0,
+    "level": 4
+  },
+  {
+    "number": 40,
+    "question": "Which word is an adverb in this sentence: “He answered politely”?",
+    "options": [
+      "He",
+      "Answered",
+      "Politely",
+      "None"
+    ],
+    "correctAnswer": 2,
+    "level": 4
+  },
+  {
+    "number": 41,
+    "question": "What does audacious mean?",
+    "options": [
+      "Shy and uncertain",
+      "Bold and daring",
+      "Careless and lazy",
+      "Quiet and reserved"
+    ],
+    "correctAnswer": 1,
+    "level": 5
+  },
+  {
+    "number": 42,
+    "question": "Which word is closest in meaning to scrutinize?",
+    "options": [
+      "Examine carefully",
+      "Forget completely",
+      "Explain briefly",
+      "Avoid deliberately"
+    ],
+    "correctAnswer": 0,
+    "level": 5
+  },
+  {
+    "number": 43,
+    "question": "Identify the figure of speech: “The stars danced in the night sky.”",
+    "options": [
+      "Simile",
+      "Hyperbole",
+      "Personification",
+      "Oxymoron"
+    ],
+    "correctAnswer": 2,
+    "level": 5
+  },
+  {
+    "number": 44,
+    "question": "What does obsolete mean?",
+    "options": [
+      "Newly created",
+      "Widely accepted",
+      "Highly valuable",
+      "No longer in use"
+    ],
+    "correctAnswer": 3,
+    "level": 5
+  },
+  {
+    "number": 45,
+    "question": "Which sentence is grammatically correct?",
+    "options": [
+      "One of the students have arrived.",
+      "One of the students has arrived.",
+      "One of students have arrived.",
+      "One students has arrived."
+    ],
+    "correctAnswer": 1,
+    "level": 5
+  },
+  {
+    "number": 46,
+    "question": "What is the opposite of hostile?",
+    "options": [
+      "Aggressive",
+      "Unfriendly",
+      "Friendly",
+      "Violent"
+    ],
+    "correctAnswer": 2,
+    "level": 5
+  },
+  {
+    "number": 47,
+    "question": "What does reluctant mean?",
+    "options": [
+      "Unwilling or hesitant",
+      "Excited and eager",
+      "Confident and certain",
+      "Proud and satisfied"
+    ],
+    "correctAnswer": 0,
+    "level": 5
+  },
+  {
+    "number": 48,
+    "question": "Which literary device is used in “Peter Piper picked a peck of pickled peppers”?",
+    "options": [
+      "Irony",
+      "Alliteration",
+      "Metaphor",
+      "Symbolism"
+    ],
+    "correctAnswer": 1,
+    "level": 5
+  },
+  {
+    "number": 49,
+    "question": "What does contemplate mean?",
+    "options": [
+      "To act immediately",
+      "To argue strongly",
+      "To consider deeply",
+      "To forget something"
+    ],
+    "correctAnswer": 2,
+    "level": 5
+  },
+  {
+    "number": 50,
+    "question": "Choose the correct word: “The teacher was impressed ___ her performance.”",
+    "options": [
+      "By",
+      "At",
+      "On",
+      "For"
+    ],
+    "correctAnswer": 0,
+    "level": 5
+  },
+  {
+    "number": 51,
+    "question": "What does meticulous mean?",
+    "options": [
+      "Extremely careless",
+      "Very precise and attentive to detail",
+      "Easily distracted",
+      "Unwilling to cooperate"
+    ],
+    "correctAnswer": 1,
+    "level": 6
+  },
+  {
+    "number": 52,
+    "question": "Which word means the opposite of expand?",
+    "options": [
+      "Enlarge",
+      "Increase",
+      "Contract",
+      "Extend"
+    ],
+    "correctAnswer": 2,
+    "level": 6
+  },
+  {
+    "number": 53,
+    "question": "What is an euphemism?",
+    "options": [
+      "A harsh insult",
+      "A deliberate exaggeration",
+      "A direct contradiction",
+      "A mild expression replacing a harsh one"
+    ],
+    "correctAnswer": 3,
+    "level": 6
+  },
+  {
+    "number": 54,
+    "question": "Choose the correct sentence.",
+    "options": [
+      "Neither the teacher nor the students are ready.",
+      "Neither the teacher nor the students is ready.",
+      "Neither the teacher nor students was ready.",
+      "Neither teacher nor the students be ready."
+    ],
+    "correctAnswer": 0,
+    "level": 6
+  },
+  {
+    "number": 55,
+    "question": "What does benevolent mean?",
+    "options": [
+      "Cruel and selfish",
+      "Kind and well-meaning",
+      "Proud and arrogant",
+      "Dishonest and greedy"
+    ],
+    "correctAnswer": 1,
+    "level": 6
+  },
+  {
+    "number": 56,
+    "question": "Which word means “to make something less severe”?",
+    "options": [
+      "Intensify",
+      "Exaggerate",
+      "Alleviate",
+      "Complicate"
+    ],
+    "correctAnswer": 2,
+    "level": 6
+  },
+  {
+    "number": 57,
+    "question": "What is the meaning of ambivalent?",
+    "options": [
+      "Having mixed or conflicting feelings",
+      "Being completely certain",
+      "Having no interest in anything",
+      "Being extremely confident"
+    ],
+    "correctAnswer": 0,
+    "level": 6
+  },
+  {
+    "number": 58,
+    "question": "Which literary device is used in “Parting is such sweet sorrow”?",
+    "options": [
+      "Hyperbole",
+      "Alliteration",
+      "Personification",
+      "Oxymoron"
+    ],
+    "correctAnswer": 3,
     "level": 6
   },
   {
     "number": 59,
-    "question": "What does scrupulous mean?",
+    "question": "Which word is closest in meaning to frugal?",
     "options": [
-      "Dishonest",
-      "Careful and morally principled",
-      "Reckless",
-      "Indifferent"
+      "Wasteful",
+      "Economical",
+      "Extravagant",
+      "Generous"
     ],
     "correctAnswer": 1,
     "level": 6
   },
   {
     "number": 60,
-    "question": "Which word means “to make an idea or feeling stronger”?",
+    "question": "What is the correct past participle of speak?",
     "options": [
-      "Reinforce",
-      "Weaken",
-      "Diminish",
-      "Abandon"
+      "Spoke",
+      "Speaking",
+      "Spoken",
+      "Speaked"
     ],
-    "correctAnswer": 0,
+    "correctAnswer": 2,
     "level": 6
   },
   {
     "number": 61,
-    "question": "What does tenacious mean?",
+    "question": "What does detrimental mean?",
     "options": [
-      "Easily discouraged",
-      "Unwilling to learn",
-      "Persistent and determined",
-      "Frequently changing"
-    ],
-    "correctAnswer": 2,
-    "level": 7
-  },
-  {
-    "number": 62,
-    "question": "Which word is closest in meaning to arduous?",
-    "options": [
-      "Effortless",
-      "Difficult and demanding",
-      "Enjoyable",
-      "Ordinary"
+      "Beneficial",
+      "Harmful",
+      "Necessary",
+      "Valuable"
     ],
     "correctAnswer": 1,
     "level": 7
   },
   {
-    "number": 63,
-    "question": "What is the meaning of concise?",
+    "number": 62,
+    "question": "Which word means “to express strong disapproval”?",
     "options": [
-      "Brief but clear",
-      "Long and complicated",
-      "Unclear and confusing",
-      "Repetitive and boring"
+      "Applaud",
+      "Encourage",
+      "Condemn",
+      "Celebrate"
+    ],
+    "correctAnswer": 2,
+    "level": 7
+  },
+  {
+    "number": 63,
+    "question": "What does ambiguous mean?",
+    "options": [
+      "Having more than one possible interpretation",
+      "Being completely clear",
+      "Being obviously incorrect",
+      "Having no meaning"
     ],
     "correctAnswer": 0,
     "level": 7
   },
   {
     "number": 64,
-    "question": "Which sentence correctly uses fewer?",
+    "question": "Which sentence contains a misplaced modifier?",
     "options": [
-      "There is fewer water today.",
-      "I have fewer patience now.",
-      "She needs fewer money.",
-      "There are fewer chairs in this room."
+      "She carefully carried the glass.",
+      "The glass was carefully carried by her.",
+      "She carried the glass with care.",
+      "She almost drove her children to school every day."
     ],
     "correctAnswer": 3,
     "level": 7
   },
   {
     "number": 65,
-    "question": "What does exonerate mean?",
+    "question": "What does imminent mean?",
     "options": [
-      "To accuse",
-      "To blame",
-      "To clear someone of blame",
-      "To question someone"
+      "Very distant",
+      "Unlikely to happen",
+      "About to happen",
+      "Already completed"
     ],
     "correctAnswer": 2,
     "level": 7
   },
   {
     "number": 66,
-    "question": "Which literary device involves a deliberate contrast between expectation and reality?",
+    "question": "Which word is the opposite of commend?",
     "options": [
-      "Irony",
-      "Simile",
-      "Alliteration",
-      "Personification"
-    ],
-    "correctAnswer": 0,
-    "level": 7
-  },
-  {
-    "number": 67,
-    "question": "What is the meaning of verbose?",
-    "options": [
-      "Brief and direct",
-      "Using more words than necessary",
-      "Quiet and reserved",
-      "Carefully organized"
+      "Praise",
+      "Criticize",
+      "Appreciate",
+      "Congratulate"
     ],
     "correctAnswer": 1,
     "level": 7
   },
   {
-    "number": 68,
-    "question": "Choose the correct sentence.",
+    "number": 67,
+    "question": "What does substantiate mean?",
     "options": [
-      "The data shows a clear pattern.",
-      "The data is showing clearly pattern.",
-      "The data show a clear pattern.",
-      "The data shown a clear pattern."
+      "To support with evidence",
+      "To reject completely",
+      "To hide information",
+      "To create confusion"
+    ],
+    "correctAnswer": 0,
+    "level": 7
+  },
+  {
+    "number": 68,
+    "question": "Which literary device involves giving human characteristics to non-human things?",
+    "options": [
+      "Simile",
+      "Metaphor",
+      "Personification",
+      "Hyperbole"
     ],
     "correctAnswer": 2,
     "level": 7
   },
   {
     "number": 69,
-    "question": "What does ameliorate mean?",
+    "question": "What does coherent mean?",
     "options": [
-      "To worsen",
-      "To postpone",
-      "To criticize",
-      "To improve"
-    ],
-    "correctAnswer": 3,
-    "level": 7
-  },
-  {
-    "number": 70,
-    "question": "Which word describes a statement that is deliberately misleading?",
-    "options": [
-      "Candid",
-      "Deceptive",
-      "Transparent",
-      "Accurate"
+      "Unrelated and confusing",
+      "Logical and well-organized",
+      "Extremely complicated",
+      "Unclear and incomplete"
     ],
     "correctAnswer": 1,
     "level": 7
   },
   {
-    "number": 71,
-    "question": "What does obstreperous mean?",
+    "number": 70,
+    "question": "Choose the correct word: “The students were prohibited ___ entering the room.”",
     "options": [
-      "Calm and obedient",
-      "Quiet and thoughtful",
-      "Difficult to understand",
-      "Noisy and difficult to control"
+      "For",
+      "At",
+      "On",
+      "From"
     ],
     "correctAnswer": 3,
+    "level": 7
+  },
+  {
+    "number": 71,
+    "question": "What does quixotic mean?",
+    "options": [
+      "Extremely practical",
+      "Realistic and sensible",
+      "Idealistic but impractical",
+      "Cautious and conservative"
+    ],
+    "correctAnswer": 2,
     "level": 8
   },
   {
     "number": 72,
-    "question": "Which word means “to praise highly”?",
+    "question": "Which word means “to speak or write in a way that avoids the main point”?",
     "options": [
-      "Extol",
-      "Condemn",
-      "Denounce",
-      "Disparage"
+      "Digress",
+      "Elaborate",
+      "Clarify",
+      "Summarize"
     ],
     "correctAnswer": 0,
     "level": 8
   },
   {
     "number": 73,
-    "question": "What is the meaning of deleterious?",
+    "question": "What is the meaning of inscrutable?",
     "options": [
-      "Beneficial",
-      "Harmless",
-      "Harmful",
-      "Necessary"
-    ],
-    "correctAnswer": 2,
-    "level": 8
-  },
-  {
-    "number": 74,
-    "question": "Which literary device uses a part to represent the whole, or the whole to represent a part?",
-    "options": [
-      "Allegory",
-      "Synecdoche",
-      "Parody",
-      "Epigram"
+      "Easy to understand",
+      "Impossible or difficult to understand",
+      "Clearly explained",
+      "Familiar to everyone"
     ],
     "correctAnswer": 1,
     "level": 8
   },
   {
-    "number": 75,
-    "question": "What does capricious mean?",
+    "number": 74,
+    "question": "Which rhetorical device repeats a word or phrase at the beginning of successive clauses?",
     "options": [
-      "Predictable",
-      "Carefully planned",
-      "Consistent",
-      "Unpredictable and changeable"
+      "Epistrophe",
+      "Chiasmus",
+      "Zeugma",
+      "Anaphora"
     ],
     "correctAnswer": 3,
     "level": 8
   },
   {
-    "number": 76,
-    "question": "Which sentence correctly uses a participial phrase?",
+    "number": 75,
+    "question": "What does magnanimous mean?",
     "options": [
-      "Exhausted by the journey, the travelers rested.",
-      "Exhausted by the journey, the rest was needed.",
-      "The travelers, exhausted the journey, rested.",
-      "Exhausted, the journey made the travelers rest."
+      "Selfish and greedy",
+      "Proud and boastful",
+      "Generous and forgiving",
+      "Nervous and uncertain"
+    ],
+    "correctAnswer": 2,
+    "level": 8
+  },
+  {
+    "number": 76,
+    "question": "Which word means “to reduce the intensity of something”?",
+    "options": [
+      "Mitigate",
+      "Escalate",
+      "Aggravate",
+      "Amplify"
     ],
     "correctAnswer": 0,
     "level": 8
   },
   {
     "number": 77,
-    "question": "What does abstruse mean?",
+    "question": "What does fastidious mean?",
     "options": [
-      "Simple and obvious",
-      "Difficult to understand",
-      "Pleasant and enjoyable",
-      "Widely known"
-    ],
-    "correctAnswer": 1,
-    "level": 8
-  },
-  {
-    "number": 78,
-    "question": "Which word means “to withdraw or cancel a statement”?",
-    "options": [
-      "Assert",
-      "Confirm",
-      "Retract",
-      "Repeat"
-    ],
-    "correctAnswer": 2,
-    "level": 8
-  },
-  {
-    "number": 79,
-    "question": "What is the meaning of austere?",
-    "options": [
-      "Luxurious and comfortable",
-      "Cheerful and playful",
-      "Colorful and decorative",
-      "Strict, simple, or without luxury"
+      "Easily pleased",
+      "Careless about details",
+      "Unconcerned with quality",
+      "Very attentive to detail and standards"
     ],
     "correctAnswer": 3,
     "level": 8
   },
   {
-    "number": 80,
-    "question": "Which term describes the repetition of vowel sounds in nearby words?",
+    "number": 78,
+    "question": "Which term refers to a long speech made by one character in a play?",
     "options": [
-      "Assonance",
-      "Consonance",
-      "Alliteration",
-      "Anaphora"
+      "Dialogue",
+      "Monologue",
+      "Aside",
+      "Epilogue"
+    ],
+    "correctAnswer": 1,
+    "level": 8
+  },
+  {
+    "number": 79,
+    "question": "What is the meaning of ephemeral?",
+    "options": [
+      "Lasting forever",
+      "Permanent",
+      "Short-lived",
+      "Unchanging"
+    ],
+    "correctAnswer": 2,
+    "level": 8
+  },
+  {
+    "number": 80,
+    "question": "Which word means “to deliberately delay or avoid doing something”?",
+    "options": [
+      "Procrastinate",
+      "Accelerate",
+      "Complete",
+      "Initiate"
     ],
     "correctAnswer": 0,
     "level": 8
   },
   {
     "number": 81,
-    "question": "What does obsequious mean?",
+    "question": "What does perfunctory mean?",
     "options": [
-      "Independent and confident",
-      "Excessively eager to please or obey",
-      "Openly rebellious",
-      "Calm and reasonable"
+      "Done with great passion",
+      "Done routinely with little effort or interest",
+      "Done with exceptional care",
+      "Done after extensive research"
     ],
     "correctAnswer": 1,
     "level": 9
   },
   {
     "number": 82,
-    "question": "Which word means “to make something seem less important than it is”?",
+    "question": "Which word means “to make something more serious or worse”?",
     "options": [
-      "Exaggerate",
-      "Emphasize",
-      "Understate",
-      "Celebrate"
+      "Alleviate",
+      "Improve",
+      "Exacerbate",
+      "Reduce"
     ],
     "correctAnswer": 2,
     "level": 9
   },
   {
     "number": 83,
-    "question": "What is the meaning of vituperative?",
+    "question": "What is the meaning of intransigent?",
     "options": [
-      "Bitter and harshly critical",
-      "Kind and encouraging",
-      "Carefully reasoned",
-      "Mild and humorous"
+      "Unwilling to compromise",
+      "Easily persuaded",
+      "Highly cooperative",
+      "Open to suggestions"
     ],
     "correctAnswer": 0,
     "level": 9
   },
   {
     "number": 84,
-    "question": "Which literary term refers to a brief, memorable statement expressing a general truth?",
+    "question": "Which literary term refers to a character who contrasts with another character to highlight particular qualities?",
     "options": [
-      "Elegy",
-      "Epic",
-      "Fable",
-      "Aphorism"
+      "Protagonist",
+      "Antagonist",
+      "Narrator",
+      "Foil"
     ],
     "correctAnswer": 3,
     "level": 9
   },
   {
     "number": 85,
-    "question": "What does cogent mean?",
+    "question": "What does equanimity mean?",
     "options": [
-      "Confusing and weak",
-      "Clear, logical, and convincing",
-      "Emotional and exaggerated",
-      "Unrelated to the subject"
+      "Extreme excitement",
+      "Calmness and composure",
+      "Sudden anger",
+      "Deep sadness"
     ],
     "correctAnswer": 1,
     "level": 9
   },
   {
     "number": 86,
-    "question": "Which word means “to avoid answering a question directly”?",
+    "question": "Which word means “to renounce or give up a belief or claim”?",
     "options": [
-      "Elaborate",
-      "Clarify",
-      "Prevaricate",
+      "Advocate",
+      "Reinforce",
+      "Abjure",
       "Confirm"
     ],
     "correctAnswer": 2,
@@ -1033,168 +1033,168 @@
   },
   {
     "number": 87,
-    "question": "What is the meaning of inexorable?",
+    "question": "What does parsimonious mean?",
     "options": [
-      "Impossible to stop or change",
-      "Easily persuaded",
-      "Uncertain and hesitant",
-      "Quickly forgotten"
+      "Extremely generous",
+      "Wasteful",
+      "Carefree",
+      "Unwilling to spend money"
     ],
-    "correctAnswer": 0,
+    "correctAnswer": 3,
     "level": 9
   },
   {
     "number": 88,
-    "question": "Which literary device describes a situation where the audience knows something a character does not?",
+    "question": "Which term describes a statement that seems self-contradictory but may reveal a truth?",
     "options": [
-      "Dramatic irony",
-      "Verbal irony",
-      "Situational irony",
-      "Sarcasm"
+      "Paradox",
+      "Simile",
+      "Allegory",
+      "Alliteration"
     ],
     "correctAnswer": 0,
     "level": 9
   },
   {
     "number": 89,
-    "question": "What does prosaic mean?",
+    "question": "What does ostentatious mean?",
     "options": [
-      "Highly imaginative",
-      "Poetic and emotional",
-      "Dramatic and exciting",
-      "Ordinary or lacking imagination"
+      "Modest and simple",
+      "Designed to attract attention through showiness",
+      "Quiet and reserved",
+      "Ordinary and unremarkable"
     ],
-    "correctAnswer": 3,
+    "correctAnswer": 1,
     "level": 9
   },
   {
     "number": 90,
-    "question": "Which word means “to give up a position, right, or claim”?",
+    "question": "Which word means “to question or challenge the truth of something”?",
     "options": [
-      "Acquire",
-      "Assert",
-      "Relinquish",
-      "Preserve"
+      "Validate",
+      "Confirm",
+      "Dispute",
+      "Approve"
     ],
     "correctAnswer": 2,
     "level": 9
   },
   {
     "number": 91,
-    "question": "What does recondite mean?",
+    "question": "What does pulchritude mean?",
     "options": [
-      "Easy to understand",
-      "Widely celebrated",
-      "Little known or difficult to understand",
-      "Completely irrelevant"
-    ],
-    "correctAnswer": 2,
-    "level": 10
-  },
-  {
-    "number": 92,
-    "question": "Which term describes a word that imitates a sound, such as whisper or sizzle?",
-    "options": [
-      "Onomatopoeia",
-      "Metonymy",
-      "Antithesis",
-      "Chiasmus"
+      "Beauty",
+      "Intelligence",
+      "Strength",
+      "Wisdom"
     ],
     "correctAnswer": 0,
     "level": 10
   },
   {
-    "number": 93,
-    "question": "What is the meaning of indefatigable?",
+    "number": 92,
+    "question": "Which word means “to express something in a way that makes it seem less serious”?",
     "options": [
-      "Easily exhausted",
-      "Frequently distracted",
-      "Unwilling to continue",
-      "Never seeming to tire"
+      "Aggravate",
+      "Exaggerate",
+      "Extol",
+      "Minimize"
     ],
     "correctAnswer": 3,
     "level": 10
   },
   {
-    "number": 94,
-    "question": "Which rhetorical device places contrasting ideas in balanced phrases?",
+    "number": 93,
+    "question": "What does antediluvian mean?",
     "options": [
-      "Euphemism",
-      "Antithesis",
-      "Allegory",
-      "Apostrophe"
+      "Modern and innovative",
+      "Extremely old or outdated",
+      "Recently developed",
+      "Temporarily popular"
     ],
     "correctAnswer": 1,
     "level": 10
   },
   {
-    "number": 95,
-    "question": "What does aberration mean?",
+    "number": 94,
+    "question": "Which rhetorical device involves reversing the order of words or concepts in corresponding phrases?",
     "options": [
-      "A normal pattern",
-      "A deliberate improvement",
-      "A departure from what is normal",
-      "A repeated habit"
+      "Hyperbole",
+      "Euphemism",
+      "Chiasmus",
+      "Onomatopoeia"
     ],
     "correctAnswer": 2,
     "level": 10
   },
   {
-    "number": 96,
-    "question": "Which sentence demonstrates correct use of the subjunctive?",
+    "number": 95,
+    "question": "What does lugubrious mean?",
     "options": [
-      "The judge recommended that the witness be heard.",
-      "The judge recommended that the witness is heard.",
-      "The judge recommended that the witness was heard.",
-      "The judge recommended that the witness being heard."
+      "Cheerful and lively",
+      "Humorous and entertaining",
+      "Confident and bold",
+      "Mournful or gloomy"
+    ],
+    "correctAnswer": 3,
+    "level": 10
+  },
+  {
+    "number": 96,
+    "question": "Which term describes a word that has the opposite meaning of another word?",
+    "options": [
+      "Antonym",
+      "Synonym",
+      "Homophone",
+      "Acronym"
     ],
     "correctAnswer": 0,
     "level": 10
   },
   {
     "number": 97,
-    "question": "What does pernicious mean?",
+    "question": "What does recalcitrant mean?",
     "options": [
-      "Helpful and constructive",
-      "Having a harmful or destructive effect",
-      "Mild and harmless",
-      "Easily corrected"
+      "Easily controlled",
+      "Stubbornly resistant to authority",
+      "Generous and helpful",
+      "Calm and cooperative"
     ],
     "correctAnswer": 1,
     "level": 10
   },
   {
     "number": 98,
-    "question": "Which literary device involves a reference to a person or event without directly explaining it?",
+    "question": "Which literary term describes a short, witty statement that expresses a clever observation?",
     "options": [
-      "Paradox",
-      "Foreshadowing",
-      "Allusion",
-      "Hyperbole"
+      "Elegy",
+      "Epic",
+      "Epigram",
+      "Fable"
     ],
     "correctAnswer": 2,
     "level": 10
   },
   {
     "number": 99,
-    "question": "What is the meaning of proliferate?",
+    "question": "What does obdurate mean?",
     "options": [
-      "To decrease rapidly",
-      "To remain unchanged",
-      "To disappear gradually",
-      "To increase or multiply rapidly"
+      "Easily influenced",
+      "Emotionally sensitive",
+      "Generous and forgiving",
+      "Stubborn and unyielding"
     ],
     "correctAnswer": 3,
     "level": 10
   },
   {
     "number": 100,
-    "question": "Which term describes a figure of speech in which the same word is used in two different senses within a sentence?",
+    "question": "Which word describes a person who has an excessive love of books?",
     "options": [
-      "Zeugma",
-      "Simile",
-      "Personification",
-      "Oxymoron"
+      "Bibliophile",
+      "Philanthropist",
+      "Linguist",
+      "Biographer"
     ],
     "correctAnswer": 0,
     "level": 10
